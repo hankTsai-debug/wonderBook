@@ -14,12 +14,17 @@ both a flat scene and a 3D scene, to compare the two kinds of animation.
   picks 3D, so flat pages stay small.
 - Content: `src/content.ts`. Each fact names the scene part it is about (`focus`), and the scene highlights
   that part while the fact is shown. Each fact also has a `source` link.
+- Reading levels: every fact is written three times, 小小 (4–6), 中 (7–9) and 大 (10–12), in Chinese and
+  English. The child picks a level once; the browser remembers it (`src/level.ts`). Text is written by us
+  from primary sources such as NASA and NOAA, never copied from other encyclopedias.
+- `src/readability.test.ts` checks sentence count and length per level. It cannot judge hard words, so a
+  person still reads every level.
 - Reduced motion: when the device asks for it, orbits and loops stop.
 
 ## Commands
 
 - `npm run dev`: run locally
-- `npm test`: content checks (Vitest)
+- `npm test`: content and reading-level checks (Vitest)
 - `npm run lint`: oxlint
 - `npm run build`: type check and build to `dist/`
 - `npm run e2e`: browser test in the local Chrome (Playwright)

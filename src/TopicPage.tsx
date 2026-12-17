@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState, type ComponentType } from 'react'
-import { CATEGORIES, type SceneId, type Topic } from './content.ts'
+import { CATEGORIES, type Level, type SceneId, type Topic } from './content.ts'
+import LevelPicker from './LevelPicker.tsx'
 import BlueWhaleSvg from './scenes/BlueWhaleSvg.tsx'
 import SolarSystemSvg from './scenes/SolarSystemSvg.tsx'
 import type { SceneProps } from './scenes/types.ts'
@@ -13,12 +14,13 @@ const DEEP: Partial<Record<SceneId, ComponentType<SceneProps>>> = {
   'solar-system': lazy(() => import('./scenes/SolarSystem3D.tsx')),
 }
 
-export default function TopicPage({ topic }: { topic: Topic }) {
+export default function TopicPage({ topic, level, onLevel }: { topic: Topic; level: Level; onLevel: (l: Level) => void }) {
   const [fact, setFact] = useState(0)
   const [answer, setAnswer] = useState<number | null>(null)
   const [deep, setDeep] = useState(false)
   const category = CATEGORIES.find((c) => c.id === topic.category)!
   const f = topic.facts[fact]
+  const t = f.text[level]
   const Deep = DEEP[topic.scene]
   const Scene = deep && Deep ? Deep : FLAT[topic.scene]
   const right = answer === topic.quiz.correct
@@ -42,10 +44,11 @@ export default function TopicPage({ topic }: { topic: Topic }) {
         <section className="card" aria-label="小知識 Facts">
           <p className="kicker" style={{ color: category.color }}>{category.name.zh} · {category.name.en}</p>
           <h1>{topic.title.zh}<br /><span>{topic.title.en}</span></h1>
+          <LevelPicker level={level} onPick={onLevel} compact />
           <div className="fact" aria-live="polite">
             <p className="count">你知道嗎？Did you know? · {fact + 1} / {topic.facts.length}</p>
-            <p className="fact-zh">{f.zh}</p>
-            <p className="fact-en">{f.en}</p>
+            <p className="fact-zh">{t.zh}</p>
+            <p className="fact-en">{t.en}</p>
             <a className="source" href={f.source} target="_blank" rel="noreferrer">資料來源 Source</a>
           </div>
           <div className="row">

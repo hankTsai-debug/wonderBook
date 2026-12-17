@@ -3,11 +3,22 @@
 
 export type Text = { zh: string; en: string }
 
-export type Fact = Text & {
+/** Reading levels: 小小 4–6, 中 7–9, 大 10–12. */
+export const LEVELS = ['little', 'middle', 'big'] as const
+export type Level = (typeof LEVELS)[number]
+export const LEVEL_NAMES: Record<Level, Text & { ages: string }> = {
+  little: { zh: '小小', en: 'Little', ages: '4–6' },
+  middle: { zh: '中', en: 'Middle', ages: '7–9' },
+  big: { zh: '大', en: 'Big', ages: '10–12' },
+}
+
+export type Fact = {
   /** The part of the scene this fact is about. The scene highlights it. */
   focus: string
-  /** A page that supports the fact. */
+  /** A page that supports every level of the fact. */
   source: string
+  /** The same fact, written for each reading level. */
+  text: Record<Level, Text>
 }
 
 export type SceneId = 'solar-system' | 'blue-whale'
@@ -45,22 +56,40 @@ export const TOPICS: Topic[] = [
     has3D: true,
     facts: [
       {
-        zh: '太陽好大！裡面可以放進大約 130 萬個地球。',
-        en: 'The Sun is huge. About 1.3 million Earths could fit inside it.',
         focus: 'sun',
         source: 'https://science.nasa.gov/sun/facts/',
+        text: {
+          little: { zh: '太陽比地球大很多很多。', en: 'The Sun is much, much bigger than Earth.' },
+          middle: { zh: '太陽好大！裡面可以放進大約 130 萬個地球。', en: 'The Sun is huge. About 1.3 million Earths could fit inside it.' },
+          big: {
+            zh: '太陽裡面可以放進大約 130 萬個地球。要超過 33 萬個地球，才會和太陽一樣重。',
+            en: 'About 1.3 million Earths could fit inside the Sun. It would take more than 330,000 Earths to weigh as much as the Sun.',
+          },
+        },
       },
       {
-        zh: '地球繞太陽一圈，大約要 365 天，也就是一年。',
-        en: 'Earth takes about 365 days, one year, to go around the Sun.',
         focus: 'earth',
         source: 'https://science.nasa.gov/earth/facts/',
+        text: {
+          little: { zh: '地球一直繞著太陽轉圈圈。', en: 'Earth keeps going around the Sun.' },
+          middle: { zh: '地球繞太陽一圈，大約要 365 天，也就是一年。', en: 'Earth takes about 365 days, one year, to go around the Sun.' },
+          big: {
+            zh: '地球繞太陽一圈，其實要 365 天又四分之一天。月曆一年只算 365 天，所以會在閏年多加一天。',
+            en: 'Earth really takes 365 and a quarter days to go around the Sun. Our calendar counts 365 days, so a leap year adds an extra day.',
+          },
+        },
       },
       {
-        zh: '水星是離太陽最近的行星，也是最小的行星。',
-        en: 'Mercury is the planet closest to the Sun. It is also the smallest planet.',
         focus: 'mercury',
         source: 'https://science.nasa.gov/mercury/facts/',
+        text: {
+          little: { zh: '水星離太陽最近。', en: 'Mercury is the closest planet to the Sun.' },
+          middle: { zh: '水星是離太陽最近的行星，也是最小的行星。', en: 'Mercury is the planet closest to the Sun. It is also the smallest planet.' },
+          big: {
+            zh: '水星是最小、也離太陽最近的行星。它跑得最快，繞太陽一圈只要 88 天。',
+            en: 'Mercury is the smallest planet and the closest to the Sun. It is the fastest planet, going around the Sun every 88 days.',
+          },
+        },
       },
     ],
     quiz: {
@@ -80,22 +109,40 @@ export const TOPICS: Topic[] = [
     has3D: false,
     facts: [
       {
-        zh: '藍鯨是地球上最大的動物，最長可以長到大約 33 公尺。',
-        en: 'The blue whale is the largest animal on Earth. It can grow up to about 33 metres (110 feet) long.',
         focus: 'size',
         source: 'https://www.fisheries.noaa.gov/species/blue-whale',
+        text: {
+          little: { zh: '藍鯨是最大的動物！', en: 'The blue whale is the biggest animal!' },
+          middle: { zh: '藍鯨是地球上最大的動物，最長可以長到大約 33 公尺。', en: 'The blue whale is the largest animal on Earth. It can grow up to about 33 metres (110 feet) long.' },
+          big: {
+            zh: '藍鯨是地球上最大的動物，最長大約 33 公尺。最重的藍鯨，大約有 15 萬公斤。',
+            en: 'The blue whale is the largest animal on Earth, up to about 33 metres long. The heaviest can weigh about 150,000 kilograms (330,000 pounds).',
+          },
+        },
       },
       {
-        zh: '藍鯨住在海裡，但牠不是魚，是哺乳動物。',
-        en: 'Blue whales live in the sea, but they are not fish. They are mammals.',
         focus: 'mammal',
         source: 'https://www.fisheries.noaa.gov/species/blue-whale',
+        text: {
+          little: { zh: '藍鯨不是魚喔！', en: 'A blue whale is not a fish!' },
+          middle: { zh: '藍鯨住在海裡，但牠不是魚，是哺乳動物。', en: 'Blue whales live in the sea, but they are not fish. They are mammals.' },
+          big: {
+            zh: '藍鯨住在海裡，但科學家把牠分在「哺乳綱」，不是魚類。',
+            en: 'Blue whales live in the sea, but scientists place them in the class Mammalia, not with the fish.',
+          },
+        },
       },
       {
-        zh: '藍鯨幾乎只吃很小的磷蝦。',
-        en: 'Blue whales eat almost nothing but tiny krill.',
         focus: 'food',
         source: 'https://www.fisheries.noaa.gov/species/blue-whale',
+        text: {
+          little: { zh: '藍鯨吃很小很小的磷蝦。', en: 'Blue whales eat tiny krill.' },
+          middle: { zh: '藍鯨幾乎只吃很小的磷蝦。', en: 'Blue whales eat almost nothing but tiny krill.' },
+          big: {
+            zh: '藍鯨幾乎只吃磷蝦。牠吞進海水，再用像篩子的鯨鬚把磷蝦留下來。最大的藍鯨一天可以吃大約 6 噸。',
+            en: 'Blue whales eat almost only krill. They gulp sea water and keep the krill with baleen plates that work like a sieve. The biggest can eat up to 6 tons a day.',
+          },
+        },
       },
     ],
     quiz: {

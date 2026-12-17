@@ -29,3 +29,14 @@ test('the whale page shows its scene', async ({ page }) => {
   await expect(page.getByRole('img', { name: /藍鯨/ })).toBeVisible()
   await expect(page.getByRole('button', { name: '3D' })).toHaveCount(0)
 })
+
+test('a child picks 小小 once, and the app remembers it', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: /小小 Little/ }).click()
+  await page.reload()
+  await expect(page.getByRole('button', { name: /小小 Little/ })).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: /宇宙/ }).click()
+  await expect(page.getByText('太陽比地球大很多很多。')).toBeVisible()
+  await page.getByRole('button', { name: /大 Big/ }).click()
+  await expect(page.getByText(/33 萬個地球/)).toBeVisible()
+})

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
-import { CATEGORIES, findTopic, topicsIn, type CategoryId } from './content.ts'
+import { CATEGORIES, findTopic, topicsIn, type CategoryId, type Level } from './content.ts'
+import { loadLevel, saveLevel } from './level.ts'
+import LevelPicker from './LevelPicker.tsx'
 import TopicPage from './TopicPage.tsx'
 
 // Home shows the topic tiles. A topic opens at #<topic id>, so the back button returns home.
@@ -8,6 +10,11 @@ const readHash = () => decodeURIComponent(location.hash.slice(1))
 
 export default function App() {
   const [hash, setHash] = useState(readHash)
+  const [level, setLevel] = useState(loadLevel)
+  const pick = (l: Level) => {
+    setLevel(l)
+    saveLevel(l)
+  }
   useEffect(() => {
     const onHash = () => setHash(readHash())
     addEventListener('hashchange', onHash)
@@ -15,11 +22,11 @@ export default function App() {
   }, [])
 
   const topic = findTopic(hash)
-  if (topic) return <TopicPage key={topic.id} topic={topic} />
-  return <Home />
+  if (topic) return <TopicPage key={topic.id} topic={topic} level={level} onLevel={pick} />
+  return <Home level={level} onLevel={pick} />
 }
 
-function Home() {
+function Home({ level, onLevel }: { level: Level; onLevel: (l: Level) => void }) {
   const open = (id: CategoryId) => {
     const first = topicsIn(id)[0]
     if (first) location.hash = first.id
@@ -37,6 +44,7 @@ function Home() {
           <p>點一點，看動畫，認識世界。Tap, watch, and learn about the world.</p>
         </div>
       </header>
+      <LevelPicker level={level} onPick={onLevel} />
       <nav className="tiles" aria-label="主題 Topics">
         {CATEGORIES.map((c) => {
           const ready = topicsIn(c.id).length > 0

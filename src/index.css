@@ -75,3 +75,15 @@ a { color: var(--blue); }
 @media (prefers-reduced-motion: reduce) {
   .tile:not(:disabled):hover { transform: none; }
 }
+
+.levels { background: var(--card); border: 2px solid var(--line); border-radius: 24px; padding: 16px; margin-bottom: 20px; }
+.levels-title { margin: 0 0 10px; font-weight: 900; font-size: 18px; }
+.levels-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.levels-row button { flex: 1 1 110px; min-height: 56px; border-radius: 16px; border: 2px solid #d9ccb6; background: #fff; color: var(--ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.levels-row button[aria-pressed='true'] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.lv-name { font-weight: 900; font-size: 17px; }
+.lv-ages { font-size: 13px; font-weight: 700; }
+.levels.compact { padding: 0; border: 0; margin: 0; background: none; }
+.levels.compact .levels-row button { min-height: 48px; flex-basis: 80px; }
+.levels.compact .lv-name { font-size: 15px; }

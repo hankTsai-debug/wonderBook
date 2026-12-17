@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CATEGORIES, TOPICS } from './content.ts'
+import { CATEGORIES, LEVELS, TOPICS } from './content.ts'
 
 const FOCUS: Record<string, string[]> = {
   'solar-system': ['sun', 'earth', 'mercury'],
@@ -15,11 +15,13 @@ describe('content', () => {
 
   for (const t of TOPICS) {
     describe(t.id, () => {
-      it('has facts in both languages, each with an https source', () => {
+      it('has every fact at every level in both languages, each with an https source', () => {
         expect(t.facts.length).toBeGreaterThan(0)
         for (const f of t.facts) {
-          expect(f.zh.trim()).not.toBe('')
-          expect(f.en.trim()).not.toBe('')
+          for (const level of LEVELS) {
+            expect(f.text[level].zh.trim()).not.toBe('')
+            expect(f.text[level].en.trim()).not.toBe('')
+          }
           expect(f.source).toMatch(/^https:\/\//)
         }
       })
