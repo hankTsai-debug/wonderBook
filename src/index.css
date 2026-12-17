@@ -87,3 +87,14 @@ a { color: var(--blue); }
 .levels.compact { padding: 0; border: 0; margin: 0; background: none; }
 .levels.compact .levels-row button { min-height: 48px; flex-basis: 80px; }
 .levels.compact .lv-name { font-size: 15px; }
+
+a.tile { text-decoration: none; }
+a.tile:hover { transform: translateY(-3px); }
+.cat-title { font-size: clamp(30px, 5vw, 40px); font-weight: 900; margin: 0 0 20px; }
+.cat-title span { font-size: 0.6em; }
+.topic-tile { min-height: 140px; padding: 12px; text-align: center; }
+.topic-tile .zh { font-size: 24px; }
+.next-topic { font-weight: 900; text-decoration: none; padding: 12px 0; }
+@media (prefers-reduced-motion: reduce) { a.tile:hover { transform: none; } }
+.listen { min-height: 52px; border-radius: 16px; border: 0; background: #ffb020; color: #3a2400; font-weight: 900; font-size: 17px;
+  display: flex; align-items: center; justify-content: center; gap: 8px; }

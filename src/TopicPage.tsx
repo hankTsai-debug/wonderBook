@@ -1,18 +1,9 @@
-import { lazy, Suspense, useState, type ComponentType } from 'react'
-import { CATEGORIES, type Level, type SceneId, type Topic } from './content.ts'
+import { Suspense, useEffect, useState } from 'react'
+import { CATEGORIES, topicsIn, type Level, type Topic } from './content/index.ts'
 import LevelPicker from './LevelPicker.tsx'
-import BlueWhaleSvg from './scenes/BlueWhaleSvg.tsx'
-import SolarSystemSvg from './scenes/SolarSystemSvg.tsx'
-import type { SceneProps } from './scenes/types.ts'
-
-const FLAT: Record<SceneId, ComponentType<SceneProps>> = {
-  'solar-system': SolarSystemSvg,
-  'blue-whale': BlueWhaleSvg,
-}
-// three.js is large, so the 3D scenes download only when a child picks 3D.
-const DEEP: Partial<Record<SceneId, ComponentType<SceneProps>>> = {
-  'solar-system': lazy(() => import('./scenes/SolarSystem3D.tsx')),
-}
+import { SCENES } from './scenes/registry.ts'
+import { canSay, hush, onClips, say } from './speech.ts'
+import { PRAISE, RETRY } from './voice/lines.ts'
 
 export default function TopicPage({ topic, level, onLevel }: { topic: Topic; level: Level; onLevel: (l: Level) => void }) {
   const [fact, setFact] = useState(0)
@@ -21,13 +12,39 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
   const category = CATEGORIES.find((c) => c.id === topic.category)!
   const f = topic.facts[fact]
   const t = f.text[level]
-  const Deep = DEEP[topic.scene]
-  const Scene = deep && Deep ? Deep : FLAT[topic.scene]
+  const scene = SCENES[topic.scene]
+  const Deep = scene.deep
+  const Scene = deep && Deep ? Deep : scene.flat
   const right = answer === topic.quiz.correct
+  const [, setClipsLoaded] = useState(0)
+  useEffect(() => {
+    const off = onClips(() => setClipsLoaded((n) => n + 1))
+    return () => {
+      off()
+      hush()
+    }
+  }, [])
+  const readFact = (i: number) => {
+    const words = topic.facts[i].text[level]
+    say([{ text: words.zh, lang: 'zh' }, { text: words.en, lang: 'en' }])
+  }
+  // The little level (4–6) can't read yet, so each new fact is read aloud as soon as it is tapped.
+  const goTo = (i: number) => {
+    setFact(i)
+    if (level === 'little') readFact(i)
+  }
+  const choose = (i: number) => {
+    setAnswer(i)
+    const reply = i === topic.quiz.correct ? PRAISE : RETRY
+    say([{ text: reply.zh, lang: 'zh' }, { text: reply.en, lang: 'en' }])
+  }
+  const canListen = canSay([{ text: t.zh, lang: 'zh' }, { text: t.en, lang: 'en' }])
+  const siblings = topicsIn(topic.category)
+  const nextTopic = siblings[(siblings.indexOf(topic) + 1) % siblings.length]
 
   return (
     <main className="topic">
-      <a className="back" href="#">← 回首頁 Home</a>
+      <a className="back" href={`#${category.id}`}>← {category.name.zh} {category.name.en}</a>
       <div className="topic-grid">
         <section className="stage" aria-label="動畫 Animation">
           <Suspense fallback={<p className="loading">3D 載入中… Loading 3D…</p>}>
@@ -51,9 +68,15 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
             <p className="fact-en">{t.en}</p>
             <a className="source" href={f.source} target="_blank" rel="noreferrer">資料來源 Source</a>
           </div>
+          {canListen && (
+            <button type="button" className="listen" onClick={() => readFact(fact)}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" /><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" /></svg>
+              聽一聽 Listen
+            </button>
+          )}
           <div className="row">
-            <button type="button" className="ghost" disabled={fact === 0} onClick={() => setFact(fact - 1)}>← 上一個 Back</button>
-            <button type="button" className="primary" disabled={fact === topic.facts.length - 1} onClick={() => setFact(fact + 1)}>下一個 Next →</button>
+            <button type="button" className="ghost" disabled={fact === 0} onClick={() => goTo(fact - 1)}>← 上一個 Back</button>
+            <button type="button" className="primary" disabled={fact === topic.facts.length - 1} onClick={() => goTo(fact + 1)}>下一個 Next →</button>
           </div>
 
           <div className="quiz">
@@ -61,7 +84,7 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
             <p>{topic.quiz.question.zh}<br />{topic.quiz.question.en}</p>
             <div className="row">
               {topic.quiz.answers.map((a, i) => (
-                <button key={i} type="button" onClick={() => setAnswer(i)}
+                <button key={i} type="button" onClick={() => choose(i)}
                   className={answer === i ? (i === topic.quiz.correct ? 'answer good' : 'answer bad') : 'answer'}>
                   {a.zh} {a.en}
                 </button>
@@ -69,10 +92,13 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
             </div>
             {answer !== null && (
               <p className={right ? 'result good' : 'result bad'} role="status">
-                {right ? '答對了！太棒了！Correct, great job!' : '再想想看！Try again!'}
+                {right ? `${PRAISE.zh}${PRAISE.en}` : `${RETRY.zh}${RETRY.en}`}
               </p>
             )}
           </div>
+          {nextTopic !== topic && (
+            <a className="next-topic" href={`#${nextTopic.id}`}>下一個主題 Next topic：{nextTopic.title.zh} →</a>
+          )}
         </section>
       </div>
     </main>

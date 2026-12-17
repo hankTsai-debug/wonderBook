@@ -1,4 +1,4 @@
-import { LEVELS, LEVEL_NAMES, type Level } from './content.ts'
+import { LEVELS, LEVEL_NAMES, type Level } from './content/index.ts'
 
 export default function LevelPicker({ level, onPick, compact = false }: { level: Level; onPick: (l: Level) => void; compact?: boolean }) {
   return (

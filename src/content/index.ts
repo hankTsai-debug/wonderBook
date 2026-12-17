@@ -1,0 +1,15 @@
+// All topics, one file per category. Each fact is written by us from the page in its `source`.
+import { TOPICS as animals } from './animals.ts'
+import { TOPICS as body } from './body.ts'
+import { TOPICS as dinosaurs } from './dinosaurs.ts'
+import { TOPICS as ocean } from './ocean.ts'
+import { TOPICS as space } from './space.ts'
+import type { CategoryId } from './types.ts'
+import { TOPICS as weather } from './weather.ts'
+
+export * from './types.ts'
+
+export const TOPICS = [...space, ...ocean, ...animals, ...weather, ...dinosaurs, ...body]
+
+export const topicsIn = (category: CategoryId) => TOPICS.filter((t) => t.category === category)
+export const findTopic = (id: string) => TOPICS.find((t) => t.id === id)

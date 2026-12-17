@@ -1,22 +1,28 @@
 import { describe, expect, it } from 'vitest'
-import { CATEGORIES, LEVELS, TOPICS } from './content.ts'
-
-const FOCUS: Record<string, string[]> = {
-  'solar-system': ['sun', 'earth', 'mercury'],
-  'blue-whale': ['size', 'mammal', 'food'],
-}
+import { CATEGORIES, LEVELS, TOPICS } from './content/index.ts'
+import { SCENES } from './scenes/registry.ts'
 
 describe('content', () => {
-  it('gives every topic a unique id and a known category', () => {
+  it('gives every topic a unique id that is not also a category id', () => {
     const ids = TOPICS.map((t) => t.id)
     expect(new Set(ids).size).toBe(ids.length)
-    for (const t of TOPICS) expect(CATEGORIES.map((c) => c.id)).toContain(t.category)
+    for (const c of CATEGORIES) expect(ids).not.toContain(c.id)
+    for (const id of ids) expect(id).toMatch(/^[a-z0-9-]+$/)
+  })
+
+  it('has five topics in every category', () => {
+    for (const c of CATEGORIES) expect(TOPICS.filter((t) => t.category === c.id).length, c.id).toBe(5)
   })
 
   for (const t of TOPICS) {
     describe(t.id, () => {
-      it('has every fact at every level in both languages, each with an https source', () => {
-        expect(t.facts.length).toBeGreaterThan(0)
+      it('has a known category and a registered scene', () => {
+        expect(CATEGORIES.map((c) => c.id)).toContain(t.category)
+        expect(SCENES[t.scene], `scene ${t.scene}`).toBeDefined()
+      })
+
+      it('has three facts, each at every level in both languages, with an https source', () => {
+        expect(t.facts.length).toBe(3)
         for (const f of t.facts) {
           for (const level of LEVELS) {
             expect(f.text[level].zh.trim()).not.toBe('')
@@ -27,7 +33,7 @@ describe('content', () => {
       })
 
       it('only names parts its scene can highlight', () => {
-        for (const f of t.facts) expect(FOCUS[t.scene]).toContain(f.focus)
+        for (const f of t.facts) expect(SCENES[t.scene]?.focus).toContain(f.focus)
       })
 
       it('has a quiz whose right answer exists', () => {

@@ -5,8 +5,8 @@ test('a child opens Space, steps through facts, switches to 3D and answers the q
   page.on('pageerror', (e) => errors.push(e.message))
 
   await page.goto('/')
-  await expect(page.getByRole('button', { name: /恐龍/ })).toBeDisabled()
-  await page.getByRole('button', { name: /宇宙/ }).click()
+  await page.getByRole('link', { name: /宇宙/ }).click()
+  await page.getByRole('link', { name: /太陽和行星/ }).click()
   await expect(page.getByRole('heading', { name: /太陽和行星/ })).toBeVisible()
   await expect(page.getByText('130 萬個地球')).toBeVisible()
 
@@ -19,15 +19,9 @@ test('a child opens Space, steps through facts, switches to 3D and answers the q
   await page.getByRole('button', { name: /一年/ }).click()
   await expect(page.getByRole('status')).toHaveText(/答對了/)
 
-  await page.getByRole('link', { name: /回首頁/ }).click()
-  await expect(page.getByRole('heading', { name: /好奇百科/ })).toBeVisible()
+  await page.getByRole('link', { name: /← 宇宙/ }).click()
+  await expect(page.getByRole('heading', { name: /宇宙/ })).toBeVisible()
   expect(errors).toEqual([])
-})
-
-test('the whale page shows its scene', async ({ page }) => {
-  await page.goto('/#blue-whale')
-  await expect(page.getByRole('img', { name: /藍鯨/ })).toBeVisible()
-  await expect(page.getByRole('button', { name: '3D' })).toHaveCount(0)
 })
 
 test('a child picks 小小 once, and the app remembers it', async ({ page }) => {
@@ -35,8 +29,27 @@ test('a child picks 小小 once, and the app remembers it', async ({ page }) => 
   await page.getByRole('button', { name: /小小 Little/ }).click()
   await page.reload()
   await expect(page.getByRole('button', { name: /小小 Little/ })).toHaveAttribute('aria-pressed', 'true')
-  await page.getByRole('button', { name: /宇宙/ }).click()
+  await page.goto('/#solar-system')
   await expect(page.getByText('太陽比地球大很多很多。')).toBeVisible()
   await page.getByRole('button', { name: /大 Big/ }).click()
   await expect(page.getByText(/33 萬個地球/)).toBeVisible()
+})
+
+test('every topic page opens and shows its scene without errors', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/')
+  const categories = await page.locator('nav.tiles a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
+  expect(categories.length).toBe(6)
+  for (const c of categories) {
+    await page.goto(`/${c}`)
+    const topics = await page.locator('nav.tiles a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
+    expect(topics.length, String(c)).toBe(5)
+    for (const t of topics) {
+      await page.goto(`/${t}`)
+      await expect(page.locator('.stage svg.scene'), String(t)).toBeVisible()
+      for (let i = 0; i < 2; i++) await page.getByRole('button', { name: /下一個 Next/ }).click()
+    }
+  }
+  expect(errors).toEqual([])
 })

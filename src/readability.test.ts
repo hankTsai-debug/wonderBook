@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { LEVELS, TOPICS, type Level } from './content.ts'
+import { LEVELS, TOPICS, type Level } from './content/index.ts'
 
 // A rough check that each level reads at its age. It counts sentences and sentence length only.
 // It cannot judge whether a word is too hard: a person still reads every level.

@@ -1,0 +1,45 @@
+// Everything the app teaches. Each fact names the part of the scene it is about (`focus`), so the
+// scene can move that part while the fact is shown, and a source a grown-up can check.
+
+export type Text = { zh: string; en: string }
+
+/** Reading levels: 小小 4–6, 中 7–9, 大 10–12. */
+export const LEVELS = ['little', 'middle', 'big'] as const
+export type Level = (typeof LEVELS)[number]
+export const LEVEL_NAMES: Record<Level, Text & { ages: string }> = {
+  little: { zh: '小小', en: 'Little', ages: '4–6' },
+  middle: { zh: '中', en: 'Middle', ages: '7–9' },
+  big: { zh: '大', en: 'Big', ages: '10–12' },
+}
+
+export type Fact = {
+  /** The part of the scene this fact is about. The scene highlights it. */
+  focus: string
+  /** A page that supports every level of the fact. */
+  source: string
+  /** The same fact, written for each reading level. */
+  text: Record<Level, Text>
+}
+
+export type Topic = {
+  id: string
+  category: CategoryId
+  title: Text
+  /** The key of its scene in src/scenes/registry.ts. */
+  scene: string
+  facts: Fact[]
+  quiz: { question: Text; answers: Text[]; correct: number }
+}
+
+export type CategoryId = 'space' | 'ocean' | 'animals' | 'weather' | 'dinosaurs' | 'body'
+
+export type Category = { id: CategoryId; name: Text; color: string; tint: string }
+
+export const CATEGORIES: Category[] = [
+  { id: 'space', name: { zh: '宇宙', en: 'Space' }, color: '#2457C5', tint: '#DCE6FB' },
+  { id: 'ocean', name: { zh: '海洋', en: 'Ocean' }, color: '#0F6E7C', tint: '#D5F0F2' },
+  { id: 'animals', name: { zh: '動物', en: 'Animals' }, color: '#B33F00', tint: '#FDE3D2' },
+  { id: 'weather', name: { zh: '天氣', en: 'Weather' }, color: '#5B4BB0', tint: '#E6E1FA' },
+  { id: 'dinosaurs', name: { zh: '恐龍', en: 'Dinosaurs' }, color: '#3D7A2E', tint: '#E1F1D8' },
+  { id: 'body', name: { zh: '人體', en: 'Body' }, color: '#A3324F', tint: '#FBE0E7' },
+]

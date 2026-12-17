@@ -1,0 +1,18 @@
+import type { Scene } from '../types.ts'
+import Clouds from './Clouds.tsx'
+import Lightning from './Lightning.tsx'
+import Rainbow from './Rainbow.tsx'
+import Typhoon from './Typhoon.tsx'
+import WaterCycle from './WaterCycle.tsx'
+
+export const SCENES: Record<string, Scene> = {
+  'water-cycle': {
+    flat: WaterCycle,
+    focus: ['evaporation', 'condensation', 'precipitation'],
+    label: '水的循環：蒸發、凝結和下雨 The water cycle: evaporation, condensation and rain',
+  },
+  lightning: { flat: Lightning, focus: ['spark', 'thunder', 'safety'], label: '雷雨雲、閃電和房子 A storm cloud, lightning and a house' },
+  rainbow: { flat: Rainbow, focus: ['colors', 'drops', 'double'], label: '雨後的彩虹 A rainbow after the rain' },
+  clouds: { flat: Clouds, focus: ['droplets', 'seeds', 'shapes'], label: '天空裡的卷雲、積雲和層雲 Cirrus, cumulus and stratus clouds in the sky' },
+  typhoon: { flat: Typhoon, focus: ['ocean', 'spin', 'eye'], label: '從天空往下看的颱風和臺灣 A typhoon and Taiwan seen from above' },
+}

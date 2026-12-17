@@ -1,4 +1,4 @@
-import { LEVELS, type Level } from './content.ts'
+import { LEVELS, type Level } from './content/index.ts'
 
 // The child's reading level, remembered in this browser. Before anyone picks, the app uses 中 (7–9).
 

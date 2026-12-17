@@ -3,16 +3,20 @@
 An animated encyclopedia for children aged 4–12, in Chinese and English. Part of Kids Playground
 (`../portal`). Each topic has an animated scene, a few facts with a source each, and a two-choice quiz.
 
-Prototype stage: two topics, Space (the Sun and planets) and Ocean (the blue whale). The Space topic has
-both a flat scene and a 3D scene, to compare the two kinds of animation.
+Live: https://wonder-book-kids.pages.dev
+
+Version 1: six categories (宇宙 Space, 海洋 Ocean, 動物 Animals, 天氣 Weather, 恐龍 Dinosaurs, 人體 Body),
+five topics each, 30 in all. Only 太陽和行星 has a 3D scene too, to compare the two kinds of animation.
 
 ## How it is built
 
 - React + Vite + TypeScript.
-- Flat scenes: SVG animated with [Motion](https://motion.dev) (`src/scenes/*Svg.tsx`).
-- 3D scenes: three.js through `@react-three/fiber` (`src/scenes/*3D.tsx`). They load only when a child
-  picks 3D, so flat pages stay small.
-- Content: `src/content.ts`. Each fact names the scene part it is about (`focus`), and the scene highlights
+- Routes: `#<category>` opens a category, `#<topic>` opens a topic, no hash is the home page.
+- Flat scenes: SVG animated with [Motion](https://motion.dev), one file per topic in
+  `src/scenes/<category>/`, listed in that folder's `index.ts` and merged in `src/scenes/registry.ts`.
+- 3D scenes: three.js through `@react-three/fiber` (`src/scenes/space/SolarSystem3D.tsx`). They load only
+  when a child picks 3D, so flat pages stay small.
+- Content: `src/content/<category>.ts`, five topics each, three facts per topic. Each fact names the scene part it is about (`focus`), and the scene highlights
   that part while the fact is shown. Each fact also has a `source` link.
 - Reading levels: every fact is written three times, 小小 (4–6), 中 (7–9) and 大 (10–12), in Chinese and
   English. The child picks a level once; the browser remembers it (`src/level.ts`). Text is written by us
@@ -20,6 +24,11 @@ both a flat scene and a 3D scene, to compare the two kinds of animation.
 - `src/readability.test.ts` checks sentence count and length per level. It cannot judge hard words, so a
   person still reads every level.
 - Reduced motion: when the device asks for it, orbits and loops stop.
+- Voices: AI voice clips made once, one per sentence, in `public/voice/` with the list
+  `public/voice/clips.json`. English is OpenAI (coral), Chinese is Gemini (Leda), the same voices as
+  SpeakEnglishStory and mathStudy. Each clip is transcribed back and remade if it does not match.
+  `src/speech.ts` plays them. There is no browser voice: a sentence without a clip has no 聽一聽 button.
+  At the 小小 level each fact is read aloud when it opens, because those children cannot read yet.
 
 ## Commands
 
@@ -27,9 +36,17 @@ both a flat scene and a 3D scene, to compare the two kinds of animation.
 - `npm test`: content and reading-level checks (Vitest)
 - `npm run lint`: oxlint
 - `npm run build`: type check and build to `dist/`
-- `npm run e2e`: browser test in the local Chrome (Playwright)
+- `npm run e2e`: browser tests in the local Chrome (Playwright)
+- `SHOTS=<folder> npx playwright test e2e/shots.spec.ts`: save a picture of every scene, to look at
+- `ENV_FILE=../SpeakEnglishStory/.env npm run gen:voice -- --count`: count missing voice clips. Without
+  `--count` it makes them (`--limit N` makes only N; `--prune` deletes clips no text uses any more).
+  Run it after every text change, or the changed sentences lose their 聽一聽 button.
+- `npm run deploy`: build and upload to the Cloudflare Pages project `wonder-book-kids`
 
-## Not done yet
+## Adding a topic
 
-- Voices: AI voice files made once, like `../mathStudy/scripts/gen-voice.mjs`.
-- Hosting: a Cloudflare Pages project, made in the Cloudflare dashboard.
+1. Write the topic in `src/content/<category>.ts`: three facts, each at three levels in both languages,
+   with a source page that says every claim.
+2. Draw its scene in `src/scenes/<category>/` and list it in that folder's `index.ts`.
+3. Run `npm test`, then make its voice clips. `src/content.test.ts` expects exactly five topics per
+   category, so change that number on purpose when the plan grows.

@@ -1,0 +1,24 @@
+import { lazy } from 'react'
+import type { Scene } from '../types.ts'
+import Mars from './Mars.tsx'
+import SolarSystem from './SolarSystem.tsx'
+import SpaceStation from './SpaceStation.tsx'
+import Stars from './Stars.tsx'
+import TheMoon from './TheMoon.tsx'
+
+export const SCENES: Record<string, Scene> = {
+  'solar-system': {
+    flat: SolarSystem,
+    deep: lazy(() => import('./SolarSystem3D.tsx')),
+    focus: ['sun', 'earth', 'mercury'],
+    label: '太陽、水星和地球 The Sun, Mercury and Earth',
+  },
+  'the-moon': { flat: TheMoon, focus: ['light', 'craters', 'astronaut'], label: '月亮和太陽 The Moon and the Sun' },
+  mars: { flat: Mars, focus: ['dust', 'volcano', 'rover'], label: '火星上的火山和探測車 A volcano and a rover on Mars' },
+  stars: { flat: Stars, focus: ['sun', 'far', 'sizes'], label: '太陽和夜空裡的星星 The Sun and the stars in the night sky' },
+  'space-station': {
+    flat: SpaceStation,
+    focus: ['orbit', 'crew', 'panels'],
+    label: '繞著地球飛的國際太空站 The International Space Station above Earth',
+  },
+}
