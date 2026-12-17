@@ -46,7 +46,10 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
 
   return (
     <main className="topic">
-      <a className="back" href={`#${category.id}`}>← {category.name.zh} {category.name.en}</a>
+      <div className="topic-bar">
+        <a className="back" href={`#${category.id}`}>← {category.name.zh} {category.name.en}</a>
+        <LevelPicker level={level} onPick={onLevel} compact />
+      </div>
       <div className="topic-grid">
         <section className="stage" aria-label="動畫 Animation">
           <Suspense fallback={<p className="loading">3D 載入中… Loading 3D…</p>}>
@@ -61,27 +64,29 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
         </section>
 
         <section className="card" aria-label="小知識 Facts">
-          <p className="kicker" style={{ color: category.color }}>{category.name.zh} · {category.name.en}</p>
-          <h1>{topic.title.zh}<br /><span>{topic.title.en}</span></h1>
-          <LevelPicker level={level} onPick={onLevel} compact />
+          <h1><span className="kicker" style={{ color: category.color }}>{category.name.zh} · {category.name.en}</span>{topic.title.zh} <span>{topic.title.en}</span></h1>
           <div className="fact" aria-live="polite">
-            <p className="count">你知道嗎？Did you know? · {fact + 1} / {topic.facts.length}</p>
+            <div className="fact-head">
+              <p className="count">你知道嗎？Did you know? · {fact + 1} / {topic.facts.length}</p>
+              {canListen && (
+                <button type="button" className="listen" onClick={() => readFact(fact)}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" /><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" /></svg>
+                  聽一聽 Listen
+                </button>
+              )}
+            </div>
             <p className="fact-zh">{t.zh}</p>
             <p className="fact-en">{t.en}</p>
             <a className="source" href={f.source} target="_blank" rel="noreferrer">資料來源 Source</a>
           </div>
-          {canListen && (
-            <button type="button" className="listen" onClick={() => readFact(fact)}>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" /><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" /></svg>
-              聽一聽 Listen
-            </button>
-          )}
           <div className="row">
             <button type="button" className="ghost" disabled={fact === 0} onClick={() => goTo(fact - 1)}>← 上一個 Back</button>
             <button type="button" className="primary" disabled={fact === topic.facts.length - 1} onClick={() => goTo(fact + 1)}>下一個 Next →</button>
           </div>
+        </section>
 
-          <div className="quiz">
+        <div className="more">
+          <section className="quiz" aria-label="小測驗 Quick quiz">
             <p className="quiz-title">小測驗 Quick quiz</p>
             <p>{topic.quiz.question.zh}<br />{topic.quiz.question.en}</p>
             <div className="row">
@@ -97,13 +102,13 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
                 {right ? `${PRAISE.zh}${PRAISE.en}` : `${RETRY.zh}${RETRY.en}`}
               </p>
             )}
-          </div>
+          </section>
           {nextTopic !== topic && (
             <a className="next-topic" href={`#${nextTopic.id}`}>下一個主題 Next topic：{nextTopic.title.zh} →</a>
           )}
-        </section>
+          {VIDEOS[topic.id] && <VideoCard videos={VIDEOS[topic.id]} />}
+        </div>
       </div>
-      {VIDEOS[topic.id] && <VideoCard videos={VIDEOS[topic.id]} />}
     </main>
   )
 }

@@ -1,10 +1,13 @@
 import type { Scene } from '../types.ts'
 import Earthquake from './Earthquake.tsx'
+import Glaciers from './Glaciers.tsx'
 import InsideEarth from './InsideEarth.tsx'
 import Mountains from './Mountains.tsx'
+import NorthPole from './NorthPole.tsx'
 import OceansContinents from './OceansContinents.tsx'
 import Rivers from './Rivers.tsx'
 import Rocks from './Rocks.tsx'
+import SouthPole from './SouthPole.tsx'
 import Volcano from './Volcano.tsx'
 
 export const SCENES: Record<string, Scene> = {
@@ -23,4 +26,19 @@ export const SCENES: Record<string, Scene> = {
   },
   'inside-earth': { flat: InsideEarth, focus: ['crust', 'mantle', 'core'], label: '切開的地球：地殼、地函和地核 The Earth cut open: crust, mantle and core' },
   rivers: { flat: Rivers, focus: ['downhill', 'valley', 'sea'], label: '從高山流到大海的河流 A river flowing from the mountains to the sea' },
+  'north-pole': {
+    flat: NorthPole,
+    focus: ['sea-ice', 'animals', 'sun'],
+    label: '漂在北極海上的海冰、北極熊和不下山的太陽 Sea ice floating on the Arctic Ocean, a polar bear and a Sun that does not set',
+  },
+  'south-pole': {
+    flat: SouthPole,
+    focus: ['ice-cap', 'cold', 'bear-penguin'],
+    label: '切開的南極洲：厚冰下面的陸地，還有企鵝和北極熊 Antarctica cut open: land under thick ice, with penguins and a polar bear',
+  },
+  glaciers: {
+    flat: Glaciers,
+    focus: ['snow', 'flow', 'cirque'],
+    label: '從山上慢慢流下來的冰河，和雪山的圈谷 A glacier moving slowly down a mountain valley, and the cirque on Xueshan',
+  },
 }

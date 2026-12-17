@@ -1,4 +1,5 @@
 import type { Scene } from '../types.ts'
+import AirPressure from './AirPressure.tsx'
 import Electricity from './Electricity.tsx'
 import FloatSink from './FloatSink.tsx'
 import Gravity from './Gravity.tsx'
@@ -7,6 +8,7 @@ import LightShadow from './LightShadow.tsx'
 import Magnets from './Magnets.tsx'
 import SimpleMachines from './SimpleMachines.tsx'
 import Sound from './Sound.tsx'
+import WaterPressure from './WaterPressure.tsx'
 
 export const SCENES: Record<string, Scene> = {
   magnets: { flat: Magnets, focus: ['iron', 'poles', 'compass'], label: '磁鐵、鐵釘、兩塊磁鐵和指南針 A magnet, an iron nail, two magnets and a compass' },
@@ -44,5 +46,15 @@ export const SCENES: Record<string, Scene> = {
     flat: Heat,
     focus: ['flow', 'metal', 'ice'],
     label: '桌上的金屬盤和木板，兩隻手和兩塊冰塊 A metal plate and a wooden board on a table, two hands and two ice cubes',
+  },
+  'air-pressure': {
+    flat: AirPressure,
+    focus: ['push', 'mountain', 'typhoon'],
+    label: '被空氣從四面八方推的小孩、高山和山頂的瓶子、有高氣壓和颱風的天氣圖 A child pushed by air from every side, a mountain with a bottle on top, and a weather map with a high and a typhoon',
+  },
+  'water-pressure': {
+    flat: WaterPressure,
+    focus: ['deeper', 'ears', 'deep-sea'],
+    label: '海的剖面：水面下的游泳的人、潛水器和海底的深海魚，越深的箭頭越大 A slice of the sea: a swimmer near the top, a submersible lower down, and a deep-sea fish on the bottom, with bigger arrows deeper down',
   },
 }

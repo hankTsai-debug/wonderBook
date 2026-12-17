@@ -15,6 +15,11 @@ const SIMPLE_MACHINES_NASA = 'https://www.grc.nasa.gov/WWW/k-12/Summer_Training/
 const PULLEYS = 'https://www.teachengineering.org/lessons/view/cub_simple_lesson05'
 const INCLINED_PLANE = 'https://www.teachengineering.org/lessons/view/cub_simple_lesson04'
 const HEAT_APS = 'https://aps.org/learning-resources/getting-warmer-colder'
+const AIR_PRESSURE_JETSTREAM = 'https://www.noaa.gov/jetstream/atmosphere/air-pressure'
+const MOUNTAIN_AIR_CSIRO = 'https://blog.doublehelix.csiro.au/mountain-air-pressure'
+const TYPHOON_LOW_CWA = 'https://pweb.cwa.gov.tw/PopularScience/wt/wt_14.html'
+const OCEAN_PRESSURE = 'https://oceanservice.noaa.gov/facts/pressure.html'
+const DEEP_SEA_PRESSURE = 'https://oceanexplorer.noaa.gov/facts/animal-pressure.html'
 
 export const TOPICS: Topic[] = [
   {
@@ -429,6 +434,110 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '它很快帶走手的熱', en: 'It takes heat from your hand fast' },
         { zh: '它本來就比較冷', en: 'It is always colder' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'air-pressure',
+    category: 'physics',
+    title: { zh: '氣壓', en: 'Air pressure' },
+    scene: 'air-pressure',
+    facts: [
+      {
+        focus: 'push',
+        source: AIR_PRESSURE_JETSTREAM,
+        text: {
+          little: { zh: '空氣從四面八方推著我們。', en: 'Air pushes on us from every side.' },
+          middle: { zh: '空氣是由看不見的小粒子組成的。它們不停撞來撞去，從四面八方推著東西。', en: 'Air is made of tiny bits too small to see. They keep bumping into things and push from every side.' },
+          big: {
+            zh: '空氣裡有數不清的小分子，一直往各個方向亂跑。它們撞到東西，就推一下，這就是氣壓。所以連東西的下面，也會被空氣往上推。',
+            en: 'Air is full of tiny molecules that zoom around in every direction. When they hit something, they push on it, and we call that air pressure. They even push upward from underneath.',
+          },
+        },
+      },
+      {
+        focus: 'mountain',
+        source: MOUNTAIN_AIR_CSIRO,
+        text: {
+          little: { zh: '在高山上，空氣的推力比較小。', en: 'High on a mountain, air pushes less.' },
+          middle: { zh: '爬上玉山這樣的高山時，頭頂上的空氣變少了。所以空氣往下推的力量也變小。', en: 'On a tall mountain like Yushan, there is less air above you. So the air pushes down less.' },
+          big: {
+            zh: '爬高山或坐飛機時，頭頂上的空氣變少，氣壓就變小。在山腳把空瓶的蓋子蓋緊，再帶到山頂。瓶子裡的空氣會撐大一點，捏一捏就感覺得到。',
+            en: 'On a mountain or in a plane, there is less air above you, so air pressure is lower. Close an empty bottle at the bottom of a mountain and carry it up. At the top, the air inside spreads out, and you can feel it when you squeeze.',
+          },
+        },
+      },
+      {
+        focus: 'typhoon',
+        source: TYPHOON_LOW_CWA,
+        text: {
+          little: { zh: '颱風的中間，氣壓非常低。', en: 'A typhoon has very low air pressure in its middle.' },
+          middle: { zh: '颱風是一個中心氣壓很低的大漩渦。它還沒變成颱風時，叫作熱帶性低氣壓。', en: 'A typhoon is a giant swirl of air with very low pressure in the middle. Before it grows into a typhoon, it is called a tropical depression.' },
+          big: {
+            zh: '颱風是中心氣壓很低的巨大空氣漩渦。還沒變成颱風時，它叫作熱帶性低氣壓。太平洋上的高氣壓，常會帶著颱風走。',
+            en: 'A typhoon is a giant swirl of air with very low pressure at its center. Before it becomes a typhoon, it is called a tropical depression. A big area of high pressure over the Pacific often steers where it goes.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '爬到高山上，氣壓會變得怎樣？', en: 'What happens to air pressure high on a mountain?' },
+      answers: [
+        { zh: '變小', en: 'It gets lower' },
+        { zh: '變大', en: 'It gets higher' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'water-pressure',
+    category: 'physics',
+    title: { zh: '水壓', en: 'Water pressure' },
+    scene: 'water-pressure',
+    facts: [
+      {
+        focus: 'deeper',
+        source: OCEAN_PRESSURE,
+        text: {
+          little: { zh: '水越深，推得越用力。', en: 'The deeper the water, the harder it pushes.' },
+          middle: { zh: '水也會推東西。在水裡越往下，水推你的力量就越大。', en: 'Water pushes on things too. The deeper you go, the harder the water pushes on you.' },
+          big: {
+            zh: '水推在東西上的力，叫作水壓。在海裡越往下，水推你的力量就越大。深海的水壓非常大，科學家要坐特製的潛水器去看。',
+            en: 'The push of water on things is called water pressure. The deeper you go in the sea, the harder the water pushes. The deep sea has huge pressure, so scientists visit it in special submersibles.',
+          },
+        },
+      },
+      {
+        focus: 'ears',
+        source: OCEAN_PRESSURE,
+        text: {
+          little: { zh: '在水裡，耳朵感覺得到水在推。', en: 'Under water, your ears can feel the water push.' },
+          middle: { zh: '只要在水面下一點點，耳朵就會感覺到推力。這是水在推你的耳朵。', en: 'Even a little way under water, your ears can feel a push. That is the water pushing on them.' },
+          big: {
+            zh: '空氣一直推著我們，可是我們感覺不到。因為身體裡的液體，也用一樣的力往外推。可是在水面下一點點，耳朵就會感覺到水在推。',
+            en: 'Air pushes on us all the time, but we do not feel it. That is because the fluids in our body push back out just as hard. Yet even a little way under water, your ears can feel the water push.',
+          },
+        },
+      },
+      {
+        focus: 'deep-sea',
+        source: DEEP_SEA_PRESSURE,
+        text: {
+          little: { zh: '深海的動物，不怕很大的水壓。', en: 'Deep-sea animals are fine under huge water pressure.' },
+          middle: { zh: '海裡每往下大約 10 公尺，水壓就多一個大氣壓。很多深海動物沒有肺，所以不怕水壓。', en: 'In the sea, pressure goes up about one atmosphere for every 10 metres down. Many deep-sea animals have no lungs, so they live there without trouble.' },
+          big: {
+            zh: '海裡每往下大約 10 公尺，水壓就增加一個大氣壓。在 100 公尺深，水壓大約是海平面的 10 倍。很多深海動物沒有肺，身體大多是水，所以不怕水壓。',
+            en: 'In the sea, pressure goes up about one atmosphere for every 10 metres down. At 100 metres deep, it is about 10 times the pressure at sea level. Many deep-sea animals have no lungs and are mostly water, so they live there without trouble.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '在水裡越往下，水壓會怎樣？', en: 'What happens to water pressure as you go deeper?' },
+      answers: [
+        { zh: '越來越大', en: 'It gets bigger' },
+        { zh: '越來越小', en: 'It gets smaller' },
       ],
       correct: 0,
     },

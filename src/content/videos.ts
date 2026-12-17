@@ -176,4 +176,24 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
   "rivers": {
     en: { id: "y8ZefORto7k", title: "Rivers: Life of a River | Science Trek", channel: "Science Trek", seconds: 260 },
   },
+  "north-pole": {
+    en: { id: "WXtAGvcLxC4", title: "Winter at the North Pole! | Winter Science | SciShow Kids", channel: "SciShow Kids", seconds: 266 },
+    zh: { id: "ThKgcXXnzKo", title: "北極與南極", channel: "均一教育平台 Junyi Academy", seconds: 498 },
+  },
+  "south-pole": {
+    en: { id: "mzyIUsqd02s", title: "Antarctica: The Coldest Place on Earth! | SciShow Kids", channel: "SciShow Kids", seconds: 361 },
+    zh: { id: "wmNqGmdk2Lo", title: "【國家小學堂】#21 南極文化 //企鵝不會怕冷嗎?", channel: "HESS ABC", seconds: 245 },
+  },
+  "glaciers": {
+    en: { id: "PbYXiJsF5mw", title: "All About Glaciers for Kids: How Glaciers Form and Erode to Create Landforms - FreeSchool", channel: "Free School", seconds: 240 },
+    zh: { id: "hZ23poUGgXk", title: "101氣候教室：冰河《國家地理》雜誌", channel: "國家地理雜誌 National Geographic Magazine", seconds: 244 },
+  },
+  "air-pressure": {
+    en: { id: "VDf00z8sMFw", title: "How heavy is air? - Dan Quinn", channel: "TED-Ed", seconds: 199 },
+    zh: { id: "a66h8ag4ydA", title: "水瓶倒立不漏水？│《科科學會了》把課本的「大氣壓力」變有趣！│LIS情境科學教材", channel: "LIS 情境科學教材", seconds: 134 },
+  },
+  "water-pressure": {
+    en: { id: "7tiZHrgc8Vc", title: "The Deepest Part of the Ocean!", channel: "SciShow Kids", seconds: 255 },
+    zh: { id: "jxe1b6OV1ME", title: "你看過潛到海底的洋芋片嗎？│《科科學會了》把課本的「水壓」變有趣！│LIS情境科學教材", channel: "LIS 情境科學教材", seconds: 133 },
+  },
 }

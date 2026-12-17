@@ -17,6 +17,14 @@ const CWA_EARTH_LAYERS = 'https://scweb.cwa.gov.tw/zh-TW/Guidance/FAQdetail/2'
 const WATERSHED = 'https://oceanservice.noaa.gov/facts/watershed.html'
 const GRAND_CANYON = 'https://www.nps.gov/grca/learn/nature/grca-geology.htm'
 const ESTUARY = 'https://oceanservice.noaa.gov/facts/estuary.html'
+const NORTH_POLE = 'https://education.nationalgeographic.org/resource/north-pole/'
+const ARCTIC = 'https://education.nationalgeographic.org/resource/arctic/'
+const SOUTH_POLE = 'https://education.nationalgeographic.org/resource/south-pole/'
+const ANTARCTICA = 'https://education.nationalgeographic.org/resource/antarctica/'
+const POLAR_MYTHS = 'https://www.nationalgeographic.com/animals/article/arctic-antarctica-wildlife-myths-explained'
+const NASA_SNOW_ICE = 'https://mynasadata.larc.nasa.gov/basic-page/snow-and-ice-extent'
+const NASA_GLACIER_CLUES = 'https://www.earthdata.nasa.gov/topics/cryosphere/glaciers/glacier-power/where-have-glaciers-been'
+const NMNS_XUESHAN_CIRQUE = 'https://epub.nmns.edu.tw/i401-1/'
 
 export const TOPICS: Topic[] = [
   {
@@ -381,6 +389,162 @@ export const TOPICS: Topic[] = [
         { zh: '從低處流到高處', en: 'From low ground to high ground' },
       ],
       correct: 0,
+    },
+  },
+  {
+    id: 'north-pole',
+    category: 'earth',
+    title: { zh: '北極', en: 'The North Pole' },
+    scene: 'north-pole',
+    facts: [
+      {
+        focus: 'sea-ice',
+        source: NORTH_POLE,
+        text: {
+          little: { zh: '地球的北極在海上，腳下是冰，不是陸地。', en: 'The North Pole is on sea ice, not land.' },
+          middle: { zh: '地球的北極在北極海的正中間。那裡的海面幾乎一直結著冰，冰下面沒有陸地。', en: 'The North Pole is in the middle of the Arctic Ocean. The sea there is almost always frozen, with no land underneath.' },
+          big: {
+            zh: '北極點在北極海中間，海面上浮著兩、三公尺厚的冰。冰下面的海，深度超過 4,000 公尺。因為冰一直在漂，那裡沒有陸地可以蓋房子。',
+            en: 'The North Pole sits in the middle of the Arctic Ocean, on ice about 2 to 3 meters thick. The ocean under the ice is more than 4,000 meters deep. The ice keeps drifting, and there is no land to build on.',
+          },
+        },
+      },
+      {
+        focus: 'animals',
+        source: ARCTIC,
+        text: {
+          little: { zh: '北極附近住著北極熊和北極狐。', en: 'Polar bears and Arctic foxes live in the Arctic.' },
+          middle: { zh: '北極熊和北極狐住在北極地區。牠們冬天都是白色的，躲在雪地裡很難被發現。', en: 'Polar bears and Arctic foxes live in the Arctic. In winter both are white, so they are hard to spot in the snow.' },
+          big: {
+            zh: '北極熊、北極狐和雪鴞都住在北極地區，而且都是白色的。白色讓牠們在冰雪裡不容易被發現。北極狐到了夏天，會換成棕色或灰色的毛。',
+            en: 'Polar bears, Arctic foxes and snowy owls live in the Arctic, and all of them are white. The white color helps them hide in snow and ice. In summer, Arctic foxes grow brown or gray fur.',
+          },
+        },
+      },
+      {
+        focus: 'sun',
+        source: NORTH_POLE,
+        text: {
+          little: { zh: '北極的夏天，太陽整天都不下山。', en: 'In summer at the North Pole, the Sun never sets.' },
+          middle: { zh: '北極的夏天，太陽一連好幾個月都不下山。到了冬天，好幾個月都看不到太陽。', en: 'At the North Pole, the Sun stays up for months in summer. In winter, it stays dark for months.' },
+          big: {
+            zh: '北極點一年只看得到一次日出和一次日落。日出在三月，日落在九月。所以夏天整天都有陽光，冬天整天都是黑夜。',
+            en: 'The North Pole gets only one sunrise and one sunset each year. The Sun rises in March and sets in September. So summer has sunlight all day, and winter is dark all day.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '北極的「地面」是什麼？', en: 'What is the ground at the North Pole?' },
+      answers: [
+        { zh: '海上的冰', en: 'Ice on the sea' },
+        { zh: '一大片陸地', en: 'A big piece of land' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'south-pole',
+    category: 'earth',
+    title: { zh: '南極', en: 'The South Pole' },
+    scene: 'south-pole',
+    facts: [
+      {
+        focus: 'ice-cap',
+        source: SOUTH_POLE,
+        text: {
+          little: { zh: '地球的南極在陸地上，蓋著厚厚的冰。', en: 'The South Pole is on land, under thick ice.' },
+          middle: { zh: '南極點在南極洲上，南極洲是七大洲之一。陸地上蓋著很厚很厚的冰。', en: 'The South Pole is on Antarctica, one of the seven continents. Its land lies under very thick ice.' },
+          big: {
+            zh: '南極點在南極洲上，那裡的陸地只比海面高大約 100 公尺。可是陸地上面的冰，大約有 2,700 公尺厚。這層冰每年會慢慢移動大約 10 公尺。',
+            en: 'The South Pole is on Antarctica, where the land is only about 100 meters above the sea. But the ice on top of it is about 2,700 meters thick. This ice drifts about 10 meters every year.',
+          },
+        },
+      },
+      {
+        focus: 'cold',
+        source: ANTARCTICA,
+        text: {
+          little: { zh: '南極洲是地球上最冷的地方。', en: 'Antarctica is the coldest place on Earth.' },
+          middle: { zh: '南極洲是最冷的大洲。地球上最低的氣溫，就是在南極洲量到的。', en: 'Antarctica is the coldest continent. The lowest temperature ever measured on Earth was in Antarctica.' },
+          big: {
+            zh: '1983 年，南極洲的一個研究站量到攝氏零下 89.2 度。這是地球上量到過最低的氣溫。沒有人把家安在南極洲，只有科學家來研究站工作。',
+            en: 'In 1983, a research station in Antarctica measured minus 89.2 °C. That is the lowest temperature ever recorded on Earth. No people make their home in Antarctica, but scientists come to work at research stations.',
+          },
+        },
+      },
+      {
+        focus: 'bear-penguin',
+        source: POLAR_MYTHS,
+        text: {
+          little: { zh: '企鵝住在南邊，北極熊住在北邊。', en: 'Penguins live in the south, polar bears in the north.' },
+          middle: { zh: '企鵝住在南極洲的海邊，北極熊住在北極。所以在野外，牠們不會碰面。', en: 'Penguins live on the coasts of Antarctica, and polar bears live in the Arctic. So in the wild, they never meet.' },
+          big: {
+            zh: '北極沒有企鵝，南極點也沒有企鵝。企鵝住在南極洲的海岸邊，在海裡吃小小的磷蝦。北極熊住在北極，在冰上抓海豹。',
+            en: 'There are no penguins in the Arctic, and none at the South Pole either. Penguins live along the coasts of Antarctica and eat tiny krill from the sea. Polar bears live in the Arctic and catch seals from the ice.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '南極點的冰下面是什麼？', en: 'What is under the ice at the South Pole?' },
+      answers: [
+        { zh: '陸地', en: 'Land' },
+        { zh: '海水', en: 'Sea water' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'glaciers',
+    category: 'earth',
+    title: { zh: '冰河', en: 'Glaciers' },
+    scene: 'glaciers',
+    facts: [
+      {
+        focus: 'snow',
+        source: NASA_SNOW_ICE,
+        text: {
+          little: { zh: '雪一年一年堆起來，會變成冰河。', en: 'Snow piling up year after year makes a glacier.' },
+          middle: { zh: '高山上的雪一年一年堆起來。雪被壓緊、變硬，就變成冰河的冰。', en: 'Snow piles up year after year on high mountains. It gets pressed down and hardens into glacier ice.' },
+          big: {
+            zh: '冰河是陸地上的冰，在高山上和靠近南北極的地方都有。雪一年一年堆積，被壓緊後變硬，就成了冰河的冰。NASA 說，隨著地球變暖，現在很多冰河正在變小。',
+            en: 'A glacier is ice on land, found on high mountains and near the North and South Poles. Snow piles up year after year, gets pressed down and hardens into glacier ice. NASA says many glaciers are getting smaller as Earth warms.',
+          },
+        },
+      },
+      {
+        focus: 'flow',
+        source: NASA_GLACIER_CLUES,
+        text: {
+          little: { zh: '冰河會慢慢移動，把山谷挖深。', en: 'A glacier creeps slowly and carves out valleys.' },
+          middle: { zh: '冰河像一台很慢的推土機，在地上慢慢爬行。它會把山谷挖成 U 字形。', en: 'A glacier is like a slow bulldozer creeping over the land. It carves valleys into a U shape.' },
+          big: {
+            zh: '冰河像推土機和鑿子，一邊慢慢爬行，一邊刮掉岩石和泥土。冰河挖出的山谷是 U 字形，河流切出的山谷是 V 字形。科學家看到 U 字形的山谷，就知道那裡以前有過冰河。',
+            en: 'A glacier works like a bulldozer, creeping slowly and scraping away rock and dirt. Glaciers carve valleys shaped like a U, but rivers cut valleys shaped like a V. When scientists see a U-shaped valley, they know a glacier was once there.',
+          },
+        },
+      },
+      {
+        focus: 'cirque',
+        source: NMNS_XUESHAN_CIRQUE,
+        text: {
+          little: { zh: '很久以前，臺灣的雪山上也有冰河。', en: 'Long ago, there were glaciers on Xueshan in Taiwan.' },
+          middle: { zh: '很久以前，雪山上有冰河。冰河在主峰旁邊，挖出一個大山谷，叫做圈谷。', en: 'Long ago, there were glaciers on Xueshan. Near the top, a glacier carved a big valley called a cirque.' },
+          big: {
+            zh: '大約兩萬年前，雪山的高處有冰河。冰河在主峰東北邊挖出雪山一號圈谷，它是臺灣最大、最完整的圈谷。圈谷的剖面像字母 U，底部平平的。',
+            en: 'About 20,000 years ago, there were glaciers high on Xueshan. A glacier carved Cirque Number 1 on Xueshan, the biggest and most complete cirque in Taiwan. Cut across, it is shaped like a U, with a flat floor.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '冰河挖出的山谷，是什麼形狀？', en: 'What shape is a valley carved by a glacier?' },
+      answers: [
+        { zh: 'V 字形', en: 'A V shape' },
+        { zh: 'U 字形', en: 'A U shape' },
+      ],
+      correct: 1,
     },
   },
 ]

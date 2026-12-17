@@ -5,8 +5,8 @@ An animated encyclopedia for children aged 4–12, in Chinese and English. Part 
 
 Live: https://wonder-book-kids.pages.dev
 
-Eight categories, 45 topics: 宇宙 Space, 海洋 Ocean, 動物 Animals, 天氣 Weather, 恐龍 Dinosaurs and 人體 Body
-have five each; 物理 Physics has eight and 地球 Earth seven (Hank's choice, 2026-12-17). Only 太陽和行星 has a 3D scene too, to compare the two kinds of animation.
+Eight categories, 50 topics: 宇宙 Space, 海洋 Ocean, 動物 Animals, 天氣 Weather, 恐龍 Dinosaurs and 人體 Body
+have five each; 物理 Physics and 地球 Earth have ten each (Hank's choice, 2026-12-17). Only 太陽和行星 has a 3D scene too, to compare the two kinds of animation.
 
 ## How it is built
 
@@ -29,7 +29,7 @@ have five each; 物理 Physics has eight and 地球 Earth seven (Hank's choice, 
   SpeakEnglishStory and mathStudy. Each clip is transcribed back and remade if it does not match.
   `src/speech.ts` plays them. There is no browser voice: a sentence without a clip has no 聽一聽 button.
   At the 小小 level each fact is read aloud when it opens, because those children cannot read yet.
-- Videos: one YouTube video per language per topic, in `src/content/videos.ts` (45 English, 35 Chinese;
+- Videos: one YouTube video per language per topic, in `src/content/videos.ts` (50 English, 40 Chinese;
   Chinese shows first). Thumbnails are our own copies in `public/video/`, so the page contacts no YouTube
   server until a child taps play. Then it plays in privacy-enhanced mode (`youtube-nocookie.com`, `rel=0`).
   The videos were chosen from title, channel and description; a grown-up should watch each one. The review
