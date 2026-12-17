@@ -53,3 +53,17 @@ test('every topic page opens and shows its scene without errors', async ({ page 
   }
   expect(errors).toEqual([])
 })
+
+test('a video loads nothing from YouTube until a child taps play', async ({ page }) => {
+  const youtube: string[] = []
+  page.on('request', (r) => { if (/youtube|ytimg|googlevideo/.test(r.url())) youtube.push(r.url()) })
+  await page.goto('/#blue-whale')
+  await expect(page.getByRole('heading', { name: /看影片/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /中文/ })).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: 'English' }).click()
+  await expect(page.locator('.video-title')).toHaveText(/Blue Whales/)
+  expect(youtube).toEqual([])
+
+  await page.getByRole('button', { name: /播放 Play/ }).click()
+  await expect(page.locator('.player iframe')).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/GSmBYqmz4Y4/)
+})

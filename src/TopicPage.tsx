@@ -1,8 +1,10 @@
 import { Suspense, useEffect, useState } from 'react'
 import { CATEGORIES, topicsIn, type Level, type Topic } from './content/index.ts'
 import LevelPicker from './LevelPicker.tsx'
+import { VIDEOS } from './content/videos.ts'
 import { SCENES } from './scenes/registry.ts'
 import { canSay, hush, onClips, say } from './speech.ts'
+import VideoCard from './VideoCard.tsx'
 import { PRAISE, RETRY } from './voice/lines.ts'
 
 export default function TopicPage({ topic, level, onLevel }: { topic: Topic; level: Level; onLevel: (l: Level) => void }) {
@@ -101,6 +103,7 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
           )}
         </section>
       </div>
+      {VIDEOS[topic.id] && <VideoCard videos={VIDEOS[topic.id]} />}
     </main>
   )
 }

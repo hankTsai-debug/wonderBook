@@ -29,6 +29,11 @@ five topics each, 30 in all. Only 太陽和行星 has a 3D scene too, to compare
   SpeakEnglishStory and mathStudy. Each clip is transcribed back and remade if it does not match.
   `src/speech.ts` plays them. There is no browser voice: a sentence without a clip has no 聽一聽 button.
   At the 小小 level each fact is read aloud when it opens, because those children cannot read yet.
+- Videos: one YouTube video per language per topic, in `src/content/videos.ts` (30 English, 22 Chinese;
+  Chinese shows first). Thumbnails are our own copies in `public/video/`, so the page contacts no YouTube
+  server until a child taps play. Then it plays in privacy-enhanced mode (`youtube-nocookie.com`, `rel=0`).
+  The videos were chosen from title, channel and description; a grown-up should watch each one. The review
+  page with every video's notes: https://claude.ai/artifact/K8ah59VVFJxLtGNyqdDEG9
 
 ## Commands
 
