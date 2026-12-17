@@ -11,7 +11,7 @@ describe('content', () => {
   })
 
   // Hank chose how many topics each category has (2026-12-17). Change a number only on purpose.
-  const PLANNED: Record<string, number> = { space: 5, ocean: 5, animals: 5, weather: 5, dinosaurs: 5, body: 5, physics: 10, earth: 10 }
+  const PLANNED: Record<string, number> = { space: 6, ocean: 5, animals: 5, weather: 6, dinosaurs: 5, body: 5, physics: 10, earth: 10, tech: 1 }
   it('has the planned number of topics in every category', () => {
     expect(CATEGORIES.map((c) => c.id).sort()).toEqual(Object.keys(PLANNED).sort())
     for (const c of CATEGORIES) expect(TOPICS.filter((t) => t.category === c.id).length, c.id).toBe(PLANNED[c.id])

@@ -31,7 +31,7 @@ export type Topic = {
   quiz: { question: Text; answers: Text[]; correct: number }
 }
 
-export type CategoryId = 'space' | 'ocean' | 'animals' | 'weather' | 'dinosaurs' | 'body' | 'physics' | 'earth'
+export type CategoryId = 'space' | 'ocean' | 'animals' | 'weather' | 'dinosaurs' | 'body' | 'physics' | 'earth' | 'tech'
 
 export type Category = { id: CategoryId; name: Text; color: string; tint: string }
 
@@ -44,4 +44,5 @@ export const CATEGORIES: Category[] = [
   { id: 'body', name: { zh: '人體', en: 'Body' }, color: '#A3324F', tint: '#FBE0E7' },
   { id: 'physics', name: { zh: '物理', en: 'Physics' }, color: '#9A5B00', tint: '#FBEBCF' },
   { id: 'earth', name: { zh: '地球', en: 'Earth' }, color: '#6D4C2F', tint: '#EFE3D6' },
+  { id: 'tech', name: { zh: '生活科技', en: 'How things work' }, color: '#3F5873', tint: '#E0E7EF' },
 ]

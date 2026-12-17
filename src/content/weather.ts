@@ -11,6 +11,9 @@ const CLOUDS_FORM = 'https://www.noaa.gov/jetstream/clouds/how-clouds-form'
 const CLOUD_TYPES = 'https://www.noaa.gov/jetstream/clouds/four-core-types-of-clouds'
 const TYPHOON_CWA_KIDS = 'https://pweb.cwa.gov.tw/PopularScience/wt/wt_14.html'
 const TYPHOON_CWA_FAQ = 'https://www.cwa.gov.tw/V8/C/K/Encyclopedia/typhoon/index.html'
+const SEASONS_TILT = 'https://www.planetary.org/articles/solstices-equinoxes-and-seasons'
+const SEASONS_NOAA = 'https://www.nesdis.noaa.gov/about/k-12-education/understanding-our-planet/why-does-earth-have-seasons'
+const TAM_SOLSTICE_2025 = 'https://tam.gov.taipei/News_Content.aspx?n=B64052C7930D4913&sms=2CF1F5E2E0B96411&s=C881A8681CC67490'
 
 export const TOPICS: Topic[] = [
   {
@@ -269,6 +272,64 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '颱風眼經過', en: 'The eye passing over' },
         { zh: '颱風走了', en: 'The typhoon has gone' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'seasons',
+    category: 'weather',
+    title: { zh: '為什麼有四季', en: 'Why we have four seasons' },
+    scene: 'seasons',
+    facts: [
+      {
+        focus: 'tilt',
+        source: SEASONS_TILT,
+        text: {
+          little: { zh: '地球是斜斜的，所以有四季。', en: 'Earth is tilted, and that gives us seasons.' },
+          middle: {
+            zh: '地球斜斜的繞著太陽轉。地球的北半邊斜向太陽時，臺灣就是夏天。',
+            en: 'Earth leans as it goes around the Sun. When the north half leans toward the Sun, it is summer in Taiwan.',
+          },
+          big: {
+            zh: '地球的自轉軸是斜的，而且一直指向同一個方向。北半球斜向太陽時，陽光照得比較直，白天也比較長，就是夏天。斜離太陽時，陽光比較斜，白天比較短，就是冬天。',
+            en: 'Earth’s axis is tilted, and it always points the same way as Earth goes around the Sun. When the north half tilts toward the Sun, sunlight hits it more directly and days are longer: summer. When it tilts away, sunlight is more slanted and days are shorter: winter.',
+          },
+        },
+      },
+      {
+        focus: 'not-distance',
+        source: SEASONS_NOAA,
+        text: {
+          little: { zh: '離太陽比較近，不會變成夏天。', en: 'Being closer to the Sun does not make summer.' },
+          middle: { zh: '地球每年一月離太陽最近。那時臺灣卻是冬天！', en: 'Earth is closest to the Sun in January. But that is winter in Taiwan!' },
+          big: {
+            zh: '地球每年一月離太陽最近，那時臺灣卻是冬天。十二月時，換南半球斜向太陽，所以南半球是夏天。十二月去南半球的南非玩，要帶泳衣，不用帶滑雪板。',
+            en: 'Earth is closest to the Sun in January, yet that is winter in Taiwan. In December the south half tilts toward the Sun, so it has summer. If you visit South Africa in December, pack a swimsuit, not skis.',
+          },
+        },
+      },
+      {
+        focus: 'noon-sun',
+        source: TAM_SOLSTICE_2025,
+        text: {
+          little: { zh: '夏天中午影子短，冬天中午影子長。', en: 'Noon shadows are short in summer and long in winter.' },
+          middle: {
+            zh: '夏至大約在 6 月 21 日。這天中午，站在北回歸線上，幾乎看不到自己的影子。',
+            en: 'The summer solstice comes around June 21. At noon that day, people on the Tropic of Cancer have almost no shadow.',
+          },
+          big: {
+            zh: '夏至中午，太陽幾乎在北回歸線的正上方，影子幾乎不見了。北回歸線經過嘉義水上和花蓮瑞穗，那裡都有標誌。冬天中午太陽比較低，影子就比較長。',
+            en: 'At noon on the summer solstice, the Sun is almost straight above the Tropic of Cancer, so shadows nearly vanish. The line crosses Shuishang in Chiayi and Ruisui in Hualien, which have markers. At noon in winter the Sun is lower, so shadows are longer.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '地球離太陽最近的時候，臺灣是什麼季節？', en: 'When Earth is closest to the Sun, what season is it in Taiwan?' },
+      answers: [
+        { zh: '冬天', en: 'Winter' },
+        { zh: '夏天', en: 'Summer' },
       ],
       correct: 0,
     },

@@ -6,12 +6,13 @@ import { TOPICS as earth } from './earth.ts'
 import { TOPICS as ocean } from './ocean.ts'
 import { TOPICS as physics } from './physics.ts'
 import { TOPICS as space } from './space.ts'
+import { TOPICS as tech } from './tech.ts'
 import type { CategoryId } from './types.ts'
 import { TOPICS as weather } from './weather.ts'
 
 export * from './types.ts'
 
-export const TOPICS = [...space, ...ocean, ...animals, ...weather, ...dinosaurs, ...body, ...physics, ...earth]
+export const TOPICS = [...space, ...ocean, ...animals, ...weather, ...dinosaurs, ...body, ...physics, ...earth, ...tech]
 
 export const topicsIn = (category: CategoryId) => TOPICS.filter((t) => t.category === category)
 export const findTopic = (id: string) => TOPICS.find((t) => t.id === id)

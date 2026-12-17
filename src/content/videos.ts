@@ -196,4 +196,16 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     en: { id: "7tiZHrgc8Vc", title: "The Deepest Part of the Ocean!", channel: "SciShow Kids", seconds: 255 },
     zh: { id: "jxe1b6OV1ME", title: "你看過潛到海底的洋芋片嗎？│《科科學會了》把課本的「水壓」變有趣！│LIS情境科學教材", channel: "LIS 情境科學教材", seconds: 133 },
   },
+  "seasons": {
+    en: { id: "b25g4nZTHvM", title: "Seasons and the Sun: Crash Course Kids 11.1", channel: "Crash Course Kids", seconds: 236 },
+    zh: { id: "vsTt5HS8b2c", title: "晝夜交替與四季變化", channel: "臺灣南區氣象中心", seconds: 177 },
+  },
+  "elevator": {
+    en: { id: "E_7DirZ3ZvA", title: "How does a Lift work? 🛗 Maddie's Do You Know 👩", channel: "Maddie's Do You Know?", seconds: 316 },
+    zh: { id: "ObyCxwPQeJ8", title: "電梯超人 【下課花路米 1242】", channel: "小公視", seconds: 1400 },
+  },
+  "rocket": {
+    en: { id: "o2FFtPPM3iY", title: "How Do We Launch Things into Space?", channel: "NASA Space Place", seconds: 164 },
+    zh: { id: "Ya10SN_Y3aA", title: "101科學教室：火箭《國家地理》雜誌", channel: "國家地理雜誌 National Geographic Magazine", seconds: 328 },
+  },
 }

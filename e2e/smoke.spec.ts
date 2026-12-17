@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { type CategoryId, topicsIn } from '../src/content/index.ts'
 
 test('a child opens Space, steps through facts, switches to 3D and answers the quiz', async ({ page }) => {
   const errors: string[] = []
@@ -40,11 +41,12 @@ test('every topic page opens and shows its scene without errors', async ({ page 
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto('/')
   const categories = await page.locator('nav.tiles a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
-  expect(categories.length).toBe(8)
+  expect(categories.length).toBe(9)
   for (const c of categories) {
     await page.goto(`/${c}`)
     const topics = await page.locator('nav.tiles a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
-    expect(topics.length, String(c)).toBeGreaterThanOrEqual(5)
+    // The page shows exactly the topics in src/content (the unit test checks the planned count per category).
+    expect(topics, String(c)).toEqual(topicsIn(c!.slice(1) as CategoryId).map((t) => `#${t.id}`))
     for (const t of topics) {
       await page.goto(`/${t}`)
       await expect(page.locator('.stage svg.scene'), String(t)).toBeVisible()

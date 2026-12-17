@@ -1,5 +1,9 @@
 import type { Topic } from './types.ts'
 
+const ROCKET_PRINCIPLES = 'https://www.grc.nasa.gov/WWW/K-12/TRC/Rockets/rocket_principles.html'
+const PRACTICAL_ROCKETRY = 'https://www.grc.nasa.gov/WWW/K-12/TRC/Rockets/practical_rocketry.html'
+const TRITON_TASA = 'https://www.tasa.org.tw/zh-TW/missions/detail/TRITON'
+
 export const TOPICS: Topic[] = [
   {
     id: 'solar-system',
@@ -257,6 +261,67 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '大約 90 分鐘', en: 'About 90 minutes' },
         { zh: '大約一年', en: 'About one year' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'rocket',
+    category: 'space',
+    title: { zh: '火箭是什麼', en: 'What is a rocket?' },
+    scene: 'rocket',
+    facts: [
+      {
+        focus: 'push',
+        source: ROCKET_PRINCIPLES,
+        text: {
+          little: { zh: '火箭把氣體往下噴，自己就往上飛。', en: 'A rocket pushes gas down, and it goes up.' },
+          middle: {
+            zh: '火箭把氣體用力往下推，氣體就把火箭往上推。就像吹飽的氣球，一放手就飛走了。',
+            en: 'A rocket pushes gas down, and the gas pushes the rocket up. A blown-up balloon zooms away the same way when you let go.',
+          },
+          big: {
+            zh: '火箭把氣體很快地往下推出去，氣體就把火箭往上推。吹飽的氣球一放手，空氣往後跑，氣球就往前衝。往上的推力要比重力大，火箭才飛得起來。',
+            en: 'A rocket pushes gas out of its bottom very fast, and the gas pushes the rocket up. Let go of a blown-up balloon, and it zooms away as the air rushes out. The upward push must be stronger than gravity for the rocket to lift off.',
+          },
+        },
+      },
+      {
+        focus: 'oxygen',
+        source: PRACTICAL_ROCKETRY,
+        text: {
+          little: { zh: '太空沒有空氣，火箭自己帶著氧氣。', en: 'Space has no air, so rockets bring their own oxygen.' },
+          middle: {
+            zh: '燃料要有氧氣才能燒，可是太空沒有空氣。所以火箭自己帶著氧氣上去。',
+            en: 'Fuel needs oxygen to burn, but space has no air. So a rocket carries its own oxygen with it.',
+          },
+          big: {
+            zh: '太空沒有空氣，所以火箭要自己帶氧氣，才能燒燃料。很多火箭有兩個大桶，一個裝燃料，一個裝氧氣。大火箭會把用完的一節丟掉，變輕了就能飛得更高。',
+            en: 'Space has no air, so a rocket carries its own oxygen to burn its fuel. Many rockets keep fuel in one big tank and oxygen in another. Big rockets drop their empty parts, called stages, so they get lighter and fly higher.',
+          },
+        },
+      },
+      {
+        focus: 'satellite',
+        source: TRITON_TASA,
+        text: {
+          little: { zh: '火箭把衛星送上太空。', en: 'Rockets carry satellites up into space.' },
+          middle: {
+            zh: '2023 年，火箭把台灣的氣象衛星「獵風者」送上太空。它是台灣自己設計、自己做的。',
+            en: 'In 2023, a rocket carried TRITON, a Taiwanese weather satellite, into space. Taiwan designed and built it.',
+          },
+          big: {
+            zh: '2023 年，火箭把「獵風者」送上太空，它是台灣第一顆自己的氣象衛星。國家太空中心自己設計、製造了它。它從太空觀測海面上的風。',
+            en: 'In 2023, a rocket carried TRITON into space, Taiwan’s first weather satellite of its own. Taiwan’s space agency designed and built it. From space, it watches the wind blowing over the sea.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '火箭把氣體往下推，火箭會往哪裡走？', en: 'A rocket pushes gas down. Which way does the rocket go?' },
+      answers: [
+        { zh: '往上', en: 'Up' },
+        { zh: '往下', en: 'Down' },
       ],
       correct: 0,
     },

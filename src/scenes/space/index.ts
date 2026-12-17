@@ -1,6 +1,7 @@
 import { lazy } from 'react'
 import type { Scene } from '../types.ts'
 import Mars from './Mars.tsx'
+import Rocket from './Rocket.tsx'
 import SolarSystem from './SolarSystem.tsx'
 import SpaceStation from './SpaceStation.tsx'
 import Stars from './Stars.tsx'
@@ -20,5 +21,10 @@ export const SCENES: Record<string, Scene> = {
     flat: SpaceStation,
     focus: ['orbit', 'crew', 'panels'],
     label: '繞著地球飛的國際太空站 The International Space Station above Earth',
+  },
+  rocket: {
+    flat: Rocket,
+    focus: ['push', 'oxygen', 'satellite'],
+    label: '發射台上的火箭、太空裡的火箭和衛星 A rocket on a launch pad, in space, and letting out a satellite',
   },
 }
