@@ -5,8 +5,8 @@ An animated encyclopedia for children aged 4–12, in Chinese and English. Part 
 
 Live: https://wonder-book-kids.pages.dev
 
-Version 1: six categories (宇宙 Space, 海洋 Ocean, 動物 Animals, 天氣 Weather, 恐龍 Dinosaurs, 人體 Body),
-five topics each, 30 in all. Only 太陽和行星 has a 3D scene too, to compare the two kinds of animation.
+Eight categories, 45 topics: 宇宙 Space, 海洋 Ocean, 動物 Animals, 天氣 Weather, 恐龍 Dinosaurs and 人體 Body
+have five each; 物理 Physics has eight and 地球 Earth seven (Hank's choice, 2026-12-17). Only 太陽和行星 has a 3D scene too, to compare the two kinds of animation.
 
 ## How it is built
 
@@ -29,7 +29,7 @@ five topics each, 30 in all. Only 太陽和行星 has a 3D scene too, to compare
   SpeakEnglishStory and mathStudy. Each clip is transcribed back and remade if it does not match.
   `src/speech.ts` plays them. There is no browser voice: a sentence without a clip has no 聽一聽 button.
   At the 小小 level each fact is read aloud when it opens, because those children cannot read yet.
-- Videos: one YouTube video per language per topic, in `src/content/videos.ts` (30 English, 22 Chinese;
+- Videos: one YouTube video per language per topic, in `src/content/videos.ts` (45 English, 35 Chinese;
   Chinese shows first). Thumbnails are our own copies in `public/video/`, so the page contacts no YouTube
   server until a child taps play. Then it plays in privacy-enhanced mode (`youtube-nocookie.com`, `rel=0`).
   The videos were chosen from title, channel and description; a grown-up should watch each one. The review
@@ -53,5 +53,10 @@ five topics each, 30 in all. Only 太陽和行星 has a 3D scene too, to compare
 1. Write the topic in `src/content/<category>.ts`: three facts, each at three levels in both languages,
    with a source page that says every claim.
 2. Draw its scene in `src/scenes/<category>/` and list it in that folder's `index.ts`.
-3. Run `npm test`, then make its voice clips. `src/content.test.ts` expects exactly five topics per
-   category, so change that number on purpose when the plan grows.
+3. Run `npm test`, then make its voice clips. `src/content.test.ts` lists the planned number of topics per
+   category (`PLANNED`), so change that number on purpose when the plan grows.
+4. Add its videos to `src/content/videos.ts` and copy each thumbnail to `public/video/<id>.jpg`.
+- Kid-safe rules for new topics: only things a child can see or feel; try-it ideas use paper, water, a torch
+  or a fridge magnet, never sockets, fire, heat or knives; hazards (earthquakes, volcanoes, electricity) are
+  calm and end with what to do; no country borders.
+- After a deploy, Cloudflare's edge can serve the old page for a few seconds; reload before judging it.

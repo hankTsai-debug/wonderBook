@@ -1,0 +1,48 @@
+import type { Scene } from '../types.ts'
+import Electricity from './Electricity.tsx'
+import FloatSink from './FloatSink.tsx'
+import Gravity from './Gravity.tsx'
+import Heat from './Heat.tsx'
+import LightShadow from './LightShadow.tsx'
+import Magnets from './Magnets.tsx'
+import SimpleMachines from './SimpleMachines.tsx'
+import Sound from './Sound.tsx'
+
+export const SCENES: Record<string, Scene> = {
+  magnets: { flat: Magnets, focus: ['iron', 'poles', 'compass'], label: '磁鐵、鐵釘、兩塊磁鐵和指南針 A magnet, an iron nail, two magnets and a compass' },
+  'light-shadow': {
+    flat: LightShadow,
+    focus: ['straight', 'block', 'length'],
+    label: '太陽、草地上的小孩和他的影子 The Sun, a child on the grass and the child\'s shadow',
+  },
+  sound: {
+    flat: Sound,
+    focus: ['vibration', 'travel', 'space'],
+    label: '一個鼓、空氣水和岩石裡的聲波、太空裡的鈴鐺 A drum, sound waves in air, water and rock, and a bell in space',
+  },
+  gravity: {
+    flat: Gravity,
+    focus: ['fall', 'mass', 'moon'],
+    label: '蘋果從樹上掉下來、地球和小球、在月球上彈跳的太空人 An apple falling from a tree, Earth and a small ball, and an astronaut bouncing on the Moon',
+  },
+  'float-sink': {
+    flat: FloatSink,
+    focus: ['float', 'shape', 'salt'],
+    label: '三個水箱：浮起來的木塊、沉下去的石頭、黏土球和黏土船、淡水和鹽水裡的小船 Three water tanks: a floating block and a sinking stone, a clay ball and a clay boat, and a boat in fresh and salt water',
+  },
+  electricity: {
+    flat: Electricity,
+    focus: ['safety', 'circuit', 'power-plant'],
+    label: '發電廠、電線、房子、電路和插座 A power plant, power lines, a house, a circuit and a wall socket',
+  },
+  'simple-machines': {
+    flat: SimpleMachines,
+    focus: ['lever', 'pulley', 'ramp'],
+    label: '蹺蹺板、有滑輪的旗桿和斜坡 A seesaw, a flagpole with a pulley, and a ramp',
+  },
+  heat: {
+    flat: Heat,
+    focus: ['flow', 'metal', 'ice'],
+    label: '桌上的金屬盤和木板，兩隻手和兩塊冰塊 A metal plate and a wooden board on a table, two hands and two ice cubes',
+  },
+}

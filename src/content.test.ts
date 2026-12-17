@@ -10,8 +10,11 @@ describe('content', () => {
     for (const id of ids) expect(id).toMatch(/^[a-z0-9-]+$/)
   })
 
-  it('has five topics in every category', () => {
-    for (const c of CATEGORIES) expect(TOPICS.filter((t) => t.category === c.id).length, c.id).toBe(5)
+  // Hank chose how many topics each category has (2026-12-17). Change a number only on purpose.
+  const PLANNED: Record<string, number> = { space: 5, ocean: 5, animals: 5, weather: 5, dinosaurs: 5, body: 5, physics: 8, earth: 7 }
+  it('has the planned number of topics in every category', () => {
+    expect(CATEGORIES.map((c) => c.id).sort()).toEqual(Object.keys(PLANNED).sort())
+    for (const c of CATEGORIES) expect(TOPICS.filter((t) => t.category === c.id).length, c.id).toBe(PLANNED[c.id])
   })
 
   for (const t of TOPICS) {

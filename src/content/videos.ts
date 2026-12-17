@@ -118,4 +118,62 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
   "lungs": {
     en: { id: "0giiDDBJVQU", title: "How Your Lungs Work", channel: "Nemours KidsHealth", seconds: 321 },
   },
+  "magnets": {
+    zh: { id: "xeKM_aK3sCs", title: "【動手玩科學】浮在空中的「漂浮火箭」~一起來認識「磁鐵」跟「磁力」的奧祕！｜小行星樂樂TV", channel: "樂樂TV", seconds: 253 },
+    en: { id: "yXCeuSiTOug", title: "Magnetism | The Dr. Binocs Show | Educational Videos For Kids", channel: "Peekaboo Kidz", seconds: 195 },
+  },
+  "light-shadow": {
+    zh: { id: "66zuUszN6ac", title: "巧虎【知識小補帖】好玩的影子遊戲 #科學 #幼兒 #親子 #育兒 #卡通 #動畫", channel: "巧虎TV（台灣巧連智官方頻道）", seconds: 180 },
+    en: { id: "lOIGOT88Aqc", title: "Shadow | The Dr. Binocs Show | Educational Videos For Kids", channel: "Peekaboo Kidz", seconds: 169 },
+  },
+  "sound": {
+    zh: { id: "PF9yrxiQ3Hk", title: "【動手玩科學】呱呱呱的「鴨子口哨」~一起來認識「聲音」的奧祕｜小行星樂樂TV", channel: "樂樂TV", seconds: 249 },
+    en: { id: "3-xKZKxXuu0", title: "What is Sound? | Physics for Kids | SciShow Kids", channel: "SciShow Kids", seconds: 237 },
+  },
+  "gravity": {
+    zh: { id: "jrGVx4z9Aa0", title: "歐米天空EP10 科普小教室17│什麼是『萬有引力』呢？", channel: "小公視", seconds: 35 },
+    en: { id: "suQDwZcnJdg", title: "Gravity | The Dr. Binocs Show | Learn Videos For Kids", channel: "Peekaboo Kidz", seconds: 182 },
+  },
+  "float-sink": {
+    zh: { id: "w2FAXm7JDH8", title: "【動手玩科學】好玩的潛水艇，跟著奇奇、阿吉咕一起做「浮力」小實驗吧！｜小行星樂樂TV #好家在我在家", channel: "樂樂TV", seconds: 281 },
+    en: { id: "eQuW8G2QV_Q", title: "Sink or Float?", channel: "SciShow Kids", seconds: 350 },
+  },
+  "electricity": {
+    zh: { id: "6RAYKMPhi94", title: "巧虎【生活好習慣】不碰電線和插座 #安全 #育兒 #親子生活 #動畫 #卡通", channel: "巧虎TV（台灣巧連智官方頻道）", seconds: 157 },
+    en: { id: "tp8IV6zPiac", title: "Electricity! ⚡ Electrical Safety with The Wiggles and Queensland Electrical Safety Office", channel: "The Wiggles", seconds: 128 },
+  },
+  "simple-machines": {
+    zh: { id: "WmXxhXDNsa0", title: "吉娃斯科學小教室｜#18: 槓桿原理｜支點、施力點、抗力點｜兒童科普動畫（繁體中文版）", channel: "EngineTV 原金動畫", seconds: 171 },
+    en: { id: "tk9iUjMEnaY", title: "What Are Simple Machines? | Types Of Simple Machines | The Dr Binocs Show | Peekaboo Kidz", channel: "Peekaboo Kidz", seconds: 342 },
+  },
+  "heat": {
+    zh: { id: "M-GSxj9E_Fs", title: "《歐米天空》科普小教室08｜為什麼會被燙到？黃金與石頭的差異", channel: "小公視", seconds: 26 },
+    en: { id: "WuJ9dNFxj0Q", title: "The Zeroth Law of Thermodynamics with Examples | What is Thermal Equilibrium? | Dr. Binocs Show", channel: "Peekaboo Kidz", seconds: 402 },
+  },
+  "volcano": {
+    zh: { id: "_ZIhK-9C6yQ", title: "【陽明山國家公園管理處】大屯火山的故事－3分鐘簡介", channel: "陽明山國家公園管理處INFO", seconds: 412 },
+    en: { id: "K7Oq9_DU1Mc", title: "All About Volcanoes: How They Form, Eruptions & More!", channel: "SciShow Kids", seconds: 184 },
+  },
+  "earthquake": {
+    zh: { id: "nQZzxl2GUag", title: "【地科小知識】東西跟地板怎麼搖來搖去的？為什麼會發生地震呢？｜小行星樂樂TV", channel: "樂樂TV", seconds: 135 },
+    en: { id: "AArne-wh_Uc", title: "What Causes Earthquakes?", channel: "SciShow Kids", seconds: 226 },
+  },
+  "rocks": {
+    zh: { id: "TfmjuhcYSgI", title: "三大岩類", channel: "均一教育平台 Junyi Academy", seconds: 598 },
+    en: { id: "CeuYx-AbZdo", title: "Types Of Rocks | The Dr. Binocs Show | Learn Videos For Kids", channel: "Peekaboo Kidz", seconds: 231 },
+  },
+  "mountains": {
+    zh: { id: "XuKtzgJleXI", title: "線上玉山國家公園 │玉山國家公園│Yushan National Park", channel: "玉山國家公園管理處", seconds: 100 },
+    en: { id: "Fd_XqYE2BWY", title: "Where Do Mountains Come From? | Geology for Kids", channel: "SciShow Kids", seconds: 231 },
+  },
+  "oceans-continents": {
+    en: { id: "x7k7CeWDtWs", title: "Know Your Globe", channel: "SciShow Kids", seconds: 248 },
+  },
+  "inside-earth": {
+    zh: { id: "-VBGOilikC4", title: "【觀念】地球的構造A", channel: "均一教育平台 Junyi Academy", seconds: 254 },
+    en: { id: "eXiVGEEPQ6c", title: "Structure Of The Earth | The Dr. Binocs Show | Educational Videos For Kids", channel: "Peekaboo Kidz", seconds: 193 },
+  },
+  "rivers": {
+    en: { id: "y8ZefORto7k", title: "Rivers: Life of a River | Science Trek", channel: "Science Trek", seconds: 260 },
+  },
 }
