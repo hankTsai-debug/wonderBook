@@ -69,3 +69,50 @@ test('a video loads nothing from YouTube until a child taps play', async ({ page
   await page.getByRole('button', { name: /播放 Play/ }).click()
   await expect(page.locator('.player iframe')).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/GSmBYqmz4Y4/)
 })
+
+test('the 生活科技 shelf opens on a 3D street, and a bubble opens its topic', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/#tech')
+  await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
+  // One bubble for each topic on the shelf, and the tile list stays under the street.
+  const ids = topicsIn('tech').map((t) => `#${t.id}`)
+  await expect(page.locator('.street-pin')).toHaveCount(ids.length)
+  expect(await page.locator('nav.tiles a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(ids)
+  const bubble = page.locator('.street-pin[href="#elevator"]')
+  await expect(bubble).toBeVisible()
+  await bubble.click()
+  await expect(page.getByRole('heading', { name: /電梯怎麼上上下下/ })).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('bubbles on the 3D street never cover each other', async ({ page }) => {
+  for (const size of [{ width: 1280, height: 900 }, { width: 820, height: 1180 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(size)
+    await page.goto('/#tech')
+    await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
+    await page.waitForTimeout(1500)
+    const boxes = await page.locator('.street-pin').evaluateAll((as) => as
+      .filter((a) => (a as HTMLElement).style.visibility !== 'hidden')
+      .map((a) => { const r = a.getBoundingClientRect(); return { id: a.getAttribute('href'), l: r.left, r: r.right, t: r.top, b: r.bottom } }))
+    for (const a of boxes) for (const b of boxes) {
+      if (a.id! >= b.id!) continue
+      const overlap = a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b
+      expect(overlap, `${a.id} and ${b.id} at ${size.width}px`).toBe(false)
+    }
+  }
+})
+
+test('bubbles on the 3D street hold still, so a small child can tap them', async ({ page }) => {
+  await page.goto('/#tech')
+  await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
+  await page.waitForTimeout(1500)
+  const where = () => page.locator('.street-pin:not([href="#airplane"])').evaluateAll((as) =>
+    as.map((a) => `${a.getAttribute('href')} ${(a as HTMLElement).style.transform}`))
+  const before = await where()
+  await page.waitForTimeout(1000)
+  expect(await where()).toEqual(before)
+  // Playwright clicks only an element that stays still; the truck has moving music notes.
+  await page.locator('.street-pin[href="#garbage-truck"]').click({ timeout: 5000 })
+  await expect(page.getByRole('heading', { name: /垃圾車/ })).toBeVisible()
+})

@@ -1,0 +1,332 @@
+import { OrbitControls } from '@react-three/drei'
+import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
+import { useReducedMotion } from 'motion/react'
+import { type ReactNode, type RefObject, useEffect, useRef } from 'react'
+import { Box3, type Group, type Mesh, type MeshStandardMaterial, Vector3 } from 'three'
+
+// 生活科技 shelf page: a toy street in 3D. Each thing on the street is a topic. A child taps the
+// thing or its bubble to open the topic. The tile list stays under the street, for keyboards,
+// screen readers and devices with no 3D. Loaded only on this shelf page, so other pages stay small.
+
+type Pins = RefObject<Record<string, HTMLAnchorElement | null>>
+type V3 = [number, number, number]
+
+// How far above the top of its thing each bubble starts. The layout pass below moves bubbles
+// up when two would overlap.
+// Short names for the bubbles. The tile list below the street shows the full titles.
+const NAMES: Record<string, [string, string]> = {
+  fridge: ['冰箱', 'Fridge'], microwave: ['微波爐', 'Microwave'], 'tap-water': ['自來水', 'Tap water'], toilet: ['馬桶', 'Toilet'],
+  'traffic-light': ['紅綠燈', 'Traffic light'], 'garbage-truck': ['垃圾車', 'Garbage truck'], elevator: ['電梯', 'Elevator'],
+  'phone-call': ['手機', 'Phone call'], escalator: ['手扶梯', 'Escalator'], easycard: ['悠遊卡', 'EasyCard'], airplane: ['飛機', 'Airplane'],
+}
+
+const LIFT: Record<string, number> = { fridge: 0.5, microwave: 2.2, 'tap-water': 1.2, toilet: 0.5, 'traffic-light': 0.8, 'garbage-truck': 1.4, elevator: -7, 'phone-call': -1.4, escalator: 0.8, easycard: 1.2, airplane: 1 }
+
+/** A box whose position is its bottom centre, so things stand on the ground. */
+function B({ s, p = [0, 0, 0], c, glow }: { s: V3; p?: V3; c: string; glow?: string }) {
+  return (
+    <mesh position={[p[0], p[1] + s[1] / 2, p[2]]} castShadow receiveShadow>
+      <boxGeometry args={s} />
+      <meshStandardMaterial color={c} roughness={0.75} emissive={glow ?? '#000000'} emissiveIntensity={glow ? 0.6 : 0} />
+    </mesh>
+  )
+}
+
+function Cyl({ r, h, p, c }: { r: number; h: number; p: V3; c: string }) {
+  return (
+    <mesh position={[p[0], p[1] + h / 2, p[2]]} castShadow>
+      <cylinderGeometry args={[r, r, h, 20]} />
+      <meshStandardMaterial color={c} roughness={0.75} />
+    </mesh>
+  )
+}
+
+/** One topic's thing. Tapping it opens the topic, when the topic exists. */
+function Spot({ id, live, at, spots, children }: { id: string; live: boolean; at: V3; spots: RefObject<Record<string, Group | null>>; children: ReactNode }) {
+  const g = useRef<Group>(null)
+  const hot = useRef(false)
+  useEffect(() => {
+    const all = spots.current
+    all[id] = g.current
+    return () => { all[id] = null }
+  }, [id, spots])
+  useFrame((_, dt) => {
+    if (!g.current) return
+    const s = g.current.scale.x + ((hot.current ? 1.08 : 1) - g.current.scale.x) * Math.min(1, dt * 10)
+    g.current.scale.setScalar(s)
+  })
+  const open = (e: ThreeEvent<MouseEvent>) => {
+    e.stopPropagation()
+    // A drag that turns the view is not a tap.
+    if (live && e.delta < 8) window.location.hash = id
+  }
+  const over = (on: boolean) => (e: ThreeEvent<PointerEvent>) => {
+    e.stopPropagation()
+    hot.current = on && live
+    document.body.style.cursor = hot.current ? 'pointer' : ''
+  }
+  return (
+    <group ref={g} position={at} onClick={open} onPointerOver={over(true)} onPointerOut={over(false)}>
+      {children}
+    </group>
+  )
+}
+
+function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: boolean }) {
+  const spots = useRef<Record<string, Group | null>>({})
+  const lamps = useRef<(Mesh | null)[]>([])
+  const car = useRef<Group>(null)
+  const plane = useRef<Group>(null)
+  const card = useRef<Group>(null)
+  const steps = useRef<(Mesh | null)[]>([])
+  const notes = useRef<(Mesh | null)[]>([])
+  const { camera, size } = useThree()
+  const box = useRef(new Box3())
+  // Where each bubble sits, measured once: moving parts (music notes, the card, a hovered thing
+  // growing) would otherwise shake the bubble and make it hard to tap. Only the plane's bubble
+  // follows its thing.
+  const anchors = useRef<Record<string, Vector3>>({})
+  const v = useRef(new Vector3())
+
+  useFrame((state) => {
+    const t = still ? 0 : state.clock.elapsedTime
+    const phase = Math.floor(t / 2.5) % 3
+    lamps.current.forEach((l, i) => {
+      if (l) (l.material as MeshStandardMaterial).emissiveIntensity = (still ? i === 0 : i === [2, 1, 0][phase]) ? 1.4 : 0
+    })
+    if (car.current) car.current.position.y = still ? 5 : 0.3 + (Math.sin(t * 0.35) * 0.5 + 0.5) * 12.4
+    if (plane.current) {
+      const a = t * 0.05 + 1.3
+      plane.current.position.set(Math.cos(a) * 22, 17, -9 + Math.sin(a) * 6)
+      plane.current.rotation.set(0, -a - Math.PI / 2, still ? 0 : 0.18)
+    }
+    if (card.current) card.current.position.y = 2 + (still ? 0 : Math.abs(Math.sin(t * 1.6)) * 0.5)
+    steps.current.forEach((s, i) => {
+      const k = ((still ? 0 : t * 0.12) + i / 5) % 1
+      s?.position.set(-2.1 + k * 4.3, 0.4 + k * 4.5, 0)
+    })
+    notes.current.forEach((n, i) => {
+      const k = (t * 0.6 + i / 3) % 1
+      n?.position.set(-1 + i * 0.7, 2.6 + k * 2.2, 0)
+      n?.scale.setScalar(still ? 1 : Math.sin(k * Math.PI))
+    })
+
+    // Bubbles: put each above its thing, then move a bubble up while it overlaps one below it.
+    const placed: { x: number; y: number; w: number; h: number }[] = []
+    const order = Object.entries(spots.current)
+      .filter(([id, g]) => g && live.has(id) && pins.current[id])
+      .map(([id, g]) => {
+        let at = anchors.current[id]
+        if (!at || id === 'airplane') {
+          box.current.setFromObject(g!)
+          at = box.current.getCenter(new Vector3())
+          at.y = box.current.max.y + (LIFT[id] ?? 1)
+          anchors.current[id] = at
+        }
+        v.current.copy(at)
+        const p = v.current.clone().project(camera)
+        return { id, x: ((p.x + 1) / 2) * size.width, y: ((1 - p.y) / 2) * size.height, off: p.z > 1 }
+      })
+      // Lowest first; the moving plane's bubble goes last, so it never pushes a still bubble.
+      .sort((a, b) => Number(a.id === 'airplane') - Number(b.id === 'airplane') || b.y - a.y)
+    for (const o of order) {
+      const el = pins.current[o.id]!
+      const w = el.offsetWidth, h = el.offsetHeight
+      let y = o.y
+      for (let moved = true, n = 0; moved && n < 12; n++) {
+        moved = false
+        for (const q of placed) {
+          if (Math.abs(o.x - q.x) < (w + q.w) / 2 + 4 && y > q.y - q.h - 4 && y - h < q.y + 4) {
+            y = q.y - q.h - 6
+            moved = true
+          }
+        }
+      }
+      placed.push({ x: o.x, y, w, h })
+      el.style.visibility = o.off ? 'hidden' : ''
+      el.style.transform = `translate(${o.x}px, ${y}px) translate(-50%, -100%)`
+    }
+  })
+
+  const s = (id: string, at: V3, children: ReactNode) => (
+    <Spot id={id} live={live.has(id)} at={at} spots={spots}>{children}</Spot>
+  )
+
+  return (
+    <>
+      <color attach="background" args={['#CFE6F7']} />
+      <fog attach="fog" args={['#CFE6F7', 70, 130]} />
+      <hemisphereLight args={['#FFFFFF', '#9BB07F', 1.6]} />
+      <directionalLight position={[-16, 28, 20]} intensity={2.2} castShadow shadow-mapSize={[2048, 2048]}
+        shadow-camera-left={-40} shadow-camera-right={40} shadow-camera-top={28} shadow-camera-bottom={-28} />
+
+      {/* ground, road, pavement, trees */}
+      <B s={[120, 0.4, 56]} p={[0, -0.4, 0]} c="#B9DBA0" />
+      <B s={[120, 0.06, 7]} p={[0, 0, 4.5]} c="#5B6470" />
+      {Array.from({ length: 21 }, (_, i) => <B key={i} s={[2.4, 0.08, 0.3]} p={[-50 + i * 5, 0, 4.5]} c="#FFFFFF" />)}
+      <B s={[120, 0.2, 2.4]} p={[0, 0, -0.2]} c="#DDD6C6" />
+      {[[-34, -4], [-10, -11], [15, -13], [36, -3], [-38, -12]].map(([x, z]) => (
+        <group key={x} position={[x, 0, z]}>
+          <Cyl r={0.25} h={1.4} p={[0, 0, 0]} c="#8A6A4A" />
+          <mesh position={[0, 2.6, 0]} castShadow><sphereGeometry args={[1.4, 16, 16]} /><meshStandardMaterial color="#5AA86A" /></mesh>
+        </group>
+      ))}
+
+      {/* a house cut open: fridge, microwave, tap, toilet */}
+      <group position={[-20, 0, -6]}>
+        <B s={[18, 0.3, 8.5]} c="#E8D6B8" />
+        <B s={[18, 5.4, 0.4]} p={[0, 0, -4.2]} c="#FFFFFF" />
+        <B s={[0.4, 5.4, 8.5]} p={[-9, 0, 0]} c="#FFFFFF" />
+        <B s={[0.4, 5.4, 8.5]} p={[9, 0, 0]} c="#FFFFFF" />
+        <B s={[18.8, 0.6, 0.8]} p={[0, 5.4, -4.2]} c="#E6261F" />
+        <B s={[0.8, 0.6, 9.1]} p={[-9, 5.4, 0]} c="#E6261F" />
+        <B s={[0.8, 0.6, 9.1]} p={[9, 5.4, 0]} c="#E6261F" />
+        <B s={[0.3, 3.6, 3.4]} p={[4.6, 0.3, 1.2]} c="#E0E7EF" />
+        <B s={[7.6, 1.7, 1.4]} p={[-1, 0.3, -3.2]} c="#C79D6D" />
+      </group>
+      {s('fridge', [-26.6, 0.3, -8.8], <>
+        <B s={[1.9, 3.8, 1.5]} c="#F2F5F8" />
+        <B s={[1.92, 0.06, 1.52]} p={[0, 2.5, 0]} c="#9AA5B1" />
+        <B s={[0.12, 0.9, 0.12]} p={[0.7, 2.8, 0.8]} c="#9AA5B1" />
+        <B s={[0.12, 0.7, 0.12]} p={[0.7, 1.4, 0.8]} c="#9AA5B1" />
+      </>)}
+      {s('microwave', [-22.8, 2, -9.2], <>
+        <B s={[1.6, 0.9, 1]} c="#2F3742" />
+        <B s={[0.9, 0.6, 0.05]} p={[-0.2, 0.15, 0.51]} c="#FFCF4D" glow="#FFB400" />
+      </>)}
+      {s('tap-water', [-18.4, 2, -9.2], <>
+        <B s={[1.4, 0.08, 1]} c="#B8C4D0" />
+        <Cyl r={0.07} h={0.9} p={[0, 0, -0.35]} c="#9AA5B1" />
+        <B s={[0.14, 0.12, 0.5]} p={[0, 0.8, -0.15]} c="#9AA5B1" />
+        <mesh position={[0, 0.45, 0.05]}><cylinderGeometry args={[0.05, 0.05, 0.7, 10]} /><meshStandardMaterial color="#5FB4FF" transparent opacity={0.75} /></mesh>
+      </>)}
+      {s('toilet', [-13, 0.3, -5.6], <>
+        <B s={[1, 1, 1.4]} p={[0, 0, 0.2]} c="#FFFFFF" />
+        <B s={[1.1, 1.3, 0.45]} p={[0, 0.9, -0.6]} c="#FFFFFF" />
+        <B s={[1.05, 0.08, 1.2]} p={[0, 1, 0.25]} c="#DFE6EE" />
+      </>)}
+
+      {s('traffic-light', [-6, 0, 0.4], <>
+        <Cyl r={0.15} h={5} p={[0, 0, 0]} c="#3B4450" />
+        <B s={[0.9, 2.5, 0.8]} p={[0, 4.6, 0]} c="#2F3742" />
+        {['#E6261F', '#FFB400', '#00A05A'].map((c, i) => (
+          <mesh key={c} ref={(m) => { lamps.current[i] = m }} position={[0, 6.6 - i * 0.75, 0.42]}>
+            <sphereGeometry args={[0.28, 18, 18]} />
+            <meshStandardMaterial color={c} emissive={c} emissiveIntensity={0} />
+          </mesh>
+        ))}
+      </>)}
+
+      {s('garbage-truck', [1, 0, 2.8], <>
+        <B s={[3.6, 2.2, 2.1]} p={[-0.6, 0.5, 0]} c="#FFB400" />
+        <B s={[1.5, 1.8, 2.1]} p={[2, 0.5, 0]} c="#FFB400" />
+        <B s={[0.1, 0.7, 1.7]} p={[2.76, 1.4, 0]} c="#BFE1FF" />
+        <B s={[3.4, 0.15, 2.15]} p={[-0.6, 1.8, 0]} c="#2F9A5B" />
+        {[[-1.6, -1.05], [-1.6, 1.05], [1.9, -1.05], [1.9, 1.05]].map(([x, z]) => (
+          <mesh key={`${x}${z}`} position={[x, 0.5, z]} rotation-x={Math.PI / 2} castShadow>
+            <cylinderGeometry args={[0.5, 0.5, 0.35, 20]} /><meshStandardMaterial color="#2B2F36" />
+          </mesh>
+        ))}
+        {[0, 1, 2].map((i) => (
+          <mesh key={i} ref={(m) => { notes.current[i] = m }}><sphereGeometry args={[0.18, 12, 12]} /><meshStandardMaterial color="#3F5873" /></mesh>
+        ))}
+      </>)}
+
+      {/* a tall building: the elevator in front, a phone antenna on the roof */}
+      <group position={[9, 0, -7]}>
+        <B s={[5, 15, 5]} c="#F4F6F8" />
+        {[1.5, 3.7, 5.9, 8.1, 10.3, 12.5].flatMap((y) => [-1.6, 1.6].map((x) => <B key={`${x}${y}`} s={[1.1, 1.1, 0.1]} p={[x, y, 2.52]} c="#BCD7EE" />))}
+      </group>
+      {s('elevator', [9, 0, -4.25], <>
+        <mesh position={[0, 7.5, -0.05]}><boxGeometry args={[1.6, 14.6, 0.3]} /><meshStandardMaterial color="#9EC9EE" transparent opacity={0.45} /></mesh>
+        <group ref={car}><B s={[1.3, 1.6, 0.4]} c="#3F5873" /></group>
+      </>)}
+      {s('phone-call', [10.4, 15, -5.6], <>
+        <Cyl r={0.12} h={3.2} p={[0, 0, 0]} c="#3B4450" />
+        <B s={[0.5, 0.9, 0.15]} p={[0.25, 2, 0.2]} c="#E9EDF3" />
+        <B s={[0.5, 0.9, 0.15]} p={[-0.25, 2, -0.2]} c="#E9EDF3" />
+        {[0, 1].map((i) => (
+          <mesh key={i} position={[0, 3.4, 0]} rotation-z={Math.PI / 2 - 0.3}>
+            <torusGeometry args={[0.6 + i * 0.5, 0.05, 8, 32, Math.PI / 1.4]} />
+            <meshStandardMaterial color="#E6261F" emissive="#E6261F" emissiveIntensity={0.4} />
+          </mesh>
+        ))}
+      </>)}
+
+      {/* an MRT station: escalator and ticket gates */}
+      <group position={[25, 0, -6]}>
+        <B s={[18, 0.3, 8.5]} c="#E6E9EE" />
+        <B s={[18, 6.5, 0.4]} p={[0, 0, -4.2]} c="#FFFFFF" />
+        <B s={[18.6, 1, 0.9]} p={[0, 6.5, -4.2]} c="#0A5CFF" />
+        <B s={[0.4, 6.5, 8.5]} p={[9, 0, 0]} c="#FFFFFF" />
+      </group>
+      {s('escalator', [19.5, 0.3, -6.5], <>
+        <mesh position={[0, 2.3, 0]} rotation-z={0.78} castShadow><boxGeometry args={[6, 0.5, 1.6]} /><meshStandardMaterial color="#9AA5B1" /></mesh>
+        {[-0.85, 0.85].map((z) => (
+          <mesh key={z} position={[0, 2.9, z]} rotation-z={0.78}><boxGeometry args={[6, 0.5, 0.15]} /><meshStandardMaterial color="#3B4450" /></mesh>
+        ))}
+        <B s={[3, 4.2, 2.4]} p={[3.6, 0, -0.3]} c="#D6DDE6" />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <mesh key={i} ref={(m) => { steps.current[i] = m }}><boxGeometry args={[0.5, 0.12, 1.5]} /><meshStandardMaterial color="#C5CED8" /></mesh>
+        ))}
+      </>)}
+      {s('easycard', [29, 0.3, -5.4], <>
+        <B s={[0.6, 1.4, 1.8]} p={[-1.2, 0, 0]} c="#2F3742" />
+        <B s={[0.6, 1.4, 1.8]} p={[1.2, 0, 0]} c="#2F3742" />
+        <B s={[0.45, 0.08, 0.45]} p={[-1.2, 1.4, 0.4]} c="#00A05A" glow="#00A05A" />
+        <group ref={card} position={[-1.2, 2, 0.4]}><B s={[0.8, 0.06, 0.5]} c="#FFB400" /></group>
+      </>)}
+
+      {s('airplane', [0, 0, 0], <group ref={plane}>
+        <mesh rotation-z={Math.PI / 2} castShadow><capsuleGeometry args={[0.55, 4.2, 6, 16]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
+        <B s={[1.4, 0.12, 7]} p={[0.2, -0.1, 0]} c="#3F5873" />
+        <B s={[0.8, 1.3, 0.12]} p={[-2.3, 0.2, 0]} c="#3F5873" />
+        <B s={[0.7, 0.1, 2.4]} p={[-2.3, 0.1, 0]} c="#3F5873" />
+      </group>)}
+    </>
+  )
+}
+
+/** Keeps the whole street in view: a narrow screen moves the camera back. */
+function Fit() {
+  const { camera, size } = useThree()
+  useEffect(() => {
+    const cam = camera as typeof camera & { fov: number; aspect: number }
+    const tan = Math.tan((cam.fov * Math.PI) / 360) * (size.width / size.height)
+    // Show the whole street on a wide screen; on a tall phone show the middle, and two fingers slide.
+    const d = (size.width < size.height ? 17 : size.width > size.height * 1.6 ? 36 : 28) / tan
+    camera.position.copy(new Vector3(0, 7, -5).add(new Vector3(0, 0.62, 0.8).normalize().multiplyScalar(d)))
+  }, [camera, size.width, size.height])
+  return null
+}
+
+/** ids: the shelf's topics that exist. Things on the street with no topic yet stay plain. */
+export default function Street3D({ ids }: { ids: string[] }) {
+  const still = useReducedMotion() ?? false
+  const pins = useRef<Record<string, HTMLAnchorElement | null>>({})
+  const live = new Set(ids.filter((id) => id in NAMES))
+  useEffect(() => () => { document.body.style.cursor = '' }, [])
+  return (
+    <div className="street3d" role="group" aria-label="3D 街道：點東西打開主題 A 3D street: tap a thing to open its topic">
+      <Canvas shadows="percentage" camera={{ position: [0, 30, 40], fov: 42 }} dpr={[1, 2]}>
+        <Fit />
+        <World live={live} pins={pins} still={still} />
+        <OrbitControls target={[0, 7, -5]} enableDamping minDistance={18} maxDistance={110} screenSpacePanning={false}
+          onChange={(e) => {
+            // Sliding stays on the street: only left and right, and only as far as its ends.
+            const t = (e?.target as unknown as { target: Vector3 } | undefined)?.target
+            if (t) t.set(Math.max(-24, Math.min(24, t.x)), 7, -5)
+          }}
+          minPolarAngle={0.55} maxPolarAngle={1.25} minAzimuthAngle={-0.8} maxAzimuthAngle={0.8} />
+      </Canvas>
+      <div className="street-pins">
+        {[...live].map((id) => (
+          <a key={id} ref={(a) => { pins.current[id] = a }} className="street-pin" href={`#${id}`} style={{ visibility: 'hidden' }}>
+            {NAMES[id][0]}<small>{NAMES[id][1]}</small>
+          </a>
+        ))}
+      </div>
+      <p className="scene-hint">一指轉一轉，兩指滑動或縮放，點東西或泡泡 One finger turns, two fingers slide or zoom, tap a thing or a bubble</p>
+    </div>
+  )
+}

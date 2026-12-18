@@ -128,3 +128,15 @@ a.tile:hover { transform: translateY(-3px); }
 .poster:focus-visible { outline: 4px solid #ffb020; outline-offset: -4px; }
 .video-title { margin: 0; font-weight: 900; font-size: 18px; }
 .video-note { margin: 0; font-size: 14px; color: var(--muted, #5e5245); }
+
+/* 生活科技 3D street */
+.street3d { position: relative; height: min(70vh, 640px); min-height: 380px; margin: 0 0 24px; border-radius: 20px; overflow: hidden; background: #CFE6F7; touch-action: none; }
+.street3d .scene-hint { color: #3F5873; font-weight: 700; background: #FFFFFFD9; padding: 2px 10px; border-radius: 10px; right: 14px; }
+.street-loading { height: min(70vh, 640px); min-height: 380px; margin: 0 0 24px; display: grid; place-items: center; border-radius: 20px; background: #E0E7EF; color: #3F5873; font-weight: 800; }
+.street-pins { position: absolute; inset: 0; pointer-events: none; }
+.street-pin { position: absolute; left: 0; top: 0; pointer-events: auto; min-height: 44px; padding: 5px 12px 6px; border: 3px solid #fff; border-radius: 16px; background: #3F5873; color: #fff; text-decoration: none; text-align: center; white-space: nowrap; font-size: 18px; font-weight: 900; line-height: 1.15; box-shadow: 0 3px 10px #0004; }
+.street-pin small { display: block; font-size: 12px; font-weight: 700; opacity: 0.9; }
+.street-pin::after { content: ""; position: absolute; left: 50%; bottom: -11px; margin-left: -8px; border: 8px solid transparent; border-top-color: #fff; }
+.street-pin:hover, .street-pin:focus-visible { background: #E6261F; outline: 3px solid #FFB400; outline-offset: 2px; }
+@media (max-width: 600px) { .street3d, .street-loading { height: auto; min-height: 0; aspect-ratio: 4 / 5; } }
+@media (max-width: 600px) { .street3d .scene-hint { font-size: 12px; } }

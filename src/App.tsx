@@ -1,8 +1,20 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { CATEGORIES, findTopic, topicsIn, type Category, type Level } from './content/index.ts'
 import { loadLevel, saveLevel } from './level.ts'
 import LevelPicker from './LevelPicker.tsx'
 import TopicPage from './TopicPage.tsx'
+
+// The 生活科技 shelf opens on a 3D street. three.js downloads only when this shelf is opened.
+const Street3D = lazy(() => import('./scenes/tech/Street3D.tsx'))
+
+function hasWebGL() {
+  try {
+    const c = document.createElement('canvas')
+    return Boolean(c.getContext('webgl2') ?? c.getContext('webgl'))
+  } catch {
+    return false
+  }
+}
 
 // Routes: no hash is home, #<category id> lists its topics, #<topic id> opens a topic.
 
@@ -70,6 +82,11 @@ function CategoryPage({ category }: { category: Category }) {
     <main className="home">
       <a className="back" href="#">← 回首頁 Home</a>
       <h1 className="cat-title" style={{ color: category.color }}>{category.name.zh} <span>{category.name.en}</span></h1>
+      {category.id === 'tech' && hasWebGL() && (
+        <Suspense fallback={<p className="loading street-loading">3D 街道載入中… Loading the 3D street…</p>}>
+          <Street3D ids={topicsIn('tech').map((t) => t.id)} />
+        </Suspense>
+      )}
       <nav className="tiles" aria-label={`${category.name.zh} ${category.name.en}`}>
         {topicsIn(category.id).map((t) => (
           <a key={t.id} className="tile topic-tile" href={`#${t.id}`} style={{ background: category.tint, color: category.color }}>

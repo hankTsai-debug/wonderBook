@@ -208,4 +208,44 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     en: { id: "o2FFtPPM3iY", title: "How Do We Launch Things into Space?", channel: "NASA Space Place", seconds: 164 },
     zh: { id: "Ya10SN_Y3aA", title: "101科學教室：火箭《國家地理》雜誌", channel: "國家地理雜誌 National Geographic Magazine", seconds: 328 },
   },
+  "easycard": {
+    en: { id: "S7dWigI7Soc", title: "Why Tap-to-Pay Is Safer Than a Credit Card Swipe | WSJ Tech Behind", channel: "The Wall Street Journal", seconds: 413 },
+    zh: { id: "-YxP6Ra3EBo", title: "悠遊卡「嗶」一下的 0.1 秒裡，發生了什麼？", channel: "這是什麼 - What are these?", seconds: 104 },
+  },
+  "tap-water": {
+    en: { id: "4k5X49RYIuc", title: "The tale of the tap: where we get our water", channel: "Wessex Water", seconds: 297 },
+    zh: { id: "hW5TOMXt_c4", title: "淨水魔法 探訪淨水場處理流程", channel: "台灣自來水公司", seconds: 255 },
+  },
+  "garbage-truck": {
+    en: { id: "C9A6Vp7WRa8", title: "Garbage: Where Does My Garbage Go? | Science Trek", channel: "Science Trek", seconds: 234 },
+    zh: { id: "juGowkP8RGo", title: "新聞超小號【 關鍵字：焚化爐】▸▸蓋在哪裡 燒些什麼 焚化爐使用指南 ｜小公視", channel: "小公視", seconds: 181 },
+  },
+  "airplane": {
+    en: { id: "zKSNudPl9UI", title: "The Four Forces of Flight (How Things Fly Demonstration)", channel: "Smithsonian National Air and Space Museum", seconds: 303 },
+    zh: { id: "eP8efr-8rpg", title: "飛機那麼重，為什麼飛得起來？升力的真相與「等時間」迷思", channel: "小小知識+", seconds: 238 },
+  },
+  "fridge": {
+    en: { id: "se1XZ8D_fCM", title: "Refrigerator - How Does It Work?", channel: "CuriosityShow", seconds: 365 },
+    zh: { id: "GoyfXY0kH34", title: "電冰箱為什麼會冷？壓縮機制冷原理Cooling System", channel: "瘋狂家事KC", seconds: 150 },
+  },
+  "toilet": {
+    en: { id: "C6HkmG4mpSU", title: "Where does toilet water go? - Behind the News", channel: "Behind the News", seconds: 286 },
+    zh: { id: "DhXoSslZcb8", title: "臺灣吧下水道知識動畫影片廣告", channel: "內政部國土管理署", seconds: 149 },
+  },
+  "microwave": {
+    en: { id: "lVu11WWrNbQ", title: "How Microwaves Work", channel: "National MagLab", seconds: 233 },
+    zh: { id: "eXxT3OB7lUg", title: "公共電視 ─ 「流言追追追」微波爐的加熱原理", channel: "公視戲劇 PTS Drama", seconds: 79 },
+  },
+  "traffic-light": {
+    en: { id: "nWY7ZcOjGXc", title: "How do traffic lights work? (Are We There Yet: Guide to Roads)", channel: "Fun Kids Learn", seconds: 231 },
+    zh: { id: "G9jRsA3Bvao", title: "紅綠燈的秒數是誰決定的？", channel: "這是什麼 - What are these?", seconds: 238 },
+  },
+  "phone-call": {
+    en: { id: "44hR8ZD5NjI", title: "How do phones work?", channel: "Mystery Science", seconds: 425 },
+    zh: { id: "Wq57O89G9ps", title: "【手機與基地台如何做好雙向溝通？】3分鐘國語版", channel: "東臺傳播", seconds: 180 },
+  },
+  "escalator": {
+    en: { id: "1jfNIBtfWDY", title: "How does an Escalator work?", channel: "Jared Owen", seconds: 299 },
+    zh: { id: "R4ZCUzhG2j4", title: "手扶梯階梯到頂後去哪了？其實沒有消失", channel: "看不見實驗室", seconds: 78 },
+  },
 }

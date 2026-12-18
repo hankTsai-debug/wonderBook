@@ -5,9 +5,11 @@ An animated encyclopedia for children aged 4–12, in Chinese and English. Part 
 
 Live: https://wonder-book-kids.pages.dev
 
-Nine categories, 53 topics: 宇宙 Space and 天氣 Weather have six each; 海洋 Ocean, 動物 Animals, 恐龍 Dinosaurs
-and 人體 Body have five each; 物理 Physics and 地球 Earth have ten each; 生活科技 How things work has one, the
-elevator, and can grow (Hank's choices, 2026-12-17). Only 太陽和行星 has a 3D scene too, to compare the two kinds of animation.
+Nine categories, 63 topics: 宇宙 Space and 天氣 Weather have six each; 海洋 Ocean, 動物 Animals, 恐龍 Dinosaurs
+and 人體 Body have five each; 物理 Physics and 地球 Earth have ten each; 生活科技 How things work has eleven
+(Hank's choices, 2026-12-17 and 2026-12-18). Only 太陽和行星 has a 3D scene too, to compare the two kinds of
+animation. The 生活科技 shelf page opens on a 3D street: each thing on it is a topic, and a child taps the thing
+or its bubble to open it. The tile list stays under the street.
 
 ## How it is built
 
@@ -15,8 +17,10 @@ elevator, and can grow (Hank's choices, 2026-12-17). Only 太陽和行星 has a 
 - Routes: `#<category>` opens a category, `#<topic>` opens a topic, no hash is the home page.
 - Flat scenes: SVG animated with [Motion](https://motion.dev), one file per topic in
   `src/scenes/<category>/`, listed in that folder's `index.ts` and merged in `src/scenes/registry.ts`.
-- 3D scenes: three.js through `@react-three/fiber` (`src/scenes/space/SolarSystem3D.tsx`). They load only
-  when a child picks 3D, so flat pages stay small.
+- 3D scenes: three.js through `@react-three/fiber` (`src/scenes/space/SolarSystem3D.tsx`, and the 生活科技
+  street `src/scenes/tech/Street3D.tsx`). They load only when a child picks 3D or opens that shelf, so other
+  pages stay small. A new 生活科技 topic needs a thing on the street and a short bubble name in `Street3D.tsx`;
+  without one it shows only in the tile list.
 - Content: `src/content/<category>.ts`, five topics each, three facts per topic. Each fact names the scene part it is about (`focus`), and the scene highlights
   that part while the fact is shown. Each fact also has a `source` link.
 - Reading levels: every fact is written three times, 小小 (4–6), 中 (7–9) and 大 (10–12), in Chinese and
@@ -30,7 +34,7 @@ elevator, and can grow (Hank's choices, 2026-12-17). Only 太陽和行星 has a 
   SpeakEnglishStory and mathStudy. Each clip is transcribed back and remade if it does not match.
   `src/speech.ts` plays them. There is no browser voice: a sentence without a clip has no 聽一聽 button.
   At the 小小 level each fact is read aloud when it opens, because those children cannot read yet.
-- Videos: one YouTube video per language per topic, in `src/content/videos.ts` (53 English, 43 Chinese;
+- Videos: one YouTube video per language per topic, in `src/content/videos.ts` (63 English, 53 Chinese;
   Chinese shows first). Thumbnails are our own copies in `public/video/`, so the page contacts no YouTube
   server until a child taps play. Then it plays in privacy-enhanced mode (`youtube-nocookie.com`, `rel=0`).
   The videos were chosen from title, channel and description; a grown-up should watch each one. The review

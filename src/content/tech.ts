@@ -7,8 +7,400 @@ const OTIS_LIFT = 'https://www.otis.com/en/uk/w/the-basic-workings-of-a-lift'
 export const FIRE_STAIRS_EESF = 'https://eesf.squarespace.com/s/ASafeRide-Workbook.pdf'
 // Supports the 台北101 sign in the elevator scene: 5F to 89F in 37 seconds, 1010 m a minute.
 export const TAIPEI_101 = 'https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=7927'
+// 內湖高工 teacher's slides on a Taipei school site: an EasyCard has a chip and a coil, no battery; the
+// reader's antenna makes a signal, the coil gets a current, and the chip answers the reader.
+const EASYCARD_COIL = 'https://www.chhs.tp.edu.tw/uploads/1684134846056y8vz0QSD.pdf'
+// 悠遊卡公司 "about": a contactless IC smart card, a stored-value card, used on buses, MRT, 臺鐵, 高鐵.
+const EASYCARD_ABOUT = 'https://www.easycard.com.tw/about'
+
+// Airplane: NASA's flow-turning explanation of lift (not the "equal transit time" myth).
+const AIRPLANE_NASA_LIFT = 'https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/what-is-lift/'
+const AIRPLANE_NASA_FORCES = 'https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/four-forces-on-an-airplane/'
+const AIRPLANE_NASA_K4 = 'https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-aerodynamics-grades-k-4/'
+
+// Fridge: Penn State EGEE 102 "6.4 Refrigerators": the refrigerant evaporates in the coils inside and
+// takes heat from the food; the compressor squeezes it; the coils on the back or bottom give the heat
+// to the kitchen. FDA "Are You Storing Food Safely?": cold slows bacteria; keep the fridge at 4 °C.
+const FRIDGE_PSU = 'https://courses.ems.psu.edu/egee102/node/2402'
+const FRIDGE_FDA = 'https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely'
+// Supports the fridge quiz: "Open doors allow cold air to escape and warm air to enter."
+export const FRIDGE_DOOR_MN = 'https://mn.gov/commerce-stat/pdfs/refrigerators-and-freezers.pdf'
+
+// Tap water: 翡翠水庫's history page (the river, the dam, the water it gives 大臺北) and 北水處's page
+// on how its plants clean water and pump it to each home's water tank.
+const TAPWATER_FEITSUI = 'https://www.feitsui.gov.taipei/News_Content.aspx?n=F1ADCCE2242DCAD0&sms=E604EE9843BEE55C&s=8C1F267BFF9920D5'
+const TAPWATER_PLANT = 'https://www.water.gov.taipei/cp.aspx?n=0E5CC03B9D879F8B'
+// Supports the tap-water quiz: 水利署's 十大省水好習慣 lists "刷牙用漱口杯(每次省3.2公升)".
+export const TAPWATER_SAVE_WRA = 'https://www.wra.gov.tw/cp.aspx?n=18800'
+// Garbage truck: a Taipei Times (AFP) story that quotes Taipei's Department of Environmental Protection
+// on the music trucks; 新北市環保局's recycling Q&A page; 新北八里焚化廠's 工作流程 page.
+const GARBAGE_MUSIC_TT = 'https://www.taipeitimes.com/News/feat/archives/2025/07/29/2003841083'
+// Also supports the garbage-truck quiz: plastic bottles are recycled, through the 資源回收車.
+const GARBAGE_RECYCLE_NTPC = 'https://recycle.ntpc.gov.tw/Article/Index/category42'
+const GARBAGE_BURN_BALI = 'https://baliplant.epd.ntpc.gov.tw/news?u=77'
+
+// Microwave: FDA "Microwave Oven Radiation": a magnetron makes the microwaves; they reflect off the metal
+// walls and make the water molecules in food vibrate, which makes heat; interlocks stop the waves the
+// moment the door opens; metal pans and foil reflect the waves. It also supports the microwave quiz.
+const MICROWAVE_FDA = 'https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-oven-radiation'
+
+// Phone call: WSU "Ask Dr. Universe": the microphone's magnet and coil turn the voice into electricity, a
+// chip turns it into 0s and 1s; radio waves go to the nearest tower in the middle of a (hexagon) cell;
+// towers pass it on through cables buried underground; the far tower beams it to the other phone, with
+// no delay you can hear. It also supports the phone-call quiz: the waves "zoom through the air".
+const PHONE_WSU = 'https://askdruniverse.wsu.edu/2025/08/14/cell-phones-work/'
+
+// Escalator: How It Works magazine: steps on a chain pulled round a loop, drive gears at the top, an
+// electric motor turns them; two sets of wheels keep the steps level, so they flatten out at the top;
+// below, the steps travel back to begin again. Schindler's UPs+DOWNs safety magazine: the drive shaft
+// also powers a chain that keeps the handrail in sync with the steps; face forward on the center of the
+// step, hold the handrail, keep off the sides.
+const ESCALATOR_HIW = 'https://www.howitworksdaily.com/how-do-escalators-work/'
+const ESCALATOR_SCHINDLER = 'https://www.schindler.com/content/dam/website/us/docs/safety/ups-downs-safety-magazine.pdf/_jcr_content/renditions/original./ups-downs-safety-magazine.pdf'
+// Supports the escalator quiz: 臺北捷運's escalator rules say "緊握扶手，站穩踏階" and "請勿在電扶梯上嬉戲或奔跑".
+export const ESCALATOR_RULES_METRO = 'https://www.metro.taipei/cp.aspx?n=1CA42956BE125ECD&s=C173FAF89B446F92'
+// Supports the yellow box in the escalator scene: 臺北捷運 asks riders to stand inside the 「黃色框框」 in the
+// middle of each step.
+export const ESCALATOR_YELLOW_BOX = 'https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&sms=72544237BBE4C5F6&s=9F6CDE75DD954AEE'
+// Traffic light: 交通部's 道路交通標誌標線號誌設置規則 (全國法規資料庫). §194 and §212: lights take turns
+// green, yellow, red; §216: 定時控制 runs on the controller's timer and a set timetable; §217: 交通感應控制
+// uses sensors on the road, sometimes only on the side road; §194, §204 and §231: walk signals,
+// countdowns, the push button, and the 視覺功能障礙語音號誌 (布穀聲 north–south, 鳥叫聲 east–west).
+const TRAFFIC_RULES = 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0040014'
+// Supports the traffic-light quiz: §207 (revised 2026-03), a flashing green walking person means
+// "尚未進入道路者，避免跨入". The old fast-walking animation is being phased out, so it is not taught.
+export const TRAFFIC_WALK_207 = 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040014&flno=207'
+// Toilet: 臺灣師大《科學教育月刊》第361期 on how a toilet tank works (止水器 opens and the water flushes;
+// the float sinks and the 進水器 refills the tank). Onondaga County's sewer page: small home pipes join
+// larger sewer pipes, underground, mostly moved by gravity, to a treatment plant. NYC DEP's treatment
+// page: bar screens catch litter and wet wipes, microorganisms eat the dirt, clean water is released.
+const TOILET_TANK_NTNU = 'https://www.sec.ntnu.edu.tw/uploads/asset/data/6256404e381784d09345bb63/03-101046-%E9%A6%AC%E6%A1%B6%E6%BC%8F%E6%B0%B4%E7%9A%84%E7%B5%82%E6%A5%B5%E6%95%91%E6%98%9F--%E8%99%B9%E5%90%B8%E5%BC%8F%E9%A6%AC%E6%A1%B6%E6%B0%B4%E7%AE%B1(%E6%9C%88%E5%88%8A).pdf'
+const TOILET_SEWER_ONONDAGA = 'https://onondaga.gov/wep/how-sewers/'
+const TOILET_PLANT_NYC = 'https://www.nyc.gov/site/dep/water/wastewater-treatment-process.page'
+// Supports the toilet quiz: Sydney Water's Traditional Chinese fact sheet, "在馬桶內沖走的東西應該祇限於
+// 人體排泄物和廁紙", with 濕紙巾 on the list for the bathroom bin.
+export const TOILET_FLUSH_SYDNEY = 'https://www.sydneywater.com.au/content/dam/sydneywater/documents/language-pdfs/waste-water-fact-sheet-traditional-chinese.pdf'
 
 export const TOPICS: Topic[] = [
+  {
+    id: 'fridge',
+    category: 'tech',
+    title: { zh: '冰箱為什麼會冷', en: 'Why is a fridge cold?' },
+    scene: 'fridge',
+    facts: [
+      {
+        focus: 'refrigerant',
+        source: FRIDGE_PSU,
+        text: {
+          little: { zh: '冰箱裡的管子把食物的熱帶走。', en: 'Pipes inside the fridge carry heat away from the food.' },
+          middle: { zh: '冰箱裡的管子流著冷媒。冷媒變成氣體時，會吸走食物的熱。', en: 'Pipes inside the fridge carry a special liquid called refrigerant. When it turns into a gas, it soaks up heat from the food.' },
+          big: {
+            zh: '冰箱裡的管子流著很冷的液體，叫做冷媒。冷媒變成氣體時需要熱，就從空氣和食物把熱吸走。食物的熱被帶走，就變冷了。',
+            en: 'Pipes inside the fridge carry a very cold liquid called refrigerant. To turn into a gas, it needs heat, so it takes heat from the air and food. As the heat leaves, the food cools down.',
+          },
+        },
+      },
+      {
+        focus: 'outside',
+        source: FRIDGE_PSU,
+        text: {
+          little: { zh: '冰箱把熱送到外面的廚房。', en: 'A fridge sends the heat out into the kitchen.' },
+          middle: { zh: '壓縮機把冷媒氣體擠緊，送到冰箱外面的管子。熱就從那裡跑進廚房。', en: 'A compressor squeezes the gas and sends it to coils outside. There the heat goes out into the kitchen.' },
+          big: {
+            zh: '冰箱的壓縮機會把冷媒氣體擠緊，讓它變得比廚房還熱。熱冷媒流過冰箱背後或底下的管子，熱就跑進廚房。所以冰箱附近有時會感覺暖暖的。',
+            en: 'A pump called a compressor squeezes the refrigerant gas until it is hotter than the kitchen. The hot gas flows through coils on the back or bottom of the fridge. Heat leaves the coils, so the air near a fridge can feel warm.',
+          },
+        },
+      },
+      {
+        focus: 'food',
+        source: FRIDGE_FDA,
+        text: {
+          little: { zh: '冷冷的冰箱讓細菌長得很慢。', en: 'The cold makes tiny germs grow slowly.' },
+          middle: { zh: '食物上可能有很小的細菌。冰箱裡很冷，細菌就長得很慢，食物比較安全。', en: 'Tiny germs called bacteria can grow on food. In the cold fridge, they grow slowly, so food stays safe.' },
+          big: {
+            zh: '細菌很小，眼睛看不到，在溫暖的地方長得很快。冰箱要保持在 4°C 以下，細菌就長得很慢。牛奶、雞蛋和剩菜放進冰箱，比較安全。',
+            en: 'Bacteria are germs too small to see, and they grow fast where it is warm. A fridge should stay at 4 °C or colder, so they grow slowly. Milk, eggs and leftovers stay safer in the fridge.',
+          },
+        },
+      },
+    ],
+    // The answer comes from FRIDGE_DOOR_MN.
+    quiz: {
+      question: { zh: '冰箱門可以一直開著嗎？', en: 'Should you leave the fridge door open?' },
+      answers: [
+        { zh: '不行，熱空氣會跑進去', en: 'No, warm air gets in' },
+        { zh: '可以，讓冰箱透透氣', en: 'Yes, let the fridge breathe' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'microwave',
+    category: 'tech',
+    title: { zh: '微波爐怎麼把飯變熱', en: 'How does a microwave heat food?' },
+    scene: 'microwave',
+    facts: [
+      {
+        focus: 'waves',
+        source: MICROWAVE_FDA,
+        text: {
+          little: { zh: '微波爐會做出看不見的微波。', en: 'A microwave oven makes invisible waves called microwaves.' },
+          middle: { zh: '微波爐裡的磁控管，會做出看不見的微波。微波碰到金屬牆，就彈來彈去。', en: 'A part called a magnetron makes invisible waves called microwaves. They bounce off the metal walls inside the oven.' },
+          big: {
+            zh: '微波爐裡有一個叫磁控管的零件，會做出微波。微波是看不見的波，和收音機的電波很像。微波碰到金屬牆會彈開，在爐子裡彈來彈去。',
+            en: 'Inside the oven, a part called a magnetron makes microwaves. Microwaves are invisible waves, a lot like radio waves. They bounce off the metal walls and all around the inside of the oven.',
+          },
+        },
+      },
+      {
+        focus: 'water',
+        source: MICROWAVE_FDA,
+        text: {
+          little: { zh: '微波讓食物裡的水抖動，就變熱了。', en: 'Microwaves make the water in food shake and warm up.' },
+          middle: { zh: '微波讓食物裡的水分子很快地抖動。抖動會產生熱，飯就變熱了。', en: 'Microwaves make the tiny bits of water in food shake very fast. The shaking makes heat, so the rice warms up.' },
+          big: {
+            zh: '微波讓食物裡的水分子快速抖動，互相摩擦就產生熱。所以水分多的新鮮蔬菜，熱得比較快。厚的食物先熱外層，熱再慢慢傳到中間。',
+            en: 'Microwaves make the water molecules in food shake fast, and rubbing together makes heat. That is why watery fresh vegetables heat quickly. In thick food, the outside heats first, then the heat moves to the middle.',
+          },
+        },
+      },
+      {
+        focus: 'safe',
+        source: MICROWAVE_FDA,
+        text: {
+          little: { zh: '門一打開，微波爐就停下來。', en: 'When the door opens, the microwave stops.' },
+          middle: { zh: '金屬箱子把微波關在裡面。門一打開，微波爐就馬上停止。', en: 'The metal box keeps the waves inside. When the door opens, the oven stops making waves at once.' },
+          big: {
+            zh: '金屬箱子把微波關在裡面，門一打開就馬上停止。金屬碗盤會讓微波彈開，所以不放進去。用微波爐，一定要請大人幫忙。',
+            en: 'The metal box keeps the waves inside, and the oven stops the moment the door opens. Metal pans and foil bounce the waves, so they stay out of the oven. Always ask a grown-up to use the microwave.',
+          },
+        },
+      },
+    ],
+    // The answer comes from MICROWAVE_FDA: metal pans or aluminum foil should not be used, as the
+    // microwaves are reflected off them.
+    quiz: {
+      question: { zh: '可以把金屬湯匙放進微波爐嗎？', en: 'Can you put a metal spoon in the microwave?' },
+      answers: [
+        { zh: '不可以，金屬會讓微波彈開', en: 'No, metal bounces the waves' },
+        { zh: '可以，沒關係', en: 'Yes, it is fine' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'tap-water',
+    category: 'tech',
+    title: { zh: '水龍頭的水從哪裡來', en: 'Where does tap water come from?' },
+    scene: 'tap-water',
+    facts: [
+      {
+        focus: 'source',
+        source: TAPWATER_FEITSUI,
+        text: {
+          little: { zh: '臺北的水，很多存在翡翠水庫裡。', en: "Much of Taipei's water is kept in a reservoir." },
+          middle: { zh: '水庫用大壩把河水攔起來存著。大臺北很多人用的水，都來自翡翠水庫。', en: "A reservoir is a lake made by building a dam across a river. Much of Taipei's water comes from Feitsui Reservoir." },
+          big: {
+            zh: '翡翠水庫在北勢溪上，用大壩把河水存起來。北勢溪的水量很多，很適合築壩存水。翡翠水庫供應大臺北好幾百萬人的生活用水。',
+            en: 'Feitsui Reservoir sits on the Beishi River, where a dam holds back the river water. The river carries plenty of water, so it was a good place for a dam. The reservoir gives water to millions of people around Taipei.',
+          },
+        },
+      },
+      {
+        focus: 'clean',
+        source: TAPWATER_PLANT,
+        text: {
+          little: { zh: '淨水場把河水變乾淨。', en: 'A water treatment plant makes river water clean.' },
+          middle: { zh: '加了藥的水，會讓髒東西黏成一團，沉到池底。接著水穿過一層層的沙子，變得乾淨。', en: 'Something added to the water makes bits of dirt clump together and sink. Then the water flows through layers of sand to get clean.' },
+          big: {
+            zh: '淨水場在水裡加入混凝劑，讓小雜質黏成大團，沉到池底。接著，水流過砂、礫石和無煙煤疊成的濾床。最後再加氯消毒，殺掉細菌。',
+            en: 'The plant adds a coagulant that makes tiny bits of dirt clump into big flakes that sink. Next, the water trickles down through layers of coal, sand and gravel. Last, chlorine is added to kill germs.',
+          },
+        },
+      },
+      {
+        focus: 'pipes',
+        source: TAPWATER_PLANT,
+        text: {
+          little: { zh: '抽水機把乾淨的水送到你家。', en: 'Pumps push the clean water to your home.' },
+          middle: { zh: '抽水機把乾淨的水，推進大水管。水管把水送到家裡的水塔。', en: 'Pumps push the clean water into big pipes. The pipes carry it to the water tank at your home.' },
+          big: {
+            zh: '乾淨的水先存在清水池裡，抽水機再把水推進輸水管。水管把水送到配水池，再分送到各家的水塔。',
+            en: 'Clean water waits in a clear-water tank, then pumps push it into big pipes. The pipes carry it to a service reservoir, then on to the water tank of each home.',
+          },
+        },
+      },
+    ],
+    // The answer comes from TAPWATER_SAVE_WRA.
+    quiz: {
+      question: { zh: '刷牙的時候，怎麼用水比較好？', en: 'What is the best way to use water when you brush your teeth?' },
+      answers: [
+        { zh: '用漱口杯裝水', en: 'Fill a cup with water' },
+        { zh: '讓水龍頭一直開著', en: 'Leave the tap running' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'toilet',
+    category: 'tech',
+    title: { zh: '馬桶沖完去哪裡', en: 'Where does the toilet water go?' },
+    scene: 'toilet',
+    facts: [
+      {
+        focus: 'flush',
+        source: TOILET_TANK_NTNU,
+        text: {
+          little: { zh: '一按把手，水箱的水就沖進馬桶。', en: 'Press the handle and tank water rushes into the bowl.' },
+          middle: { zh: '按下把手，水箱底部的塞子打開，水就沖進馬桶。沖完以後，水箱會自己再裝滿水。', en: 'The handle lifts a stopper in the tank, and the water rushes into the bowl. Then the tank fills up again by itself.' },
+          big: {
+            zh: '把手會拉起水箱底部的止水塞，水箱的水就沖進馬桶。水位變低，浮球跟著往下沉，進水器就打開補水。水箱補到滿水位，就準備好下一次沖水。',
+            en: 'The handle lifts a stopper at the bottom of the tank, and the water rushes into the bowl. As the water drops, a float sinks and opens a valve to let new water in. The tank refills until it is full, ready for the next flush.',
+          },
+        },
+      },
+      {
+        focus: 'sewer',
+        source: TOILET_SEWER_ONONDAGA,
+        text: {
+          little: { zh: '沖走的水，流進地底下的水管。', en: 'The water flows into pipes under the ground.' },
+          middle: { zh: '家裡的小水管，接到更大的污水管。地底下的水管，把污水送到污水處理廠。', en: 'Small pipes from your home join bigger sewer pipes. Pipes under the ground carry the water to a treatment plant.' },
+          big: {
+            zh: '馬桶和洗手台的小水管，會接到收集鄰居污水的大污水管。污水沿著地底下的管子，流好幾公里到污水處理廠。大部分的水管靠重力，讓水自己往低處流。',
+            en: 'Small pipes from toilets and sinks join bigger sewer pipes that also collect water from your neighbors. The water travels miles through pipes under the ground to a treatment plant. Most of these pipes let gravity move the water downhill.',
+          },
+        },
+      },
+      {
+        focus: 'clean',
+        source: TOILET_PLANT_NYC,
+        text: {
+          little: { zh: '污水處理廠把髒水變乾淨。', en: 'A treatment plant makes the dirty water clean.' },
+          middle: { zh: '柵欄先攔住塑膠袋和濕紙巾。很小的微生物，再把水裡的髒東西吃掉。', en: 'First, screens catch trash like plastic bags and wet wipes. Then tiny living things called microbes eat the dirt in the water.' },
+          big: {
+            zh: '污水先經過攔污柵，攔下塑膠袋和濕紙巾等垃圾。接著打進空氣，讓水裡的微生物把髒東西吃掉。最後消毒，乾淨的水再流回河裡。',
+            en: 'First, screens catch trash like plastic bags and wet wipes. Next, air is pumped in so helpful microbes can eat the dirt. Last, the water is disinfected and flows out to rivers as clean water.',
+          },
+        },
+      },
+    ],
+    // The answer comes from TOILET_FLUSH_SYDNEY.
+    quiz: {
+      question: { zh: '上完廁所，哪一個可以丟進馬桶？', en: 'Which one can go down the toilet?' },
+      answers: [
+        { zh: '衛生紙', en: 'Toilet paper' },
+        { zh: '濕紙巾', en: 'Wet wipes' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'traffic-light',
+    category: 'tech',
+    title: { zh: '紅綠燈怎麼知道要換燈', en: 'How does a traffic light know when to change?' },
+    scene: 'traffic-light',
+    facts: [
+      {
+        focus: 'timer',
+        source: TRAFFIC_RULES,
+        text: {
+          little: { zh: '控制器裡的計時器，會幫紅綠燈換燈。', en: 'A timer in a controller box changes the lights.' },
+          middle: { zh: '號誌控制器裡面，有一個計時器。時間到了，綠燈就換黃燈，再換紅燈。', en: 'A box called a controller has a timer inside. When time is up, green changes to yellow, then red.' },
+          big: {
+            zh: '控制器照著排好的時間表，依序亮綠燈、黃燈、紅燈。這條路亮綠燈時，橫的那條路就亮紅燈。兩個方向的車，輪流通過路口。',
+            en: 'The controller follows a set timetable and shows green, yellow and red in turn. When one road has green, the crossing road has red. Cars from the two roads take turns.',
+          },
+        },
+      },
+      {
+        focus: 'sensor',
+        source: TRAFFIC_RULES,
+        text: {
+          little: { zh: '路上的感應器，知道車子來了。', en: 'A sensor in the road notices when a car comes.' },
+          middle: { zh: '有些路口的路上，裝了感應器。車子來了，控制器馬上就能換燈。', en: 'Some crossings have sensors set in the road. When a car arrives, the controller can change the lights right away.' },
+          big: {
+            zh: '有些路口車子時多時少，就在路上裝感應器。感應器發現車子來了，控制器就馬上換燈。大路和小路相交時，感應器可以只裝在小路上。',
+            en: 'Where traffic changes a lot, sensors can be set in the road. When a sensor finds a car, the controller changes the lights right away. Where a big road meets a small one, sensors may sit only on the small road.',
+          },
+        },
+      },
+      {
+        focus: 'walk',
+        source: TRAFFIC_RULES,
+        text: {
+          little: { zh: '小綠人亮了，才可以過馬路。', en: 'Cross the street when the green walking person is on.' },
+          middle: { zh: '行人號誌有紅色站著的人，和綠色走路的小綠人。有些路口還有倒數，告訴你剩幾秒。', en: 'Walk signals show a red standing person and a green walking person. Some also count down the seconds left.' },
+          big: {
+            zh: '有些路口有按鈕，按了以後，車子的燈先變紅，小綠人才亮。有聲號誌會發出聲音，幫看不見的人過馬路。南北向是布穀聲，東西向是鳥叫聲。',
+            en: 'At some crossings, you press a button, the car lights turn red, and then the green walking person comes on. Sound signals help people who cannot see to cross. A cuckoo call means north–south, and a bird chirp means east–west.',
+          },
+        },
+      },
+    ],
+    // The answer comes from TRAFFIC_WALK_207: 綠色燈號閃光顯示時 ... 尚未進入道路者，避免跨入.
+    quiz: {
+      question: { zh: '小綠人開始閃了，你還沒走上斑馬線，要怎麼做？', en: 'The green walking person starts to flash before you step onto the crosswalk. What should you do?' },
+      answers: [
+        { zh: '在路邊等下一個綠燈', en: 'Wait for the next green' },
+        { zh: '趕快跑過去', en: 'Run across fast' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'garbage-truck',
+    category: 'tech',
+    title: { zh: '垃圾車來了！垃圾去哪裡', en: 'The garbage truck is here! Where does trash go?' },
+    scene: 'garbage-truck',
+    facts: [
+      {
+        focus: 'music',
+        source: GARBAGE_MUSIC_TT,
+        text: {
+          little: { zh: '聽到音樂，就是垃圾車來了！', en: 'When you hear the music, the garbage truck is here!' },
+          middle: { zh: '垃圾車會播放「給愛麗絲」這首音樂。大家聽到了，就提著垃圾出來等車。', en: 'Garbage trucks play music, like Für Elise. When people hear it, they bring their trash out to the truck.' },
+          big: {
+            zh: '垃圾車會播放「給愛麗絲」或「少女的祈禱」。大家聽到音樂，就提著垃圾出門等車。垃圾直接丟進車裡，不放在地上。',
+            en: "Garbage trucks play Für Elise or A Maiden's Prayer. When families hear the music, they carry their trash out and wait. Everyone puts the trash into the truck, not on the ground.",
+          },
+        },
+      },
+      {
+        focus: 'recycle',
+        source: GARBAGE_RECYCLE_NTPC,
+        text: {
+          little: { zh: '寶特瓶和紙，交給資源回收車。', en: 'Bottles and paper go to the recycling truck.' },
+          middle: { zh: '紙和寶特瓶是資源，要交給資源回收車。回收的資源，可以做成新東西。', en: 'Paper and plastic bottles go to the recycling truck, not the garbage truck. They can be made into new things.' },
+          big: {
+            zh: '資源要交給資源回收車，不可以丟進垃圾車。回收的寶特瓶，可以做成拉鍊和文具夾。舊報紙可以再做成新的紙。',
+            en: 'Recycling goes to the recycling truck, not the garbage truck. Recycled plastic bottles can become zippers and file folders. Old newspapers can be made into new paper.',
+          },
+        },
+      },
+      {
+        focus: 'burn',
+        source: GARBAGE_BURN_BALI,
+        text: {
+          little: { zh: '垃圾在焚化廠燒掉，變成電。', en: 'Trash is burned at an incinerator to make electricity.' },
+          middle: { zh: '垃圾車把垃圾載到焚化廠。燒垃圾的熱，會把水變成蒸汽來發電。', en: 'Garbage trucks take trash to an incinerator. The heat from burning it turns water into steam to make electricity.' },
+          big: {
+            zh: '垃圾車把垃圾載到焚化廠，放進焚化爐燃燒。燒出來的熱加熱鍋爐產生蒸汽，推動發電機發電。新北八里焚化廠發的電，約夠7萬戶家庭用一年。',
+            en: 'Garbage trucks take trash to an incinerator, where it burns in a furnace. The heat boils water in a boiler, and the steam spins a turbine generator. The Bali plant in New Taipei makes enough electricity for about 70,000 homes for a year.',
+          },
+        },
+      },
+    ],
+    // The answer comes from GARBAGE_RECYCLE_NTPC.
+    quiz: {
+      question: { zh: '喝完的寶特瓶，要交給哪一台車？', en: 'Which truck should get an empty plastic bottle?' },
+      answers: [
+        { zh: '資源回收車', en: 'The recycling truck' },
+        { zh: '垃圾車', en: 'The garbage truck' },
+      ],
+      correct: 0,
+    },
+  },
   {
     id: 'elevator',
     category: 'tech',
@@ -58,6 +450,218 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '走樓梯', en: 'Take the stairs' },
         { zh: '搭電梯', en: 'Take the elevator' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'phone-call',
+    category: 'tech',
+    title: { zh: '手機怎麼把聲音送到遠方', en: 'How does a phone send your voice far away?' },
+    scene: 'phone-call',
+    facts: [
+      {
+        focus: 'mic',
+        source: PHONE_WSU,
+        text: {
+          little: { zh: '麥克風把你的聲音變成電。', en: 'The microphone turns your voice into electricity.' },
+          middle: { zh: '你說話時，聲音會震動。手機的麥克風接住震動，把它變成電的訊號。', en: "When you talk, your voice makes vibrations. The phone's microphone picks them up and turns them into electricity." },
+          big: {
+            zh: '手機裡的麥克風，會接住你說話的震動。震動推動小磁鐵和線圈，產生電。晶片再把電的訊號，變成一串0和1的數字。',
+            en: 'The microphone in your phone picks up the vibrations of your voice. They move a tiny magnet and coil to make electricity. A chip then turns that signal into a string of 0s and 1s.',
+          },
+        },
+      },
+      {
+        focus: 'tower',
+        source: PHONE_WSU,
+        text: {
+          little: { zh: '手機用電波把聲音送到基地台。', en: 'The phone sends radio waves to a cell tower.' },
+          middle: { zh: '手機用看不見的電波，把聲音送出去。電波穿過空氣，飛到最近的基地台。', en: 'The phone sends your voice out on invisible radio waves. The waves zoom through the air to the nearest cell tower.' },
+          big: {
+            zh: '有手機訊號的地方，被分成很多小格子，英文叫 cell。格子可能像蜂巢一樣是六角形，每格中間有一座基地台。手機的電波穿過空氣，飛到最近的基地台。',
+            en: 'Places with phone coverage are split into areas called cells. A cell can be a six-sided shape like a beehive, with a cell tower in the middle. Radio waves from your phone zoom to the nearest tower.',
+          },
+        },
+      },
+      {
+        focus: 'far',
+        source: PHONE_WSU,
+        text: {
+          little: { zh: '基地台把聲音一站一站傳給朋友。', en: 'Towers pass your voice along to your friend.' },
+          middle: { zh: '基地台把聲音，傳到離朋友最近的基地台。那裡再用電波，送到朋友的手機。', en: "Your tower sends your voice on to the tower nearest your friend. That tower beams it to your friend's phone." },
+          big: {
+            zh: '基地台通常用埋在地下的電纜，把聲音傳到離朋友最近的基地台。那座基地台再用電波，送到朋友的手機。一切都非常快，所以講電話時，不會覺得聲音慢半拍。',
+            en: "Your tower usually sends your voice through cables buried underground to the tower nearest your friend. That tower beams radio waves to your friend's phone. It all happens so fast that you do not hear a delay.",
+          },
+        },
+      },
+    ],
+    // The answer comes from PHONE_WSU: the waves "zoom through the air to the nearest cell tower".
+    quiz: {
+      question: { zh: '手機用什麼把聲音送到基地台？', en: 'What carries your voice from your phone to the cell tower?' },
+      answers: [
+        { zh: '看不見的電波', en: 'Invisible radio waves' },
+        { zh: '一條很長的電線', en: 'A very long wire' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'escalator',
+    category: 'tech',
+    title: { zh: '手扶梯為什麼一直轉', en: 'Why does an escalator keep moving?' },
+    scene: 'escalator',
+    facts: [
+      {
+        focus: 'loop',
+        source: ESCALATOR_HIW,
+        text: {
+          little: { zh: '手扶梯的階梯連成一大圈。', en: 'The steps are joined in one big loop.' },
+          middle: { zh: '階梯裝在鏈條上，連成一大圈，像腳踏車的鏈條。上面的齒輪拉著鏈條，一直轉。', en: 'The steps ride on a chain that makes a big loop, like a bike chain. Gears at the top pull the chain round and round.' },
+          big: {
+            zh: '階梯一階靠著一階，裝在鏈條上，繞成一大圈。手扶梯最上面有齒輪，鏈條就繞在齒輪上。電動馬達轉動齒輪，拉著鏈條和階梯一直轉。',
+            en: 'Each step rests against the next, and they all ride on chains that run in a big loop. Gears at the top of the escalator hold the chains. An electric motor turns the gears, so the chains and steps keep moving.',
+          },
+        },
+      },
+      {
+        focus: 'flat',
+        source: ESCALATOR_HIW,
+        text: {
+          little: { zh: '到了上面，階梯會變得平平的。', en: 'At the top, the steps go flat.' },
+          middle: { zh: '每個階梯有兩組輪子，讓階梯保持平平的。到了最上面，階梯會變平，大家走出去比較容易。', en: 'Each step has two sets of wheels that keep it level. At the top the steps go flat, so stepping off is easy.' },
+          big: {
+            zh: '每個階梯有兩組輪子，一組拉著階梯走，一組讓階梯保持水平。到了最上面，階梯會變平，大家走出去比較容易。接著階梯鑽到手扶梯下面，再繞回去重新開始。',
+            en: 'Each step has two sets of wheels: one pulls it along and one keeps it level. At the top the steps flatten out, so getting off is easier. Then they go below the escalator and travel back to start again.',
+          },
+        },
+      },
+      {
+        focus: 'handrail',
+        source: ESCALATOR_SCHINDLER,
+        text: {
+          little: { zh: '扶手和階梯一起往前走。', en: 'The handrail moves along with the steps.' },
+          middle: { zh: '馬達也帶著扶手走，速度和階梯一樣。站在階梯中間，手握好扶手。', en: 'The motor also moves the handrail, at the same speed as the steps. Stand in the middle of the step and hold the handrail.' },
+          big: {
+            zh: '馬達轉動的大軸，也拉著另一條鏈條，讓扶手跟階梯走得一樣快。搭手扶梯時，面向前方，站在階梯中間。握好扶手，腳不要碰到兩邊的側板。',
+            en: "The motor's drive shaft also pulls another chain, so the handrail keeps pace with the steps. On an escalator, face forward and stand in the middle of the step. Hold the handrail and keep your feet off the sides.",
+          },
+        },
+      },
+    ],
+    // The answer comes from ESCALATOR_RULES_METRO: 緊握扶手，站穩踏階; 請勿在電扶梯上嬉戲或奔跑.
+    quiz: {
+      question: { zh: '搭手扶梯的時候，要怎麼做？', en: 'What should you do on an escalator?' },
+      answers: [
+        { zh: '站穩，握好扶手', en: 'Stand still and hold the handrail' },
+        { zh: '在階梯上跑', en: 'Run on the steps' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'easycard',
+    category: 'tech',
+    title: { zh: '悠遊卡為什麼「嗶」一下就能付錢', en: 'How does an EasyCard pay with one beep?' },
+    scene: 'easycard',
+    facts: [
+      {
+        focus: 'coil',
+        source: EASYCARD_COIL,
+        text: {
+          little: { zh: '悠遊卡裡有線圈和小晶片。', en: 'An EasyCard hides a wire coil and a tiny chip.' },
+          middle: { zh: '悠遊卡裡藏著一圈一圈的線圈，和一顆小晶片。卡片裡沒有電池。', en: 'An EasyCard hides a coil of wire and a tiny chip. The card has no battery inside.' },
+          big: {
+            zh: '悠遊卡裡面有一顆小晶片，還有繞了好幾圈的線圈。這個線圈就是卡片的天線。卡片裡沒有電池，卻還是能工作。',
+            en: 'Inside an EasyCard is a tiny chip and a wire coil that loops around several times. The coil is the card\'s antenna. The card has no battery, but it still works.',
+          },
+        },
+      },
+      {
+        focus: 'waves',
+        source: EASYCARD_COIL,
+        text: {
+          little: { zh: '讀卡機的電波讓卡片醒過來。', en: 'Waves from the reader wake the card up.' },
+          middle: { zh: '讀卡機會送出看不見的電波。卡片靠近時，線圈得到一點電，晶片就醒了。', en: 'The reader sends out invisible waves. When the card comes close, its coil gets a little power and the chip wakes up.' },
+          big: {
+            zh: '讀卡機的天線會送出看不見的電波。卡片靠近時，電波讓線圈產生一點電，晶片就醒了。晶片醒來後，會用電波把資料傳回讀卡機。',
+            en: 'The reader\'s antenna sends out invisible waves. When the card comes close, the waves make a little electricity in the coil, and the chip wakes up. The chip then sends information back to the reader.',
+          },
+        },
+      },
+      {
+        focus: 'talk',
+        source: EASYCARD_ABOUT,
+        text: {
+          little: { zh: '嗶一聲，車資就從卡裡扣掉了。', en: 'With a beep, the fare comes off the card.' },
+          middle: { zh: '悠遊卡是一張儲值卡，記著卡裡存了多少錢。嗶一聲，車資就從裡面扣掉。', en: 'An EasyCard is a stored-value card that keeps the money put on it. With a beep, the fare is taken off.' },
+          big: {
+            zh: '悠遊卡是不用碰到就能感應的晶片卡，也是一張儲值卡。嗶一聲，讀卡機就從卡裡扣掉車資。同一張卡可以搭捷運、公車、臺鐵和高鐵。',
+            en: 'An EasyCard is a contactless chip card that stores value. With a beep, the reader takes the fare off the card. The same card works on the MRT, buses, trains and the High Speed Rail.',
+          },
+        },
+      },
+    ],
+    // The answer comes from EASYCARD_COIL: 悠遊卡內部沒電池 ... 卻能從讀卡機身上得到電力.
+    quiz: {
+      question: { zh: '悠遊卡裡面有電池嗎？', en: 'Does an EasyCard have a battery inside?' },
+      answers: [
+        { zh: '沒有，讀卡機的電波給它電', en: 'No, the reader\'s waves power it' },
+        { zh: '有，一顆小電池', en: 'Yes, a tiny battery' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'airplane',
+    category: 'tech',
+    title: { zh: '飛機為什麼飛得起來', en: 'How does a plane stay up?' },
+    scene: 'airplane',
+    facts: [
+      {
+        focus: 'wing',
+        source: AIRPLANE_NASA_LIFT,
+        text: {
+          little: { zh: '機翼把空氣往下推，飛機就被往上推。', en: 'Wings push air down, so air pushes the plane up.' },
+          middle: { zh: '飛機往前衝時，機翼讓流過的空氣往下彎。空氣就把機翼往上推，這叫升力。', en: 'As a plane moves, its wings turn the air flowing past them downward. The air pushes the wings back up, and this push is called lift.' },
+          big: {
+            zh: '飛機往前飛時，機翼的上面和下面，都會讓流過的空氣往下轉彎。空氣被往下推，就把機翼往上推，這個力叫做升力。沒有空氣、或是飛機不動，就沒有升力。',
+            en: 'As a plane flies, both the top and the bottom of each wing turn the passing air downward. The air is pushed down, so it pushes the wing up, and that push is called lift. With no air or no motion, there is no lift.',
+          },
+        },
+      },
+      {
+        focus: 'engine',
+        source: AIRPLANE_NASA_FORCES,
+        text: {
+          little: { zh: '引擎推飛機往前，機翼才有升力。', en: 'Engines push the plane forward so the wings can lift.' },
+          middle: { zh: '引擎把飛機往前推，這個力叫推力。飛機要往前動，機翼才會有升力。', en: 'Engines push the plane forward with a force called thrust. Wings only make lift when the plane is moving.' },
+          big: {
+            zh: '引擎產生往前的推力，用來對抗把飛機往後拉的阻力。真正把飛機抬起來的是機翼，不是引擎。引擎讓飛機一直往前動，機翼才能產生升力。',
+            en: 'Engines make a forward push called thrust, which works against drag, the air holding the plane back. The wings lift the plane, not the engines. Engines keep the plane moving so the wings can make lift.',
+          },
+        },
+      },
+      {
+        focus: 'forces',
+        source: AIRPLANE_NASA_K4,
+        text: {
+          little: { zh: '飛機上有四種推和拉的力。', en: 'Four pushes and pulls act on a plane.' },
+          middle: { zh: '升力往上，重量往下，推力往前，阻力往後。升力比重量大，飛機就往上飛。', en: 'Lift pushes up, weight pulls down, thrust pushes forward and drag pulls back. When lift is bigger than weight, the plane goes up.' },
+          big: {
+            zh: '飛機有四個力：升力往上，重量往下，推力往前，阻力往後。重量來自地心引力，阻力是空氣讓飛機變慢。升力比重量大，飛機就往上飛。',
+            en: 'Four forces act on a plane: lift up, weight down, thrust forward and drag back. Weight comes from gravity, and drag is air slowing the plane down. When lift is bigger than weight, the plane goes up.',
+          },
+        },
+      },
+    ],
+    // The answer comes from AIRPLANE_NASA_LIFT: "no motion, no lift".
+    quiz: {
+      question: { zh: '飛機要往前跑得很快，才飛得起來嗎？', en: 'Does a plane need to move fast to fly?' },
+      answers: [
+        { zh: '要', en: 'Yes' },
+        { zh: '不用', en: 'No' },
       ],
       correct: 0,
     },
