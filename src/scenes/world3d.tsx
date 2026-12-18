@@ -65,13 +65,17 @@ export function Spot({ id, live, at, spots, pin = true, children }: { id: string
  * Puts each bubble above its thing, then moves a bubble up while it overlaps one below it.
  * Mount it after the world, so things have moved before their bubbles follow.
  * lift: how far above the top of its thing a bubble starts (default 1).
- * anchor: a fixed point above the spot's position, for long things such as tracks.
+ * anchor: a fixed point in the spot's own space, for long things such as tracks, or a point inside
+ * something that turns (the cut in a globe).
  * follow: things that move around; their bubbles follow them every frame and are placed last,
  * so they never push a still bubble. Other bubbles are measured once, so small moving parts
  * (music notes, a hovered thing growing) do not shake them and make them hard to tap.
+ * behind: says when a bubble's point is round the back of something (the far side of a globe),
+ * from the point and the camera's position; such a bubble hides.
  */
-export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = new Set<string>() }: {
+export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = new Set<string>(), behind }: {
   spots: Spots; live: Set<string>; pins: Pins; lift?: Record<string, number>; anchor?: Record<string, V3>; follow?: Set<string>
+  behind?: (at: Vector3, eye: Vector3) => boolean
 }) {
   const { camera, size } = useThree()
   const box = useRef(new Box3())
@@ -83,7 +87,7 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
       .map(([id, g]) => {
         let at = anchors.current[id]
         if (!at || follow.has(id)) {
-          if (anchor[id]) at = g!.getWorldPosition(new Vector3()).add(new Vector3(...anchor[id]))
+          if (anchor[id]) at = g!.localToWorld(new Vector3(...anchor[id]))
           else {
             box.current.setFromObject(g!)
             at = box.current.getCenter(new Vector3())
@@ -93,7 +97,8 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
         }
         const p = at.clone().project(camera)
         // A bubble whose point is off the frame hides, so no half-cut bubbles sit at the edges.
-        return { id, x: ((p.x + 1) / 2) * size.width, y: ((1 - p.y) / 2) * size.height, off: p.z > 1 || Math.abs(p.x) > 1 || Math.abs(p.y) > 1 }
+        const off = p.z > 1 || Math.abs(p.x) > 1 || Math.abs(p.y) > 1 || Boolean(behind?.(at, camera.position))
+        return { id, x: ((p.x + 1) / 2) * size.width, y: ((1 - p.y) / 2) * size.height, off }
       })
       // Lowest first; moving things' bubbles go last.
       .sort((a, b) => Number(follow.has(a.id)) - Number(follow.has(b.id)) || b.y - a.y)

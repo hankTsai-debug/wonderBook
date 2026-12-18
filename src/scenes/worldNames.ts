@@ -27,6 +27,11 @@ export const NAMES = {
     't-rex': ['暴龍', 'T-rex'], triceratops: ['三角龍', 'Triceratops'], fossils: ['化石', 'Fossil'], 'birds-are-dinosaurs': ['鳥是恐龍', 'Birds are dinosaurs'],
     'dinosaur-extinction': ['恐龍消失', 'Why they died out'], pterosaurs: ['翼龍', 'Pterosaurs'],
   }),
+  earth: names({
+    'north-pole': ['北極', 'North Pole'], 'south-pole': ['南極', 'South Pole'], 'oceans-continents': ['七大洲五大洋', 'Continents and oceans'],
+    mountains: ['高山', 'Mountains'], volcano: ['火山', 'Volcano'], earthquake: ['地震', 'Earthquake'], rivers: ['河流', 'Rivers'],
+    glaciers: ['冰河', 'Glaciers'], 'green-sahara': ['撒哈拉', 'Sahara'], rocks: ['岩石', 'Rocks'], 'inside-earth': ['地球內部', 'Inside the Earth'],
+  }),
 } satisfies Partial<Record<CategoryId, Names>>
 
 /** The categories whose shelf page opens on a 3D world. */
