@@ -176,7 +176,7 @@ export default function TrafficLight({ focus }: SceneProps) {
         <rect x={522} y={89} width={5} height={18} fill={ON.red} />
       </motion.g>
       {/* Walking person: the legs swing while it walks, and the whole figure flashes near the end. */}
-      <motion.g initial={false}
+      <motion.g
         animate={flashing ? { opacity: [1, 0.2, 1] } : { opacity: walking ? 1 : 0.25 }}
         transition={flashing ? { duration: 0.6, repeat: Infinity } : fade}>
         <circle cx={522} cy={132} r={7} fill={ON.green} />
@@ -201,7 +201,7 @@ export default function TrafficLight({ focus }: SceneProps) {
       <text x={546} y={264} fontSize="12" fontWeight="800" fill="#33475B">Button</text>
       {[14, 26, 38].map((r, i) => (
         <motion.path key={r} d={`M${498} ${250 - r}A${r} ${r} 0 0 0 ${498} ${250 + r}`} fill="none"
-          stroke={HIGHLIGHT} strokeWidth="4" strokeLinecap="round" initial={false}
+          stroke={HIGHLIGHT} strokeWidth="4" strokeLinecap="round"
           animate={walk && !still && walking ? { opacity: [0, 1, 0] } : { opacity: walk && walking ? 0.9 : 0 }}
           transition={walk && !still && walking ? { duration: 1.2, repeat: Infinity, delay: i * 0.3 } : fade} />
       ))}

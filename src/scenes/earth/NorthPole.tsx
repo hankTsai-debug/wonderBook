@@ -45,7 +45,7 @@ export default function NorthPole({ focus }: SceneProps) {
         </g>
       )}
       {/* The sea ice. It bobs gently on the water. */}
-      <motion.g initial={false}
+      <motion.g
         animate={ice && !still ? { y: [0, 5, 0] } : { y: 0 }}
         transition={ice && !still ? { duration: 3, repeat: Infinity, ease: 'easeInOut' } : ease}>
         <path d="M40 200L70 182H250L270 190H400L420 180H570L590 200L570 222H60z" fill="#FFFFFF"

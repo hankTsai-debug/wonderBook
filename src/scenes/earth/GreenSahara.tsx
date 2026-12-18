@@ -76,7 +76,7 @@ export default function GreenSahara({ focus }: SceneProps) {
           <ellipse cx="300" cy="72" rx="26" ry="7" fill="none" stroke="#2B5A8A" strokeWidth="2.5" strokeDasharray="5 5" />
           <circle cx="300" cy="132" r="42" fill="#3C8DD8" />
           <path d="M276 108c10-6 22-4 26 6s-6 18-16 18s-18-14-10-24zM306 140c10-4 22 2 20 14s-14 12-20 4s-6-14 0-18z" fill="#6FBF5A" />
-          <motion.path d="M300 132V66M300 132v66" stroke="#2B5A8A" strokeWidth="4" strokeLinecap="round" initial={false}
+          <motion.path d="M300 132V66M300 132v66" stroke="#2B5A8A" strokeWidth="4" strokeLinecap="round"
             animate={still ? { rotate: 20 } : { rotate: [20, 0, -20, 0, 20] }}
             transition={still ? { duration: 0 } : { duration: 4, repeat: Infinity, ease: 'linear' }}
             style={{ originX: 0.5, originY: 0.5 }} />

@@ -74,7 +74,7 @@ export default function SimpleMachines({ focus }: SceneProps) {
 
       {/* Card 3: a box slides up a gentle ramp. */}
       <path d="M450 330L600 330L600 200z" fill="#C98A4B" />
-      <motion.g initial={false}
+      <motion.g
         animate={ramp && !still ? { x: [LOW.x, HIGH.x, HIGH.x], y: [LOW.y, HIGH.y, HIGH.y] } : ramp ? { x: HIGH.x, y: HIGH.y } : { x: LOW.x, y: LOW.y }}
         transition={ramp && !still ? { duration: 3.6, times: [0, 0.75, 1], repeat: Infinity, ease: 'easeInOut' } : { duration: still ? 0 : 0.5 }}>
         <g transform="rotate(-41)">

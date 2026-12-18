@@ -27,7 +27,6 @@ export default function Rocks({ focus }: SceneProps) {
       {/* Arrows: any kind of rock can become another. */}
       {ARROWS.map((d) => (
         <motion.path key={d} d={d} stroke="#6D4C2F" strokeLinecap="round" fill="none" strokeDasharray="16 10"
-          initial={false}
           animate={cycle && !still
             ? { strokeWidth: 8, opacity: 1, strokeDashoffset: [0, -52] }
             : { strokeWidth: cycle ? 8 : 4, opacity: cycle ? 1 : 0.35, strokeDashoffset: 0 }}

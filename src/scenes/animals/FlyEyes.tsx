@@ -86,7 +86,7 @@ export default function FlyEyes({ focus }: SceneProps) {
           <path key={i} d={d} fill="#B8322A" />
         ))}
       </g>
-      <motion.g clipPath={`url(#${clip})`} initial={false} animate={many && !still ? { opacity: [0.2, 0.8, 0.2] } : { opacity: many ? 0.7 : 0 }}
+      <motion.g clipPath={`url(#${clip})`} animate={many && !still ? { opacity: [0.2, 0.8, 0.2] } : { opacity: many ? 0.7 : 0 }}
         transition={many && !still ? { duration: 1.8, repeat: Infinity, ease: 'easeInOut' } : fade}>
         {CELLS.map((d, i) => (
           <path key={i} d={d} fill="none" stroke="#FFE08A" strokeWidth="1.4" />
@@ -106,18 +106,17 @@ export default function FlyEyes({ focus }: SceneProps) {
       {/* the fly from above, with what it can see */}
       <motion.path d={VIEW} fill="#FFE08A" stroke="#D9A21E" strokeWidth="3" initial={false}
         animate={{ opacity: around ? 0.7 : 0, scale: around ? 1 : 0.4 }} transition={fade} style={{ originX: 0.5, originY: 0.5 }} />
-      <motion.g initial={false}
+      <motion.g
         animate={fast ? (still ? { x: -70, y: -90 } : { x: [0, 0, -70, -70, 0], y: [0, 0, -90, -90, 0] }) : { x: 0, y: 0 }}
         transition={fast && !still ? { duration: 4, times: [0, 0.35, 0.45, 0.85, 1], repeat: Infinity } : { duration: 0 }}>
         <TopFly />
         {fast && (
-          <motion.path d="M500 290l18 22M480 296v26M460 290l-18 22" stroke="#6D4C2F" strokeWidth="4" strokeLinecap="round"
-            initial={false} animate={still ? { opacity: 1 } : { opacity: [0, 0, 1, 0, 0] }}
+          <motion.path d="M500 290l18 22M480 296v26M460 290l-18 22" stroke="#6D4C2F" strokeWidth="4" strokeLinecap="round" animate={still ? { opacity: 1 } : { opacity: [0, 0, 1, 0, 0] }}
             transition={still ? { duration: 0 } : { duration: 4, times: [0, 0.35, 0.42, 0.6, 1], repeat: Infinity }} />
         )}
       </motion.g>
       {fast && (
-        <motion.g initial={false}
+        <motion.g
           animate={still ? { x: 0 } : { x: [140, 0, 0, 140] }}
           transition={still ? { duration: 0 } : { duration: 4, times: [0, 0.4, 0.7, 1], repeat: Infinity, ease: 'easeInOut' }}>
           <path d="M640 228h-60c-10 0-16 8-16 16s6 14 16 14h-24c-8 0-12 6-12 12s4 12 12 12h30c-6 0-10 6-10 11s4 11 10 11h54z" fill="#F2C29B" stroke="#C98F6A" strokeWidth="3" />

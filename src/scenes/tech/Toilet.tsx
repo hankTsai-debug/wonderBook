@@ -77,7 +77,7 @@ export default function Toilet({ focus }: SceneProps) {
 
       {/* The river, cut into the ground, with a fish. */}
       <rect x={598} y={238} width={42} height={92} fill={WATER} />
-      <motion.g initial={false}
+      <motion.g
         animate={clean && !still ? { x: [-6, 4, -6] } : { x: 0 }}
         transition={clean && !still ? { duration: 3, repeat: Infinity, ease: 'easeInOut' } : fade}>
         <ellipse cx={614} cy={296} rx={10} ry={6} fill="#F29B4B" />
@@ -110,7 +110,6 @@ export default function Toilet({ focus }: SceneProps) {
       <ellipse cx={122} cy={216} rx={30} ry={8} fill={WATER} />
       {/* Tank water rushing into the bowl. */}
       <motion.path d="M152 186C152 200 140 206 126 214" fill="none" stroke="#2F86C9" strokeWidth="6" strokeLinecap="round"
-        initial={false}
         animate={flushing ? { opacity: [0, 1, 1, 0, 0] } : { opacity: flush ? 1 : 0 }}
         transition={flushing ? { duration: 4.5, times: [0, 0.04, 0.2, 0.3, 1], repeat: Infinity } : fade} />
 
@@ -141,7 +140,7 @@ export default function Toilet({ focus }: SceneProps) {
       {BARS.map((x) => (
         <line key={x} x1={x} y1={266} x2={x} y2={336} stroke="#4F5B67" strokeWidth="3" />
       ))}
-      <motion.g initial={false}
+      <motion.g
         animate={clean && !still ? { x: [-10, 12, 12] } : { x: clean ? 12 : 0 }}
         transition={clean && !still ? { duration: 3, times: [0, 0.6, 1], repeat: Infinity } : fade}>
         {/* A plastic bag and a wet wipe. */}
@@ -154,17 +153,17 @@ export default function Toilet({ focus }: SceneProps) {
       <motion.rect x={494} y={262} width={82} height={78} rx={3} fill="#B7D9CF" strokeWidth="3" initial={false}
         animate={{ stroke: clean ? HIGHLIGHT : '#9AA7B8' }} transition={fade} />
       {DIRT.map((d, i) => (
-        <motion.circle key={d.x} cx={d.x} cy={d.y} r={3} fill="#7A5A3A" initial={false}
+        <motion.circle key={d.x} cx={d.x} cy={d.y} r={3} fill="#7A5A3A"
           animate={clean && !still ? { opacity: [1, 1, 0, 0] } : { opacity: clean ? 0 : 1 }}
           transition={clean && !still ? { duration: 3, times: [0, 0.3 + i * 0.1, 0.5 + i * 0.1, 1], repeat: Infinity } : fade} />
       ))}
       {[506, 530, 554].map((x, i) => (
-        <motion.circle key={x} cx={x} cy={334} r={2.5} fill="#FFFFFF" initial={false}
+        <motion.circle key={x} cx={x} cy={334} r={2.5} fill="#FFFFFF"
           animate={clean && !still ? { y: [0, -62], opacity: [1, 0] } : { y: 0, opacity: clean ? 1 : 0 }}
           transition={clean && !still ? loop(1.8, i * 0.5) : fade} />
       ))}
       {MICROBES.map((m, i) => (
-        <motion.g key={m.x} initial={false}
+        <motion.g key={m.x}
           animate={clean && !still ? { y: [0, -4, 0] } : { y: 0 }}
           transition={clean && !still ? { duration: 1.2, delay: i * 0.3, repeat: Infinity, ease: 'easeInOut' } : fade}>
           <circle cx={m.x} cy={m.y} r={8} fill="#8BD17C" stroke="#4E9A45" strokeWidth="1.5" />

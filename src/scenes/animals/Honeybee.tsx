@@ -86,7 +86,7 @@ export default function Honeybee({ focus }: SceneProps) {
         const out = focus === 'workers' || focus === 'flowers'
         const rest = { x: 330 + i * 90, y: 150 + (i % 2) * 40 }
         return (
-          <motion.g key={i} initial={false}
+          <motion.g key={i}
             animate={still || !out
               ? { x: rest.x, y: rest.y }
               : { x: [250, 400 + i * 90, 250], y: [200, 290 - i * 10, 200] }}

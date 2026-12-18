@@ -5,7 +5,8 @@ import type { SceneProps } from '../types.ts'
 // A building cut open. On top, a machine room holds the motor and the big wheel (sheave). Ropes run
 // over the wheel: the car hangs on the left, the counterweight on the right. `motor` turns the wheel
 // and the car rises. `counterweight` moves the car up while the counterweight goes down, next to a
-// small seesaw. `safety` clamps the safety brake on the rails, then shows a fast elevator in 台北101
+// small seesaw. The looping parts start from a set `initial` value: with `initial={false}` Motion
+// jumps to the last keyframe on first load and the loop never starts. `safety` clamps the safety brake on the rails, then shows a fast elevator in 台北101
 // and a stairs sign. With reduced motion everything stays still at its end position.
 
 // The sheave turns about (210, 65). Its edges are at x = 184 (the car rope) and x = 236.
@@ -72,7 +73,7 @@ export default function Elevator({ focus }: SceneProps) {
       </clipPath>
       <g clipPath="url(#elevator-ropes)">
         {/* The car, drawn at the bottom of the shaft. */}
-        <motion.g initial={false} animate={ride(-1)} transition={moving ? loop : fade}>
+        <motion.g initial={{ y: 0 }} animate={ride(-1)} transition={moving ? loop : fade}>
           <line x1={184} y1={0} x2={184} y2={280} stroke="#4A4A4A" strokeWidth="3" />
           <rect x={150} y={280} width={68} height={80} rx={6} fill="#2F6FD6" />
           <rect x={158} y={290} width={52} height={48} rx={4} fill="#DDF1FF" />
@@ -86,7 +87,7 @@ export default function Elevator({ focus }: SceneProps) {
           ))}
         </motion.g>
         {/* The counterweight, drawn at the top of its path. */}
-        <motion.g initial={false} animate={ride(1)} transition={moving ? loop : fade}>
+        <motion.g initial={{ y: 0 }} animate={ride(1)} transition={moving ? loop : fade}>
           <line x1={236} y1={-200} x2={236} y2={120} stroke="#4A4A4A" strokeWidth="3" />
           <motion.rect x={226} y={120} width={20} height={64} rx={3} initial={false}
             animate={{ fill: counterweight ? HIGHLIGHT : '#5B6573' }} transition={fade} />
@@ -94,7 +95,7 @@ export default function Elevator({ focus }: SceneProps) {
       </g>
 
       {/* The sheave, over everything so the ropes seem to wrap it. */}
-      <motion.g initial={false}
+      <motion.g initial={{ rotate: 0 }}
         animate={moving ? { rotate: [0, -360, -360, 0, 0] } : { rotate: 0 }}
         transition={moving ? loop : { duration: 0 }}>
         <motion.circle cx={SHEAVE.x} cy={SHEAVE.y} r={SHEAVE.r} fill="#F4F1EA" strokeWidth="6" initial={false}
@@ -104,7 +105,7 @@ export default function Elevator({ focus }: SceneProps) {
 
       {/* Counterweight: a small seesaw. One end goes up while the other goes down. */}
       <motion.g initial={false} animate={{ opacity: counterweight ? 1 : 0 }} transition={fade}>
-        <motion.g initial={false}
+        <motion.g initial={{ rotate: -12 }}
           animate={counterweight && !still ? { rotate: [-12, 12, 12, -12, -12] } : { rotate: counterweight ? 12 : 0 }}
           transition={counterweight && !still ? loop : fade}>
           <rect x={370} y={156} width={100} height={8} rx={4} fill="#A86F37" />
@@ -124,7 +125,7 @@ export default function Elevator({ focus }: SceneProps) {
         ))}
         <rect x={520} y={300} width={50} height={64} fill="#5E7E96" />
         <rect x={543} y={64} width={4} height={300} fill="#DCE2EA" />
-        <motion.rect x={540} width={10} height={14} rx={2} fill="#FFD23F" initial={false}
+        <motion.rect x={540} width={10} height={14} rx={2} fill="#FFD23F"
           animate={safety && !still ? { y: [340, 70, 70, 340] } : { y: 70 }}
           transition={safety && !still ? { duration: 3, times: [0, 0.25, 0.8, 1], repeat: Infinity, delay: 1.6, ease: 'easeIn' } : fade} />
         <text x={545} y={22} textAnchor="middle" fontSize="14" fontWeight="800" fill="#33475B">台北101 Taipei 101</text>

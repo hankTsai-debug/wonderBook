@@ -5,9 +5,9 @@ An animated encyclopedia for children aged 4–12, in Chinese and English. Part 
 
 Live: https://wonder-book-kids.pages.dev
 
-Nine categories, 78 topics: 宇宙 Space has ten; 天氣 Weather and 人體 Body have seven each; 動物 Animals and
+Nine categories, 81 topics: 宇宙 Space has ten; 天氣 Weather and 人體 Body have seven each; 動物 Animals and
 恐龍 Dinosaurs have six each; 海洋 Ocean has five; 物理 Physics and 地球 Earth have eleven each; 生活科技 How things
-work has fifteen (Hank's choices, 2026-12-17 and 2026-12-18). Eleven topics started as questions from the "What If"
+work has eighteen (Hank's choices, 2026-12-17 and 2026-12-18). Eleven topics started as questions from the "What If"
 YouTube channel, rewritten calmly from NASA, NIH and museum sources; that channel's videos are not used. Only 太陽和行星 has a 3D scene too, to compare the two kinds of
 animation. The 生活科技 shelf page opens on a 3D street: each thing on it is a topic, and a child taps the thing
 or its bubble to open it. The tile list stays under the street. Under the road, cut open like a cake, are
@@ -39,7 +39,7 @@ comes back, so YouTube shows no next videos (`src/VideoCard.tsx`).
   SpeakEnglishStory and mathStudy. Each clip is transcribed back and remade if it does not match.
   `src/speech.ts` plays them. There is no browser voice: a sentence without a clip has no 聽一聽 button.
   At the 小小 level each fact is read aloud when it opens, because those children cannot read yet.
-- Videos: one YouTube video per language per topic, in `src/content/videos.ts` (78 English, 60 Chinese;
+- Videos: one YouTube video per language per topic, in `src/content/videos.ts` (81 English, 62 Chinese;
   Chinese shows first). Thumbnails are our own copies in `public/video/`, so the page contacts no YouTube
   server until a child taps play. Then it plays in privacy-enhanced mode (`youtube-nocookie.com`, `rel=0`).
   The videos were chosen from title, channel and description; a grown-up should watch each one. The review

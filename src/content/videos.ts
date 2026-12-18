@@ -300,4 +300,15 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     en: { id: "wcB40K2PEws", title: "Why Do We Blink?", channel: "SciShow Kids", seconds: 182 },
     zh: { id: "YOK7yj6vlVI", title: "世界真奇妙S2【12-Q2：為什麼我們會眨眼睛呢？】為什麼？為甚麼？WHY？｜孩子的疑問｜Q&A｜學習新知長知識｜教育問答｜第二季 第12集 題目02【親子台｜官方HD短版】momokids", channel: "momokids親子台", seconds: 102 },
   },
+  "pump": {
+    en: { id: "ccQWqkGtRks", title: "THIS IS HOW A WATER PUMP WORKS - Maddie's Do You Know? 👩", channel: "Maddie's Do You Know?", seconds: 110 },
+    zh: { id: "MGjyY6oJ3Pw", title: "Home water system居家水系統（水表，水塔，液位浮球開關、抽水馬達及液面控制器，雙水塔連通管原理）介紹-柯t生活科技教室", channel: "柯尚彬", seconds: 217 },
+  },
+"p-trap": {
+    en: { id: "zGofkKOP2SU", title: "How Do P-Traps Work? | Spec. Sense", channel: "AMRE Supply", seconds: 144 },
+  },
+"garbage-compactor": {
+    en: { id: "wRWSU75W1_Q", title: "How a Garbage Truck Works", channel: "Homewood Disposal", seconds: 232 },
+    zh: { id: "SSlajycCOmc", title: "03 垃圾車進出有學問", channel: "林韡紘", seconds: 116 },
+  },
 }

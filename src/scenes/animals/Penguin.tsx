@@ -25,7 +25,7 @@ export default function Penguin({ focus }: SceneProps) {
         <motion.path d="M470 300l-14 30l12 20l-10 40M500 300l10 40l-14 30" stroke="#7FA6C4" strokeWidth="4" fill="none"
           initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: still ? 0 : 1 }} />
       )}
-      <motion.g initial={false}
+      <motion.g
         animate={focus === 'home' && !still ? { rotate: [-4, 4, -4] } : { rotate: 0 }}
         transition={focus === 'home' && !still ? { duration: 1.4, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.4 }}
         style={{ originX: 0.5, originY: 1 }}>

@@ -97,7 +97,7 @@ export default function Fridge({ focus }: SceneProps) {
       {/* Refrigerant: heat dots leave the food and go into the cold pipe. */}
       <motion.g initial={false} animate={{ opacity: refrigerant ? 1 : 0 }} transition={fade}>
         {FOOD_HEAT.map((p, i) => (
-          <motion.circle key={i} r={6} fill={WARM} cy={p.y} initial={false}
+          <motion.circle key={i} r={6} fill={WARM} cy={p.y}
             animate={refrigerant && !still ? { cx: [p.x, 312], opacity: [1, 1, 0] } : { cx: (p.x + 312) / 2, opacity: 1 }}
             transition={refrigerant && !still ? loop(2.2, i * 0.5) : fade} />
         ))}
@@ -111,7 +111,7 @@ export default function Fridge({ focus }: SceneProps) {
         ))}
         <path d="M518 186h18m-6-7l8 7-8 7" stroke="#33475B" strokeWidth="3" fill="none" />
         {[0, 1, 2].map((i) => (
-          <motion.circle key={i} cx={560 + (i % 2) * 22} r={8 + i * 2} fill="none" stroke={COLD} strokeWidth="3" initial={false}
+          <motion.circle key={i} cx={560 + (i % 2) * 22} r={8 + i * 2} fill="none" stroke={COLD} strokeWidth="3"
             animate={refrigerant && !still ? { cy: [200, 160], opacity: [0, 1, 0] } : { cy: 186 - i * 10, opacity: 1 }}
             transition={refrigerant && !still ? loop(2, i * 0.6) : fade} />
         ))}
@@ -122,7 +122,7 @@ export default function Fridge({ focus }: SceneProps) {
       {/* Outside: the refrigerant runs through the compressor and up the warm coils. */}
       <motion.g initial={false} animate={{ opacity: outside ? 1 : 0 }} transition={fade}>
         {[0, 1, 2].map((i) => (
-          <motion.circle key={i} r={6} initial={false}
+          <motion.circle key={i} r={6}
             animate={outside && !still
               ? { ...TRIP, fill: [COLD, COLD, WARM, WARM, WARM, WARM] }
               : { cx: 378, cy: 300 - i * 90, fill: WARM }}
@@ -131,7 +131,6 @@ export default function Fridge({ focus }: SceneProps) {
         {/* Heat waves drift from the coils into the kitchen. */}
         {[100, 170, 240].map((y, i) => (
           <motion.path key={y} d={`M410 ${y}q12-12 24 0t24 0t24 0t24 0`} fill="none" stroke={WARM} strokeWidth="4" strokeLinecap="round"
-            initial={false}
             animate={outside && !still ? { x: [0, 90], opacity: [0, 1, 0] } : { x: 40, opacity: 1 }}
             transition={outside && !still ? loop(2.6, i * 0.7) : fade} />
         ))}
@@ -148,7 +147,7 @@ export default function Fridge({ focus }: SceneProps) {
         <path d="M472 220h10" stroke="#33475B" strokeWidth="3" />
         <text x={488} y={226} fontSize="20" fontWeight="900" fill="#1D4F8C">4°C</text>
         {[{ x: 540, y: 170, r: 22 }, { x: 592, y: 210, r: 17 }, { x: 548, y: 240, r: 15 }].map((g, i) => (
-          <motion.g key={i} initial={false}
+          <motion.g key={i}
             animate={food && !still ? { y: [0, 3, 0] } : { y: 0 }}
             transition={food && !still ? loop(3, i * 0.8) : fade}>
             <circle cx={g.x} cy={g.y} r={g.r} fill="#9BD38A" stroke="#5FA862" strokeWidth="3" />

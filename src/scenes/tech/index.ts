@@ -14,6 +14,9 @@ import SubwayTunnel from './SubwayTunnel.tsx'
 import ParkingTower from './ParkingTower.tsx'
 import UtilityPipes from './UtilityPipes.tsx'
 import Reservoir from './Reservoir.tsx'
+import PTrap from './PTrap.tsx'
+import GarbageCompactor from './GarbageCompactor.tsx'
+import Pump from './Pump.tsx'
 
 export const SCENES: Record<string, Scene> = {
   microwave: {
@@ -90,5 +93,20 @@ export const SCENES: Record<string, Scene> = {
     flat: Reservoir,
     focus: ['dam', 'store', 'release'],
     label: '山谷的剖面：下雨的雲、山上的河流進水壩後面的大湖，水壩下面的閘門和水管把水送到發電廠，河水再流到淨水場和小鎮 A valley cut open: a rain cloud, a river running down the mountain into a lake behind a dam, a gate and pipe under the dam taking water to a power plant, and the river flowing on to a water plant and a small town',
+  },
+  'p-trap': {
+    flat: PTrap,
+    focus: ['bend', 'seal', 'dry'],
+    label: '浴室的剖面：洗手台下面的水管彎成 S 形，彎的底部留著一點水，下水道的臭氣和小蟲被水擋住；旁邊剖開的馬桶裡也有一樣的彎管；水乾了以後倒一杯水補回來 A bathroom cut open: the pipe under a sink bends into an S with a little water left in the bottom, which stops smelly sewer air and a bug; a toilet cut open beside it has the same bend inside; when the water dries up a cup of water fills it again',
+  },
+  'garbage-compactor': {
+    flat: GarbageCompactor,
+    focus: ['hopper', 'squeeze', 'empty'],
+    label: '剖開的垃圾車後半部：車身裡壓緊的垃圾和前面的排出板，後車斗裡有開口、推板和油壓缸；在焚化廠，後車斗升起，排出板把垃圾推進垃圾貯坑 The back half of a garbage truck cut open: squeezed trash in the body with the ejector plate at its front, and the rear hopper with its opening, packer blade and hydraulic cylinder; at the incinerator the rear hopper lifts and the ejector plate pushes the trash into the trash pit',
+  },
+  pump: {
+    flat: Pump,
+    focus: ['spin', 'up', 'tank'],
+    label: '公寓大樓剖面：地下的自來水管接到1樓的蓄水池，旁邊的抽水馬達把水沿著水管推上屋頂的水塔，水再往下流到每一層的水龍頭，旁邊放大的泡泡裡有會轉的葉輪 An apartment building cut open: a water main under the ground fills a ground tank on the first floor, a pump beside it pushes the water up a pipe to the roof tank, and the water flows down to a tap on every floor, with a zoom bubble showing the spinning impeller',
   },
 }

@@ -66,7 +66,7 @@ export default function Sleep({ focus }: SceneProps) {
       <path d="M135 220q30-40 70-10" fill="#4A2F00" />
       <path d="M150 244q8 6 16 0M176 244q8 6 16 0" stroke="#4A2F00" strokeWidth="3" fill="none" strokeLinecap="round" />
       <path d="M164 260q6 3 12 0" stroke="#4A2F00" strokeWidth="3" fill="none" strokeLinecap="round" />
-      <motion.circle cx="170" cy="225" r="20" initial={false}
+      <motion.circle cx="170" cy="225" r="20"
         animate={{ fill: '#FFD23F', opacity: memory ? (still ? 0.6 : [0.3, 0.8, 0.3]) : 0 }}
         transition={memory && !still ? { duration: 2, repeat: Infinity } : { duration: 0.3 }} />
 

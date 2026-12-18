@@ -44,7 +44,7 @@ export default function Frog({ focus }: SceneProps) {
               ))}
               {s.id === 'tadpole' && (
                 <g>
-                  <motion.path d="M-12 0c-20-14-40-10-52 0c12 10 32 14 52 0z" fill="#5A4A30" initial={false}
+                  <motion.path d="M-12 0c-20-14-40-10-52 0c12 10 32 14 52 0z" fill="#5A4A30"
                     style={{ originX: 1, originY: 0.5 }}
                     animate={still || !on ? { scaleY: 1 } : { scaleY: [1, -0.6, 1] }} transition={loop(on, 0.6)} />
                   <ellipse cx="6" cy="0" rx="22" ry="16" fill="#4A3A22" />
@@ -54,7 +54,7 @@ export default function Frog({ focus }: SceneProps) {
                 </g>
               )}
               {s.id === 'frog' && (
-                <motion.g initial={false} animate={still || !on ? { y: 0 } : { y: [0, -14, 0] }} transition={loop(on, 1.2)}>
+                <motion.g animate={still || !on ? { y: 0 } : { y: [0, -14, 0] }} transition={loop(on, 1.2)}>
                   <ellipse cx="-30" cy="24" rx="20" ry="9" fill="#3F8F3A" />
                   <ellipse cx="30" cy="24" rx="20" ry="9" fill="#3F8F3A" />
                   <ellipse cx="0" cy="4" rx="40" ry="26" fill="#5FBF4E" />

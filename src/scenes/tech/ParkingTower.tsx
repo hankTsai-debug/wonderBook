@@ -143,7 +143,7 @@ export default function ParkingTower({ focus }: SceneProps) {
         {[0, 1, 2, 3].map((i) => <rect key={i} x={390 + i * 14} y={190} width={10} height={28} fill={COLORS[i]} />)}
         {[0, 1, 2].map((i) => <rect key={i} x={430 + i * 14} y={155} width={10} height={28} fill={COLORS[i + 4]} />)}
         {[0, 1].map((i) => <rect key={i} x={390 + i * 14} y={118} width={10} height={28} fill={COLORS[i + 7]} />)}
-        <motion.rect y={118} width={10} height={28} fill="#FFD23F" initial={false}
+        <motion.rect y={118} width={10} height={28} fill="#FFD23F"
           animate={lift && !still ? { x: [470, 470, 418, 418, 470, 470] } : { x: 418 }}
           transition={lift && !still ? { duration: 8, times: [0, 0.4, 0.55, 0.75, 0.85, 1], repeat: Infinity } : fade} />
         <text x={435} y={242} textAnchor="middle" fontSize="13" fontWeight="800" fill={INK}>像把書放上書架</text>

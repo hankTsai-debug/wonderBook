@@ -90,7 +90,7 @@ export default function UtilityPipes({ focus }: SceneProps) {
           <path d={`M0 ${p.y}H${p.end}`} stroke={p.color} strokeWidth={p.w} fill="none" />
           <ellipse cx={p.end} cy={p.y} rx={Math.max(2, p.w / 4)} ry={p.w / 2} fill={p.flow} stroke={p.color} strokeWidth="2" />
           <motion.path d={`M0 ${p.y}H${p.end - 4}`} stroke={p.flow} strokeWidth={Math.max(2, p.w / 3)} fill="none"
-            strokeDasharray="10 14" initial={false}
+            strokeDasharray="10 14"
             animate={pipes && !still ? { strokeDashoffset: [0, -48], opacity: 1 } : { strokeDashoffset: 0, opacity: pipes ? 1 : 0 }}
             transition={pipes && !still ? { strokeDashoffset: loop(1.2), opacity: fade } : fade} />
         </g>
@@ -115,7 +115,7 @@ export default function UtilityPipes({ focus }: SceneProps) {
         ))}
       </motion.g>
       {/* A worker climbs down the ladder and back up for `manhole`. */}
-      <motion.g initial={false}
+      <motion.g
         animate={manhole && !still ? { opacity: 1, y: [0, 70, 70, 0, 0] } : { opacity: manhole ? 1 : 0, y: manhole ? 70 : 0 }}
         transition={manhole && !still ? { opacity: fade, y: { duration: 6, times: [0, 0.4, 0.55, 0.95, 1], repeat: Infinity, ease: 'easeInOut' } } : fade}>
         <g transform={`translate(${SHAFT_MID} 232) scale(0.8)`}><Worker /></g>
@@ -161,7 +161,7 @@ export default function UtilityPipes({ focus }: SceneProps) {
       <motion.circle cx={TUNNEL.x + TUNNEL.w / 2} cy={TUNNEL.y + 18} r={9} initial={false}
         animate={{ fill: tunnel ? '#FFF3B0' : '#B8C2CE', opacity: 1 }} transition={fade} />
       {/* The worker walks along the tunnel and shines the torch at the cables. */}
-      <motion.g initial={false}
+      <motion.g
         animate={tunnel && !still ? { x: [0, 26, 26, 0, 0] } : { x: 0 }}
         transition={tunnel && !still ? { duration: 5, times: [0, 0.4, 0.55, 0.95, 1], repeat: Infinity, ease: 'easeInOut' } : fade}>
         <motion.path d={`M${TUNNEL.x + 90} ${TUNNEL_FLOOR - 30}L${TUNNEL.x + 56} ${TUNNEL_FLOOR - 70}L${TUNNEL.x + 56} ${TUNNEL_FLOOR - 20}z`}

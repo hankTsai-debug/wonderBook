@@ -64,7 +64,6 @@ export default function TapWater({ focus }: SceneProps) {
       <motion.g initial={false} animate={{ opacity: source ? 1 : 0 }} transition={fade}>
         {RAIN.map((x, i) => (
           <motion.line key={x} x1={x + 8} y1={76} x2={x + 4} y2={88} stroke={WATER} strokeWidth="3" strokeLinecap="round"
-            initial={false}
             animate={source && !still ? { y: [0, 22], opacity: [1, 0] } : { y: 0, opacity: 1 }}
             transition={source && !still ? loop(0.9, i * 0.2) : fade} />
         ))}
@@ -96,7 +95,7 @@ export default function TapWater({ focus }: SceneProps) {
       <motion.rect x={248} y={228} width={60} height={64} rx={3} fill="#9FBFCF" strokeWidth="3" initial={false}
         animate={{ stroke: clean ? HIGHLIGHT : '#9AA7B8' }} transition={fade} />
       {DIRT.map((x, i) => (
-        <motion.circle key={x} cx={x} cy={242 + (i % 2) * 8} r={4} fill="#7A5A3A" initial={false}
+        <motion.circle key={x} cx={x} cy={242 + (i % 2) * 8} r={4} fill="#7A5A3A"
           animate={clean && !still ? { y: [0, 40 - (i % 2) * 8, 40 - (i % 2) * 8] } : { y: clean ? 40 - (i % 2) * 8 : 0 }}
           transition={clean && !still ? { duration: 3, times: [0, 0.6, 1], repeat: Infinity, delay: i * 0.3 } : fade} />
       ))}
@@ -110,7 +109,7 @@ export default function TapWater({ focus }: SceneProps) {
       {/* Clear-water tank: a drop of chlorine falls in. */}
       <motion.rect x={384} y={228} width={60} height={64} rx={3} fill="#DDF1FF" strokeWidth="3" initial={false}
         animate={{ stroke: clean ? HIGHLIGHT : '#9AA7B8' }} transition={fade} />
-      <motion.path d="M414 232c-6 8-8 12-8 15a8 8 0 0 0 16 0c0-3-2-7-8-15z" fill="#7FD1B9" initial={false}
+      <motion.path d="M414 232c-6 8-8 12-8 15a8 8 0 0 0 16 0c0-3-2-7-8-15z" fill="#7FD1B9"
         animate={clean && !still ? { y: [0, 28, 28], opacity: [1, 1, 0] } : { y: clean ? 28 : 0, opacity: clean ? 1 : 0 }}
         transition={clean && !still ? { duration: 2.4, times: [0, 0.6, 1], repeat: Infinity } : fade} />
       {[316, 384].map((x) => (
@@ -126,7 +125,7 @@ export default function TapWater({ focus }: SceneProps) {
       <rect x={540} y={240} width={16} height={8} rx={3} fill="#6B7785" />
       <text x={566} y={102} textAnchor="middle" fontSize="13" fontWeight="800" fill="#33475B">水塔 Water tank</text>
       {/* A drop falls from the tap while the water arrives. */}
-      <motion.circle cx={548} r={3.5} fill={WATER} initial={false}
+      <motion.circle cx={548} r={3.5} fill={WATER}
         animate={pipes && !still ? { cy: [250, 262], opacity: [1, 0] } : { cy: 254, opacity: pipes ? 1 : 0 }}
         transition={pipes && !still ? loop(0.7) : fade} />
 

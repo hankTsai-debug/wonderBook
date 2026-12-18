@@ -31,7 +31,6 @@ export default function Rivers({ focus }: SceneProps) {
       ))}
       <path d={RIVER} stroke="#3C9AD8" strokeWidth="14" strokeLinecap="round" fill="none" />
       <motion.path d={RIVER} stroke="#E6F6FF" strokeWidth="4" strokeLinecap="round" fill="none" strokeDasharray="10 22"
-        initial={false}
         animate={flow ? { strokeDashoffset: [0, -64], opacity: 1 } : { strokeDashoffset: 0, opacity: downhill ? 1 : 0 }}
         transition={flow ? { duration: 1.2, repeat: Infinity, ease: 'linear' } : { duration: 0 }} />
       {/* The river mouth (estuary). */}

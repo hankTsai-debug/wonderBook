@@ -76,7 +76,7 @@ export default function EasyCard({ focus }: SceneProps) {
       {/* Waves: arcs leave the reader's left side, one after another. */}
       {[18, 34, 50].map((r, i) => (
         <motion.path key={r} d={`M${READER.x} ${READER.y - r}A${r} ${r} 0 0 0 ${READER.x} ${READER.y + r}`}
-          fill="none" stroke={HIGHLIGHT} strokeWidth="5" strokeLinecap="round" initial={false}
+          fill="none" stroke={HIGHLIGHT} strokeWidth="5" strokeLinecap="round"
           animate={waves && !still ? { opacity: [0, 1, 0] } : { opacity: waves ? 0.9 : 0 }}
           transition={waves && !still ? { duration: 1.5, repeat: Infinity, delay: i * 0.4 } : fade} />
       ))}
@@ -86,10 +86,10 @@ export default function EasyCard({ focus }: SceneProps) {
       {/* Talk: dots go to the reader (yellow) and back to the card (blue). */}
       {[0, 1, 2].map((i) => (
         <g key={i}>
-          <motion.circle cy={172} r={5} fill="#E8A33A" initial={false}
+          <motion.circle cy={172} r={5} fill="#E8A33A"
             animate={talk && !still ? { cx: [392, 436], opacity: [0, 1, 0] } : { cx: 400 + i * 14, opacity: talk ? 1 : 0 }}
             transition={talk && !still ? { duration: 0.8, repeat: Infinity, delay: i * 0.27 } : fade} />
-          <motion.circle cy={198} r={5} fill="#2F6FD6" initial={false}
+          <motion.circle cy={198} r={5} fill="#2F6FD6"
             animate={talk && !still ? { cx: [436, 392], opacity: [0, 1, 0] } : { cx: 400 + i * 14, opacity: talk ? 1 : 0 }}
             transition={talk && !still ? { duration: 0.8, repeat: Infinity, delay: 0.4 + i * 0.27 } : fade} />
         </g>

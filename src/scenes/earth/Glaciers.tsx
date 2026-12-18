@@ -36,7 +36,6 @@ export default function Glaciers({ focus }: SceneProps) {
         animate={{ fill: flow ? '#A8DCF5' : '#CFEAF7', stroke: flow ? '#FFD76A' : '#7FB6D6', strokeWidth: flow ? 5 : 2 }}
         transition={ease} />
       <motion.path d={FLOW} stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" fill="none" strokeDasharray="6 26"
-        initial={false}
         animate={flow && !still ? { strokeDashoffset: [0, -64], opacity: 1 } : { strokeDashoffset: 0, opacity: flow ? 1 : 0 }}
         transition={flow && !still ? { duration: 6, repeat: Infinity, ease: 'linear' } : { duration: 0 }} />
       {/* A slice across the valley: the glacier turns a V into a U. */}
@@ -62,7 +61,7 @@ export default function Glaciers({ focus }: SceneProps) {
               transition={still ? { duration: 0 } : { duration: 2.4, delay: i * 0.4, repeat: Infinity, ease: 'linear' }} />
           ))}
           {/* The stack gets squashed down by its own weight, so the lower layers turn to ice. */}
-          <motion.g initial={false} style={{ originX: 0.5, originY: 1 }}
+          <motion.g style={{ originX: 0.5, originY: 1 }}
             animate={still ? { scaleY: 0.9 } : { scaleY: [1, 0.86, 1] }}
             transition={still ? { duration: 0 } : { duration: 4, repeat: Infinity, ease: 'easeInOut' }}>
             {LAYERS.map((l) => (

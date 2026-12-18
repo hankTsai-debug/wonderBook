@@ -19,10 +19,11 @@ const NAMES: Record<string, [string, string]> = {
   'traffic-light': ['紅綠燈', 'Traffic light'], 'garbage-truck': ['垃圾車', 'Garbage truck'], elevator: ['電梯', 'Elevator'],
   'phone-call': ['手機', 'Phone call'], escalator: ['手扶梯', 'Escalator'], easycard: ['悠遊卡', 'EasyCard'], airplane: ['飛機', 'Airplane'],
   'parking-tower': ['停車塔', 'Parking tower'], 'utility-pipes': ['地下管線', 'Pipes'], 'subway-tunnel': ['捷運隧道', 'Subway'],
-  reservoir: ['水庫', 'Reservoir'],
+  reservoir: ['水庫', 'Reservoir'], pump: ['抽水馬達', 'Pump'], 'p-trap': ['S形水管', 'S-bend'],
+  'garbage-compactor': ['垃圾車車斗', 'Truck back'],
 }
 
-const LIFT: Record<string, number> = { fridge: 0.5, microwave: 2.2, 'tap-water': 1.2, toilet: 0.5, 'traffic-light': 0.8, 'garbage-truck': 1.4, elevator: -7, 'phone-call': -1.4, escalator: 0.8, easycard: 1.2, airplane: 1, 'parking-tower': 0.6, 'utility-pipes': -3, 'subway-tunnel': 0.4, reservoir: 1.6 }
+const LIFT: Record<string, number> = { fridge: 0.5, microwave: 2.2, 'tap-water': 1.2, toilet: 0.5, 'traffic-light': 0.8, 'garbage-truck': 1.4, elevator: -7, 'phone-call': -1.4, escalator: 0.8, easycard: 1.2, airplane: 1, 'parking-tower': 0.6, 'utility-pipes': -3, 'subway-tunnel': 0.4, reservoir: 1.6, pump: -12, 'p-trap': 0.3, 'garbage-compactor': 0.4 }
 
 /** A box whose position is its bottom centre, so things stand on the ground. */
 function B({ s, p = [0, 0, 0], c, glow }: { s: V3; p?: V3; c: string; glow?: string }) {
@@ -102,9 +103,9 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
     })
     if (car.current) car.current.position.y = still ? 5 : 0.3 + (Math.sin(t * 0.35) * 0.5 + 0.5) * 12.4
     if (plane.current) {
-      // The plane sways slowly over the house, where the sky has room for its bubble.
+      // The plane sways slowly over the station, where the sky has room for its bubble.
       const a = t * 0.15
-      plane.current.position.set(-20 + Math.sin(a) * 7, 15, -12)
+      plane.current.position.set(22 + Math.sin(a) * 7, 15, -12)
       plane.current.rotation.set(0, Math.cos(a) >= 0 ? 0 : Math.PI, still ? 0 : Math.sin(a) * 0.12)
     }
     if (train.current) train.current.position.x = still ? 0 : ((t * 4) % 100) - 50
@@ -228,16 +229,18 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
         <group ref={pallet}><B s={[1.9, 0.15, 3.4]} c="#3F5873" /><B s={[1.5, 0.9, 2.8]} p={[0, 0.15, 0]} c="#F2F5F8" /></group>
       </>)}
 
-      {/* a reservoir on the hill behind the house: the dam holds a lake, and a pipe brings water down */}
-      {s('reservoir', [-7.5, 0, -22], <>
-        <B s={[4, 5, 6]} p={[-5, 0, -1]} c="#6A9E57" />
-        <B s={[4, 5, 6]} p={[5, 0, -1]} c="#6A9E57" />
-        <B s={[6, 2, 5.6]} p={[0, 0, -1.2]} c="#7FB069" />
-        <B s={[6, 2.6, 5.2]} p={[0, 2, -1.4]} c="#4A90D9" />
-        <B s={[6.2, 4.7, 0.9]} p={[0, 0, 1.7]} c="#D5DAE0" />
-        <B s={[6.4, 0.3, 1.1]} p={[0, 4.7, 1.7]} c="#9AA5B1" />
-        <B s={[1.2, 0.9, 0.3]} p={[0, 0.6, 2.2]} c="#3F5873" />
-        <mesh position={[0, 0.25, 4.4]}><boxGeometry args={[0.9, 0.12, 4.4]} /><meshStandardMaterial color="#5FB4FF" transparent opacity={0.85} /></mesh>
+      {/* a reservoir at the left end of the street, where the town's water comes from: the dam faces
+          the street and holds a lake between two hills; a stream runs out below the gate */}
+      {s('reservoir', [-40, 0, -13], <>
+        <B s={[6, 9, 12]} p={[-8, 0, -3]} c="#6A9E57" />
+        <B s={[6, 9, 12]} p={[8, 0, -3]} c="#6A9E57" />
+        <B s={[26, 11, 4]} p={[0, 0, -11]} c="#5E9150" />
+        <B s={[10, 3, 11]} p={[0, 0, -4]} c="#7FB069" />
+        <B s={[10, 4.4, 9]} p={[0, 3, -5]} c="#4A90D9" />
+        <B s={[10.4, 8, 1.4]} p={[0, 0, 1.2]} c="#D5DAE0" />
+        <B s={[10.8, 0.4, 1.8]} p={[0, 8, 1.2]} c="#9AA5B1" />
+        <B s={[1.6, 1.2, 0.3]} p={[0, 0.8, 2]} c="#3F5873" />
+        <mesh position={[0, 0.25, 5]}><boxGeometry args={[1.2, 0.12, 6]} /><meshStandardMaterial color="#5FB4FF" transparent opacity={0.85} /></mesh>
       </>)}
       {/* a house cut open: fridge, microwave, tap, toilet */}
       <group position={[-20, 0, -6]}>
@@ -266,6 +269,15 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
         <Cyl r={0.07} h={0.9} p={[0, 0, -0.35]} c="#9AA5B1" />
         <B s={[0.14, 0.12, 0.5]} p={[0, 0.8, -0.15]} c="#9AA5B1" />
         <mesh position={[0, 0.45, 0.05]}><cylinderGeometry args={[0.05, 0.05, 0.7, 10]} /><meshStandardMaterial color="#5FB4FF" transparent opacity={0.75} /></mesh>
+      </>)}
+      {/* the S-shaped pipe under the sink: it always keeps a little water, which blocks smells */}
+      {s('p-trap', [-18.6, 0.3, -8.3], <>
+        <B s={[0.16, 0.8, 0.16]} p={[0, 0.9, 0]} c="#C9CED4" />
+        <B s={[0.6, 0.16, 0.16]} p={[0.22, 0.8, 0]} c="#C9CED4" />
+        <B s={[0.16, 0.5, 0.16]} p={[0.44, 0.8, 0]} c="#C9CED4" />
+        <B s={[0.6, 0.16, 0.16]} p={[0.66, 1.22, 0]} c="#C9CED4" />
+        <B s={[0.16, 1.2, 0.16]} p={[0.9, 0, 0]} c="#C9CED4" />
+        <B s={[0.5, 0.1, 0.18]} p={[0.22, 0.83, 0]} c="#5FB4FF" />
       </>)}
       {s('toilet', [-13, 0.3, -5.6], <>
         <B s={[1, 1, 1.4]} p={[0, 0, 0.2]} c="#FFFFFF" />
@@ -298,12 +310,25 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
           <mesh key={i} ref={(m) => { notes.current[i] = m }}><sphereGeometry args={[0.18, 12, 12]} /><meshStandardMaterial color="#3F5873" /></mesh>
         ))}
       </>)}
+      {/* the back of the truck, where the packer squeezes the trash: its own topic */}
+      {s('garbage-compactor', [-2.75, 0.5, 2.8], <>
+        <B s={[0.7, 2.1, 2.15]} c="#E09A00" />
+        <B s={[0.08, 0.7, 1.6]} p={[-0.36, 0.5, 0]} c="#3B4450" />
+      </>)}
 
       {/* a tall building: the elevator in front, a phone antenna on the roof */}
       <group position={[9, 0, -7]}>
         <B s={[5, 15, 5]} c="#F4F6F8" />
         {[1.5, 3.7, 5.9, 8.1, 10.3, 12.5].flatMap((y) => [-1.6, 1.6].map((x) => <B key={`${x}${y}`} s={[1.1, 1.1, 0.1]} p={[x, y, 2.52]} c="#BCD7EE" />))}
       </group>
+      {/* a pump beside the tall building lifts water up a pipe to the tank on its roof */}
+      {s('pump', [5.4, 0, -5.4], <>
+        <B s={[1.2, 0.9, 0.9]} c="#2F6FD6" />
+        <Cyl r={0.35} h={0.3} p={[0, 0.9, 0]} c="#9AA5B1" />
+        <B s={[0.18, 15.2, 0.18]} p={[0.75, 0, -0.3]} c="#9AA5B1" />
+        <Cyl r={0.9} h={1.6} p={[1.9, 15, -1.6]} c="#E9EDF3" />
+        <B s={[1.4, 0.18, 0.18]} p={[1.3, 15.6, -0.6]} c="#9AA5B1" />
+      </>)}
       {s('elevator', [9, 0, -4.25], <>
         <mesh position={[0, 7.5, -0.05]}><boxGeometry args={[1.6, 14.6, 0.3]} /><meshStandardMaterial color="#9EC9EE" transparent opacity={0.45} /></mesh>
         <group ref={car}><B s={[1.3, 1.6, 0.4]} c="#3F5873" /></group>
@@ -354,6 +379,10 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
   )
 }
 
+// The street's middle, a little left of 0, so the reservoir at the left end and the station at
+// the right end both fit on a wide screen.
+const MID = -5
+
 /** Keeps the whole street in view: a narrow screen moves the camera back. */
 function Fit() {
   const { camera, size } = useThree()
@@ -361,8 +390,8 @@ function Fit() {
     const cam = camera as typeof camera & { fov: number; aspect: number }
     const tan = Math.tan((cam.fov * Math.PI) / 360) * (size.width / size.height)
     // Show the whole street on a wide screen; on a tall phone show the middle, and two fingers slide.
-    const d = (size.width < size.height ? 17 : size.width > size.height * 1.6 ? 36 : 28) / tan
-    camera.position.copy(new Vector3(0, 1, -1).add(new Vector3(0, 0.5, 0.86).normalize().multiplyScalar(d)))
+    const d = (size.width < size.height ? 17 : size.width > size.height * 1.6 ? 41 : 32) / tan
+    camera.position.copy(new Vector3(MID, 1, -1).add(new Vector3(0, 0.5, 0.86).normalize().multiplyScalar(d)))
   }, [camera, size.width, size.height])
   return null
 }
@@ -378,11 +407,11 @@ export default function Street3D({ ids }: { ids: string[] }) {
       <Canvas shadows="percentage" camera={{ position: [0, 30, 40], fov: 42 }} dpr={[1, 2]}>
         <Fit />
         <World live={live} pins={pins} still={still} />
-        <OrbitControls target={[0, 1, -1]} enableDamping minDistance={18} maxDistance={110} screenSpacePanning={false}
+        <OrbitControls target={[MID, 1, -1]} enableDamping minDistance={18} maxDistance={110} screenSpacePanning={false}
           onChange={(e) => {
             // Sliding stays on the street: only left and right, and only as far as its ends.
             const t = (e?.target as unknown as { target: Vector3 } | undefined)?.target
-            if (t) t.set(Math.max(-24, Math.min(24, t.x)), 1, -1)
+            if (t) t.set(Math.max(-30, Math.min(24, t.x)), 1, -1)
           }}
           minPolarAngle={0.55} maxPolarAngle={1.25} minAzimuthAngle={-0.8} maxAzimuthAngle={0.8} />
       </Canvas>

@@ -58,7 +58,6 @@ export default function Heat({ focus }: SceneProps) {
               <Hand x={x} />
               {[-30, 30, 0].map((dx, i) => (
                 <motion.circle key={dx} cx={x + dx * 1.6} r={7} fill="#FF8A2A"
-                  initial={false}
                   animate={!on ? { cy: 260, opacity: 0 } : still ? { cy: 280, opacity: 1 } : { cy: [262, 300], opacity: [0, 1, 0] }}
                   transition={!on || still ? { duration: 0 } : { duration: fast ? 0.8 : slow ? 2.6 : 1.6, delay: i * (fast ? 0.25 : 0.6), repeat: Infinity, ease: 'linear' }} />
               ))}

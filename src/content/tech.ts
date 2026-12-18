@@ -126,8 +126,89 @@ const RESERVOIR_RELEASE_TAIPEI = 'https://laws.gov.taipei/law/LawSearch/LawArtic
 // Supports the reservoir quiz: 翡翠水庫管理局 水資源教室 "水庫是什麼？", "我們可以把水庫想像成個水銀行，水多的時候
 // 可以存起來，缺水的時候可以拿來使用。"
 export const RESERVOIR_BANK_FEITSUI = 'https://www.feitsui.gov.taipei/News_Content.aspx?n=E756759C10260173&sms=7530E85A87340C57&s=6F8259C758A3FBB9'
+// Garbage compactor: a Taipei City file, 壓縮車收運標準作業流程: "壓縮車作業時，隨車人員應站立於壓縮車側面… 且禁止
+// 再讓民眾丟棄垃圾包，並保持安全距離"; at the 焚化廠 傾卸平台 the truck backs in while a crew member guides it from
+// the side, "後車斗開啟後" the trash goes into the 垃圾貯坑, then the 後車斗 is put back and its 安全勾 hooked
+// before the truck drives away. Popular Science "How do garbage trucks actually work?": "a powerful packing
+// blade pushes it deeper into the truck's cavernous body"; hydraulic compactors increase how much each truck
+// can carry, "Without compaction, trucks would fill up after only a small portion of their route"; at the
+// unloading place "a hydraulic ejector panel—essentially, a movable metal wall inside the truck—pushes the
+// compacted waste out the back" (shown in the scene). Popular Science also supports the quiz.
+const GARBAGE_COMPACTOR_TAIPEI = 'https://laws.gov.taipei/Law/File/0000363743'
+const GARBAGE_COMPACTOR_POPSCI = 'https://www.popsci.com/science/how-garbage-trucks-work/'
+// Pump: 教育部《教育百科》's 離心泵 entry (from 國家教育研究院): an impeller spins fast in a volute casing, water
+// comes in near the axis (the eye) and is flung out by the spin, from low to high pressure; most home and
+// factory pumps are centrifugal. 臺北自來水事業處's 自來水用水設備審圖、檢驗、設計作業手冊 §1-4: main pressure
+// lets 1樓 users get water directly; elsewhere a 蓄水池 and pump are needed; 重力給水系統 pumps water from
+// the 蓄水池 to the 屋頂水箱, and it flows down by gravity to users; tall buildings add a 中繼水箱 or a
+// 高揚程抽水機. The manual also supports the pump quiz.
+const PUMP_IMPELLER_PEDIA = 'https://pedia.cloud.edu.tw/Entry/Detail/?title=%E9%9B%A2%E5%BF%83%E6%B3%B5&search=%E5%BF%83'
+const PUMP_TAIPEI_MANUAL = 'https://www-ws.gov.taipei/001/Upload/public/Attachment/6121417162694.pdf'
+// P-trap (S-bend): Wikipedia "Trap (plumbing)": traps are U, S, Q or J-shaped, a P-trap sits under most
+// sinks; "Because of its shape, the trap retains some water after the fixture's use"; "Toilets almost
+// always have an internal trap." (No official page found that names the shapes and the toilet's trap.)
+// 下水道用戶排水設備標準 §2(十四): 存水彎 "藉水封之功能，供排水、防止污水產生之廢氣及病媒等自排水管或污水下水道
+// 侵入屋內". It also supports the p-trap quiz. South Davis Sewer District (Utah): in a drain not used often the
+// water "can slowly evaporate", faster in hot or dry weather, then sewer gases escape; "Pour a cup or two of
+// water into seldom-used drains to refill the P-trap."
+const PTRAP_BEND_WIKI = 'https://en.wikipedia.org/wiki/Trap_(plumbing)'
+const PTRAP_SEAL_LAW = 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0070066&flno=2'
+const PTRAP_DRY_SDSD = 'https://www.sdsdut.gov/what-s-that-smell-understanding-sewer-odors-and-p-traps'
 
 export const TOPICS: Topic[] = [
+  {
+    id: 'reservoir',
+    category: 'tech',
+    title: { zh: '水庫是做什麼的', en: 'What does a reservoir do?' },
+    scene: 'reservoir',
+    facts: [
+      {
+        focus: 'dam',
+        source: RESERVOIR_NTNU,
+        text: {
+          little: { zh: '水壩擋住河水，變成一個大湖。', en: 'A dam holds back a river and makes a lake.' },
+          middle: { zh: '人們在山谷裡的河上，蓋一道牆叫做水壩。河水被擋住，就在後面積成大湖。', en: 'People build a wall called a dam across a river in a valley. The river fills the valley behind it and becomes a lake.' },
+          big: {
+            zh: '水庫是用水壩擋住山谷裡的河，做出來的人工湖。河水多的時候，水庫把水存起來。河水少的時候，再慢慢把水放出去。',
+            en: 'A reservoir is a lake people make by building a dam across a river in a valley. When the river is full, the reservoir stores water. When the river runs low, the water is let out slowly.',
+          },
+        },
+      },
+      {
+        focus: 'store',
+        source: RESERVOIR_RAIN_PTS,
+        text: {
+          little: { zh: '水庫把雨水留下來給大家用。', en: 'A reservoir keeps rainwater so we can use it.' },
+          middle: { zh: '臺灣的山很陡、河很短，雨水很快就流進大海。水庫可以把雨水留住。', en: "Taiwan's mountains are steep and its rivers are short, so rain runs to the sea fast. A reservoir holds the water back." },
+          big: {
+            zh: '臺灣的水，大約七成來自颱風和梅雨。山很陡、河很短，雨水大多很快流進大海。所以人們蓋水庫，把雨水留下來用。',
+            en: "About 70 percent of Taiwan's water comes from typhoons and the plum rain season. The mountains are steep and the rivers are short, so most rain rushes to the sea. People build reservoirs to keep some of that water.",
+          },
+        },
+      },
+      {
+        focus: 'release',
+        source: RESERVOIR_RELEASE_TAIPEI,
+        text: {
+          little: { zh: '翡翠水庫放出來的水，先拿去發電。', en: 'Water let out of Feitsui Reservoir makes electricity first.' },
+          middle: { zh: '翡翠水庫放水時，水先流過發電廠發電。然後水流到下游，被接去做自來水。', en: 'When Feitsui Reservoir lets water out, it first flows through a power plant. Then it flows down the river and is taken for tap water.' },
+          big: {
+            zh: '翡翠水庫有放水口，也有通往發電廠的進水口。放水時，水通常先經過發電廠發電，再流到下游。下游的取水口把水接走，拿去做家裡用的自來水。',
+            en: 'Feitsui Reservoir has outlets that let water into the river and into a power plant. Water usually goes through the power plant first, then flows downstream. There, it is taken in to become tap water for homes.',
+          },
+        },
+      },
+    ],
+    // The answer comes from RESERVOIR_BANK_FEITSUI: a reservoir is like a water bank.
+    quiz: {
+      question: { zh: '為什麼要蓋水庫？', en: 'Why do people build reservoirs?' },
+      answers: [
+        { zh: '水多時存起來，缺水時再用', en: 'To save water for times when it is short' },
+        { zh: '讓魚游得更快', en: 'To make fish swim faster' },
+      ],
+      correct: 0,
+    },
+  },
   {
     id: 'fridge',
     category: 'tech',
@@ -289,6 +370,59 @@ export const TOPICS: Topic[] = [
     },
   },
   {
+    id: 'p-trap',
+    category: 'tech',
+    title: { zh: '馬桶和洗手台下面的水管，為什麼是 S 形的？', en: 'Why is the pipe under the sink S-shaped?' },
+    scene: 'p-trap',
+    facts: [
+      {
+        focus: 'bend',
+        source: PTRAP_BEND_WIKI,
+        text: {
+          little: { zh: '洗手台下面的水管，常常彎成 S 形。', en: 'The pipe under a sink often bends into an S.' },
+          middle: { zh: '這段彎管叫做存水彎，有 S 形，也有 U 形。水流走以後，彎的底部會留下一點水。', en: 'This bend is called a trap, shaped like an S or a U. After water drains, a little always stays at the bottom.' },
+          big: {
+            zh: '洗手台下面的存水彎，有 S 形、U 形，也有 P 形。因為彎彎的形狀，水流走以後，彎裡總會留下一點水。幾乎每個馬桶裡面，也藏著一段存水彎。',
+            en: 'A trap under a sink can be shaped like an S, a U or a P. Because of its shape, some water always stays in the bend after the water drains. Almost every toilet has a trap hidden inside it, too.',
+          },
+        },
+      },
+      {
+        focus: 'seal',
+        source: PTRAP_SEAL_LAW,
+        text: {
+          little: { zh: '彎裡的水，擋住下水道的臭味。', en: 'The water in the bend keeps sewer smells out.' },
+          middle: { zh: '留在彎裡的水叫做水封，像一個塞子。它擋住下水道的臭氣，不讓臭氣跑進屋裡。', en: 'The water left in the bend is a water seal, and it works like a plug. It stops smelly sewer air from coming into your home.' },
+          big: {
+            zh: '存水彎讓髒水流下去，同時用水封擋住下水道。下水道的臭氣和小蟲，都被水封擋在屋子外面。',
+            en: 'A trap lets dirty water flow down, while its water seal blocks the sewer. Smelly sewer air and pests like bugs stay outside your home.',
+          },
+        },
+      },
+      {
+        focus: 'dry',
+        source: PTRAP_DRY_SDSD,
+        text: {
+          little: { zh: '很久沒用的水管，彎裡的水會乾掉。', en: 'In a drain nobody uses, the water can dry up.' },
+          middle: { zh: '排水孔很久沒用，彎裡的水會慢慢蒸發。水封不見了，臭味就跑出來。', en: 'When a drain is not used for a long time, its water slowly dries up. Without the seal, sewer smells can come in.' },
+          big: {
+            zh: '很少用的排水孔，存水彎裡的水會慢慢蒸發，天氣熱乾得更快。水乾了，下水道的臭氣就會跑進屋裡。這時倒一兩杯水下去，就能把水封補回來。',
+            en: 'In a drain that is rarely used, the water in the trap slowly dries up, faster in hot weather. Once it is dry, sewer smells can come into the house. Pouring a cup or two of water down the drain fills the seal again.',
+          },
+        },
+      },
+    ],
+    // The answer comes from PTRAP_SEAL_LAW: the water seal keeps sewer gas out of the house.
+    quiz: {
+      question: { zh: '存水彎裡留著的水有什麼用？', en: 'What does the water left in the trap do?' },
+      answers: [
+        { zh: '擋住臭臭的氣味', en: 'Keeps smells out' },
+        { zh: '讓水變冰', en: 'Makes the water icy' },
+      ],
+      correct: 0,
+    },
+  },
+  {
     id: 'toilet',
     category: 'tech',
     title: { zh: '馬桶沖完去哪裡', en: 'Where does the toilet water go?' },
@@ -337,6 +471,59 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '衛生紙', en: 'Toilet paper' },
         { zh: '濕紙巾', en: 'Wet wipes' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'pump',
+    category: 'tech',
+    title: { zh: '抽水馬達怎麼把水送上樓', en: 'How does a pump push water up?' },
+    scene: 'pump',
+    facts: [
+      {
+        focus: 'spin',
+        source: PUMP_IMPELLER_PEDIA,
+        text: {
+          little: { zh: '抽水馬達裡有一個轉得飛快的葉輪。', en: 'Inside a pump, a wheel with blades spins very fast.' },
+          middle: { zh: '水從葉輪的中間流進來。葉輪快快轉，把水往外甩出去。', en: 'Water flows into the middle of the spinning wheel. The fast blades fling the water outward.' },
+          big: {
+            zh: '家裡用的抽水機，大多是靠葉輪轉動的離心泵。葉輪在外殼裡高速旋轉，水從中心的小洞流進來。轉動把水用力甩出去，送往壓力高的出水口。',
+            en: 'Most pumps in homes are centrifugal pumps, built around a wheel with blades called an impeller. It spins fast inside a case, and water flows in at its center. The spin flings the water out hard, toward the outlet.',
+          },
+        },
+      },
+      {
+        focus: 'up',
+        source: PUMP_TAIPEI_MANUAL,
+        text: {
+          little: { zh: '水爬不上高樓，要抽水馬達幫忙。', en: 'Water needs a pump to climb up to high floors.' },
+          middle: { zh: '水管裡的水壓，通常只夠直接送到1樓。要送到更高的樓，就要用抽水馬達加壓。', en: 'The push in city water pipes is usually enough only for the first floor. Higher floors need a pump to push the water up.' },
+          big: {
+            zh: '在臺北，自來水管的水壓通常只夠1樓直接用水。樓上的家，要靠抽水馬達把水加壓往上送。很高的大樓，還會用力氣更大的抽水機，或在半路加一個中繼水箱。',
+            en: 'In Taipei, the push in city water pipes is usually enough only for first-floor homes. Homes higher up need a pump to push the water up. Very tall buildings use a stronger pump, or add a tank halfway up.',
+          },
+        },
+      },
+      {
+        focus: 'tank',
+        source: PUMP_TAIPEI_MANUAL,
+        text: {
+          little: { zh: '馬達把水送上水塔，水再流下來。', en: 'Water is pumped to the roof tank, then flows down.' },
+          middle: { zh: '抽水馬達把樓下蓄水池的水，送上屋頂的水塔。水再從水塔往下流，到每一層的水龍頭。', en: 'A pump lifts water from a tank downstairs to a tank on the roof. Then the water flows down to the taps on every floor.' },
+          big: {
+            zh: '很多大樓先把自來水存進樓下的蓄水池。抽水馬達再把水送上屋頂的水塔。水塔的水靠重力，沿著水管往下流到各樓層的家。',
+            en: 'Many buildings first store tap water in a tank near the ground. A pump then lifts it to a water tank on the roof. From there, gravity pulls the water down through pipes to every home.',
+          },
+        },
+      },
+    ],
+    // The answer comes from PUMP_TAIPEI_MANUAL: pipe pressure serves the 1st floor; higher floors need a pump.
+    quiz: {
+      question: { zh: '為什麼高樓需要抽水馬達？', en: 'Why do tall buildings need pumps?' },
+      answers: [
+        { zh: '把水推到高樓層', en: 'To push water up to high floors' },
+        { zh: '讓水變熱', en: 'To make the water hot' },
       ],
       correct: 0,
     },
@@ -496,6 +683,60 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '資源回收車', en: 'The recycling truck' },
         { zh: '垃圾車', en: 'The garbage truck' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'garbage-compactor',
+    category: 'tech',
+    title: { zh: '垃圾車後面的車斗有什麼祕密', en: "What's the secret in the back of a garbage truck?" },
+    scene: 'garbage-compactor',
+    facts: [
+      {
+        focus: 'hopper',
+        source: GARBAGE_COMPACTOR_TAIPEI,
+        text: {
+          little: { zh: '垃圾袋丟進垃圾車的後車斗。', en: 'Trash bags go into the back of the garbage truck.' },
+          middle: { zh: '大家把垃圾袋丟進垃圾車的後車斗。機器開始壓垃圾時，就先停下來等一等。', en: 'People toss their trash bags into the back of the truck. When the machine starts squeezing, everyone waits.' },
+          big: {
+            zh: '垃圾車後面的部分叫做後車斗，垃圾袋從這裡丟進去。機器在壓垃圾的時候，大家先不要丟，站遠一點等。清潔隊員也會站在車子的側面。',
+            en: 'The back part of a garbage truck is the rear hopper, and trash bags go in there. While the machine is squeezing, people stop and wait a little way back. The crew stand at the side of the truck.',
+          },
+        },
+      },
+      {
+        focus: 'squeeze',
+        source: GARBAGE_COMPACTOR_POPSCI,
+        text: {
+          little: { zh: '一塊大鐵板把垃圾推進去壓緊。', en: 'A big metal plate pushes in and squeezes the trash.' },
+          middle: { zh: '後車斗裡有一塊大鐵板，叫做推板。推板把垃圾推進車子裡，壓得緊緊的。', en: 'Inside the back is a big metal plate called a packer blade. It pushes the trash deep into the truck and packs it tight.' },
+          big: {
+            zh: '推板靠油壓機器的大力氣，把垃圾推進車身深處壓緊。垃圾壓小了，一台車就能裝下更多垃圾。不壓的話，車子才跑一小段路就滿了。',
+            en: 'Strong hydraulic power moves the packer blade, pushing the trash deep into the truck and packing it tight. Squeezed trash takes less room, so one truck carries much more. Without squeezing, a truck would fill up after only a short part of its trip.',
+          },
+        },
+      },
+      {
+        focus: 'empty',
+        source: GARBAGE_COMPACTOR_TAIPEI,
+        text: {
+          little: { zh: '到了焚化廠，後車斗打開，倒出垃圾。', en: 'At the incinerator, the back opens to let trash out.' },
+          middle: { zh: '垃圾車倒車開上焚化廠的傾卸平台。後車斗打開，垃圾倒進大大的垃圾坑。', en: 'The truck backs onto a dumping floor at the incinerator. The back opens, and the trash drops into a big pit.' },
+          big: {
+            zh: '垃圾車倒車開上焚化廠的傾卸平台，隊員在旁邊指揮。後車斗打開，垃圾倒進大大的垃圾貯坑。倒完以後，後車斗放回去扣好，車子才開走。',
+            en: 'The truck backs onto the dumping floor at the incinerator while a crew member guides it from the side. The back opens, and the trash drops into a big pit. Then the back is closed and hooked shut before the truck drives away.',
+          },
+        },
+      },
+    ],
+    // The answer comes from GARBAGE_COMPACTOR_POPSCI: the packing blade pushes trash deeper and compacts it,
+    // so each truck carries more.
+    quiz: {
+      question: { zh: '垃圾車後面的推板在做什麼？', en: 'What does the packer blade in the back of a garbage truck do?' },
+      answers: [
+        { zh: '把垃圾壓小，裝更多', en: 'Squeezes trash so more fits' },
+        { zh: '把垃圾洗乾淨', en: 'Washes the trash clean' },
       ],
       correct: 0,
     },
@@ -867,59 +1108,6 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '要', en: 'Yes' },
         { zh: '不用', en: 'No' },
-      ],
-      correct: 0,
-    },
-  },
-  {
-    id: 'reservoir',
-    category: 'tech',
-    title: { zh: '水庫是做什麼的', en: 'What does a reservoir do?' },
-    scene: 'reservoir',
-    facts: [
-      {
-        focus: 'dam',
-        source: RESERVOIR_NTNU,
-        text: {
-          little: { zh: '水壩擋住河水，變成一個大湖。', en: 'A dam holds back a river and makes a lake.' },
-          middle: { zh: '人們在山谷裡的河上，蓋一道牆叫做水壩。河水被擋住，就在後面積成大湖。', en: 'People build a wall called a dam across a river in a valley. The river fills the valley behind it and becomes a lake.' },
-          big: {
-            zh: '水庫是用水壩擋住山谷裡的河，做出來的人工湖。河水多的時候，水庫把水存起來。河水少的時候，再慢慢把水放出去。',
-            en: 'A reservoir is a lake people make by building a dam across a river in a valley. When the river is full, the reservoir stores water. When the river runs low, the water is let out slowly.',
-          },
-        },
-      },
-      {
-        focus: 'store',
-        source: RESERVOIR_RAIN_PTS,
-        text: {
-          little: { zh: '水庫把雨水留下來給大家用。', en: 'A reservoir keeps rainwater so we can use it.' },
-          middle: { zh: '臺灣的山很陡、河很短，雨水很快就流進大海。水庫可以把雨水留住。', en: "Taiwan's mountains are steep and its rivers are short, so rain runs to the sea fast. A reservoir holds the water back." },
-          big: {
-            zh: '臺灣的水，大約七成來自颱風和梅雨。山很陡、河很短，雨水大多很快流進大海。所以人們蓋水庫，把雨水留下來用。',
-            en: "About 70 percent of Taiwan's water comes from typhoons and the plum rain season. The mountains are steep and the rivers are short, so most rain rushes to the sea. People build reservoirs to keep some of that water.",
-          },
-        },
-      },
-      {
-        focus: 'release',
-        source: RESERVOIR_RELEASE_TAIPEI,
-        text: {
-          little: { zh: '翡翠水庫放出來的水，先拿去發電。', en: 'Water let out of Feitsui Reservoir makes electricity first.' },
-          middle: { zh: '翡翠水庫放水時，水先流過發電廠發電。然後水流到下游，被接去做自來水。', en: 'When Feitsui Reservoir lets water out, it first flows through a power plant. Then it flows down the river and is taken for tap water.' },
-          big: {
-            zh: '翡翠水庫有放水口，也有通往發電廠的進水口。放水時，水通常先經過發電廠發電，再流到下游。下游的取水口把水接走，拿去做家裡用的自來水。',
-            en: 'Feitsui Reservoir has outlets that let water into the river and into a power plant. Water usually goes through the power plant first, then flows downstream. There, it is taken in to become tap water for homes.',
-          },
-        },
-      },
-    ],
-    // The answer comes from RESERVOIR_BANK_FEITSUI: a reservoir is like a water bank.
-    quiz: {
-      question: { zh: '為什麼要蓋水庫？', en: 'Why do people build reservoirs?' },
-      answers: [
-        { zh: '水多時存起來，缺水時再用', en: 'To save water for times when it is short' },
-        { zh: '讓魚游得更快', en: 'To make fish swim faster' },
       ],
       correct: 0,
     },

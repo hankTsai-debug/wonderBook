@@ -68,7 +68,7 @@ export default function Rocket({ focus }: SceneProps) {
             <path d="M112 232h16l-8 10z" fill="#C23A28" />
           </motion.g>
           {[[120, 262, 9], [110, 282, 7], [130, 298, 6]].map(([x, y, r], i) => (
-            <motion.circle key={i} cx={x} cy={y} r={r} fill="#FFFFFF" initial={false}
+            <motion.circle key={i} cx={x} cy={y} r={r} fill="#FFFFFF"
               animate={still ? { opacity: 0.9 } : { opacity: [0, 0.9, 0], y: [0, 14] }}
               transition={still ? { duration: 0 } : { duration: 1.4, repeat: Infinity, delay: i * 0.3 }} />
           ))}
@@ -82,12 +82,12 @@ export default function Rocket({ focus }: SceneProps) {
       {push && (
         <g>
           {[[270, 352, 20], [370, 352, 20], [242, 370, 16], [398, 370, 16], [320, 366, 24]].map(([x, y, r], i) => (
-            <motion.circle key={i} cx={x} cy={y} r={r} fill="#F2F4F7" initial={false}
+            <motion.circle key={i} cx={x} cy={y} r={r} fill="#F2F4F7"
               animate={still ? { scale: 1 } : { scale: [0.8, 1.15, 0.8] }}
               transition={still ? { duration: 0 } : { duration: 1.6, repeat: Infinity, delay: i * 0.2 }} />
           ))}
           {[296, 320, 344].map((x, i) => (
-            <motion.g key={x} initial={false}
+            <motion.g key={x}
               animate={still ? { y: 0 } : { y: [0, 10, 0] }}
               transition={still ? { duration: 0 } : { duration: 1, repeat: Infinity, delay: i * 0.15 }}>
               <path d={`M${x} 352V388`} stroke="#2457C5" strokeWidth="5" strokeLinecap="round" />

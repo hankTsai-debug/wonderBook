@@ -59,7 +59,7 @@ export default function GarbageTruck({ focus }: SceneProps) {
       {/* Furnace with its fire. */}
       <rect x={460} y={260} width={70} height={56} rx={6} fill="#5B6573" />
       <motion.path d="M474 312c-4-16 8-20 6-32 10 6 14 14 12 22 4-6 4-12 2-18 12 8 16 18 12 28z" fill="#F07A2A"
-        style={{ originX: 0.5, originY: 1 }} initial={false}
+        style={{ originX: 0.5, originY: 1 }}
         animate={burn && !still ? { scaleY: [0.8, 1.1, 0.9, 1.05, 0.8], opacity: 1 } : { scaleY: 1, opacity: burn ? 1 : 0.35 }}
         transition={burn && !still ? loop(1.4) : fade} />
       <text x={495} y={254} textAnchor="middle" fontSize="12" fontWeight="800" fill={INK}>火 Fire</text>
@@ -69,7 +69,7 @@ export default function GarbageTruck({ focus }: SceneProps) {
       {/* The steam pipe from the boiler to the top of the turbine. Steam puffs run along it. */}
       <path d={`M528 200H${TURBINE.x}V${TURBINE.y - TURBINE.r}`} fill="none" stroke="#9AA7B8" strokeWidth="10" />
       {[0, 1, 2].map((i) => (
-        <motion.circle key={i} cy={200} r={5} fill="#FFFFFF" initial={false}
+        <motion.circle key={i} cy={200} r={5} fill="#FFFFFF"
           animate={burn && !still ? { cx: [530, TURBINE.x], opacity: [0, 1, 0] } : { cx: 534 + i * 10, opacity: burn ? 1 : 0 }}
           transition={burn && !still ? { duration: 1.5, delay: i * 0.5, repeat: Infinity, ease: 'linear' } : fade} />
       ))}
@@ -85,7 +85,7 @@ export default function GarbageTruck({ focus }: SceneProps) {
       <text x={TURBINE.x} y={TURBINE.y + 51} textAnchor="middle" fontSize="12" fontWeight="800" fill={INK}>Generator</text>
       {/* A wire from the generator to a light bulb. */}
       <path d={`M${TURBINE.x + TURBINE.r} ${TURBINE.y}h14v-110h-16`} fill="none" stroke="#4A4A4A" strokeWidth="3" />
-      <motion.circle cx={560} cy={106} r={26} fill="#FFE27A" initial={false}
+      <motion.circle cx={560} cy={106} r={26} fill="#FFE27A"
         animate={{ opacity: burn ? (still ? 0.5 : [0.2, 0.6, 0.2]) : 0 }}
         transition={burn && !still ? { duration: 1.6, repeat: Infinity, delay: 1 } : fade} />
       <motion.circle cx={560} cy={106} r={15} stroke="#6B7785" strokeWidth="3" initial={false}
@@ -98,7 +98,7 @@ export default function GarbageTruck({ focus }: SceneProps) {
       <rect x={250} y={244} width={38} height={46} rx={6} fill="#2E8B57" />
       <rect x={256} y={252} width={22} height={16} rx={3} fill="#DDF1FF" />
       {BINS.map((b, i) => (
-        <motion.g key={b.x} initial={false}
+        <motion.g key={b.x}
           animate={recycle && !still ? { y: [0, -6, 0] } : { y: 0 }}
           transition={recycle && !still ? loop(1.2, i * 0.3) : fade}>
           <motion.rect x={b.x} y={240} width={40} height={38} rx={4} fill={b.color} strokeWidth="4" initial={false}
@@ -151,7 +151,7 @@ export default function GarbageTruck({ focus }: SceneProps) {
 
       {/* Music: notes float up from the loudspeaker. */}
       {['♪', '♫', '♪', '♫'].map((note, i) => (
-        <motion.text key={i} x={52 + i * 22} fontSize="26" fontWeight="900" fill="#2457C5" initial={false}
+        <motion.text key={i} x={52 + i * 22} fontSize="26" fontWeight="900" fill="#2457C5"
           animate={music && !still ? { y: [236, 150], opacity: [0, 1, 0] } : { y: 200 - i * 12, opacity: music ? 1 : 0 }}
           transition={music && !still ? { ...loop(2.4, i * 0.6), ease: 'easeOut' } : fade}>{note}</motion.text>
       ))}
@@ -162,7 +162,7 @@ export default function GarbageTruck({ focus }: SceneProps) {
       </motion.g>
 
       {/* Music: a family walks a trash bag to the truck. */}
-      <motion.g initial={false}
+      <motion.g
         animate={music && !still ? { x: [20, 0, 0, 20] } : { x: 0 }}
         transition={music && !still ? { duration: 5, times: [0, 0.4, 0.8, 1], repeat: Infinity, ease: 'easeInOut' } : fade}>
         {/* Grown-up. */}

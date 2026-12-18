@@ -36,7 +36,7 @@ export default function Elephant({ focus }: SceneProps) {
       <motion.path d={TRUNK.rest} fill="#7E8794" initial={false}
         animate={{ d: TRUNK[focus] ?? TRUNK.rest }} transition={{ duration: still ? 0 : 0.9, ease: 'easeInOut' }} />
       <path d="M440 226c8 6 18 6 24 0" stroke="#4A515C" strokeWidth="4" strokeLinecap="round" fill="none" />
-      <motion.g initial={false} style={{ originX: 1, originY: 0.4 }}
+      <motion.g style={{ originX: 1, originY: 0.4 }}
         animate={ears && !still ? { scaleX: [1, 1.3, 1] } : { scaleX: ears ? 1.15 : 1 }}
         transition={ears && !still ? { duration: 1.2, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.4 }}>
         <path d="M404 146c-46-8-70 22-66 60c4 34 34 50 64 32c10-26 12-62 2-92z" fill={ears ? '#8C8494' : '#6A7380'} />

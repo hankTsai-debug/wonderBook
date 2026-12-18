@@ -63,7 +63,7 @@ export default function Blinking({ focus }: SceneProps) {
             <circle cx={e.cx} cy={EYE.cy} r="34" fill="#3D7FD0" />
             <circle cx={e.cx} cy={EYE.cy} r="16" fill="#14213D" />
             <circle cx={e.cx + 10} cy={EYE.cy - 12} r="7" fill="#FFFFFF" />
-            <motion.rect x={e.cx - EYE.rx} y={TOP} width={EYE.rx * 2} initial={false}
+            <motion.rect x={e.cx - EYE.rx} y={TOP} width={EYE.rx * 2}
               animate={tears && !still ? { height: [SHUT, SHUT, 0, SHUT], opacity: 0.4 } : { height: SHUT, opacity: tears ? 0.4 : 0 }}
               transition={tears && !still ? { duration: 4, repeat: Infinity, times: [0, 0.92, 0.96, 1] } : { duration: 0.4 }}
               fill="#5EC8FF" />
@@ -82,7 +82,7 @@ export default function Blinking({ focus }: SceneProps) {
       <path d="M320 200Q300 250 306 262Q320 272 334 262Q340 250 320 200" fill="#EDB38E" />
       <path d="M270 310Q320 345 370 310" stroke="#A3324F" strokeWidth="8" fill="none" strokeLinecap="round" />
       {count && DOTS.map((x, i) => (
-        <motion.circle key={x} cx={x} cy="356" r="9" stroke="#A3324F" strokeWidth="2" initial={false}
+        <motion.circle key={x} cx={x} cy="356" r="9" stroke="#A3324F" strokeWidth="2"
           animate={still ? { fill: '#FFD23F' } : { fill: ['#FFFFFF', '#FFFFFF', '#FFD23F', '#FFD23F'] }}
           transition={still ? { duration: 0 } : { duration: 60, repeat: Infinity, times: [0, (i * 4 + 3.8) / 60, (i * 4 + 3.9) / 60, 1] }} />
       ))}

@@ -71,7 +71,6 @@ export default function Microwave({ focus }: SceneProps) {
       <motion.g initial={false} animate={{ opacity: water ? 1 : 0 }} transition={fade}>
         {[236, 256, 276].map((x, i) => (
           <motion.path key={x} d={`M${x} 244q-6-8 0-16t0-16`} fill="none" stroke={WARM} strokeWidth="3" strokeLinecap="round"
-            initial={false}
             animate={water && !still ? { y: [0, -10], opacity: [0, 1, 0] } : { y: -4, opacity: 1 }}
             transition={water && !still ? loop(2, i * 0.5) : fade} />
         ))}
@@ -93,13 +92,12 @@ export default function Microwave({ focus }: SceneProps) {
       {/* Waves: dashed waves leave the magnetron and bounce between the metal walls. */}
       <motion.g initial={false} animate={{ opacity: waves ? 1 : 0 }} transition={fade}>
         <motion.path d={BOUNCE} fill="none" stroke={WAVE} strokeWidth="5" strokeDasharray="14 10" strokeLinejoin="round"
-          initial={false}
           animate={waves && !still ? { strokeDashoffset: [0, -96] } : { strokeDashoffset: 0 }}
           transition={waves && !still ? { duration: 1.2, repeat: Infinity, ease: 'linear' } : fade} />
         <rect x={466} y={84} width={158} height={232} rx={14} fill="#FFFFFF" stroke={WAVE} strokeWidth="3" />
         <text x={545} y={112} textAnchor="middle" fontSize="15" fontWeight="900" fill="#4B3594">微波 Microwaves</text>
         <motion.path d="M485 150q10-16 20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke={WAVE} strokeWidth="4"
-          strokeLinecap="round" initial={false}
+          strokeLinecap="round"
           animate={waves && !still ? { x: [0, 8, 0] } : { x: 0 }}
           transition={waves && !still ? loop(1.4) : fade} />
         <text x={545} y={186} textAnchor="middle" fontSize="13" fontWeight="800" fill="#33475B">看不見的波</text>
@@ -118,7 +116,7 @@ export default function Microwave({ focus }: SceneProps) {
         <path d="M290 250L470 200" stroke="#6B7787" strokeWidth="3" strokeDasharray="6 6" />
         <circle cx={552} cy={198} r={88} fill="#FFF1DE" stroke="#6B7787" strokeWidth="6" />
         {MOLECULES.map((m, i) => (
-          <motion.g key={i} style={{ transformOrigin: `${m.x}px ${m.y}px` }} initial={false}
+          <motion.g key={i} style={{ transformOrigin: `${m.x}px ${m.y}px` }}
             animate={water && !still ? { rotate: [m.a - 30, m.a + 30, m.a - 30] } : { rotate: m.a }}
             transition={water && !still ? { duration: 0.35, repeat: Infinity, ease: 'easeInOut', delay: i * 0.08 } : fade}>
             <circle cx={m.x - 15} cy={m.y + 10} r={8} fill="#FFFFFF" stroke="#7D8FA6" strokeWidth="2" />
@@ -150,7 +148,7 @@ export default function Microwave({ focus }: SceneProps) {
         <text x={540} y={312} textAnchor="middle" fontSize="13" fontWeight="900" fill="#33475B">不放金屬</text>
         <text x={540} y={328} textAnchor="middle" fontSize="12" fontWeight="800" fill="#33475B">No metal inside</text>
         {/* A grown-up's hand presses the start button. */}
-        <motion.g initial={false}
+        <motion.g
           animate={safe && !still ? { x: [0, -4, 0], y: [0, -4, 0] } : { x: 0, y: 0 }}
           transition={safe && !still ? loop(1.6) : fade}>
           <path d="M406 296l20 16" stroke="#E7B48F" strokeWidth="9" strokeLinecap="round" />

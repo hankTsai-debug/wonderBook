@@ -51,7 +51,7 @@ function Tower({ x, lit, still }: { x: number; lit: boolean; still: boolean }) {
         stroke="#5B6573" strokeWidth="5" strokeLinecap="round" />
       <path d={`M${x - 20} ${CELL_Y - 14}L${x + 17} ${CELL_Y - 60}M${x + 20} ${CELL_Y - 14}L${x - 17} ${CELL_Y - 60}M${x - 15} ${CELL_Y - 70}L${x + 12} ${TOP + 70}M${x + 15} ${CELL_Y - 70}L${x - 12} ${TOP + 70}M${x - 17} ${CELL_Y - 60}h34M${x - 12} ${TOP + 70}h24`}
         stroke="#7D8FA6" strokeWidth="2.5" />
-      <motion.rect x={x - 14} y={TOP - 4} width={28} height={22} rx={4} initial={false}
+      <motion.rect x={x - 14} y={TOP - 4} width={28} height={22} rx={4}
         animate={lit && !still ? { fill: ['#33475B', HIGHLIGHT, '#33475B'] } : { fill: lit ? HIGHLIGHT : '#33475B' }}
         transition={lit && !still ? { duration: 1.5, repeat: Infinity } : { duration: still ? 0 : 0.5 }} />
       <path d={`M${x - 18} ${TOP}v14M${x + 18} ${TOP}v14M${x} ${TOP - 4}v-14`} stroke="#33475B" strokeWidth="4" strokeLinecap="round" />
@@ -89,7 +89,6 @@ export default function PhoneCall({ focus }: SceneProps) {
     <g transform={`translate(${from.x} ${from.y}) rotate(${way.deg})`}>
       {[0, 1, 2].map((i) => (
         <motion.path key={i} d="M0 -12A14 14 0 0 1 0 12" fill="none" stroke={HIGHLIGHT} strokeWidth="5" strokeLinecap="round"
-          initial={false}
           animate={on && !still ? { x: [10, way.len - 20], opacity: [0, 1, 1, 0] } : { x: 20 + i * ((way.len - 50) / 2), opacity: on ? 0.9 : 0 }}
           transition={on && !still ? { duration: 1.6, repeat: Infinity, delay: delay + i * 0.53, ease: 'linear' } : fade} />
       ))}
@@ -144,7 +143,7 @@ export default function PhoneCall({ focus }: SceneProps) {
       {/* Mic: small sound arcs from the mouth into the phone, and the voice → electricity → numbers panel. */}
       {[0, 1].map((i) => (
         <motion.path key={i} d={`M${KID + 22 + i * 6} ${258 - 6 - i * 3}q${4 + i * 2} ${6 + i * 3} 0 ${12 + i * 6}`}
-          fill="none" stroke={HIGHLIGHT} strokeWidth="3" strokeLinecap="round" initial={false}
+          fill="none" stroke={HIGHLIGHT} strokeWidth="3" strokeLinecap="round"
           animate={mic && !still ? { opacity: [0, 1, 0] } : { opacity: mic ? 1 : 0 }}
           transition={mic && !still ? { duration: 1, repeat: Infinity, delay: i * 0.3 } : fade} />
       ))}
@@ -162,15 +161,13 @@ export default function PhoneCall({ focus }: SceneProps) {
         <text x={80} y={90} textAnchor="middle" fontSize="12" fontWeight="800" fill="#33475B">聲音 Sound</text>
         <path d="M120 58h40m-8 -6l8 6l-8 6" stroke="#3F5873" strokeWidth="3" fill="none" strokeLinecap="round" />
         {/* Electricity: a wavy line that draws itself. */}
-        <motion.path d="M180 58q12 -22 24 0t24 0t24 0t24 0t24 0" fill="none" stroke={HIGHLIGHT} strokeWidth="4" strokeLinecap="round"
-          initial={false} animate={mic && !still ? { pathLength: [0, 1] } : { pathLength: 1 }}
+        <motion.path d="M180 58q12 -22 24 0t24 0t24 0t24 0t24 0" fill="none" stroke={HIGHLIGHT} strokeWidth="4" strokeLinecap="round" animate={mic && !still ? { pathLength: [0, 1] } : { pathLength: 1 }}
           transition={mic && !still ? { duration: 1.6, repeat: Infinity, repeatDelay: 0.6 } : fade} />
         <text x={240} y={90} textAnchor="middle" fontSize="12" fontWeight="800" fill="#33475B">電 Electricity</text>
         <path d="M320 58h40m-8 -6l8 6l-8 6" stroke="#3F5873" strokeWidth="3" fill="none" strokeLinecap="round" />
         {/* Numbers. */}
         {['0110', '1001', '0111'].map((n, i) => (
-          <motion.text key={n} x={382 + i * 74} y={66} fontSize="24" fontWeight="900" fill="#2457C5" fontFamily="monospace"
-            initial={false} animate={mic && !still ? { opacity: [0, 0, 1, 1] } : { opacity: 1 }}
+          <motion.text key={n} x={382 + i * 74} y={66} fontSize="24" fontWeight="900" fill="#2457C5" fontFamily="monospace" animate={mic && !still ? { opacity: [0, 0, 1, 1] } : { opacity: 1 }}
             transition={mic && !still ? { duration: 2.2, times: [0, 0.3 + i * 0.15, 0.4 + i * 0.15, 1], repeat: Infinity } : fade}>{n}</motion.text>
         ))}
         <text x={490} y={90} textAnchor="middle" fontSize="12" fontWeight="800" fill="#33475B">數字 Numbers</text>

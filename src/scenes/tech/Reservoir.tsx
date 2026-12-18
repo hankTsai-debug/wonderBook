@@ -110,7 +110,6 @@ export default function Reservoir({ focus }: SceneProps) {
       <motion.g initial={false} animate={{ opacity: store ? 1 : 0 }} transition={fade}>
         {RAIN.map((x, i) => (
           <motion.line key={x} x1={x + 8} y1={66} x2={x + 4} y2={78} stroke={WATER} strokeWidth="3" strokeLinecap="round"
-            initial={false}
             animate={store && !still ? { y: [0, 22], opacity: [1, 0] } : { y: 0, opacity: 1 }}
             transition={store && !still ? loop(0.9, i * 0.2) : fade} />
         ))}
@@ -128,7 +127,6 @@ export default function Reservoir({ focus }: SceneProps) {
       <motion.path d="M318 150H340L376 330H312Z" strokeWidth="4" strokeLinejoin="round" initial={false}
         animate={{ fill: dam ? '#D3DAE3' : '#B8C2CE', stroke: dam ? HIGHLIGHT : '#9AA7B8' }} transition={fade} />
       <motion.path d="M318 150H340L376 330H312Z" fill="none" stroke={HIGHLIGHT} strokeWidth="8" strokeLinejoin="round"
-        initial={false}
         animate={dam && !still ? { opacity: [0.2, 0.8, 0.2] } : { opacity: dam ? 0.6 : 0 }}
         transition={dam && !still ? { duration: 1.6, repeat: Infinity } : fade} />
       {/* Pipe drawn again over the dam, so it shows going through. */}

@@ -77,7 +77,6 @@ export default function Aurora({ focus }: SceneProps) {
       {/* Tiny particles from the Sun. */}
       {PARTICLES.map((p, i) => (
         <motion.circle key={i} r={6} fill="#FFE27A"
-          initial={false}
           animate={!particles ? { cx: p.cx[0], cy: p.cy[0], opacity: 0.4 } : still ? { cx: p.cx[3], cy: p.cy[3], opacity: 1 } : { cx: p.cx, cy: p.cy, opacity: [0, 1, 1, 1, 0] }}
           transition={particles && !still ? { duration: 2.6, delay: i * 0.5, repeat: Infinity, ease: 'linear' } : { duration: still ? 0 : 0.4 }} />
       ))}
