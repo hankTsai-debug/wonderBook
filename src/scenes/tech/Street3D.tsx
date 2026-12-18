@@ -115,7 +115,7 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
     }
     if (train.current) train.current.position.x = still ? 0 : ((t * 4) % 100) - 50
     if (rail.current) rail.current.position.x = still ? 0 : ((t * 2.5 + 40) % 110) - 55
-    if (hsr.current) hsr.current.position.x = still ? 0 : ((t * 9) % 130) - 39
+    if (hsr.current) hsr.current.position.x = still ? 0 : ((t * 9) % 110) - 16
     if (pallet.current) pallet.current.position.y = still ? 6 : 0.3 + (Math.sin(t * 0.3) * 0.5 + 0.5) * 9.6
     if (card.current) card.current.position.y = 2 + (still ? 0 : Math.abs(Math.sin(t * 1.6)) * 0.5)
     steps.current.forEach((s, i) => {
@@ -247,12 +247,14 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
           ))}
         </group>
       </>)}
-      {/* a high-speed line on a long viaduct at the back, with a fast white train */}
+      {/* a high-speed line on a long viaduct at the back; its fast white train comes out of the mountain */}
       {s('high-speed-rail', [-12, 8, -22], <>
-        <B s={[130, 0.8, 3]} p={[12, -0.8, 0]} c="#C9CED6" />
-        {Array.from({ length: 13 }, (_, i) => <B key={i} s={[1.2, 7.2, 1.6]} p={[-50 + i * 10, -8, 0]} c="#B3BAC4" />)}
-        {Array.from({ length: 13 }, (_, i) => <B key={i} s={[0.15, 3.4, 0.15]} p={[-48 + i * 10, 0, -1.4]} c="#7A8796" />)}
-        <B s={[130, 0.05, 0.05]} p={[12, 3.2, 0]} c="#3B4450" />
+        <B s={[103, 0.8, 3]} p={[37.5, -0.8, 0]} c="#C9CED6" />
+        <mesh position={[-15, -8, 0]} scale={[7, 11.5, 6]} castShadow><sphereGeometry args={[1, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#6A9E57" roughness={0.9} /></mesh>
+        <B s={[0.4, 2.8, 3]} p={[-12.2, -0.8, 0]} c="#3B4450" />
+        {Array.from({ length: 11 }, (_, i) => <B key={i} s={[1.2, 7.2, 1.6]} p={[-12 + i * 10, -8, 0]} c="#B3BAC4" />)}
+        {Array.from({ length: 11 }, (_, i) => <B key={i} s={[0.15, 3.4, 0.15]} p={[-10 + i * 10, 0, -1.4]} c="#7A8796" />)}
+        <B s={[103, 0.05, 0.05]} p={[37.5, 3.2, 0]} c="#3B4450" />
         <group ref={hsr}>
           <B s={[15, 1.9, 2.2]} p={[-1.5, 0, 0]} c="#FFFFFF" />
           <B s={[15, 0.25, 2.24]} p={[-1.5, 0.75, 0]} c="#F28C28" />
@@ -276,15 +278,24 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
       {/* a reservoir at the left end of the street, where the town's water comes from: the dam faces
           the street and holds a lake between two hills; a stream runs out below the gate */}
       {s('reservoir', [-40, 0, -13], <>
-        <B s={[6, 9, 12]} p={[-8, 0, -3]} c="#6A9E57" />
-        <B s={[6, 9, 12]} p={[8, 0, -3]} c="#6A9E57" />
-        <B s={[26, 11, 4]} p={[0, 0, -11]} c="#5E9150" />
-        <B s={[10, 3, 11]} p={[0, 0, -4]} c="#7FB069" />
-        <B s={[10, 4.4, 9]} p={[0, 3, -5]} c="#4A90D9" />
-        <B s={[10.4, 8, 1.4]} p={[0, 0, 1.2]} c="#D5DAE0" />
-        <B s={[10.8, 0.4, 1.8]} p={[0, 8, 1.2]} c="#9AA5B1" />
-        <B s={[1.6, 1.2, 0.3]} p={[0, 0.8, 2]} c="#3F5873" />
-        <mesh position={[0, 0.25, 5]}><boxGeometry args={[1.2, 0.12, 6]} /><meshStandardMaterial color="#5FB4FF" transparent opacity={0.85} /></mesh>
+        {/* round green mountains, a big ridge behind */}
+        {([[-9, -4, 6.5, 8.5, 9], [9, -4, 6.5, 8.5, 9], [0, -14, 20, 11, 7], [-15, -10, 7, 7, 8], [15, -10, 7, 7, 8]] as const).map(([x, z, sx, sy, sz]) => (
+          <mesh key={`${x}${z}`} position={[x, 0, z]} scale={[sx, sy, sz]} castShadow receiveShadow>
+            <sphereGeometry args={[1, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color={z < -12 ? '#5E9150' : '#6A9E57'} roughness={0.9} />
+          </mesh>
+        ))}
+        {/* the lake: an oval of water filling the valley up to just under the top of the dam */}
+        <mesh position={[0, 3.3, -4.5]} scale={[6.2, 1, 6.2]}><cylinderGeometry args={[1, 1, 6.6, 32]} /><meshStandardMaterial color="#5E9150" /></mesh>
+        <mesh position={[0, 6.62, -4.5]} scale={[6.2, 1, 6.2]}><cylinderGeometry args={[1, 1, 0.04, 32]} /><meshStandardMaterial color="#3F8EDB" roughness={0.25} metalness={0.1} /></mesh>
+        {/* a curved concrete dam between the mountains, its walkway on top */}
+        <mesh position={[0, 3.6, -7]}><cylinderGeometry args={[9, 9.6, 7.2, 32, 1, true, -0.62, 1.24]} /><meshStandardMaterial color="#D5DAE0" side={2} /></mesh>
+        <mesh position={[0, 7.25, -7]}><cylinderGeometry args={[9.1, 9.1, 0.3, 32, 1, false, -0.62, 1.24]} /><meshStandardMaterial color="#9AA5B1" /></mesh>
+        {/* water let out at the foot of the dam runs to the town as a stream */}
+        <B s={[1.4, 1, 0.4]} p={[0, 0.2, 2.6]} c="#3F5873" />
+        <mesh position={[0, 0.06, 6]}><boxGeometry args={[1.4, 0.12, 6.4]} /><meshStandardMaterial color="#5FB4FF" transparent opacity={0.85} /></mesh>
+        {([[-11, 4.6, 1], [-8, 6.6, -2], [10, 5.6, 0], [12, 3.6, 3], [-5, 9.2, -13], [6, 9.6, -12]] as const).map(([x, y, z]) => (
+          <mesh key={`${x}${z}`} position={[x, y + 0.7, z]} castShadow><coneGeometry args={[0.7, 1.8, 10]} /><meshStandardMaterial color="#3F7D46" /></mesh>
+        ))}
       </>)}
       {/* a house cut open: fridge, microwave, tap, toilet */}
       <group position={[-20, 0, -6]}>
