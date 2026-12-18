@@ -154,6 +154,32 @@ const PUMP_TAIPEI_MANUAL = 'https://www-ws.gov.taipei/001/Upload/public/Attachme
 const PTRAP_BEND_WIKI = 'https://en.wikipedia.org/wiki/Trap_(plumbing)'
 const PTRAP_SEAL_LAW = 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0070066&flno=2'
 const PTRAP_DRY_SDSD = 'https://www.sdsdut.gov/what-s-that-smell-understanding-sewer-odors-and-p-traps'
+// Railway: 香港機電工程署 (EMSD) Railway City FAQ: the ballast, "or stone chippings", holds the track in place,
+// distributes the load from the track through the sleepers to the track bed, and drains water; "The rails
+// are in fact supported by the sleepers positioned at regular intervals". Scientific American (Science
+// Buddies) "Train Wheel Science": an axle joins the two wheels so they turn at the same rate; the wheels are
+// slightly conical, larger on the inside; "a flange, or raised edge, on the inner side to prevent the train
+// from falling off the tracks"; on a curve the outer wheel runs on the larger part, so it goes farther.
+// It also supports the railway quiz. Wikipedia "Railroad switch": a pair of linked tapering rails (points,
+// switch rails) moves into one of two positions to send the train straight or onto the diverging track;
+// some are moved by a lever, most by a remotely controlled switch machine. (No Taiwan official page found
+// that explains these three parts plainly; 淡江大學's track lecture notes agree on the ballast.)
+const RAILWAY_TRACK_EMSD = 'https://emsd.gov.hk/railway_city/faq_con12.html'
+const RAILWAY_WHEEL_SCIAM = 'https://www.scientificamerican.com/article/train-wheel-science/'
+const RAILWAY_SWITCH_WIKI = 'https://en.wikipedia.org/wiki/Railroad_switch'
+// High-speed rail: Kids Web Japan (Japan's Ministry of Foreign Affairs) "Japan's Evolving Shinkansen Bullet
+// Train": "Model N700A's characteristic long nose is designed to improve speed and reduce noise"; it runs at
+// up to 300 km/h between Shin-Osaka and Hakata; new models add greater safety and more comfortable seats.
+// 《土木水利》49卷3期 (2022) "集電弓–電車線系統在鐵路提速的技術課題": 台鐵、高鐵 use 架空線 AC 25KV; a substation
+// turns the power into 25 kV and sends it along the 電車線; "列車以集電弓碰觸電車線下緣將電力引入"; springs in
+// the 升降弓裝置 push the pantograph up until it touches the wire; the current returns through the rails.
+// It also supports the high-speed-rail quiz. Same journal, 林智強 (國立高雄科技大學) "軌道路線結構之性能品質升級":
+// 高鐵 top speed 300 km/h; "橋樑或高架橋段約佔全路線的73%，另外隧道佔全路線的18%"; "路線上的提速關鍵在於彎道";
+// "以高鐵為例，其通過線是完全不靠月台，這樣可以確保列車在高速狀態下穩定的通過". (交通部鐵道局's 台灣高鐵 page
+// gives the same 73% and 18%, but it sits behind a CAPTCHA, so it was not read.)
+const HSR_NOSE_KWJ = 'https://web-japan.org/kidsweb/hitech/shinkansen/index.html'
+const HSR_POWER_CICHE = 'https://www.ciche.org.tw/wordpress/wp-content/uploads/2022/08/DB4903-P023-%E5%B0%88%E8%BC%AF-%E9%9B%86%E9%9B%BB%E5%BC%93-%E9%9B%BB%E8%BB%8A%E7%B7%9A.pdf'
+const HSR_TRACK_CICHE = 'https://www.ciche.org.tw/wordpress/wp-content/uploads/2022/08/DB4903-P014-%E5%B0%88%E8%BC%AF-%E8%BB%8C%E9%81%93%E8%B7%AF%E7%B7%9A%E7%B5%90%E6%A7%8B.pdf'
 
 export const TOPICS: Topic[] = [
   {
@@ -1055,6 +1081,112 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '潛盾機', en: 'A tunnel boring machine' },
         { zh: '怪手', en: 'A digger' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'railway',
+    category: 'tech',
+    title: { zh: '火車怎麼在鐵軌上跑', en: 'How does a train run on its tracks?' },
+    scene: 'railway',
+    facts: [
+      {
+        focus: 'track',
+        source: RAILWAY_TRACK_EMSD,
+        text: {
+          little: { zh: '鐵軌下面有枕木，枕木下面有石頭。', en: 'Rails rest on sleepers, and sleepers rest on stones.' },
+          middle: { zh: '鐵軌架在一根根枕木上，枕木下面鋪著碎石。碎石把火車的重量分散到地上。', en: 'Rails rest on sleepers, and the sleepers sit on a bed of crushed stones. The stones spread the weight out over the ground.' },
+          big: {
+            zh: '鐵軌由一根根排好的枕木撐著，枕木下面鋪著碎石，叫做道碴。道碴把重量從枕木分散到下面的路基。道碴也把軌道固定好，還讓雨水流走。',
+            en: 'The rails rest on sleepers laid at even gaps, and the sleepers sit on crushed stones called ballast. The ballast spreads the load from the sleepers to the ground below. It also holds the track in place and lets rainwater drain away.',
+          },
+        },
+      },
+      {
+        focus: 'wheels',
+        source: RAILWAY_WHEEL_SCIAM,
+        text: {
+          little: { zh: '火車輪子的內側，有一圈凸起的邊。', en: 'Train wheels have a raised rim on the inside edge.' },
+          middle: { zh: '火車輪子內側有凸起的輪緣，讓輪子不會滑出鐵軌。輪子的面還有一點斜，像圓錐。', en: "A raised rim called a flange on each wheel's inside edge keeps it on the rail. Each wheel is also slightly cone-shaped." },
+          big: {
+            zh: '輪子內側有凸起的輪緣，讓火車不會滑出鐵軌。輪子也有一點像圓錐，靠內側的那圈比較大。轉彎時，外側輪子用大的那圈跑，走得比較遠，火車就順著彎道轉過去。',
+            en: "A raised rim called a flange on each wheel's inside edge keeps the train on the rails. Each wheel is also slightly cone-shaped, bigger on the inside. On a curve, the outer wheel rolls on its bigger part, so it goes farther and the train follows the bend.",
+          },
+        },
+      },
+      {
+        focus: 'switch',
+        source: RAILWAY_SWITCH_WIKI,
+        text: {
+          little: { zh: '轉轍器讓火車換到另一條軌道。', en: 'A switch lets a train move onto another track.' },
+          middle: { zh: '轉轍器裡有兩條可以移動的尖尖鐵軌。它們往旁邊一移，火車就換到另一條路。', en: 'A switch has two thin rails that can slide sideways. Where they sit decides which track the train takes.' },
+          big: {
+            zh: '轉轍器有一對連在一起、尖尖的可動鐵軌，叫做尖軌。尖軌移到一邊，火車直直往前走；移到另一邊，火車就轉進旁邊的軌道。有些尖軌靠人扳拉桿，大多數由遠方控制的機器來推。',
+            en: 'A switch has a pair of linked, pointed rails that can move sideways. In one spot they send the train straight on, and in the other they guide it onto the side track. Some switches are still moved by a lever, but most use a machine controlled from far away.',
+          },
+        },
+      },
+    ],
+    // The answer comes from RAILWAY_WHEEL_SCIAM: a flange on the inner side keeps the train on the tracks.
+    quiz: {
+      question: { zh: '火車的輪子為什麼不會滑出鐵軌？', en: 'What keeps train wheels on the rails?' },
+      answers: [
+        { zh: '輪子內側有輪緣', en: 'A raised rim on the inside of each wheel' },
+        { zh: '輪子用膠水黏住', en: 'Glue on the wheels' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'high-speed-rail',
+    category: 'tech',
+    title: { zh: '高鐵為什麼跑得那麼快？', en: 'Why is the high-speed train so fast?' },
+    scene: 'high-speed-rail',
+    facts: [
+      {
+        focus: 'nose',
+        source: HSR_NOSE_KWJ,
+        text: {
+          little: { zh: '高速列車的車頭很長，幫它跑快又安靜。', en: 'Long noses help fast trains run fast and quietly.' },
+          middle: { zh: '高速列車的車頭做得又長又尖。這樣列車能跑得更快，聲音也更小。', en: 'High-speed trains have long, pointed noses. The shape helps the train go faster and make less noise.' },
+          big: {
+            zh: '日本新幹線N700A列車有很長的車頭，設計來讓它跑得更快、聲音更小。它最快每小時可以跑300公里。新幹線一直在進步，變得更快、更安全、更舒服。',
+            en: "The long nose of Japan's N700A bullet train is designed to help it go faster and make less noise. It can run at up to 300 km/h. Japan keeps making its bullet trains safer and more comfortable.",
+          },
+        },
+      },
+      {
+        focus: 'power',
+        source: HSR_POWER_CICHE,
+        text: {
+          little: { zh: '車頂的集電弓碰著電線，把電送進列車。', en: 'An arm on the roof takes power from a wire.' },
+          middle: { zh: '高鐵頭上有一條電線，叫電車線。車頂的集電弓往上頂住它，把電送去讓列車跑。', en: 'A wire hangs above the high-speed rail track. A roof arm called a pantograph presses on it to get power.' },
+          big: {
+            zh: '變電站把電變成25000伏特，送到鐵軌上方的電車線。集電弓裡有彈簧把它往上推，一直碰著電線。電流進到車廂當動力，再從鐵軌流回變電站。',
+            en: 'A substation turns power into 25,000 volts and sends it to the wire above the track. Springs push the pantograph up so it keeps touching the wire. The power runs the train, then flows back to the substation through the rails.',
+          },
+        },
+      },
+      {
+        focus: 'track',
+        source: HSR_TRACK_CICHE,
+        text: {
+          little: { zh: '高鐵大多跑在長長的高架橋上。', en: 'Most high-speed rail track sits up on long bridges.' },
+          middle: { zh: '台灣高鐵大約七成多的路線蓋在橋上。彎道太急的話，列車就要慢下來。', en: "About 73 percent of Taiwan's high-speed line is on bridges. Sharp bends would make a train slow down." },
+          big: {
+            zh: '台灣高鐵全線大約73%是橋梁和高架橋，18%是隧道。彎道越急，列車越要減速，所以彎道是提速的關鍵。不停靠的車站，高鐵有不靠月台的通過線，讓列車穩穩地高速通過。',
+            en: "About 73 percent of Taiwan's high-speed line is on bridges and viaducts, and 18 percent is in tunnels. The sharper a bend, the more a train must slow down, so bends limit speed. At stations where it does not stop, the train uses a through track away from the platforms.",
+          },
+        },
+      },
+    ],
+    // The answer comes from HSR_POWER_CICHE: "列車以集電弓碰觸電車線下緣將電力引入".
+    quiz: {
+      question: { zh: '高鐵的電從哪裡來？', en: 'Where does the high-speed train get its power?' },
+      answers: [
+        { zh: '車頂的集電弓碰上面的電線', en: 'A roof arm touches the wire above' },
+        { zh: '車上燒煤炭', en: 'It burns coal on board' },
       ],
       correct: 0,
     },

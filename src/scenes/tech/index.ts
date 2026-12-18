@@ -17,6 +17,8 @@ import Reservoir from './Reservoir.tsx'
 import PTrap from './PTrap.tsx'
 import GarbageCompactor from './GarbageCompactor.tsx'
 import Pump from './Pump.tsx'
+import Railway from './Railway.tsx'
+import HighSpeedRail from './HighSpeedRail.tsx'
 
 export const SCENES: Record<string, Scene> = {
   microwave: {
@@ -108,5 +110,15 @@ export const SCENES: Record<string, Scene> = {
     flat: Pump,
     focus: ['spin', 'up', 'tank'],
     label: '公寓大樓剖面：地下的自來水管接到1樓的蓄水池，旁邊的抽水馬達把水沿著水管推上屋頂的水塔，水再往下流到每一層的水龍頭，旁邊放大的泡泡裡有會轉的葉輪 An apartment building cut open: a water main under the ground fills a ground tank on the first floor, a pump beside it pushes the water up a pipe to the roof tank, and the water flows down to a tap on every floor, with a zoom bubble showing the spinning impeller',
+  },
+  railway: {
+    flat: Railway,
+    focus: ['track', 'wheels', 'switch'],
+    label: '鐵軌的側面：火車車廂停在鐵軌上，鐵軌架在枕木上，枕木下面鋪著道碴；右上放大的泡泡從前面看一對車輪，輪子內側有輪緣；右下從上面看轉轍器，尖軌移動，小火車開進旁邊的軌道 A train track from the side: a train car on the rails, the rails on sleepers and the sleepers on a bed of stones called ballast; a zoom bubble at the top right shows a pair of wheels from the front with a flange on the inside of each wheel; a panel at the bottom right shows a switch from above, where the switch rails slide and a small train takes the side track',
+  },
+  'high-speed-rail': {
+    flat: HighSpeedRail,
+    focus: ['nose', 'power', 'track'],
+    label: '高架橋上的高鐵：白色車身、橘色線條和長長的車頭，車頂的集電弓碰著上面的電線，空氣順著車頭流過去，高架橋下面有道路和田；左上放大的泡泡裡，集電弓在電線下面滑動 A high-speed train on a viaduct: a white body with an orange stripe and a long nose, a pantograph on the roof touching the wire above, air flowing over the nose, and a road and fields under the viaduct; a zoom bubble at the top left shows the pantograph sliding under the wire',
   },
 }

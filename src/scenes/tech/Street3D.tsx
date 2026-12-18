@@ -20,10 +20,13 @@ const NAMES: Record<string, [string, string]> = {
   'phone-call': ['手機', 'Phone call'], escalator: ['手扶梯', 'Escalator'], easycard: ['悠遊卡', 'EasyCard'], airplane: ['飛機', 'Airplane'],
   'parking-tower': ['停車塔', 'Parking tower'], 'utility-pipes': ['地下管線', 'Pipes'], 'subway-tunnel': ['捷運隧道', 'Subway'],
   reservoir: ['水庫', 'Reservoir'], pump: ['抽水馬達', 'Pump'], 'p-trap': ['S形水管', 'S-bend'],
-  'garbage-compactor': ['垃圾車車斗', 'Truck back'],
+  'garbage-compactor': ['垃圾車車斗', 'Truck back'], railway: ['火車', 'Railway'], 'high-speed-rail': ['高鐵', 'High-speed rail'],
 }
 
 const LIFT: Record<string, number> = { fridge: 0.5, microwave: 2.2, 'tap-water': 1.2, toilet: 0.5, 'traffic-light': 0.8, 'garbage-truck': 1.4, elevator: -7, 'phone-call': -1.4, escalator: 0.8, easycard: 1.2, airplane: 1, 'parking-tower': 0.6, 'utility-pipes': -3, 'subway-tunnel': 0.4, reservoir: 1.6, pump: -12, 'p-trap': 0.3, 'garbage-compactor': 0.4 }
+// Things that run the whole street (tracks) carry their bubble at a fixed point above the spot's position,
+// not above the middle of the whole thing.
+const ANCHOR: Record<string, V3> = { railway: [0, 3.5, 0], 'high-speed-rail': [0, 6.5, 0] }
 
 /** A box whose position is its bottom centre, so things stand on the ground. */
 function B({ s, p = [0, 0, 0], c, glow }: { s: V3; p?: V3; c: string; glow?: string }) {
@@ -87,6 +90,8 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
   const notes = useRef<(Mesh | null)[]>([])
   const train = useRef<Group>(null)
   const pallet = useRef<Group>(null)
+  const rail = useRef<Group>(null)
+  const hsr = useRef<Group>(null)
   const { camera, size } = useThree()
   const box = useRef(new Box3())
   // Where each bubble sits, measured once: moving parts (music notes, the card, a hovered thing
@@ -109,6 +114,8 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
       plane.current.rotation.set(0, Math.cos(a) >= 0 ? 0 : Math.PI, still ? 0 : Math.sin(a) * 0.12)
     }
     if (train.current) train.current.position.x = still ? 0 : ((t * 4) % 100) - 50
+    if (rail.current) rail.current.position.x = still ? 0 : ((t * 2.5 + 40) % 110) - 55
+    if (hsr.current) hsr.current.position.x = still ? 0 : ((t * 9) % 130) - 39
     if (pallet.current) pallet.current.position.y = still ? 6 : 0.3 + (Math.sin(t * 0.3) * 0.5 + 0.5) * 9.6
     if (card.current) card.current.position.y = 2 + (still ? 0 : Math.abs(Math.sin(t * 1.6)) * 0.5)
     steps.current.forEach((s, i) => {
@@ -127,6 +134,10 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
       .filter(([id, g]) => g && live.has(id) && pins.current[id])
       .map(([id, g]) => {
         let at = anchors.current[id]
+        if (!at && ANCHOR[id]) {
+          at = g!.getWorldPosition(new Vector3()).add(new Vector3(...ANCHOR[id]))
+          anchors.current[id] = at
+        }
         if (!at || id === 'airplane') {
           box.current.setFromObject(g!)
           at = box.current.getCenter(new Vector3())
@@ -153,8 +164,11 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
         y = Math.max(o.y, h + 4)
         for (let q = hits(y), n = 0; q && n < 12; q = hits(y), n++) y = q.y + h + 6
       }
-      if (!o.off) placed.push({ x, y, w, h })
-      el.style.visibility = o.off ? 'hidden' : ''
+      // A bubble pushed down into the hint bar at the bottom is hidden: the cards below the street
+      // still list every topic, and sliding the street brings the bubble back.
+      const off = o.off || y > size.height - 44
+      if (!off) placed.push({ x, y, w, h })
+      el.style.visibility = off ? 'hidden' : ''
       el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`
     }
   })
@@ -218,6 +232,36 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
         </group>
       </>)}
 
+      {/* a railway behind the houses: stones, sleepers, two rails and a slow train */}
+      {s('railway', [-7, 0, -15], <>
+        <B s={[120, 0.25, 3]} p={[7, 0, 0]} c="#9C978F" />
+        {Array.from({ length: 60 }, (_, i) => <B key={i} s={[0.35, 0.12, 2.4]} p={[-52 + i * 2, 0.25, 0]} c="#7A5A3C" />)}
+        {[-0.7, 0.7].map((z) => <B key={z} s={[120, 0.14, 0.14]} p={[7, 0.37, z]} c="#5B6470" />)}
+        <group ref={rail}>
+          {[-5, 0, 5].map((x) => (
+            <group key={x} position={[x, 0.5, 0]}>
+              <B s={[4.6, 2, 2.2]} p={[0, 0.3, 0]} c="#F2F5F8" />
+              <B s={[4.6, 0.35, 2.24]} p={[0, 1, 0]} c="#1E5BB8" />
+              <B s={[4.6, 0.2, 2.24]} p={[0, 1.6, 0]} c="#FFC531" />
+            </group>
+          ))}
+        </group>
+      </>)}
+      {/* a high-speed line on a long viaduct at the back, with a fast white train */}
+      {s('high-speed-rail', [-12, 8, -22], <>
+        <B s={[130, 0.8, 3]} p={[12, -0.8, 0]} c="#C9CED6" />
+        {Array.from({ length: 13 }, (_, i) => <B key={i} s={[1.2, 7.2, 1.6]} p={[-50 + i * 10, -8, 0]} c="#B3BAC4" />)}
+        {Array.from({ length: 13 }, (_, i) => <B key={i} s={[0.15, 3.4, 0.15]} p={[-48 + i * 10, 0, -1.4]} c="#7A8796" />)}
+        <B s={[130, 0.05, 0.05]} p={[12, 3.2, 0]} c="#3B4450" />
+        <group ref={hsr}>
+          <B s={[15, 1.9, 2.2]} p={[-1.5, 0, 0]} c="#FFFFFF" />
+          <B s={[15, 0.25, 2.24]} p={[-1.5, 0.75, 0]} c="#F28C28" />
+          <mesh position={[7.5, 0.75, 0]} rotation-z={-Math.PI / 2} scale={[1, 1, 1.1]}>
+            <coneGeometry args={[1, 3.5, 4, 1]} /><meshStandardMaterial color="#FFFFFF" />
+          </mesh>
+          <B s={[0.1, 1.3, 0.1]} p={[0, 1.9, 0]} c="#3B4450" />
+        </group>
+      </>)}
       {/* a parking tower: cars on shelves, a lift in the middle */}
       {s('parking-tower', [1, 0, -8.5], <>
         <B s={[6.4, 12, 0.3]} p={[0, 0, -2]} c="#E9EDF3" />

@@ -311,4 +311,12 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     en: { id: "wRWSU75W1_Q", title: "How a Garbage Truck Works", channel: "Homewood Disposal", seconds: 232 },
     zh: { id: "SSlajycCOmc", title: "03 垃圾車進出有學問", channel: "林韡紘", seconds: 116 },
   },
+"railway": {
+    en: { id: "aCsSc0TeLsY", title: "Everything you need to know about railway track! (Britain's Digital Railways)", channel: "Fun Kids Learn", seconds: 223 },
+    zh: { id: "9Xf4cidW7hg", title: "科普小學堂－火車沒有方向盤", channel: "臺灣鐵路 影音專區", seconds: 235 },
+  },
+  "high-speed-rail": {
+    en: { id: "oL-AOAOSTFw", title: "How Japan’s High-Speed Bullet Train Works | Rise Of The Machines", channel: "Quest TV", seconds: 473 },
+    zh: { id: "R-EwfRzjZBA", title: "【YOYO小博士】｜為什麼高鐵比火車快？", channel: "YOYOTV", seconds: 288 },
+  },
 }
