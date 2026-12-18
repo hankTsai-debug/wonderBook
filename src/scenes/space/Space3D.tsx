@@ -4,7 +4,7 @@ import { useReducedMotion } from 'motion/react'
 import { type ReactNode, type RefObject, useEffect, useMemo, useRef } from 'react'
 import { AdditiveBlending, BufferAttribute, BufferGeometry, type Group, type Mesh, Vector3 } from 'three'
 import { NAMES } from '../worldNames.ts'
-import { BubbleLinks, Bubbles, type Pins, Spot, type V3 } from '../world3d.tsx'
+import { BubbleLinks, Bubbles, type Pins, Spot, useHold, type V3 } from '../world3d.tsx'
 
 // 宇宙 shelf page: a solar system in 3D, not to scale. Each thing is a topic: the Sun, Mars,
 // Saturn, the Moon, the space station, a rocket, a comet, a far star, the Moon's shadow (eclipse)
@@ -229,22 +229,11 @@ function Fit() {
 export default function Space3D({ ids }: { ids: string[] }) {
   const still = useReducedMotion() ?? false
   const pins = useRef<Record<string, HTMLAnchorElement | null>>({})
-  const held = useRef(false)
-  const letGo = useRef(0)
+  const { held, props } = useHold()
   const live = new Set(ids.filter((id) => id in names))
-  useEffect(() => () => { document.body.style.cursor = ''; clearTimeout(letGo.current) }, [])
-  // A mouse over the picture, or a finger on it (and for a few seconds after), stops the planets.
-  const hold = (on: boolean, wait = 0) => {
-    clearTimeout(letGo.current)
-    if (on) held.current = true
-    else letGo.current = window.setTimeout(() => { held.current = false }, wait)
-  }
+  useEffect(() => () => { document.body.style.cursor = '' }, [])
   return (
-    <div className="street3d world-space" role="group" aria-label="3D 太陽系：點星球打開主題 A 3D solar system: tap a thing to open its topic"
-      onPointerEnter={(e) => e.pointerType === 'mouse' && hold(true)}
-      onPointerLeave={(e) => e.pointerType === 'mouse' && hold(false)}
-      onPointerDown={() => hold(true)}
-      onPointerUp={(e) => e.pointerType !== 'mouse' && hold(false, 6000)}>
+    <div className="street3d world-space" role="group" aria-label="3D 太陽系：點星球打開主題 A 3D solar system: tap a thing to open its topic" {...props}>
       <Canvas camera={{ position: [0, 50, 60], fov: 42, far: 600 }} dpr={[1, 2]}>
         <Fit />
         <World live={live} pins={pins} still={still} held={held} />

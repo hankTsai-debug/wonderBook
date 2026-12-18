@@ -19,6 +19,10 @@ export const NAMES = {
     'space-station': ['太空站', 'Space station'], rocket: ['火箭', 'Rocket'], comets: ['彗星', 'Comet'], 'space-food': ['太空食物', 'Space food'],
     'saturn-rings': ['土星光環', "Saturn's rings"], 'solar-eclipse': ['日食', 'Eclipse'],
   }),
+  ocean: names({
+    'coral-reef': ['珊瑚礁', 'Coral reef'], 'sea-turtle': ['海龜', 'Sea turtle'], shark: ['大白鯊', 'Shark'], octopus: ['章魚', 'Octopus'],
+    'blue-whale': ['藍鯨', 'Blue whale'],
+  }),
 } satisfies Partial<Record<CategoryId, Names>>
 
 /** The categories whose shelf page opens on a 3D world. */

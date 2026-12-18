@@ -5,11 +5,12 @@ import LevelPicker from './LevelPicker.tsx'
 import TopicPage from './TopicPage.tsx'
 import { hasWorld, type NAMES } from './scenes/worldNames.ts'
 
-// Some shelves open on a 3D world: a street for 生活科技, a solar system for 宇宙.
+// Some shelves open on a 3D world: a street for 生活科技, a solar system for 宇宙, a sea for 海洋.
 // three.js downloads only when such a shelf is opened.
 const WORLDS = {
   tech: lazy(() => import('./scenes/tech/Street3D.tsx')),
   space: lazy(() => import('./scenes/space/Space3D.tsx')),
+  ocean: lazy(() => import('./scenes/ocean/Ocean3D.tsx')),
 } satisfies Record<keyof typeof NAMES, unknown>
 
 function hasWebGL() {

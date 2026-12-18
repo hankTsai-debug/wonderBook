@@ -133,3 +133,26 @@ export function BubbleLinks({ live, pins, names }: { live: Set<string>; pins: Pi
     </div>
   )
 }
+
+/**
+ * Stops a world's moving things while a mouse is over it, or a finger is on it and for a few
+ * seconds after, so a small child can tap a moving thing or its bubble. Spread `props` on the
+ * world's outer element and read `held.current` in useFrame.
+ */
+export function useHold() {
+  const held = useRef(false)
+  const letGo = useRef(0)
+  useEffect(() => () => clearTimeout(letGo.current), [])
+  const hold = (on: boolean, wait = 0) => {
+    clearTimeout(letGo.current)
+    if (on) held.current = true
+    else letGo.current = window.setTimeout(() => { held.current = false }, wait)
+  }
+  const props = {
+    onPointerEnter: (e: { pointerType: string }) => { if (e.pointerType === 'mouse') hold(true) },
+    onPointerLeave: (e: { pointerType: string }) => { if (e.pointerType === 'mouse') hold(false) },
+    onPointerDown: () => hold(true),
+    onPointerUp: (e: { pointerType: string }) => { if (e.pointerType !== 'mouse') hold(false, 6000) },
+  }
+  return { held, props }
+}

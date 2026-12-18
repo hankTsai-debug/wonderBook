@@ -92,8 +92,8 @@ test('the 生活科技 shelf opens on a 3D street, and a bubble opens its topic'
   expect(errors).toEqual([])
 })
 
-test('bubbles on the 3D street and in space never cover each other', async ({ page }) => {
-  for (const shelf of ['#tech', '#space']) for (const size of [{ width: 1280, height: 900 }, { width: 820, height: 1180 }, { width: 390, height: 844 }]) {
+test('bubbles in the 3D worlds never cover each other', async ({ page }) => {
+  for (const shelf of ['#tech', '#space', '#ocean']) for (const size of [{ width: 1280, height: 900 }, { width: 820, height: 1180 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(size)
     await page.goto(`/${shelf}`)
     await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
@@ -111,20 +111,21 @@ test('bubbles on the 3D street and in space never cover each other', async ({ pa
   }
 })
 
-test('the 宇宙 shelf opens on a solar system; the planets stop under the mouse, and a bubble opens its topic', async ({ page }) => {
+for (const [shelf, open, heading] of [['space', 'mars', /火星/], ['ocean', 'octopus', /章魚/]] as const)
+test(`the ${shelf} world stops moving under the mouse, and a bubble opens its topic`, async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
-  await page.goto('/#space')
+  await page.goto(`/#${shelf}`)
   await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
-  await expect(page.locator('.street-pin')).toHaveCount(topicsIn('space').length)
+  await expect(page.locator('.street-pin')).toHaveCount(topicsIn(shelf).length)
   await mouseOnWorld(page)
   await page.waitForTimeout(1000)
   const where = () => page.locator('.street-pin').evaluateAll((as) => as.map((a) => (a as HTMLElement).style.transform))
   const before = await where()
   await page.waitForTimeout(800)
   expect(await where()).toEqual(before)
-  await page.locator('.street-pin[href="#mars"]').click({ timeout: 5000 })
-  await expect(page.getByRole('heading', { name: /火星/ })).toBeVisible()
+  await page.locator(`.street-pin[href="#${open}"]`).click({ timeout: 5000 })
+  await expect(page.getByRole('heading', { name: heading })).toBeVisible()
   expect(errors).toEqual([])
 })
 
