@@ -6,6 +6,12 @@ const SKELETON = 'https://training.seer.cancer.gov/anatomy/skeletal/divisions/'
 const TEETH = 'https://www.nemours.org/kidshealth/parents/articles/mouth-teeth.html'
 const BRAIN = 'https://www.nemours.org/kidshealth/parents/articles/nervous-system.html'
 const LUNGS = 'https://www.nemours.org/kidshealth/parents/articles/respiratory-system.html'
+const SLEEP_NHLBI_HOURS = 'https://www.nhlbi.nih.gov/health/sleep/how-much-sleep'
+const SLEEP_NHLBI_WHY = 'https://www.nhlbi.nih.gov/health/sleep/why-sleep-important'
+const SLEEP_NEMOURS = 'https://www.nemours.org/kidshealth/parents/articles/sleep.html'
+const BLINKING_AAO_TEARS = 'https://www.aao.org/eye-health/tips-prevention/facts-about-tears'
+const BLINKING_AAO_SCREENS = 'https://www.aao.org/eye-health/tips-prevention/computer-usage'
+const BLINKING_NEMOURS = 'https://www.nemours.org/kidshealth/parents/articles/eyes.html'
 
 export const TOPICS: Topic[] = [
   {
@@ -291,6 +297,128 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '氧氣', en: 'Oxygen' },
         { zh: '二氧化碳', en: 'Carbon dioxide' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'sleep',
+    category: 'body',
+    title: { zh: '我們為什麼要睡覺？', en: 'Why do we need sleep?' },
+    scene: 'sleep',
+    facts: [
+      {
+        focus: 'hours',
+        source: SLEEP_NHLBI_HOURS,
+        text: {
+          little: { zh: '小朋友要睡得比大人更久。', en: 'Kids need more sleep than grown-ups do.' },
+          middle: {
+            zh: '6 到 12 歲的小朋友，每天要睡 9 到 12 小時。',
+            en: 'Children aged 6 to 12 should sleep 9 to 12 hours a day.',
+          },
+          big: {
+            zh: '3 到 5 歲的小朋友，每天要睡 10 到 13 小時。6 到 12 歲要睡 9 到 12 小時，大人要睡 7 到 9 小時。小小孩的時間包括午睡。',
+            en: 'Children aged 3 to 5 should sleep 10 to 13 hours a day, including naps. Children aged 6 to 12 need 9 to 12 hours. Adults need 7 to 9 hours.',
+          },
+        },
+      },
+      {
+        focus: 'memory',
+        source: SLEEP_NHLBI_WHY,
+        text: {
+          little: { zh: '睡覺幫你記住學過的東西。', en: 'Sleep helps you remember what you learned.' },
+          middle: {
+            zh: '睡覺時，身體還在幫大腦工作。睡眠幫你把學過的東西記牢。',
+            en: 'While you sleep, your body keeps working for your brain. Sleep helps you hold on to what you learned.',
+          },
+          big: {
+            zh: '睡覺的時候，身體還在努力工作，幫大腦保持健康。睡眠也幫助你學習，形成長久的記憶。',
+            en: 'During sleep, your body works to keep your brain healthy. Sleep also helps you learn and form long-term memories.',
+          },
+        },
+      },
+      {
+        focus: 'grow',
+        source: SLEEP_NEMOURS,
+        text: {
+          little: { zh: '睡得很熟時，身體會幫你長大。', en: 'Deep sleep helps your body grow.' },
+          middle: {
+            zh: '睡得很熟的時候，叫做深層睡眠。這時身體會放出幫你長大的荷爾蒙。',
+            en: 'The part of sleep when you sleep most soundly is deep sleep. Then your body releases hormones that help you grow.',
+          },
+          big: {
+            zh: '一個晚上的睡眠會經過好幾個階段。深層睡眠最能讓人恢復精神，也最難被叫醒。這時身體會放出生長和發育需要的荷爾蒙。',
+            en: 'Each night, sleep goes through several stages. Deep sleep is the most refreshing stage, and it is the hardest to wake up from. During it, your body releases hormones needed for growth.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '睡眠怎麼幫助大腦？', en: 'How does sleep help your brain?' },
+      answers: [
+        { zh: '幫你記住學過的東西', en: 'It helps you remember what you learned' },
+        { zh: '讓你忘掉所有東西', en: 'It makes you forget everything' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'blinking',
+    category: 'body',
+    title: { zh: '我們為什麼會眨眼？', en: 'Why do we blink?' },
+    scene: 'blinking',
+    facts: [
+      {
+        focus: 'tears',
+        source: BLINKING_AAO_TEARS,
+        text: {
+          little: { zh: '眨眼會把眼淚抹在眼睛上。', en: 'Each blink spreads tears over your eye.' },
+          middle: {
+            zh: '每次眨眼，眼淚就鋪滿眼睛表面。眼淚讓眼睛保持濕潤，也擋住灰塵。',
+            en: 'Each time you blink, tears spread across your eye. Tears keep your eye wet and keep dirt away.',
+          },
+          big: {
+            zh: '眼睛上方的淚腺一直在做眼淚。每次眨眼，眼淚就鋪滿眼睛表面，保持濕潤、擋住灰塵。然後，眼淚從眼皮角落的小洞流走，最後流進鼻子。',
+            en: 'Glands above each eye make tears all the time. Each blink spreads them across the eye to keep it wet and keep dirt away. Then the tears drain through tiny holes in the corners of your eyelids into your nose.',
+          },
+        },
+      },
+      {
+        focus: 'count',
+        source: BLINKING_AAO_SCREENS,
+        text: {
+          little: { zh: '我們每分鐘大約眨眼 15 次。', en: 'We blink about 15 times every minute.' },
+          middle: {
+            zh: '人通常每分鐘眨眼大約 15 次。每眨一次，眼睛就得到需要的水分。',
+            en: 'People usually blink about 15 times a minute. Blinking gives the eye the moisture it needs.',
+          },
+          big: {
+            zh: '人通常每分鐘眨眼大約 15 次，讓眼睛表面得到水分。看電腦或平板時，我們每分鐘只眨大約 5 到 7 次。所以看螢幕時，記得常常眨眼。',
+            en: "People usually blink about 15 times a minute to keep the eye's surface moist. When we look at a computer or tablet, we blink only about 5 to 7 times a minute. So remember to blink often when you use a screen.",
+          },
+        },
+      },
+      {
+        focus: 'auto',
+        source: BLINKING_NEMOURS,
+        text: {
+          little: { zh: '不用想，眼睛就會自己眨。', en: 'Your eyes blink without you even thinking.' },
+          middle: {
+            zh: '眨眼不用想就會發生。不過，你也可以故意眨眼。',
+            en: 'Blinking happens without you thinking about it. But you can also blink whenever you want.',
+          },
+          big: {
+            zh: '眨眼可以自己發生，也可以故意做。眼皮也有反射動作，會自動保護眼睛。走到很亮的地方，眼皮會緊緊閉起來，等眼睛適應光線。',
+            en: 'Blinking can happen by itself, or you can do it on purpose. Your eyelids also have reflexes that protect your eyes automatically. In bright light, they squeeze shut until your eyes adjust.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '人通常每分鐘眨眼大約幾次？', en: 'About how many times a minute do people usually blink?' },
+      answers: [
+        { zh: '大約 15 次', en: 'About 15' },
+        { zh: '大約 1 次', en: 'About 1' },
       ],
       correct: 0,
     },

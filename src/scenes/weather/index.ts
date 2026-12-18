@@ -5,6 +5,7 @@ import Rainbow from './Rainbow.tsx'
 import Seasons from './Seasons.tsx'
 import Typhoon from './Typhoon.tsx'
 import WaterCycle from './WaterCycle.tsx'
+import Aurora from './Aurora.tsx'
 
 export const SCENES: Record<string, Scene> = {
   'water-cycle': {
@@ -20,5 +21,10 @@ export const SCENES: Record<string, Scene> = {
     flat: Seasons,
     focus: ['tilt', 'not-distance', 'noon-sun'],
     label: '太陽、繞著太陽的斜斜地球，和北回歸線上中午的影子 The Sun, the tilted Earth on its orbit, and noon shadows on the Tropic of Cancer',
+  },
+  aurora: {
+    flat: Aurora,
+    focus: ['magnet', 'particles', 'glow'],
+    label: '太陽、有磁場的地球、南北極的光圈，和夜空裡的極光 The Sun, Earth with its magnetic field, glowing rings at the poles, and an aurora in the night sky',
   },
 }

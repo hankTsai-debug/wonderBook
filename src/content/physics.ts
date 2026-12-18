@@ -20,6 +20,7 @@ const MOUNTAIN_AIR_CSIRO = 'https://blog.doublehelix.csiro.au/mountain-air-press
 const TYPHOON_LOW_CWA = 'https://pweb.cwa.gov.tw/PopularScience/wt/wt_14.html'
 const OCEAN_PRESSURE = 'https://oceanservice.noaa.gov/facts/pressure.html'
 const DEEP_SEA_PRESSURE = 'https://oceanexplorer.noaa.gov/facts/animal-pressure.html'
+const SOUND_ON_MARS_NASA = 'https://science.nasa.gov/mission/mars-2020-perseverance/sounds-of-mars/'
 
 export const TOPICS: Topic[] = [
   {
@@ -538,6 +539,58 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '越來越大', en: 'It gets bigger' },
         { zh: '越來越小', en: 'It gets smaller' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'sound-on-mars',
+    category: 'physics',
+    title: { zh: '在火星上說話會怎樣？', en: 'What would your voice sound like on Mars?' },
+    scene: 'sound-on-mars',
+    facts: [
+      {
+        focus: 'mics',
+        source: SOUND_ON_MARS_NASA,
+        text: {
+          little: { zh: '火星上的探測車有麥克風。', en: 'A rover on Mars has microphones.' },
+          middle: { zh: '毅力號探測車帶了兩個麥克風。它錄到了火星上的風聲。', en: 'NASA\'s Perseverance rover carries two microphones. It has recorded the sound of wind on Mars.' },
+          big: {
+            zh: '毅力號探測車帶了兩個麥克風，第一次直接錄下火星的聲音。它錄到了風聲和塵捲風的聲音。它也錄到自己的輪子壓過石頭的聲音。',
+            en: 'NASA\'s Perseverance rover carries two microphones, so we can hear Mars directly for the first time. It has recorded Martian wind and whirling dust devils. It has also recorded its own wheels crunching over rocks.',
+          },
+        },
+      },
+      {
+        focus: 'quiet',
+        source: SOUND_ON_MARS_NASA,
+        text: {
+          little: { zh: '在火星上，聲音會變得比較小聲。', en: 'On Mars, sounds would be much quieter.' },
+          middle: { zh: '火星的空氣很稀薄，所以聲音比較小。朋友要站近一點，才聽得到你。', en: 'The air on Mars is very thin, so sounds are softer. A friend would need to stand closer to hear you.' },
+          big: {
+            zh: '火星的空氣，比地球的稀薄大約一百倍。空氣這麼少，聲音聽起來比較小，也比較悶。朋友要站得比在地球上近很多，才聽得到一樣大聲。',
+            en: 'The air on Mars is about 100 times less dense than on Earth. With so little air, sounds come out softer and more muffled. A friend would have to stand much closer to hear you as loudly as on Earth.',
+          },
+        },
+      },
+      {
+        focus: 'slow',
+        source: SOUND_ON_MARS_NASA,
+        text: {
+          little: { zh: '在火星上，聲音跑得比較慢。', en: 'Sound moves more slowly on Mars.' },
+          middle: { zh: '火星很冷，聲音跑得比在地球上慢。你說的話，會晚一點點才傳到。', en: 'Mars is very cold, and sound moves more slowly there. Your words would reach a friend a tiny bit later.' },
+          big: {
+            zh: '在地球上，聲音每秒大約跑 340 公尺。火星很冷，聲音每秒只跑大約 240 公尺。站得近聽不出差別，離得遠就可能發現。',
+            en: 'On Earth, sound travels about 340 metres each second. On cold Mars, it travels only about 240 metres each second. Up close you would not notice, but far away you might.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '在火星上，聲音聽起來會怎樣？', en: 'How would sounds be on Mars?' },
+      answers: [
+        { zh: '比較小聲', en: 'Quieter' },
+        { zh: '比較大聲', en: 'Louder' },
       ],
       correct: 0,
     },

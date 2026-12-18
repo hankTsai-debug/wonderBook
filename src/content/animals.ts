@@ -5,6 +5,9 @@ const HONEYBEE = 'https://kids.nationalgeographic.com/animals/invertebrates/fact
 const ELEPHANT = 'https://nationalzoo.si.edu/animals/asian-elephant'
 const PENGUIN = 'https://kids.nationalgeographic.com/animals/birds/facts/emperor-penguin'
 const FROG = 'https://www.nps.gov/upde/learn/nature/frogs-and-toads.htm'
+const FLY_EYES_ABER = 'https://www.aber.ac.uk/en/news/archive/2025/09/title-284247-en.html'
+const FLY_EYES_AIP = 'https://publishing.aip.org/publications/latest-content/pesky-insect-inspires-practical-technology/'
+const FLY_EYES_CONVERSATION = 'https://theconversation.com/flies-evade-your-swatting-thanks-to-sophisticated-vision-and-neural-shortcuts-187051'
 
 export const TOPICS: Topic[] = [
   {
@@ -271,6 +274,67 @@ export const TOPICS: Topic[] = [
         { zh: '青蛙', en: 'A frog' },
       ],
       correct: 1,
+    },
+  },
+  {
+    id: 'fly-eyes',
+    category: 'animals',
+    title: { zh: '蒼蠅的眼睛看到什麼？', en: 'How does a fly see?' },
+    scene: 'fly-eyes',
+    facts: [
+      {
+        focus: 'many',
+        source: FLY_EYES_ABER,
+        text: {
+          little: { zh: '蒼蠅的大眼睛由很多小眼睛組成。', en: 'A fly’s big eye is made of many tiny eyes.' },
+          middle: {
+            zh: '蒼蠅的每隻大眼睛，有幾百到幾千個小鏡片。每個小鏡片都屬於一個小眼。',
+            en: 'Each big fly eye has hundreds or thousands of tiny lenses. Each lens belongs to one tiny eye.',
+          },
+          big: {
+            zh: '人的眼睛只有一個鏡片，蒼蠅的大眼睛卻有很多個。果蠅大約有 700 個，麗蠅大約有 5000 個。每個鏡片下面的小眼，有 8 個感光細胞。',
+            en: 'A human eye has one lens, but a fly’s big eye has many. A fruit fly has about 700, and a blowfly about 5,000. Each lens sits on a tiny eye with eight light-sensing cells.',
+          },
+        },
+      },
+      {
+        focus: 'around',
+        source: FLY_EYES_AIP,
+        text: {
+          little: { zh: '蒼蠅幾乎能看到四面八方。', en: 'A fly can see almost all around itself.' },
+          middle: {
+            zh: '蒼蠅的大眼睛圓圓鼓鼓的。牠幾乎能看到自己四周的每個方向。',
+            en: 'A fly’s big eyes bulge out. It can see almost all the way around itself.',
+          },
+          big: {
+            zh: '蒼蠅的眼睛鼓鼓的，上面的小眼排成六角形。這些小眼合起來，讓蒼蠅能看到將近 360 度。也就是說，牠幾乎能看到自己四周一整圈。',
+            en: 'A fly’s eyes bulge out, with tiny eyes packed in a pattern of hexagons. Together they give the fly a view of nearly 360 degrees. That means it can see almost a full circle around itself.',
+          },
+        },
+      },
+      {
+        focus: 'fast',
+        source: FLY_EYES_CONVERSATION,
+        text: {
+          little: { zh: '蒼蠅很會看快速的動作。', en: 'Flies are very good at seeing fast movement.' },
+          middle: {
+            zh: '蒼蠅看快速的動作，比我們厲害很多。所以蒼蠅很難抓到。',
+            en: 'Flies see fast movement much better than we do. That is why flies are so hard to catch.',
+          },
+          big: {
+            zh: '我們每秒最多只能分辨大約 60 次閃光，有些蒼蠅能分辨 250 次。電影在我們眼中是連續的，在蒼蠅眼中卻像一張張圖片。所以蒼蠅很快就能發現靠近的手，很難抓到。',
+            en: 'We can see at most about 60 flashes of light each second, but some flies can see 250. A movie looks smooth to us, but to a fly it looks like a slide show. This fast vision helps a fly notice a hand coming, so flies are hard to catch.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '蒼蠅的大眼睛是由什麼組成的？', en: 'What is a fly’s big eye made of?' },
+      answers: [
+        { zh: '很多小眼睛', en: 'Many tiny eyes' },
+        { zh: '一個大鏡片', en: 'One big lens' },
+      ],
+      correct: 0,
     },
   },
 ]

@@ -25,6 +25,9 @@ const POLAR_MYTHS = 'https://www.nationalgeographic.com/animals/article/arctic-a
 const NASA_SNOW_ICE = 'https://mynasadata.larc.nasa.gov/basic-page/snow-and-ice-extent'
 const NASA_GLACIER_CLUES = 'https://www.earthdata.nasa.gov/topics/cryosphere/glaciers/glacier-power/where-have-glaciers-been'
 const NMNS_XUESHAN_CIRQUE = 'https://epub.nmns.edu.tw/i401-1/'
+const GREEN_SAHARA_MIT = 'https://news.mit.edu/2013/sahara-was-far-less-dusty-than-today-0405'
+const GREEN_SAHARA_SCITABLE = 'https://www.nature.com/scitable/knowledge/library/green-sahara-african-humid-periods-paced-by-82884405/'
+const GREEN_SAHARA_NASA_DUST = 'https://www.nasa.gov/missions/calipso/nasa-satellite-reveals-how-much-saharan-dust-feeds-amazons-plants'
 
 export const TOPICS: Topic[] = [
   {
@@ -545,6 +548,67 @@ export const TOPICS: Topic[] = [
         { zh: 'U 字形', en: 'A U shape' },
       ],
       correct: 1,
+    },
+  },
+  {
+    id: 'green-sahara',
+    category: 'earth',
+    title: { zh: '撒哈拉沙漠以前是綠色的', en: 'The Sahara used to be green' },
+    scene: 'green-sahara',
+    facts: [
+      {
+        focus: 'green',
+        source: GREEN_SAHARA_MIT,
+        text: {
+          little: { zh: '撒哈拉以前有很多湖和植物。', en: 'The Sahara once had lakes and plants.' },
+          middle: {
+            zh: '大約 1 萬 1000 年前到 5000 年前，撒哈拉是綠色的。那裡有很多湖，還有植物。',
+            en: 'From about 11,000 to 5,000 years ago, the Sahara was green. It had plants and many lakes.',
+          },
+          big: {
+            zh: '大約 1 萬 1000 年前到 5000 年前，撒哈拉長滿了植物，還有很多湖。那裡古老的洞穴壁畫，畫著泡在水塘裡的河馬。壁畫上還有成群的大象和長頸鹿。',
+            en: 'From about 11,000 to 5,000 years ago, the Sahara was covered with plants and many lakes. Old cave paintings there show hippos in watering holes. They also show herds of elephants and giraffes.',
+          },
+        },
+      },
+      {
+        focus: 'tilt',
+        source: GREEN_SAHARA_SCITABLE,
+        text: {
+          little: { zh: '雨移走了，撒哈拉就變乾了。', en: 'The rains moved away, and the Sahara dried up.' },
+          middle: {
+            zh: '地球的自轉軸會像陀螺一樣，非常慢的晃動。這會讓夏天的雨，下到不同的地方。',
+            en: 'Earth’s axis slowly wobbles, like a spinning top. This moves where the summer rains fall.',
+          },
+          big: {
+            zh: '地球的自轉軸像陀螺一樣慢慢晃，大約 2 萬年晃一圈。1 萬年前，北非夏天的陽光比較強，雨能下到撒哈拉。後來陽光變弱，雨下不過來，土地就慢慢變乾了。',
+            en: 'Earth’s axis wobbles like a spinning top, about once every 20,000 years. About 10,000 years ago, stronger summer sunshine pulled the summer rains north into the Sahara. Later the sunshine weakened, the rains stayed farther south, and the land slowly dried.',
+          },
+        },
+      },
+      {
+        focus: 'dust',
+        source: GREEN_SAHARA_NASA_DUST,
+        text: {
+          little: { zh: '撒哈拉的沙塵會飛過大海。', en: 'Sahara dust flies across the ocean.' },
+          middle: {
+            zh: '風把撒哈拉的沙塵，吹過大西洋。沙塵落在亞馬遜雨林，幫植物長大。',
+            en: 'Wind carries Sahara dust across the Atlantic Ocean. The dust lands on the Amazon rainforest and helps plants grow.',
+          },
+          big: {
+            zh: '撒哈拉有個地方以前是湖底，那裡的沙塵含有磷。風把沙塵吹過大西洋，落在亞馬遜雨林。磷是植物需要的養分，沙塵能補上被雨水沖走的磷。',
+            en: 'Part of the Sahara is an old lake bed, and its dust holds phosphorus. Wind carries the dust across the Atlantic Ocean to the Amazon rainforest. Plants need phosphorus, and the dust brings about as much as rain washes away.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '撒哈拉很久以前是什麼樣子？', en: 'What was the Sahara like long ago?' },
+      answers: [
+        { zh: '有湖和植物', en: 'It had lakes and plants' },
+        { zh: '一直都是沙漠', en: 'It was always a desert' },
+      ],
+      correct: 0,
     },
   },
 ]

@@ -3,6 +3,17 @@ import type { Topic } from './types.ts'
 const ROCKET_PRINCIPLES = 'https://www.grc.nasa.gov/WWW/K-12/TRC/Rockets/rocket_principles.html'
 const PRACTICAL_ROCKETRY = 'https://www.grc.nasa.gov/WWW/K-12/TRC/Rockets/practical_rocketry.html'
 const TRITON_TASA = 'https://www.tasa.org.tw/zh-TW/missions/detail/TRITON'
+const RINGS_NASA_SATURN = 'https://science.nasa.gov/saturn/facts/'
+const RINGS_NASA_BASICS = 'https://science.nasa.gov/learn/basics-of-space-flight/chapter1-2/'
+const ECLIPSE_NASA_TYPES = 'https://science.nasa.gov/eclipses/types/'
+const ECLIPSE_SPACE_PLACE = 'https://spaceplace.nasa.gov/total-solar-eclipse/en/'
+const ECLIPSE_NASA_SAFETY = 'https://science.nasa.gov/eclipses/safety/'
+const COMETS_NASA = 'https://science.nasa.gov/solar-system/comets/'
+const COMETS_SPACE_PLACE = 'https://spaceplace.nasa.gov/comets/en/'
+const COMETS_HALLEY_NASA = 'https://science.nasa.gov/solar-system/comets/1p-halley/'
+const SPACE_FOOD_TORTILLA_NASA = 'https://www.nasa.gov/pdf/146852main_Food_for_Spaceflight_Educator.pdf'
+const SPACE_FOOD_DRINKS_RMG = 'https://www.rmg.co.uk/stories/space-astronomy/what-do-astronauts-eat-space'
+const SPACE_FOOD_TASTE_SMITHSONIAN = 'https://airandspace.si.edu/stories/editorial/whats-menu-recipes-iss'
 
 export const TOPICS: Topic[] = [
   {
@@ -324,6 +335,247 @@ export const TOPICS: Topic[] = [
         { zh: '往下', en: 'Down' },
       ],
       correct: 0,
+    },
+  },
+  {
+    id: 'comets',
+    category: 'space',
+    title: { zh: '彗星是什麼？', en: 'What is a comet?' },
+    scene: 'comets',
+    facts: [
+      {
+        focus: 'snowball',
+        source: COMETS_NASA,
+        text: {
+          little: { zh: '彗星像一顆髒髒的大雪球。', en: 'A comet is like a big, dirty snowball.' },
+          middle: {
+            zh: '彗星是冰、灰塵和岩石做成的球。它一直繞著太陽轉。',
+            en: 'A comet is a ball of ice, dust and rock. It travels around the Sun.',
+          },
+          big: {
+            zh: '彗星像太空裡的雪球，由結冰的氣體、岩石和灰塵組成。結冰的彗星大約有一個小鎮那麼大。可能有幾十億顆彗星繞著太陽轉。',
+            en: 'Comets are like space snowballs made of frozen gases, rock and dust. A frozen comet is about the size of a small town. There are likely billions of comets going around the Sun.',
+          },
+        },
+      },
+      {
+        focus: 'tail',
+        source: COMETS_SPACE_PLACE,
+        text: {
+          little: { zh: '彗星靠近太陽，會長出長尾巴。', en: 'Near the Sun, a comet grows a long tail.' },
+          middle: {
+            zh: '彗星靠近太陽時會變熱，冰變成氣體。氣體和灰塵變成一條發亮的長尾巴。',
+            en: 'Near the Sun, a comet warms up and its ice turns to gas. The gas and dust make a long, bright tail.',
+          },
+          big: {
+            zh: '彗星靠近太陽時，冰會變成氣體，帶著灰塵噴出來。陽光和太陽吹出的小粒子，把它們推成發亮的長尾巴。所以彗星的尾巴總是指向背對太陽的那一邊。',
+            en: 'Near the Sun, a comet’s ice turns to gas, and jets carry dust out with it. Sunlight and tiny bits from the Sun push them into a bright tail. That is why a comet’s tail always points away from the Sun.',
+          },
+        },
+      },
+      {
+        focus: 'halley',
+        source: COMETS_HALLEY_NASA,
+        text: {
+          little: { zh: '哈雷彗星大約 76 年回來一次。', en: 'Halley’s Comet comes back about every 76 years.' },
+          middle: {
+            zh: '哈雷彗星大約每 76 年回來一次。上一次是 1986 年，下一次是 2061 年。',
+            en: 'Halley’s Comet comes back about every 76 years. It was last seen in 1986 and will return in 2061.',
+          },
+          big: {
+            zh: '哈雷彗星常被叫做最有名的彗星，大約每 76 年繞太陽一圈。它上一次出現在 1986 年，下一次會在 2061 年。天文學家哈雷最先算出它會回來，所以用他的名字命名。',
+            en: 'Halley’s Comet is often called the most famous comet, going around the Sun about every 76 years. It was last seen in 1986 and will return in 2061. It is named after Edmond Halley, who first worked out that it would come back.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '彗星的尾巴指向哪一邊？', en: 'Which way does a comet’s tail point?' },
+      answers: [
+        { zh: '背對太陽', en: 'Away from the Sun' },
+        { zh: '朝向太陽', en: 'Toward the Sun' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'space-food',
+    category: 'space',
+    title: { zh: '太空人怎麼吃飯？', en: 'How do astronauts eat?' },
+    scene: 'space-food',
+    facts: [
+      {
+        focus: 'tortilla',
+        source: SPACE_FOOD_TORTILLA_NASA,
+        text: {
+          little: { zh: '太空人吃墨西哥薄餅，不吃麵包。', en: 'Astronauts eat tortillas instead of bread.' },
+          middle: {
+            zh: '麵包會掉屑屑，屑屑會在太空站裡飄來飄去。墨西哥薄餅不會掉屑屑。',
+            en: 'Bread drops crumbs, and crumbs float around the space station. Tortillas do not make crumbs.',
+          },
+          big: {
+            zh: '墨西哥薄餅不會掉屑屑，屑屑在太空站裡會飄走，可能跑進機器裡。薄餅平平的，不佔空間。太空站的薄餅特別做過，可以放大約 18 個月。',
+            en: 'Tortillas do not make crumbs, and floating crumbs can get into the station’s machines. Tortillas lie flat and take up little room. The station’s special tortillas stay good for about 18 months.',
+          },
+        },
+      },
+      {
+        focus: 'drinks',
+        source: SPACE_FOOD_DRINKS_RMG,
+        text: {
+          little: { zh: '太空人用吸管從袋子裡喝水。', en: 'Astronauts sip drinks from bags with a straw.' },
+          middle: {
+            zh: '在太空，水會從杯子裡飄出來。所以太空人用吸管從袋子裡喝。',
+            en: 'In space, water would float out of a cup. So astronauts drink from bags with a straw.',
+          },
+          big: {
+            zh: '太空人大多喝水，也有咖啡、茶和柳橙汁。這些飲料是裝在密封袋裡的乾粉。太空人用水管把水加進袋子，再用吸管喝。',
+            en: 'Astronauts mostly drink water, but they also have coffee, tea and orange juice. These drinks come as dry mixes in sealed pouches. Astronauts add water through a hose, then sip with a straw.',
+          },
+        },
+      },
+      {
+        focus: 'taste',
+        source: SPACE_FOOD_TASTE_SMITHSONIAN,
+        text: {
+          little: { zh: '在太空，食物吃起來比較淡。', en: 'In space, food tastes a little bland.' },
+          middle: {
+            zh: '在太空，太空人覺得鼻子塞塞的，像感冒一樣。所以食物吃起來比較淡。',
+            en: 'In space, astronauts feel stuffy, like having a cold. So food tastes blander.',
+          },
+          big: {
+            zh: '在太空，重力不會把身體裡的水分往下拉。太空人覺得鼻子塞塞的，像感冒一樣，食物就變淡了。所以太空站上常放著辣醬，幫食物加點味道。',
+            en: 'In space, gravity does not pull the body’s fluids down. Astronauts feel stuffy, like having a cold, so food tastes blander. So the space station keeps hot sauce to add flavour.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '太空人為什麼吃墨西哥薄餅，不吃麵包？', en: 'Why do astronauts eat tortillas instead of bread?' },
+      answers: [
+        { zh: '薄餅不會掉屑屑', en: 'Tortillas make no crumbs' },
+        { zh: '薄餅比較好看', en: 'Tortillas look nicer' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'saturn-rings',
+    category: 'space',
+    title: { zh: '土星為什麼有光環？', en: 'Why does Saturn have rings?' },
+    scene: 'saturn-rings',
+    facts: [
+      {
+        focus: 'ice',
+        source: RINGS_NASA_SATURN,
+        text: {
+          little: { zh: '土星的光環是很多冰塊做的。', en: 'Saturn’s rings are made of lots of ice chunks.' },
+          middle: {
+            zh: '光環是幾十億塊冰和石頭。有的像灰塵一樣小，有的像房子一樣大。',
+            en: 'The rings are billions of chunks of ice and rock. Some are tiny like dust, and some are as big as a house.',
+          },
+          big: {
+            zh: '土星的光環是幾十億塊冰和石頭，外面還沾著灰塵。小的像灰塵，大的像房子，少數像山一樣大。每一圈光環繞著土星轉的速度都不一樣。',
+            en: 'Saturn’s rings are billions of chunks of ice and rock, coated with dust. Most are between dust-sized grains and house-sized chunks, and a few are as big as mountains. Each ring goes around Saturn at a different speed.',
+          },
+        },
+      },
+      {
+        focus: 'thin',
+        source: RINGS_NASA_SATURN,
+        text: {
+          little: { zh: '光環很寬，可是非常薄。', en: 'The rings are very wide but very thin.' },
+          middle: {
+            zh: '光環從土星往外伸得好遠好遠。可是主要的光環大多只有大約 10 公尺厚。',
+            en: 'The rings reach very far out from Saturn. But the main rings are mostly only about 10 metres thick.',
+          },
+          big: {
+            zh: '土星的光環最遠伸到離土星 28 萬公里的地方。可是主要的光環大多只有大約 10 公尺厚，差不多三層樓高。',
+            en: 'Saturn’s rings reach out as far as 282,000 kilometres from the planet. But the main rings are mostly only about 10 metres thick, about as tall as a three-storey building.',
+          },
+        },
+      },
+      {
+        focus: 'others',
+        source: RINGS_NASA_BASICS,
+        text: {
+          little: { zh: '木星、天王星和海王星也有光環。', en: 'Jupiter, Uranus and Neptune have rings too.' },
+          middle: {
+            zh: '四顆巨大的行星都有光環。土星的光環很壯觀，用小望遠鏡就看得到。',
+            en: 'All four giant planets have rings. Saturn’s rings look amazing, even in a small telescope.',
+          },
+          big: {
+            zh: '木星、土星、天王星和海王星這四顆大行星都有光環。土星、天王星和海王星的光環是冰做的。木星的光環是細細的灰塵，從後面被太陽照著時最清楚。',
+            en: 'Jupiter, Saturn, Uranus and Neptune, the four giant planets, all have rings. The rings of Saturn, Uranus and Neptune are made of bits of ice. Jupiter’s rings are fine dust that shows up best with sunlight shining from behind.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '土星的光環是用什麼做的？', en: 'What are Saturn’s rings made of?' },
+      answers: [
+        { zh: '冰和石頭', en: 'Ice and rock' },
+        { zh: '彩色的光', en: 'Coloured light' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'solar-eclipse',
+    category: 'space',
+    title: { zh: '日食是怎麼發生的？', en: 'How does a solar eclipse happen?' },
+    scene: 'solar-eclipse',
+    facts: [
+      {
+        focus: 'line-up',
+        source: ECLIPSE_NASA_TYPES,
+        text: {
+          little: { zh: '月亮跑到太陽前面，擋住了太陽。', en: 'The Moon moves in front of the Sun.' },
+          middle: { zh: '月亮走到太陽和地球中間。月亮的影子就落在地球上。', en: 'The Moon passes between the Sun and Earth. Its shadow falls on Earth.' },
+          big: {
+            zh: '月亮走到太陽和地球中間，影子落在地球上，就是日食。月亮繞行的路線有一點斜，所以不是每個月都有日食。站在影子正中間的人，會看到太陽整個被擋住。',
+            en: 'A solar eclipse happens when the Moon passes between the Sun and Earth and its shadow falls on Earth. The Moon’s path is a little tilted, so this does not happen every month. People in the middle of the shadow see the Sun covered completely.',
+          },
+        },
+      },
+      {
+        focus: 'same-size',
+        source: ECLIPSE_SPACE_PLACE,
+        text: {
+          little: { zh: '在天上，太陽和月亮看起來一樣大。', en: 'The Sun and the Moon look the same size.' },
+          middle: {
+            zh: '太陽比月亮大很多，可是離我們也遠很多。所以它們在天上看起來差不多大。',
+            en: 'The Sun is much bigger than the Moon, but also much farther away. So they look about the same size in the sky.',
+          },
+          big: {
+            zh: '太陽的寬度大約是月亮的 400 倍。太陽離地球也比月亮遠大約 400 倍。所以從地球看，它們差不多一樣大，月亮剛好能把太陽整個蓋住。',
+            en: 'The Sun is about 400 times wider than the Moon. It is also about 400 times farther from Earth. So from Earth they look about the same size, and the Moon can just cover the Sun.',
+          },
+        },
+      },
+      {
+        focus: 'safe',
+        source: ECLIPSE_NASA_SAFETY,
+        text: {
+          little: { zh: '沒戴日食眼鏡，不要直接看太陽。', en: 'Do not look straight at the Sun without eclipse glasses.' },
+          middle: {
+            zh: '太陽只被擋住一部分時，還是不能直接看。要和大人一起，戴上專用的日食眼鏡。',
+            en: 'Even when the Moon covers part of the Sun, do not look straight at it. Watch with a grown-up, wearing special eclipse glasses.',
+          },
+          big: {
+            zh: '太陽只被擋住一部分時，直接看還是不安全。日食眼鏡不是一般的太陽眼鏡，太陽眼鏡再黑也不安全。沒有日食眼鏡，可以和大人用針孔投影器，背對太陽看紙上的影像。',
+            en: 'Even when the Moon covers part of the Sun, looking straight at it is not safe. Eclipse glasses are not sunglasses, and sunglasses are not safe, however dark. Without eclipse glasses, use a pinhole projector with a grown-up, and look at the Sun’s picture on paper with your back to the Sun.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '日食的時候，要怎麼看太陽才安全？', en: 'How can you watch a solar eclipse safely?' },
+      answers: [
+        { zh: '直接用眼睛看', en: 'Just with your eyes' },
+        { zh: '戴日食眼鏡', en: 'With eclipse glasses' },
+      ],
+      correct: 1,
     },
   },
 ]

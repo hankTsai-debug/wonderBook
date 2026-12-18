@@ -262,4 +262,42 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     en: { id: "q5DZcEl2zCw", title: "What is a dam? - Icon Water Education Videos", channel: "Icon Water", seconds: 101 },
     zh: { id: "7hg9usbjwGM", title: "MK02 為什麼要蓋水庫", channel: "教育部 防災教育資訊網", seconds: 250 },
   },
+  "saturn-rings": {
+    en: { id: "BxY8v4lNltM", title: "Explore Saturn's Rings | Astronomy for Kids", channel: "SciShow Kids", seconds: 219 },
+  },
+  "solar-eclipse": {
+    en: { id: "hyf5JF_VxwM", title: "What Is a Solar Eclipse?", channel: "NASA Space Place", seconds: 126 },
+    zh: { id: "3I5HAR9sa58", title: "吉娃斯科學小教室｜#31 : 日食的原理｜日全食、日環食、日偏食｜兒童科普動畫（繁體中文版）", channel: "EngineTV 原金動畫", seconds: 151 },
+  },
+  "comets": {
+    en: { id: "02wrLS-ue1Q", title: "Comets and Asteroids!", channel: "SciShow Kids", seconds: 241 },
+    zh: { id: "e-ndAUcAXVY", title: "動畫-彗星(搭配CH5)", channel: "龍騰普高地球科學", seconds: 120 },
+  },
+  "space-food": {
+    en: { id: "AZx0RIV0wss", title: "Chris Hadfield's Space Kitchen", channel: "Canadian Space Agency", seconds: 147 },
+  },
+  "sound-on-mars": {
+    en: { id: "GHenFGnixzU", title: "NASA's Perseverance Rover Captures the Sounds of Mars", channel: "NASA Jet Propulsion Laboratory", seconds: 196 },
+  },
+  "aurora": {
+    en: { id: "PgIKsuZ3RZU", title: "What Is an Aurora?", channel: "NASA Space Place", seconds: 179 },
+    zh: { id: "1Ked4XM06Zw", title: "我要去看極光，要怎麼看？天文館老師帶你深入解析極光！！！　「遇見歐若菈－追極光科學指南」特展4/2開幕", channel: "臺北天文館YT", seconds: 615 },
+  },
+  "pterosaurs": {
+    en: { id: "muWYY9qMM1A", title: "Why Isn't Pterodactyl a Dinosaur?", channel: "American Museum of Natural History", seconds: 155 },
+  },
+  "fly-eyes": {
+    en: { id: "iBZgkGUD224", title: "How Do Insect Eyes Work? | Compound Eyes | Amazing Animal Senses | SciShow Kids", channel: "SciShow Kids", seconds: 291 },
+  },
+  "green-sahara": {
+    en: { id: "asTtoixY6NY", title: "The Sahara Desert Used to be....Green?!", channel: "OER Project", seconds: 446 },
+  },
+  "sleep": {
+    en: { id: "_aAmaCeq9v4", title: "Why Do We Need Sleep?", channel: "SciShow Kids", seconds: 213 },
+    zh: { id: "JAPoYGdks5A", title: "美好的生活從睡覺開始─正視睡眠的重要性(學齡孩童篇)", channel: "CRC親職教育", seconds: 248 },
+  },
+  "blinking": {
+    en: { id: "wcB40K2PEws", title: "Why Do We Blink?", channel: "SciShow Kids", seconds: 182 },
+    zh: { id: "YOK7yj6vlVI", title: "世界真奇妙S2【12-Q2：為什麼我們會眨眼睛呢？】為什麼？為甚麼？WHY？｜孩子的疑問｜Q&A｜學習新知長知識｜教育問答｜第二季 第12集 題目02【親子台｜官方HD短版】momokids", channel: "momokids親子台", seconds: 102 },
+  },
 }

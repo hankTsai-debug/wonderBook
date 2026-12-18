@@ -1,6 +1,7 @@
 import type { Scene } from '../types.ts'
 import Earthquake from './Earthquake.tsx'
 import Glaciers from './Glaciers.tsx'
+import GreenSahara from './GreenSahara.tsx'
 import InsideEarth from './InsideEarth.tsx'
 import Mountains from './Mountains.tsx'
 import NorthPole from './NorthPole.tsx'
@@ -40,5 +41,10 @@ export const SCENES: Record<string, Scene> = {
     flat: Glaciers,
     focus: ['snow', 'flow', 'cirque'],
     label: '從山上慢慢流下來的冰河，和雪山的圈谷 A glacier moving slowly down a mountain valley, and the cirque on Xueshan',
+  },
+  'green-sahara': {
+    flat: GreenSahara,
+    focus: ['green', 'tilt', 'dust'],
+    label: '亞馬遜雨林、大西洋和撒哈拉沙漠 The Amazon rainforest, the Atlantic Ocean and the Sahara Desert',
   },
 }

@@ -13,7 +13,10 @@ const TYPHOON_CWA_KIDS = 'https://pweb.cwa.gov.tw/PopularScience/wt/wt_14.html'
 const TYPHOON_CWA_FAQ = 'https://www.cwa.gov.tw/V8/C/K/Encyclopedia/typhoon/index.html'
 const SEASONS_TILT = 'https://www.planetary.org/articles/solstices-equinoxes-and-seasons'
 const SEASONS_NOAA = 'https://www.nesdis.noaa.gov/about/k-12-education/understanding-our-planet/why-does-earth-have-seasons'
-const TAM_SOLSTICE_2025 = 'https://tam.gov.taipei/News_Content.aspx?n=B64052C7930D4913&sms=2CF1F5E2E0B96411&s=C881A8681CC67490'
+const AURORA_MAGNET_JAXA = 'https://iss.jaxa.jp/kids/en/space/502.html'
+const AURORA_SPACEPLACE = 'https://spaceplace.nasa.gov/aurora/en/'
+const AURORA_COLORS_NASA = 'https://science.nasa.gov/sun/auroras/'
+const TAM_SOLSTICE_2025 ='https://tam.gov.taipei/News_Content.aspx?n=B64052C7930D4913&sms=2CF1F5E2E0B96411&s=C881A8681CC67490'
 
 export const TOPICS: Topic[] = [
   {
@@ -330,6 +333,58 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '冬天', en: 'Winter' },
         { zh: '夏天', en: 'Summer' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'aurora',
+    category: 'weather',
+    title: { zh: '極光是怎麼來的？', en: 'How do auroras happen?' },
+    scene: 'aurora',
+    facts: [
+      {
+        focus: 'magnet',
+        source: AURORA_MAGNET_JAXA,
+        text: {
+          little: { zh: '地球就像一塊超大的磁鐵。', en: 'Earth is like a giant magnet.' },
+          middle: { zh: '地球就像一塊超大的磁鐵。看不見的磁場，把整個地球包起來。', en: 'Earth is like a giant magnet. An invisible magnetic field wraps all the way around it.' },
+          big: {
+            zh: '地球本身就像一塊超大的磁鐵。磁鐵四周有看不見的磁場，地球四周也有。這個磁場像一面盾牌，幫我們擋住太空來的小粒子。',
+            en: 'Earth itself acts like a huge magnet. A magnet has an invisible magnetic field around it, and so does Earth. This field works like a shield and keeps out tiny particles from space.',
+          },
+        },
+      },
+      {
+        focus: 'particles',
+        source: AURORA_SPACEPLACE,
+        text: {
+          little: { zh: '太陽來的小粒子，會飛向南北極。', en: 'Tiny bits from the Sun fly toward the poles.' },
+          middle: { zh: '太陽除了光和熱，還會送出很小的粒子。地球的磁場把一些粒子帶到南北極。', en: 'Besides light and heat, the Sun sends out tiny particles. Earth\'s magnetic field guides some of them to the North and South Poles.' },
+          big: {
+            zh: '太陽除了光和熱，還一直送出很小的粒子。地球的磁場擋住了大部分，我們根本感覺不到。有些粒子會沿著磁場的線，滑進南北極附近的天空。',
+            en: 'The Sun sends us light, heat and lots of tiny particles. Earth\'s magnetic field keeps most of them away, so we do not even notice them. Some particles slide along magnetic field lines into the sky near the North and South Poles.',
+          },
+        },
+      },
+      {
+        focus: 'glow',
+        source: AURORA_COLORS_NASA,
+        text: {
+          little: { zh: '小粒子撞到空氣，天空就會發光。', en: 'When the bits hit the air, the sky glows.' },
+          middle: { zh: '粒子撞到高空的空氣，空氣就會發光。極光最常見的顏色是綠色。', en: 'When the particles hit air high above us, the air glows. The most common aurora color is green.' },
+          big: {
+            zh: '粒子撞到高空的氣體，氣體就會發出光來。氧氣在大約 100 公里高的地方發出綠光，更高的地方發出紅光。氮氣會發出藍光，極光的下緣還會有紫紅色。',
+            en: 'When particles hit gases high in the air, the gases give off light. Oxygen glows green about 100 kilometres up, and red even higher. Nitrogen glows blue, and the lower edge can glow reddish-purple.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '極光最常出現在哪裡？', en: 'Where do auroras usually appear?' },
+      answers: [
+        { zh: '南北極附近', en: 'Near the North and South Poles' },
+        { zh: '赤道附近', en: 'Near the equator' },
       ],
       correct: 0,
     },

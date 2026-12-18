@@ -6,6 +6,10 @@ import SolarSystem from './SolarSystem.tsx'
 import SpaceStation from './SpaceStation.tsx'
 import Stars from './Stars.tsx'
 import TheMoon from './TheMoon.tsx'
+import Comets from './Comets.tsx'
+import SpaceFood from './SpaceFood.tsx'
+import SaturnRings from './SaturnRings.tsx'
+import SolarEclipse from './SolarEclipse.tsx'
 
 export const SCENES: Record<string, Scene> = {
   'solar-system': {
@@ -26,5 +30,17 @@ export const SCENES: Record<string, Scene> = {
     flat: Rocket,
     focus: ['push', 'oxygen', 'satellite'],
     label: '發射台上的火箭、太空裡的火箭和衛星 A rocket on a launch pad, in space, and letting out a satellite',
+  },
+  comets: { flat: Comets, focus: ['snowball', 'tail', 'halley'], label: '彗星和太陽 A comet and the Sun' },
+  'space-food': {
+    flat: SpaceFood,
+    focus: ['tortilla', 'drinks', 'taste'],
+    label: '太空站裡吃飯的太空人 An astronaut eating on the space station',
+  },
+  'saturn-rings': { flat: SaturnRings, focus: ['ice', 'thin', 'others'], label: '土星和它的光環 Saturn and its rings' },
+  'solar-eclipse': {
+    flat: SolarEclipse,
+    focus: ['line-up', 'same-size', 'safe'],
+    label: '太陽、月亮和地球排成一直線 The Sun, the Moon and Earth in a line',
   },
 }

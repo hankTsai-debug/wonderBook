@@ -2,6 +2,7 @@ import type { Scene } from '../types.ts'
 import BirdsAreDinosaurs from './BirdsAreDinosaurs.tsx'
 import DinosaurExtinction from './DinosaurExtinction.tsx'
 import Fossils from './Fossils.tsx'
+import Pterosaurs from './Pterosaurs.tsx'
 import Triceratops from './Triceratops.tsx'
 import TRex from './TRex.tsx'
 
@@ -18,5 +19,10 @@ export const SCENES: Record<string, Scene> = {
     flat: DinosaurExtinction,
     focus: ['asteroid', 'sky', 'survivors'],
     label: '很久以前的山谷和天空 A valley and sky long ago',
+  },
+  pterosaurs: {
+    flat: Pterosaurs,
+    focus: ['not-dino', 'big', 'first'],
+    label: '一隻翼龍飛過吃植物的恐龍上空 A pterosaur flying over a plant-eating dinosaur',
   },
 }

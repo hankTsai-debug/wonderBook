@@ -7,6 +7,7 @@ const TRICERATOPS = 'https://www.nhm.ac.uk/discover/dino-directory/triceratops.h
 const FOSSILS = 'https://www.nhm.ac.uk/discover/how-are-fossils-formed.html'
 const BIRDS = 'https://www.nhm.ac.uk/discover/how-dinosaurs-evolved-into-birds.html'
 const ASTEROID = 'https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html'
+const PTEROSAURS_NHM = 'https://www.nhm.ac.uk/discover/the-truth-about-pterosaurs.html'
 
 export const TOPICS: Topic[] = [
   {
@@ -310,6 +311,67 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '鳥類', en: 'Birds' },
         { zh: '暴龍', en: 'Tyrannosaurus' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'pterosaurs',
+    category: 'dinosaurs',
+    title: { zh: '翼龍不是恐龍！', en: 'Pterosaurs: flying reptiles, not dinosaurs' },
+    scene: 'pterosaurs',
+    facts: [
+      {
+        focus: 'not-dino',
+        source: PTEROSAURS_NHM,
+        text: {
+          little: { zh: '翼龍會飛，但牠不是恐龍。', en: 'Pterosaurs could fly, but they were not dinosaurs.' },
+          middle: {
+            zh: '翼龍是會飛的爬行動物。牠們和恐龍活在同一個時代，但不是恐龍。',
+            en: 'Pterosaurs were flying reptiles. They lived at the same time as dinosaurs, but they were not dinosaurs.',
+          },
+          big: {
+            zh: '恐龍在陸地上生活時，天空中飛著另一群爬行動物：翼龍。翼龍和恐龍是親戚，但恐龍沒有變成翼龍。翼龍也沒有變成恐龍，牠們是自己的一群。',
+            en: 'While dinosaurs lived on land, another group of reptiles filled the skies: the pterosaurs. Pterosaurs and dinosaurs were related, but neither one turned into the other. Pterosaurs were their own kind of winged reptile.',
+          },
+        },
+      },
+      {
+        focus: 'big',
+        source: PTEROSAURS_NHM,
+        text: {
+          little: { zh: '風神翼龍的翅膀超級大！', en: 'Quetzalcoatlus had huge wings!' },
+          middle: {
+            zh: '風神翼龍張開翅膀，大約 11 公尺寬。這跟一架小飛機差不多寬。',
+            en: 'Quetzalcoatlus had wings about 11 metres wide. That is as wide as a small aeroplane.',
+          },
+          big: {
+            zh: '風神翼龍的翅膀張開大約 11 公尺寬，像一架小飛機。牠站在地上時，差不多跟長頸鹿一樣高。牠的骨頭裡有空氣，所以最重大約只有 250 公斤。',
+            en: 'Quetzalcoatlus had wings about 11 metres across, like a small aeroplane. Standing on the ground, it was nearly as tall as a giraffe. Its bones were filled with air, so it weighed only up to about 250 kilograms.',
+          },
+        },
+      },
+      {
+        focus: 'first',
+        source: PTEROSAURS_NHM,
+        text: {
+          little: { zh: '翼龍的翅膀是一層皮。', en: 'A pterosaur’s wings were made of skin.' },
+          middle: {
+            zh: '翼龍的翅膀是薄薄的皮，用一根超長的手指撐開。牠們比鳥更早飛上天空。',
+            en: 'Pterosaur wings were thin skin held open by one very long finger. They flew long before birds did.',
+          },
+          big: {
+            zh: '有脊椎骨的動物裡，翼龍是最早會拍翅膀飛的。牠們的翅膀是一層薄皮，從手臂連到腳踝。撐住翅膀的手指超長，可能比前臂還長。',
+            en: 'Pterosaurs were the first animals with backbones to fly by flapping their wings. Each wing was a thin sheet of skin from the arm to the ankle. One very long finger held the wing up, and it could be longer than the lower arm.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '翼龍是恐龍嗎？', en: 'Were pterosaurs dinosaurs?' },
+      answers: [
+        { zh: '不是，是會飛的爬行動物', en: 'No, they were flying reptiles' },
+        { zh: '是', en: 'Yes' },
       ],
       correct: 0,
     },

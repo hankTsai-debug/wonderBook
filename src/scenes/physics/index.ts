@@ -9,6 +9,7 @@ import Magnets from './Magnets.tsx'
 import SimpleMachines from './SimpleMachines.tsx'
 import Sound from './Sound.tsx'
 import WaterPressure from './WaterPressure.tsx'
+import SoundOnMars from './SoundOnMars.tsx'
 
 export const SCENES: Record<string, Scene> = {
   magnets: { flat: Magnets, focus: ['iron', 'poles', 'compass'], label: '磁鐵、鐵釘、兩塊磁鐵和指南針 A magnet, an iron nail, two magnets and a compass' },
@@ -56,5 +57,10 @@ export const SCENES: Record<string, Scene> = {
     flat: WaterPressure,
     focus: ['deeper', 'ears', 'deep-sea'],
     label: '海的剖面：水面下的游泳的人、潛水器和海底的深海魚，越深的箭頭越大 A slice of the sea: a swimmer near the top, a submersible lower down, and a deep-sea fish on the bottom, with bigger arrows deeper down',
+  },
+  'sound-on-mars': {
+    flat: SoundOnMars,
+    focus: ['mics', 'quiet', 'slow'],
+    label: '火星上的探測車和麥克風、兩個說話的太空人、地球和火星上的聲音賽跑 A rover with microphones on Mars, two astronauts talking, and a sound race on Earth and on Mars',
   },
 }
