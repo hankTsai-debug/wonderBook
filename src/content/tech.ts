@@ -80,6 +80,42 @@ const TOILET_PLANT_NYC = 'https://www.nyc.gov/site/dep/water/wastewater-treatmen
 // Supports the toilet quiz: Sydney Water's Traditional Chinese fact sheet, "在馬桶內沖走的東西應該祇限於
 // 人體排泄物和廁紙", with 濕紙巾 on the list for the bathroom bin.
 export const TOILET_FLUSH_SYDNEY = 'https://www.sydneywater.com.au/content/dam/sydneywater/documents/language-pdfs/waste-water-fact-sheet-traditional-chinese.pdf'
+// Subway and tunnels: 大眾捷運法 §3: an MRT uses 地面、地下或高架設施 and runs 密集班次 to carry many riders
+// fast; with 完全獨立專用路權 its whole line is its own, 不受其他地面交通干擾. Fun Kids "How were the Elizabeth
+// line tunnels built?": a TBM is a large metal cylinder with a rotating cutting head at the front and a
+// conveyor belt behind it; 7 concrete segments and a keystone lock together into a ring; the rams push
+// against the newest ring to move forward. 蘭陽博物館 e-paper 052 (地質篇 雪山隧道工程): 雪山隧道貫穿雪山山脈，
+// 連接頭城與坪林兩地，全長12.9公里; the drive from 宜蘭 to 臺北 took 2 to 2.5 hours, and the tunnel brought it
+// under an hour.
+const SUBWAY_MRT_LAW = 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0120001&flno=3'
+const SUBWAY_TBM_FUNKIDS = 'https://funkidslive.com/learn/railways/elizabeth-line-crossrail-tunnels-built'
+const SUBWAY_SNOW_LANYANG = 'https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/c5568d79-5166-11eb-b345-2760f1289ae7/'
+// Supports the 國道5號 and 12.9 km signs in the subway-tunnel scene: 高速公路局's 設施簡介, "雪山隧道則位於坪林頭城間長達12.9公里".
+export const SUBWAY_SNOW_FREEWAY = 'https://www.freeway.gov.tw/Print.aspx?cnid=610&p=120'
+// Supports the subway-tunnel quiz: 捷運工程局, "本局在台北都會區大眾捷運系統工程地下隧道，就採用潛盾工法為主要的施工方法".
+export const SUBWAY_SHIELD_DORTS = 'https://www-ws.gov.taipei/001/Upload/388/relfile/19519/8872185/a7df2496-efbe-4017-beca-21b7a043393b.pdf'
+
+// Utility pipes: 高雄市工務局道路挖掘管理中心's paper on road digging quotes 市區道路條例 §8 (下水道、自來水、
+// 電力、郵政電信、瓦斯 may sit in the road) and says the pipes and cables use the road to reach each user;
+// new pipes, repairs and emergency work all need a digging permit. 臺北市共同管道管理辦法 §3, §5, §6: a
+// 共同管道 holds two or more kinds of pipes, with drainage, air, lights and monitoring; each pipe company
+// inspects and repairs its pipes inside; once built, the road above is not dug. 臺北市衛工處's 114 proposal
+// on sewer covers: the covers are the way in for sewer upkeep, Taipei has 72,104 sewer manholes, and the
+// new design has anti-slip bumps and pictures of fish, trees and birds (zodiac animals on sidewalks).
+const UTILITY_PIPES_KCG = 'https://pwb.kcg.gov.tw/Web/FileDownLoad/FileUpload/20180808163005425736.pdf'
+const UTILITY_PIPES_TUNNEL_TAIPEI = 'https://laws.gov.taipei/law/LawSearch/LawArticleContent/FL039058'
+const UTILITY_PIPES_COVERS_TAIPEI = 'https://www-ws.gov.taipei/001/Upload/371/relfile/18928/9447592/5bcf15c9-edb0-444b-ac99-0c7e8ff83ade.pdf'
+// Supports the utility-pipes quiz: 臺中市道路挖掘管理自治條例 §6, "管線埋設人於道路進行人孔、手孔蓋開啟或關閉，
+// 應先申請建設局許可，始得辦理。"
+export const UTILITY_PIPES_COVER_PERMIT_TC = 'https://www.construction.taichung.gov.tw/media/489676/1071015%E5%85%AC%E5%B8%83-%E5%85%A8%E6%A2%9D%E6%96%87.docx'
+// Parking tower: 內政部國土管理署's 建築物機械停車設備安全檢查標準表 (M-21): the yellow sign at the entrance says
+// "除駕駛者，餘人員勿進入", "車輛請停於車台板中央", "請拉手煞車，鎖好車門", "儘速離開設備，勿逗留"; the
+// driver "不可隨置車板移動"; and "禁止進入停車裝置內", "確認裝置內安全後操作". It also supports the quiz.
+// 東南技術學院 機械工程科's 立體停車塔 project report: 升降機式 lifts the car to its floor and a 搬器 puts it in
+// a slot on the left or right; 垂直循環式 turns its pallets on a big chain "像是摩天輪"; city land is short
+// "例如：台北市"; an 升降機式 tower needs about 50 m² for 20–30 cars.
+const PARKING_TOWER_NLMA = 'https://www.nlma.gov.tw/uploads/files/77af1b3c2abc284a28103380a177b42d.pdf'
+const PARKING_TOWER_TNU = 'https://web.tnu.edu.tw/me/me-htdocs/study/proj/proj91/91-8%E7%AB%8B%E9%AB%94%E5%81%9C%E8%BB%8A%E5%A1%94.pdf'
 
 export const TOPICS: Topic[] = [
   {
@@ -296,6 +332,59 @@ export const TOPICS: Topic[] = [
     },
   },
   {
+    id: 'utility-pipes',
+    category: 'tech',
+    title: { zh: '馬路下面藏了什麼管子', en: 'What pipes hide under the road?' },
+    scene: 'utility-pipes',
+    facts: [
+      {
+        focus: 'pipes',
+        source: UTILITY_PIPES_KCG,
+        text: {
+          little: { zh: '馬路下面埋著水管和電線。', en: 'Water pipes and cables are buried under the road.' },
+          middle: { zh: '馬路下面有自來水管、下水道和瓦斯管。還有送電和電話用的電纜。', en: 'Under the road are water pipes, sewers and gas pipes. There are also cables for electricity and phones.' },
+          big: {
+            zh: '馬路下面有自來水管、下水道、瓦斯管，還有電力和電信的纜線。這些管線沿著馬路走，才能接到每一戶人家。要埋新管線或修理時，得先申請許可，才能挖開馬路。',
+            en: 'Under the road run water pipes, sewers, gas pipes, and cables for electricity and phones. They follow the roads so they can reach every home. To lay a new pipe or fix one, workers need a permit before they dig up the road.',
+          },
+        },
+      },
+      {
+        focus: 'tunnel',
+        source: UTILITY_PIPES_TUNNEL_TAIPEI,
+        text: {
+          little: { zh: '共同管道是放管線的地下大通道。', en: 'A utility tunnel is a big hallway for pipes underground.' },
+          middle: { zh: '臺北有些馬路下面，有放好幾種管線的共同管道。工人走進去檢查，不用一直挖開馬路。', en: 'Under some roads in Taipei is a common utility tunnel holding many kinds of pipes. Workers walk inside to check them, so the road is not dug up again and again.' },
+          big: {
+            zh: '共同管道是馬路下面的大通道，放著兩種以上的管線，還有燈和通風設備。各家管線單位的人員，會定期走進去巡查和維修。臺北的共同管道蓋好以後，上面的馬路就不再挖開。',
+            en: 'A common utility tunnel is a big hallway under the road for two or more kinds of pipes, with lights and fresh air. Workers from each pipe company walk in to check and fix their pipes. In Taipei, once a tunnel is built, the road above it is not dug up.',
+          },
+        },
+      },
+      {
+        focus: 'manhole',
+        source: UTILITY_PIPES_COVERS_TAIPEI,
+        text: {
+          little: { zh: '人孔蓋是通往馬路下面的門。', en: 'Manhole covers are doors to the pipes under the road.' },
+          middle: { zh: '人孔蓋是下水道的出入口，工人從這裡下去檢查。臺北的馬路上，有七萬多個污水人孔。', en: 'Manhole covers are doors to the sewer, where workers go down to check it. Taipei\'s roads have more than 72,000 sewer manholes.' },
+          big: {
+            zh: '臺北的馬路上有七萬多個污水人孔蓋，是工人維護下水道的出入口。新設計的人孔蓋表面有小突起，讓車子和行人比較不會滑。上面還畫了魚、樹、鳥，或是十二生肖。',
+            en: 'Taipei\'s roads have more than 72,000 sewer manhole covers, the doors workers use to look after the sewers. The new cover design has little bumps so cars and people slip less. Its pictures show fish, trees and birds, or the 12 zodiac animals.',
+          },
+        },
+      },
+    ],
+    // The answer comes from UTILITY_PIPES_COVER_PERMIT_TC: even pipe companies need a permit to open one.
+    quiz: {
+      question: { zh: '路上的人孔蓋，可以自己打開嗎？', en: 'Can you open a manhole cover on the road?' },
+      answers: [
+        { zh: '不行，只有拿到許可的工人可以開', en: 'No, only workers with a permit can' },
+        { zh: '可以，打開看看', en: 'Yes, take a look inside' },
+      ],
+      correct: 0,
+    },
+  },
+  {
     id: 'traffic-light',
     category: 'tech',
     title: { zh: '紅綠燈怎麼知道要換燈', en: 'How does a traffic light know when to change?' },
@@ -397,6 +486,59 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '資源回收車', en: 'The recycling truck' },
         { zh: '垃圾車', en: 'The garbage truck' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'parking-tower',
+    category: 'tech',
+    title: { zh: '停車塔怎麼把車子停上去', en: 'How does a parking tower park cars?' },
+    scene: 'parking-tower',
+    facts: [
+      {
+        focus: 'drive-in',
+        source: PARKING_TOWER_NLMA,
+        text: {
+          little: { zh: '車子停上鐵板，人走出來，機器再搬車。', en: 'Cars park on a tray, then a machine moves them.' },
+          middle: { zh: '司機把車停在車台板正中間，其他人在外面等。司機鎖好車門走出來，機器才開始搬車。', en: 'The driver parks in the middle of a metal tray while others wait outside. The driver locks the car and walks out, then the machine moves it.' },
+          big: {
+            zh: '停車塔門口有一塊車台板，司機把車停在它正中間。只有司機能進去，其他人要在外面等。司機拉好手煞車、鎖好車門走出來，機器才開始搬車。',
+            en: 'At the door of a parking tower, the driver stops the car in the middle of a metal tray. Only the driver goes in, and everyone else waits outside. The driver pulls the handbrake, locks the car and walks out, and then the machine moves the car.',
+          },
+        },
+      },
+      {
+        focus: 'lift',
+        source: PARKING_TOWER_TNU,
+        text: {
+          little: { zh: '升降機把車子送上高高的車位。', en: 'A lift carries the car up to a high spot.' },
+          middle: { zh: '升降機載著車子，升到要停的那一層。再把車子送進旁邊空的車位，像把書放上高高的書架。', en: 'A lift carries the car up to the right floor. Then it moves the car into an empty spot, like a book onto a shelf.' },
+          big: {
+            zh: '很多停車塔中間有一台升降機，把車子升到要停的那一層。再用搬運的機器，把車子送進左邊或右邊的車位。也有停車塔像摩天輪，用大鏈條帶著一排車台板轉圈圈。',
+            en: 'Many towers have a car lift that raises the car to the right floor. Then a mover slides the car into a spot on the left or right. Other towers work like a Ferris wheel, with a big chain turning a loop of trays.',
+          },
+        },
+      },
+      {
+        focus: 'save-space',
+        source: PARKING_TOWER_TNU,
+        text: {
+          little: { zh: '車子疊起來停，小小的地方停好多車。', en: 'Stacking cars lets a small lot hold many cars.' },
+          middle: { zh: '城市裡的土地很少，像台北就很擠。把車子一層一層疊高，同一塊地就能停更多車。', en: 'Cities like Taipei have little free land. Stacking cars in layers lets the same land hold many more cars.' },
+          big: {
+            zh: '像台北這樣的城市，空地很少，停車位很難找。一座升降機式停車塔，大約50平方公尺的地，就能停20到30台車。把車子往上疊，小小的地也能停很多車。',
+            en: 'In cities like Taipei, there is little free land and parking spots are hard to find. One lift tower can park 20 to 30 cars on about 50 square meters of land. Stacking cars upward lets a small piece of land hold many cars.',
+          },
+        },
+      },
+    ],
+    // The answer comes from PARKING_TOWER_NLMA: "除駕駛者，餘人員勿進入" and "禁止進入停車裝置內".
+    quiz: {
+      question: { zh: '停車塔在搬車子的時候，你應該在哪裡？', en: 'While a parking tower moves a car, where should you be?' },
+      answers: [
+        { zh: '在機器外面等', en: 'Waiting outside the machine' },
+        { zh: '坐在車子裡', en: 'Sitting in the car' },
       ],
       correct: 0,
     },
@@ -609,6 +751,59 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '沒有，讀卡機的電波給它電', en: 'No, the reader\'s waves power it' },
         { zh: '有，一顆小電池', en: 'Yes, a tiny battery' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'subway-tunnel',
+    category: 'tech',
+    title: { zh: '捷運和隧道怎麼鑽到地底下', en: 'How do subways and tunnels go underground?' },
+    scene: 'subway-tunnel',
+    facts: [
+      {
+        focus: 'subway',
+        source: SUBWAY_MRT_LAW,
+        text: {
+          little: { zh: '捷運可以在地底下跑。', en: 'The MRT can run under the ground.' },
+          middle: { zh: '捷運可以走在地下，也可以走在高架上。在地下，捷運走自己的路，不會被汽車擋住。', en: 'The MRT can run under the ground or up on bridges. Under the ground it has its own path, so cars never get in its way.' },
+          big: {
+            zh: '捷運可以走在地面、地下或高架上。它走自己專用的路，不會被路上的車子擋住。所以捷運可以很多班，快快載很多人。',
+            en: 'The MRT can run on the ground, under it or up on bridges. On its own track, street traffic cannot slow it down. So trains can come often and carry many people fast.',
+          },
+        },
+      },
+      {
+        focus: 'tbm',
+        source: SUBWAY_TBM_FUNKIDS,
+        text: {
+          little: { zh: '潛盾機的頭會轉，一邊轉一邊挖。', en: 'A tunnel boring machine spins its head to dig.' },
+          middle: { zh: '潛盾機像一個很長的大圓筒，前面有會轉的刀頭。挖下來的土，由輸送帶運出隧道。', en: 'A tunnel boring machine is a long metal tube with a spinning cutter at the front. A conveyor belt carries the dirt out of the tunnel.' },
+          big: {
+            zh: '潛盾機前面的刀頭一直轉，把土切下來，輸送帶再把土運走。每挖一段，就用好幾塊水泥塊拼成一個圓環。機器推著最新的圓環往前走，再挖下一段。',
+            en: 'The cutter at the front spins and cuts the soil, and a conveyor belt carries it away. After each part is dug, concrete pieces lock together into a ring. The machine pushes against the newest ring to move forward and dig on.',
+          },
+        },
+      },
+      {
+        focus: 'mountain',
+        source: SUBWAY_SNOW_LANYANG,
+        text: {
+          little: { zh: '雪山隧道直直穿過大山。', en: 'Hsuehshan Tunnel goes right through the mountains.' },
+          middle: { zh: '雪山隧道穿過雪山山脈，長12.9公里。它把臺北和宜蘭連起來。', en: 'Hsuehshan Tunnel goes through the Xueshan mountains and is 12.9 km long. It links Taipei and Yilan.' },
+          big: {
+            zh: '雪山隧道穿過雪山山脈，全長12.9公里，連接坪林和頭城。以前從宜蘭開車到臺北，要兩個多小時。有了隧道，不到一個小時就到了。',
+            en: 'Hsuehshan Tunnel runs 12.9 km through the Xueshan mountains, from Pinglin to Toucheng. Before it, driving from Yilan to Taipei took two hours or more. With the tunnel, the trip takes less than an hour.',
+          },
+        },
+      },
+    ],
+    // The answer comes from SUBWAY_SHIELD_DORTS: 臺北捷運的地下隧道以潛盾工法為主要的施工方法.
+    quiz: {
+      question: { zh: '臺北捷運的地下隧道，大多是用什麼機器挖的？', en: "What machine digs most of Taipei's MRT tunnels?" },
+      answers: [
+        { zh: '潛盾機', en: 'A tunnel boring machine' },
+        { zh: '怪手', en: 'A digger' },
       ],
       correct: 0,
     },

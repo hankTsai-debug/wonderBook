@@ -1,3 +1,4 @@
+import { stopMusic } from './music.ts'
 import { clipKey, sentences, type Lang } from './voice/key.ts'
 
 // Plays the recorded AI voice clips (made by scripts/gen-voice.mjs), one per sentence. There is no
@@ -44,7 +45,9 @@ export function say(parts: { text: string; lang: Lang }[]) {
   next(0)
 }
 
+/** Stops the voice, and any topic sound, so they never play over each other or a video. */
 export function hush() {
+  stopMusic()
   turn++
   if (player) {
     player.onended = null

@@ -241,11 +241,21 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     zh: { id: "G9jRsA3Bvao", title: "紅綠燈的秒數是誰決定的？", channel: "這是什麼 - What are these?", seconds: 238 },
   },
   "phone-call": {
-    en: { id: "44hR8ZD5NjI", title: "How do phones work?", channel: "Mystery Science", seconds: 425 },
-    zh: { id: "Wq57O89G9ps", title: "【手機與基地台如何做好雙向溝通？】3分鐘國語版", channel: "東臺傳播", seconds: 180 },
+    en: { id: "ulGzeKOL5Y8", title: "The Fixies English - How Does a Mobile Phone Work? | Videos For Kids", channel: "The Fixies", seconds: 61 },
   },
   "escalator": {
     en: { id: "1jfNIBtfWDY", title: "How does an Escalator work?", channel: "Jared Owen", seconds: 299 },
-    zh: { id: "R4ZCUzhG2j4", title: "手扶梯階梯到頂後去哪了？其實沒有消失", channel: "看不見實驗室", seconds: 78 },
+  },
+  "utility-pipes": {
+    en: { id: "zJJtnHe82D0", title: "What's Under the Street in NYC?", channel: "Public Opinion", seconds: 500 },
+    zh: { id: "uAZxOiYhVPI", title: "3D地下管線透視動畫", channel: "台南視野", seconds: 136 },
+  },
+  "subway-tunnel": {
+    en: { id: "l-Ap4P3Phm0", title: "Building tunnels: Crossrail and more! (Britain's Digital Railways)", channel: "Fun Kids Learn", seconds: 258 },
+    zh: { id: "IQ2NTS5w8a8", title: "【樂樂的桃捷尋奇2】怪獸名叫潛盾機｜認識交通工具｜潛盾機｜土木工程｜兒童頻道｜樂樂TV", channel: "樂樂TV", seconds: 541 },
+  },
+  "parking-tower": {
+    en: { id: "voYdl7IFZsM", title: "I climbed inside a giant robotic parking garage", channel: "Tom Scott", seconds: 275 },
+    zh: { id: "6xp1oxf-CWw", title: "工頭冷知識-機械停車位內部空間大解密", channel: "工程圖輯隊-新北工務局", seconds: 77 },
   },
 }

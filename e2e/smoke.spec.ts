@@ -116,3 +116,29 @@ test('bubbles on the 3D street hold still, so a small child can tap them', async
   await page.locator('.street-pin[href="#garbage-truck"]').click({ timeout: 5000 })
   await expect(page.getByRole('heading', { name: /垃圾車/ })).toBeVisible()
 })
+
+test('the garbage truck plays 給愛麗絲 softly, and a child can turn the sound off', async ({ page }) => {
+  // Count the notes the page starts, without hearing them.
+  await page.addInitScript(() => {
+    const w = window as unknown as { notes: number }
+    w.notes = 0
+    const start = OscillatorNode.prototype.start
+    OscillatorNode.prototype.start = function (...a: Parameters<typeof start>) { w.notes++; return start.apply(this, a) }
+  })
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/#tech')
+  await page.locator('nav.tiles a[href="#garbage-truck"]').click()
+  const sound = page.getByRole('button', { name: /聲音/ })
+  await expect(sound).toHaveAttribute('aria-pressed', 'true')
+  await expect.poll(() => page.evaluate(() => (window as unknown as { notes: number }).notes)).toBeGreaterThan(20)
+
+  await sound.click()
+  await expect(sound).toHaveAttribute('aria-pressed', 'false')
+  await page.reload()
+  await expect(page.getByRole('button', { name: /聲音/ })).toHaveAttribute('aria-pressed', 'false')
+  // A topic with no real sound shows no sound button.
+  await page.goto('/#fridge')
+  await expect(page.getByRole('button', { name: /聲音/ })).toHaveCount(0)
+  expect(errors).toEqual([])
+})

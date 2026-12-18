@@ -3,6 +3,7 @@ import { CATEGORIES, topicsIn, type Level, type Topic } from './content/index.ts
 import LevelPicker from './LevelPicker.tsx'
 import { VIDEOS } from './content/videos.ts'
 import { SCENES } from './scenes/registry.ts'
+import { musicOn, setMusicOn, startMusic, stopMusic, TUNES } from './music.ts'
 import { canSay, hush, onClips, say } from './speech.ts'
 import VideoCard from './VideoCard.tsx'
 import { PRAISE, RETRY } from './voice/lines.ts'
@@ -26,6 +27,19 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
       hush()
     }
   }, [])
+  // A topic with a real sound (the garbage truck's tune, the walk signal's call) plays it softly once.
+  const [music, setMusic] = useState(musicOn)
+  const hasTune = topic.id in TUNES
+  useEffect(() => {
+    startMusic(topic.id)
+    return stopMusic
+  }, [topic.id])
+  const toggleMusic = () => {
+    setMusicOn(!music)
+    setMusic(!music)
+    if (music) stopMusic()
+    else startMusic(topic.id)
+  }
   const readFact = (i: number) => {
     const words = topic.facts[i].text[level]
     say([{ text: words.zh, lang: 'zh' }, { text: words.en, lang: 'en' }])
@@ -48,6 +62,11 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
     <main className="topic">
       <div className="topic-bar">
         <a className="back" href={`#${category.id}`}>← {category.name.zh} {category.name.en}</a>
+        {hasTune && (
+          <button type="button" className="music" aria-pressed={music} onClick={toggleMusic}>
+            {music ? '♪ 聲音 開 Sound on' : '♪ 聲音 關 Sound off'}
+          </button>
+        )}
         <LevelPicker level={level} onPick={onLevel} compact />
       </div>
       <div className="topic-grid">

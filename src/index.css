@@ -38,6 +38,8 @@ a { color: var(--blue); }
 .back { display: inline-block; font-weight: 800; text-decoration: none; padding: 10px 0; }
 .topic-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 14px; }
 .topic-bar .levels.compact { flex: 0 1 380px; }
+.music { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 2px solid currentColor; background: #fff; color: #3F5873; font-weight: 800; font-size: 15px; cursor: pointer; }
+.music[aria-pressed="false"] { color: #7A8796; }
 /* Topic page: one column on small screens (scene, facts, quiz and video). From 960px the facts card
    sits to the right of the scene, and the quiz and video fill the space under the scene. */
 .topic-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }

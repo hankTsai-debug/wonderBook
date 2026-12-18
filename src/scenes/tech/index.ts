@@ -10,6 +10,9 @@ import PhoneCall from './PhoneCall.tsx'
 import Escalator from './Escalator.tsx'
 import Toilet from './Toilet.tsx'
 import TrafficLight from './TrafficLight.tsx'
+import SubwayTunnel from './SubwayTunnel.tsx'
+import ParkingTower from './ParkingTower.tsx'
+import UtilityPipes from './UtilityPipes.tsx'
 
 export const SCENES: Record<string, Scene> = {
   microwave: {
@@ -66,5 +69,20 @@ export const SCENES: Record<string, Scene> = {
     flat: TrafficLight,
     focus: ['timer', 'sensor', 'walk'],
     label: '從上面看的十字路口：大路和小路、兩組紅綠燈、有時鐘的控制器、小路上的感應器和車子，旁邊是有倒數和按鈕的行人號誌 A crossroads seen from above: a big road and a small road, two traffic lights, a controller with a clock, a sensor and a car on the small road, and a walk signal with a countdown and a button',
+  },
+  'subway-tunnel': {
+    flat: SubwayTunnel,
+    focus: ['subway', 'tbm', 'mountain'],
+    label: '地下和山裡的隧道：剖開的馬路下面有捷運在隧道裡跑；潛盾機用會轉的刀頭往前挖，輸送帶把土運走，後面是水泥圓環；車子從臺北那邊開進雪山隧道，從宜蘭那邊出來，旁邊有國道5號和12.9公里的標誌 Tunnels under a city and through a mountain: an MRT train runs in a tunnel under a street cut open; a tunnel boring machine digs with a spinning cutter while a conveyor carries the dirt back and concrete rings line the tunnel; a car drives into Hsuehshan Tunnel on the Taipei side and comes out on the Yilan side, with National Freeway 5 and 12.9 km signs',
+  },
+  'parking-tower': {
+    flat: ParkingTower,
+    focus: ['drive-in', 'lift', 'save-space'],
+    label: '停車塔剖面：中間的升降機井、兩邊一層一層停好的車、門口的車台板，旁邊有在黃線外等的一家人、書架和摩天輪，還有平面停車場和停車塔的比較 A parking tower cut open: a lift shaft in the middle, parked cars on each floor on both sides and a tray at the door, with a family waiting behind a yellow line, a bookshelf, a Ferris wheel and a flat car park next to a tower',
+  },
+  'utility-pipes': {
+    flat: UtilityPipes,
+    focus: ['pipes', 'tunnel', 'manhole'],
+    label: '馬路像蛋糕一樣切開：下面一層層的電力、電信、自來水、瓦斯管和大下水道，有梯子的人孔通到下水道，右邊是放著管線架、有燈和戴安全帽工人的共同管道，天上放大了畫著魚、樹、鳥的新人孔蓋 A road cut open like a cake: layers of power and phone cables, water and gas pipes and a big sewer, a manhole with a ladder down to the sewer, a utility tunnel with racks of pipes, a lamp and a worker in a helmet, and a new manhole cover with a fish, a tree and a bird shown up close',
   },
 }

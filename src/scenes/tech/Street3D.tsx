@@ -18,9 +18,10 @@ const NAMES: Record<string, [string, string]> = {
   fridge: ['冰箱', 'Fridge'], microwave: ['微波爐', 'Microwave'], 'tap-water': ['自來水', 'Tap water'], toilet: ['馬桶', 'Toilet'],
   'traffic-light': ['紅綠燈', 'Traffic light'], 'garbage-truck': ['垃圾車', 'Garbage truck'], elevator: ['電梯', 'Elevator'],
   'phone-call': ['手機', 'Phone call'], escalator: ['手扶梯', 'Escalator'], easycard: ['悠遊卡', 'EasyCard'], airplane: ['飛機', 'Airplane'],
+  'parking-tower': ['停車塔', 'Parking tower'], 'utility-pipes': ['地下管線', 'Pipes'], 'subway-tunnel': ['捷運隧道', 'Subway'],
 }
 
-const LIFT: Record<string, number> = { fridge: 0.5, microwave: 2.2, 'tap-water': 1.2, toilet: 0.5, 'traffic-light': 0.8, 'garbage-truck': 1.4, elevator: -7, 'phone-call': -1.4, escalator: 0.8, easycard: 1.2, airplane: 1 }
+const LIFT: Record<string, number> = { fridge: 0.5, microwave: 2.2, 'tap-water': 1.2, toilet: 0.5, 'traffic-light': 0.8, 'garbage-truck': 1.4, elevator: -7, 'phone-call': -1.4, escalator: 0.8, easycard: 1.2, airplane: 1, 'parking-tower': 0.6, 'utility-pipes': -3, 'subway-tunnel': 0.4 }
 
 /** A box whose position is its bottom centre, so things stand on the ground. */
 function B({ s, p = [0, 0, 0], c, glow }: { s: V3; p?: V3; c: string; glow?: string }) {
@@ -42,14 +43,16 @@ function Cyl({ r, h, p, c }: { r: number; h: number; p: V3; c: string }) {
 }
 
 /** One topic's thing. Tapping it opens the topic, when the topic exists. */
-function Spot({ id, live, at, spots, children }: { id: string; live: boolean; at: V3; spots: RefObject<Record<string, Group | null>>; children: ReactNode }) {
+/** pin: false for a second, decorative part of a topic (the long pipes); it opens the topic but carries no bubble. */
+function Spot({ id, live, at, spots, pin = true, children }: { id: string; live: boolean; at: V3; spots: RefObject<Record<string, Group | null>>; pin?: boolean; children: ReactNode }) {
   const g = useRef<Group>(null)
   const hot = useRef(false)
   useEffect(() => {
+    if (!pin) return
     const all = spots.current
     all[id] = g.current
     return () => { all[id] = null }
-  }, [id, spots])
+  }, [id, spots, pin])
   useFrame((_, dt) => {
     if (!g.current) return
     const s = g.current.scale.x + ((hot.current ? 1.08 : 1) - g.current.scale.x) * Math.min(1, dt * 10)
@@ -80,6 +83,8 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
   const card = useRef<Group>(null)
   const steps = useRef<(Mesh | null)[]>([])
   const notes = useRef<(Mesh | null)[]>([])
+  const train = useRef<Group>(null)
+  const pallet = useRef<Group>(null)
   const { camera, size } = useThree()
   const box = useRef(new Box3())
   // Where each bubble sits, measured once: moving parts (music notes, the card, a hovered thing
@@ -96,10 +101,13 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
     })
     if (car.current) car.current.position.y = still ? 5 : 0.3 + (Math.sin(t * 0.35) * 0.5 + 0.5) * 12.4
     if (plane.current) {
-      const a = t * 0.05 + 1.3
-      plane.current.position.set(Math.cos(a) * 22, 17, -9 + Math.sin(a) * 6)
-      plane.current.rotation.set(0, -a - Math.PI / 2, still ? 0 : 0.18)
+      // The plane sways slowly over the house, where the sky has room for its bubble.
+      const a = t * 0.15
+      plane.current.position.set(-20 + Math.sin(a) * 7, 15, -12)
+      plane.current.rotation.set(0, Math.cos(a) >= 0 ? 0 : Math.PI, still ? 0 : Math.sin(a) * 0.12)
     }
+    if (train.current) train.current.position.x = still ? 0 : ((t * 4) % 100) - 50
+    if (pallet.current) pallet.current.position.y = still ? 6 : 0.3 + (Math.sin(t * 0.3) * 0.5 + 0.5) * 9.6
     if (card.current) card.current.position.y = 2 + (still ? 0 : Math.abs(Math.sin(t * 1.6)) * 0.5)
     steps.current.forEach((s, i) => {
       const k = ((still ? 0 : t * 0.12) + i / 5) % 1
@@ -125,31 +133,32 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
         }
         v.current.copy(at)
         const p = v.current.clone().project(camera)
-        return { id, x: ((p.x + 1) / 2) * size.width, y: ((1 - p.y) / 2) * size.height, off: p.z > 1 }
+        // A bubble whose point is off the frame hides, so no half-cut bubbles sit at the edges.
+        return { id, x: ((p.x + 1) / 2) * size.width, y: ((1 - p.y) / 2) * size.height, off: p.z > 1 || Math.abs(p.x) > 1 || Math.abs(p.y) > 1 }
       })
       // Lowest first; the moving plane's bubble goes last, so it never pushes a still bubble.
       .sort((a, b) => Number(a.id === 'airplane') - Number(b.id === 'airplane') || b.y - a.y)
     for (const o of order) {
       const el = pins.current[o.id]!
       const w = el.offsetWidth, h = el.offsetHeight
-      let y = o.y
-      for (let moved = true, n = 0; moved && n < 12; n++) {
-        moved = false
-        for (const q of placed) {
-          if (Math.abs(o.x - q.x) < (w + q.w) / 2 + 4 && y > q.y - q.h - 4 && y - h < q.y + 4) {
-            y = q.y - q.h - 6
-            moved = true
-          }
-        }
+      // Keep the whole bubble inside the frame.
+      const x = Math.min(Math.max(o.x, w / 2 + 4), size.width - w / 2 - 4)
+      const hits = (y: number) => placed.find((q) => Math.abs(x - q.x) < (w + q.w) / 2 + 4 && y > q.y - q.h - 4 && y - h < q.y + 4)
+      // Move up past any bubble it would cover; with no room at the top, move down instead.
+      let y = Math.max(o.y, h + 4)
+      for (let q = hits(y), n = 0; q && n < 12; q = hits(y), n++) y = q.y - q.h - 6
+      if (y - h < 4) {
+        y = Math.max(o.y, h + 4)
+        for (let q = hits(y), n = 0; q && n < 12; q = hits(y), n++) y = q.y + h + 6
       }
-      placed.push({ x: o.x, y, w, h })
+      if (!o.off) placed.push({ x, y, w, h })
       el.style.visibility = o.off ? 'hidden' : ''
-      el.style.transform = `translate(${o.x}px, ${y}px) translate(-50%, -100%)`
+      el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`
     }
   })
 
-  const s = (id: string, at: V3, children: ReactNode) => (
-    <Spot id={id} live={live.has(id)} at={at} spots={spots}>{children}</Spot>
+  const s = (id: string, at: V3, children: ReactNode, pin = true) => (
+    <Spot id={id} live={live.has(id)} at={at} spots={spots} pin={pin}>{children}</Spot>
   )
 
   return (
@@ -161,7 +170,10 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
         shadow-camera-left={-40} shadow-camera-right={40} shadow-camera-top={28} shadow-camera-bottom={-28} />
 
       {/* ground, road, pavement, trees */}
-      <B s={[120, 0.4, 56]} p={[0, -0.4, 0]} c="#B9DBA0" />
+      <B s={[120, 0.4, 36]} p={[0, -0.4, -10]} c="#B9DBA0" />
+      {/* under the road, cut open like a cake: soil behind, the pipes and tunnels in front */}
+      <B s={[120, 10, 33]} p={[0, -10.4, -11.5]} c="#A77B52" />
+      <B s={[120, 0.4, 3]} p={[0, -10.8, 6.5]} c="#8C6542" />
       <B s={[120, 0.06, 7]} p={[0, 0, 4.5]} c="#5B6470" />
       {Array.from({ length: 21 }, (_, i) => <B key={i} s={[2.4, 0.08, 0.3]} p={[-50 + i * 5, 0, 4.5]} c="#FFFFFF" />)}
       <B s={[120, 0.2, 2.4]} p={[0, 0, -0.2]} c="#DDD6C6" />
@@ -171,6 +183,49 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
           <mesh position={[0, 2.6, 0]} castShadow><sphereGeometry args={[1.4, 16, 16]} /><meshStandardMaterial color="#5AA86A" /></mesh>
         </group>
       ))}
+
+      {/* pipes and cables along the whole road */}
+      {s('utility-pipes', [0, 0, 0], <>
+        {([[0.35, -1.3, 7.2, '#3F8EFC'], [0.25, -1.1, 6.2, '#FFC531'], [0.3, -2, 6.7, '#E6261F'], [0.2, -1.8, 7.5, '#00A05A'], [0.7, -3.3, 6.6, '#8A6A4A']] as const).map(([r, y, z, c]) => (
+          <mesh key={c} position={[0, y, z]} rotation-z={Math.PI / 2}><cylinderGeometry args={[r, r, 120, 16]} /><meshStandardMaterial color={c} roughness={0.6} /></mesh>
+        ))}
+      </>, false)}
+      {/* a common utility tunnel with a worker, and a manhole above it */}
+      {s('utility-pipes', [-20, 0, 6.5], <>
+        <B s={[12, 0.3, 2.8]} p={[0, -6.7, 0]} c="#C9CED6" />
+        <B s={[12, 0.3, 2.8]} p={[0, -4.7, 0]} c="#C9CED6" />
+        <B s={[0.3, 2, 2.8]} p={[-6, -6.4, 0]} c="#C9CED6" />
+        <B s={[0.3, 2, 2.8]} p={[6, -6.4, 0]} c="#C9CED6" />
+        {([[-5.9, '#3F8EFC'], [-5.4, '#E6261F'], [-5, '#00A05A']] as const).map(([y, c]) => (
+          <mesh key={c} position={[0, y, -0.9]} rotation-z={Math.PI / 2}><cylinderGeometry args={[0.15, 0.15, 11.4, 10]} /><meshStandardMaterial color={c} /></mesh>
+        ))}
+        <mesh position={[2.5, -5.9, 0.4]}><capsuleGeometry args={[0.25, 0.5, 4, 10]} /><meshStandardMaterial color="#F06A1D" /></mesh>
+        <mesh position={[2.5, -5.35, 0.4]}><sphereGeometry args={[0.24, 12, 12]} /><meshStandardMaterial color="#FFD400" /></mesh>
+        <mesh position={[-3, -2.4, 0]}><cylinderGeometry args={[0.55, 0.55, 4, 16, 1, true]} /><meshStandardMaterial color="#9AA5B1" transparent opacity={0.5} side={2} /></mesh>
+        <mesh position={[-3, 0.03, 0]}><cylinderGeometry args={[0.65, 0.65, 0.06, 24]} /><meshStandardMaterial color="#3B4450" /></mesh>
+      </>)}
+      {/* an MRT train in its tunnel, deep under the road */}
+      {s('subway-tunnel', [0, 0, 6.6], <>
+        <mesh position={[0, -8.2, 0]} rotation-z={Math.PI / 2}>
+          <cylinderGeometry args={[1.6, 1.6, 120, 24, 1, true, Math.PI / 2, Math.PI]} />
+          <meshStandardMaterial color="#D6DDE6" side={2} />
+        </mesh>
+        <group ref={train}>
+          <B s={[9, 1.5, 1.3]} p={[0, -9.5, 0]} c="#FFFFFF" />
+          <B s={[9, 0.3, 1.32]} p={[0, -8.9, 0]} c="#0A5CFF" />
+        </group>
+      </>)}
+
+      {/* a parking tower: cars on shelves, a lift in the middle */}
+      {s('parking-tower', [1, 0, -8.5], <>
+        <B s={[6.4, 12, 0.3]} p={[0, 0, -2]} c="#E9EDF3" />
+        {[-3.1, 3.1].map((x) => <B key={x} s={[0.3, 12, 4]} p={[x, 0, 0]} c="#B8C4D0" />)}
+        {[0, 2.4, 4.8, 7.2, 9.6, 12].map((y) => [-2.1, 2.1].map((x) => <B key={`${x}${y}`} s={[1.9, 0.15, 3.6]} p={[x, y, 0]} c="#9AA5B1" />))}
+        {([[-2.1, 0.15, '#E6261F'], [2.1, 2.55, '#0A5CFF'], [-2.1, 4.95, '#00A05A'], [2.1, 7.35, '#FFB400'], [-2.1, 9.75, '#7A8796']] as const).map(([x, y, c]) => (
+          <B key={c} s={[1.5, 0.9, 2.8]} p={[x, y, 0]} c={c} />
+        ))}
+        <group ref={pallet}><B s={[1.9, 0.15, 3.4]} c="#3F5873" /><B s={[1.5, 0.9, 2.8]} p={[0, 0.15, 0]} c="#F2F5F8" /></group>
+      </>)}
 
       {/* a house cut open: fridge, microwave, tap, toilet */}
       <group position={[-20, 0, -6]}>
@@ -295,7 +350,7 @@ function Fit() {
     const tan = Math.tan((cam.fov * Math.PI) / 360) * (size.width / size.height)
     // Show the whole street on a wide screen; on a tall phone show the middle, and two fingers slide.
     const d = (size.width < size.height ? 17 : size.width > size.height * 1.6 ? 36 : 28) / tan
-    camera.position.copy(new Vector3(0, 7, -5).add(new Vector3(0, 0.62, 0.8).normalize().multiplyScalar(d)))
+    camera.position.copy(new Vector3(0, 1, -1).add(new Vector3(0, 0.5, 0.86).normalize().multiplyScalar(d)))
   }, [camera, size.width, size.height])
   return null
 }
@@ -311,11 +366,11 @@ export default function Street3D({ ids }: { ids: string[] }) {
       <Canvas shadows="percentage" camera={{ position: [0, 30, 40], fov: 42 }} dpr={[1, 2]}>
         <Fit />
         <World live={live} pins={pins} still={still} />
-        <OrbitControls target={[0, 7, -5]} enableDamping minDistance={18} maxDistance={110} screenSpacePanning={false}
+        <OrbitControls target={[0, 1, -1]} enableDamping minDistance={18} maxDistance={110} screenSpacePanning={false}
           onChange={(e) => {
             // Sliding stays on the street: only left and right, and only as far as its ends.
             const t = (e?.target as unknown as { target: Vector3 } | undefined)?.target
-            if (t) t.set(Math.max(-24, Math.min(24, t.x)), 7, -5)
+            if (t) t.set(Math.max(-24, Math.min(24, t.x)), 1, -1)
           }}
           minPolarAngle={0.55} maxPolarAngle={1.25} minAzimuthAngle={-0.8} maxAzimuthAngle={0.8} />
       </Canvas>
