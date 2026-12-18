@@ -13,7 +13,8 @@ animation. The 生活科技 shelf page opens on a 3D street: each thing on it is
 or its bubble to open it. The tile list stays under the street. Under the road, cut open like a cake, are
 the pipes, a utility tunnel and the MRT. The 宇宙 shelf opens on a solar system (not to scale): the planets
 go round slowly and stop while a finger or the mouse is on the picture, so a child can tap a bubble. The 海洋
-shelf opens on the sea cut open like a fish tank, from a reef by an island down to the dark deep. Topics with a real sound (垃圾車 plays 給愛麗絲, the walk signal's 布穀,
+shelf opens on the sea cut open like a fish tank, from a reef by an island down to the dark deep. The 恐龍
+shelf opens on a valley long ago, with a fossil in the rock cut open below. Topics with a real sound (垃圾車 plays 給愛麗絲, the walk signal's 布穀,
 the EasyCard 嗶) play it softly once when the page opens; `src/music.ts` makes the notes, so there are no
 recordings, and a 聲音 button turns it off. When a video ends, the player closes and our own thumbnail
 comes back, so YouTube shows no next videos (`src/VideoCard.tsx`).
@@ -25,7 +26,8 @@ comes back, so YouTube shows no next videos (`src/VideoCard.tsx`).
 - Flat scenes: SVG animated with [Motion](https://motion.dev), one file per topic in
   `src/scenes/<category>/`, listed in that folder's `index.ts` and merged in `src/scenes/registry.ts`.
 - 3D scenes: three.js through `@react-three/fiber` (`src/scenes/space/SolarSystem3D.tsx`, and the 生活科技
-  street `src/scenes/tech/Street3D.tsx`, the 宇宙 solar system `src/scenes/space/Space3D.tsx`, the 海洋 sea `src/scenes/ocean/Ocean3D.tsx`). They load only
+  street `src/scenes/tech/Street3D.tsx`, the 宇宙 solar system `src/scenes/space/Space3D.tsx`, the 海洋 sea `src/scenes/ocean/Ocean3D.tsx`, the 恐龍 valley
+  `src/scenes/dinosaurs/Dino3D.tsx`). They load only
   when a child picks 3D or opens that shelf, so other pages stay small. Shelf worlds share their bubbles and
   tapping (`src/scenes/world3d.tsx`); a shelf with short bubble names in `src/scenes/worldNames.ts` gets a world.
   A new topic on such a shelf needs a thing in its world and a bubble name; without one it shows only in the

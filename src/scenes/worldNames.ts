@@ -23,6 +23,10 @@ export const NAMES = {
     'coral-reef': ['珊瑚礁', 'Coral reef'], 'sea-turtle': ['海龜', 'Sea turtle'], shark: ['大白鯊', 'Shark'], octopus: ['章魚', 'Octopus'],
     'blue-whale': ['藍鯨', 'Blue whale'],
   }),
+  dinosaurs: names({
+    't-rex': ['暴龍', 'T-rex'], triceratops: ['三角龍', 'Triceratops'], fossils: ['化石', 'Fossil'], 'birds-are-dinosaurs': ['鳥是恐龍', 'Birds are dinosaurs'],
+    'dinosaur-extinction': ['恐龍消失', 'Why they died out'], pterosaurs: ['翼龍', 'Pterosaurs'],
+  }),
 } satisfies Partial<Record<CategoryId, Names>>
 
 /** The categories whose shelf page opens on a 3D world. */
