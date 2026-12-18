@@ -2,18 +2,23 @@ import { OrbitControls } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useReducedMotion } from 'motion/react'
 import { type ReactNode, type RefObject, useEffect, useRef } from 'react'
-import { type Group, type Mesh, Vector3 } from 'three'
+import { AdditiveBlending, type Group, type Mesh, type MeshBasicMaterial, Vector3 } from 'three'
 import { NAMES } from '../worldNames.ts'
 import { B, BubbleLinks, Bubbles, type Pins, Spot, useHold, type V3 } from '../world3d.tsx'
 
 // 恐龍 shelf page: a valley long ago, with the ground cut open in front like a cake to show a fossil.
 // Each thing is a topic: a T-rex, a Triceratops, pterosaurs flying over, a small feathered dinosaur
 // beside a bird (birds are dinosaurs), the fossil in the rock, and a far-off space rock in the sky
-// (why the dinosaurs died out). The pterosaurs fly slowly; a finger or the mouse on the picture
-// stops them, so a small child can tap a bubble.
+// (why the dinosaurs died out). The pterosaurs and the rock move slowly; a finger or the mouse on
+// the picture stops them, so a small child can tap a bubble.
 
 const names = NAMES.dinosaurs
-const FOLLOW = new Set(['pterosaurs'])
+const FOLLOW = new Set(['pterosaurs', 'dinosaur-extinction'])
+// The space rock's path across the far sky, behind the hills.
+const ROCK_FROM = new Vector3(-8, 13, -34), ROCK_TO = new Vector3(30, 2, -34)
+const BACK = ROCK_FROM.clone().sub(ROCK_TO).normalize()
+const UP = new Vector3(0, 1, 0)
+const SPARKS = [0, 1, 2, 3, 4, 5]
 const LIFT: Record<string, number> = { 't-rex': 0.6, triceratops: 0.6, fossils: 0.4, 'birds-are-dinosaurs': 0.6, 'dinosaur-extinction': 0.6, pterosaurs: 0.4 }
 
 /** A ball stretched into an egg shape, for bodies and heads. */
@@ -94,6 +99,9 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
   const flock = useRef<Group>(null)
   const wings = useRef<(Mesh | null)[]>([])
   const wings2 = useRef<(Mesh | null)[]>([])
+  const rock = useRef<Group>(null)
+  const tail = useRef<Group>(null)
+  const sparks = useRef<(Mesh | null)[]>([])
   const time = useRef(3)
 
   useFrame((_, dt) => {
@@ -108,6 +116,23 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       flock.current.position.set(Math.sin(a) * 10, 13 + Math.sin(a * 2) * 0.8, -4 + Math.cos(a) * 3)
       flock.current.rotation.y = Math.cos(a) >= 0 ? 0 : Math.PI
     }
+    // The space rock crosses the far sky in 16 seconds, growing in and fading out, then starts again.
+    // Its tail points back the way it came; small sparks break off behind it and fade away.
+    const k = still ? 0.4 : (t / 16) % 1
+    if (rock.current && tail.current) {
+      rock.current.position.lerpVectors(ROCK_FROM, ROCK_TO, k)
+      rock.current.scale.setScalar(k < 0.1 ? k / 0.1 : k > 0.85 ? (1 - k) / 0.15 : 1)
+      tail.current.position.copy(rock.current.position)
+      tail.current.scale.copy(rock.current.scale)
+      tail.current.quaternion.setFromUnitVectors(UP, BACK)
+    }
+    sparks.current.forEach((m, i) => {
+      if (!m || !rock.current) return
+      const age = ((t + i * 0.45) % 2.7) / 2.7
+      m.position.copy(rock.current.position).addScaledVector(BACK, 2 + age * 6).add(new Vector3(Math.sin(i * 2.1) * 1.2, -age * 2.5, Math.cos(i * 1.7) * 0.8))
+      m.scale.setScalar((1 - age) * rock.current.scale.x)
+      ;(m.material as MeshBasicMaterial).opacity = still ? 0 : 0.9 * (1 - age)
+    })
     const flap = still ? 0 : Math.sin(t * 4) * 0.35
     ;[...wings.current, ...wings2.current].forEach((w, i) => { if (w) w.rotation.x = (i % 2 ? -1 : 1) * flap })
   })
@@ -178,11 +203,24 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
         </group>
       ))}
 
-      {/* far away in the sky, a big space rock: the dinosaurs died out after one hit the Earth */}
-      {s('dinosaur-extinction', [21, 11, -20], <>
-        <mesh><dodecahedronGeometry args={[1.4, 0]} /><meshStandardMaterial color="#6B5B4E" /></mesh>
-        <mesh position={[2.6, 1.4, 0]} rotation-z={Math.PI / 2 + 0.5}><coneGeometry args={[1.1, 5, 16, 1, true]} /><meshBasicMaterial color="#FFB400" transparent opacity={0.35} side={2} /></mesh>
-      </>)}
+      {/* far away in the sky, a big space rock: the dinosaurs died out after one hit the Earth. Here it
+          only glides slowly towards the far horizon, behind the hills, and never reaches the valley. */}
+      {/* the rock alone is the topic, so its bubble sits on the rock, not above the long tail */}
+      {s('dinosaur-extinction', [0, 0, 0], (
+        <group ref={rock}>
+          <mesh><dodecahedronGeometry args={[2.2, 0]} /><meshStandardMaterial color="#6B5B4E" emissive="#FF7A1A" emissiveIntensity={0.35} /></mesh>
+        </group>
+      ))}
+      <group ref={tail}>
+        <mesh position={[0, 5, 0]}><coneGeometry args={[2, 10, 20, 1, true]} /><meshBasicMaterial color="#FF9F1C" transparent opacity={0.4} side={2} blending={AdditiveBlending} depthWrite={false} /></mesh>
+        <mesh position={[0, 3, 0]}><coneGeometry args={[1.2, 6, 16, 1, true]} /><meshBasicMaterial color="#FFE27A" transparent opacity={0.55} side={2} blending={AdditiveBlending} depthWrite={false} /></mesh>
+      </group>
+      {SPARKS.map((i) => (
+        <mesh key={i} ref={(m) => { sparks.current[i] = m }}>
+          <sphereGeometry args={[0.35, 10, 8]} />
+          <meshBasicMaterial color="#FFC531" transparent opacity={0} blending={AdditiveBlending} depthWrite={false} />
+        </mesh>
+      ))}
 
       <Bubbles spots={spots} live={live} pins={pins} lift={LIFT} follow={FOLLOW} />
     </>
@@ -222,7 +260,7 @@ export default function Dino3D({ ids }: { ids: string[] }) {
           minPolarAngle={0.6} maxPolarAngle={1.5} minAzimuthAngle={-0.9} maxAzimuthAngle={0.9} />
       </Canvas>
       <BubbleLinks live={live} pins={pins} names={names} />
-      <p className="scene-hint">一指轉，兩指滑或縮放，點恐龍或泡泡；手放上去翼龍會停 One finger turns, two slide or zoom. Touch it and the pterosaurs stop</p>
+      <p className="scene-hint">一指轉，兩指滑或縮放，點恐龍或泡泡；手放上去，會動的東西會停 One finger turns, two slide or zoom. Touch it and moving things stop</p>
     </div>
   )
 }
