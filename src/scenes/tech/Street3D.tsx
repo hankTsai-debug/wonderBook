@@ -1,84 +1,22 @@
 import { OrbitControls } from '@react-three/drei'
-import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useReducedMotion } from 'motion/react'
-import { type ReactNode, type RefObject, useEffect, useRef } from 'react'
-import { Box3, type Group, type Mesh, type MeshStandardMaterial, Vector3 } from 'three'
+import { type ReactNode, useEffect, useRef } from 'react'
+import { type Group, type Mesh, type MeshStandardMaterial, Vector3 } from 'three'
+import { NAMES } from '../worldNames.ts'
+import { B, BubbleLinks, Bubbles, Cyl, type Pins, Spot, type V3 } from '../world3d.tsx'
 
 // 生活科技 shelf page: a toy street in 3D. Each thing on the street is a topic. A child taps the
 // thing or its bubble to open the topic. The tile list stays under the street, for keyboards,
 // screen readers and devices with no 3D. Loaded only on this shelf page, so other pages stay small.
 
-type Pins = RefObject<Record<string, HTMLAnchorElement | null>>
-type V3 = [number, number, number]
-
-// How far above the top of its thing each bubble starts. The layout pass below moves bubbles
-// up when two would overlap.
-// Short names for the bubbles. The tile list below the street shows the full titles.
-const NAMES: Record<string, [string, string]> = {
-  fridge: ['冰箱', 'Fridge'], microwave: ['微波爐', 'Microwave'], 'tap-water': ['自來水', 'Tap water'], toilet: ['馬桶', 'Toilet'],
-  'traffic-light': ['紅綠燈', 'Traffic light'], 'garbage-truck': ['垃圾車', 'Garbage truck'], elevator: ['電梯', 'Elevator'],
-  'phone-call': ['手機', 'Phone call'], escalator: ['手扶梯', 'Escalator'], easycard: ['悠遊卡', 'EasyCard'], airplane: ['飛機', 'Airplane'],
-  'parking-tower': ['停車塔', 'Parking tower'], 'utility-pipes': ['地下管線', 'Pipes'], 'subway-tunnel': ['捷運隧道', 'Subway'],
-  reservoir: ['水庫', 'Reservoir'], pump: ['抽水馬達', 'Pump'], 'p-trap': ['S形水管', 'S-bend'],
-  'garbage-compactor': ['垃圾車車斗', 'Truck back'], railway: ['火車', 'Railway'], 'high-speed-rail': ['高鐵', 'High-speed rail'],
-}
-
+// How far above the top of its thing each bubble starts.
 const LIFT: Record<string, number> = { fridge: 0.5, microwave: 2.2, 'tap-water': 1.2, toilet: 0.5, 'traffic-light': 0.8, 'garbage-truck': 1.4, elevator: -7, 'phone-call': -1.4, escalator: 0.8, easycard: 1.2, airplane: 1, 'parking-tower': 0.6, 'utility-pipes': -3, 'subway-tunnel': 0.4, reservoir: 1.6, pump: -12, 'p-trap': 0.3, 'garbage-compactor': 0.4 }
 // Things that run the whole street (tracks) carry their bubble at a fixed point above the spot's position,
 // not above the middle of the whole thing.
 const ANCHOR: Record<string, V3> = { railway: [0, 3.5, 0], 'high-speed-rail': [0, 6.5, 0] }
-
-/** A box whose position is its bottom centre, so things stand on the ground. */
-function B({ s, p = [0, 0, 0], c, glow }: { s: V3; p?: V3; c: string; glow?: string }) {
-  return (
-    <mesh position={[p[0], p[1] + s[1] / 2, p[2]]} castShadow receiveShadow>
-      <boxGeometry args={s} />
-      <meshStandardMaterial color={c} roughness={0.75} emissive={glow ?? '#000000'} emissiveIntensity={glow ? 0.6 : 0} />
-    </mesh>
-  )
-}
-
-function Cyl({ r, h, p, c }: { r: number; h: number; p: V3; c: string }) {
-  return (
-    <mesh position={[p[0], p[1] + h / 2, p[2]]} castShadow>
-      <cylinderGeometry args={[r, r, h, 20]} />
-      <meshStandardMaterial color={c} roughness={0.75} />
-    </mesh>
-  )
-}
-
-/** One topic's thing. Tapping it opens the topic, when the topic exists. */
-/** pin: false for a second, decorative part of a topic (the long pipes); it opens the topic but carries no bubble. */
-function Spot({ id, live, at, spots, pin = true, children }: { id: string; live: boolean; at: V3; spots: RefObject<Record<string, Group | null>>; pin?: boolean; children: ReactNode }) {
-  const g = useRef<Group>(null)
-  const hot = useRef(false)
-  useEffect(() => {
-    if (!pin) return
-    const all = spots.current
-    all[id] = g.current
-    return () => { all[id] = null }
-  }, [id, spots, pin])
-  useFrame((_, dt) => {
-    if (!g.current) return
-    const s = g.current.scale.x + ((hot.current ? 1.08 : 1) - g.current.scale.x) * Math.min(1, dt * 10)
-    g.current.scale.setScalar(s)
-  })
-  const open = (e: ThreeEvent<MouseEvent>) => {
-    e.stopPropagation()
-    // A drag that turns the view is not a tap.
-    if (live && e.delta < 8) window.location.hash = id
-  }
-  const over = (on: boolean) => (e: ThreeEvent<PointerEvent>) => {
-    e.stopPropagation()
-    hot.current = on && live
-    document.body.style.cursor = hot.current ? 'pointer' : ''
-  }
-  return (
-    <group ref={g} position={at} onClick={open} onPointerOver={over(true)} onPointerOut={over(false)}>
-      {children}
-    </group>
-  )
-}
+// The plane flies about; its bubble follows it.
+const FOLLOW = new Set(['airplane'])
 
 function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: boolean }) {
   const spots = useRef<Record<string, Group | null>>({})
@@ -92,13 +30,6 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
   const pallet = useRef<Group>(null)
   const rail = useRef<Group>(null)
   const hsr = useRef<Group>(null)
-  const { camera, size } = useThree()
-  const box = useRef(new Box3())
-  // Where each bubble sits, measured once: moving parts (music notes, the card, a hovered thing
-  // growing) would otherwise shake the bubble and make it hard to tap. Only the plane's bubble
-  // follows its thing.
-  const anchors = useRef<Record<string, Vector3>>({})
-  const v = useRef(new Vector3())
 
   useFrame((state) => {
     const t = still ? 0 : state.clock.elapsedTime
@@ -128,49 +59,6 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
       n?.scale.setScalar(still ? 1 : Math.sin(k * Math.PI))
     })
 
-    // Bubbles: put each above its thing, then move a bubble up while it overlaps one below it.
-    const placed: { x: number; y: number; w: number; h: number }[] = []
-    const order = Object.entries(spots.current)
-      .filter(([id, g]) => g && live.has(id) && pins.current[id])
-      .map(([id, g]) => {
-        let at = anchors.current[id]
-        if (!at && ANCHOR[id]) {
-          at = g!.getWorldPosition(new Vector3()).add(new Vector3(...ANCHOR[id]))
-          anchors.current[id] = at
-        }
-        if (!at || id === 'airplane') {
-          box.current.setFromObject(g!)
-          at = box.current.getCenter(new Vector3())
-          at.y = box.current.max.y + (LIFT[id] ?? 1)
-          anchors.current[id] = at
-        }
-        v.current.copy(at)
-        const p = v.current.clone().project(camera)
-        // A bubble whose point is off the frame hides, so no half-cut bubbles sit at the edges.
-        return { id, x: ((p.x + 1) / 2) * size.width, y: ((1 - p.y) / 2) * size.height, off: p.z > 1 || Math.abs(p.x) > 1 || Math.abs(p.y) > 1 }
-      })
-      // Lowest first; the moving plane's bubble goes last, so it never pushes a still bubble.
-      .sort((a, b) => Number(a.id === 'airplane') - Number(b.id === 'airplane') || b.y - a.y)
-    for (const o of order) {
-      const el = pins.current[o.id]!
-      const w = el.offsetWidth, h = el.offsetHeight
-      // Keep the whole bubble inside the frame.
-      const x = Math.min(Math.max(o.x, w / 2 + 4), size.width - w / 2 - 4)
-      const hits = (y: number) => placed.find((q) => Math.abs(x - q.x) < (w + q.w) / 2 + 4 && y > q.y - q.h - 4 && y - h < q.y + 4)
-      // Move up past any bubble it would cover; with no room at the top, move down instead.
-      let y = Math.max(o.y, h + 4)
-      for (let q = hits(y), n = 0; q && n < 12; q = hits(y), n++) y = q.y - q.h - 6
-      if (y - h < 4) {
-        y = Math.max(o.y, h + 4)
-        for (let q = hits(y), n = 0; q && n < 12; q = hits(y), n++) y = q.y + h + 6
-      }
-      // A bubble pushed down into the hint bar at the bottom is hidden: the cards below the street
-      // still list every topic, and sliding the street brings the bubble back.
-      const off = o.off || y > size.height - 44
-      if (!off) placed.push({ x, y, w, h })
-      el.style.visibility = off ? 'hidden' : ''
-      el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`
-    }
   })
 
   const s = (id: string, at: V3, children: ReactNode, pin = true) => (
@@ -430,6 +318,7 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
         <B s={[0.8, 1.3, 0.12]} p={[-2.3, 0.2, 0]} c="#3F5873" />
         <B s={[0.7, 0.1, 2.4]} p={[-2.3, 0.1, 0]} c="#3F5873" />
       </group>)}
+      <Bubbles spots={spots} live={live} pins={pins} lift={LIFT} anchor={ANCHOR} follow={FOLLOW} />
     </>
   )
 }
@@ -455,7 +344,7 @@ function Fit() {
 export default function Street3D({ ids }: { ids: string[] }) {
   const still = useReducedMotion() ?? false
   const pins = useRef<Record<string, HTMLAnchorElement | null>>({})
-  const live = new Set(ids.filter((id) => id in NAMES))
+  const live = new Set(ids.filter((id) => id in NAMES.tech))
   useEffect(() => () => { document.body.style.cursor = '' }, [])
   return (
     <div className="street3d" role="group" aria-label="3D 街道：點東西打開主題 A 3D street: tap a thing to open its topic">
@@ -470,13 +359,7 @@ export default function Street3D({ ids }: { ids: string[] }) {
           }}
           minPolarAngle={0.55} maxPolarAngle={1.25} minAzimuthAngle={-0.8} maxAzimuthAngle={0.8} />
       </Canvas>
-      <div className="street-pins">
-        {[...live].map((id) => (
-          <a key={id} ref={(a) => { pins.current[id] = a }} className="street-pin" href={`#${id}`} style={{ visibility: 'hidden' }}>
-            {NAMES[id][0]}<small>{NAMES[id][1]}</small>
-          </a>
-        ))}
-      </div>
+      <BubbleLinks live={live} pins={pins} names={NAMES.tech} />
       <p className="scene-hint">一指轉一轉，兩指滑動或縮放，點東西或泡泡 One finger turns, two fingers slide or zoom, tap a thing or a bubble</p>
     </div>
   )

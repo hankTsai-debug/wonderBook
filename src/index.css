@@ -134,6 +134,7 @@ a.tile:hover { transform: translateY(-3px); }
 /* 生活科技 3D street */
 .street3d { position: relative; height: min(70vh, 640px); min-height: 380px; margin: 0 0 24px; border-radius: 20px; overflow: hidden; background: #CFE6F7; touch-action: none; }
 .street3d .scene-hint { color: #3F5873; font-weight: 700; background: #FFFFFFD9; padding: 2px 10px; border-radius: 10px; right: 14px; }
+.world-space { background: #0B1430; }
 .street-loading { height: min(70vh, 640px); min-height: 380px; margin: 0 0 24px; display: grid; place-items: center; border-radius: 20px; background: #E0E7EF; color: #3F5873; font-weight: 800; }
 .street-pins { position: absolute; inset: 0; pointer-events: none; }
 .street-pin { position: absolute; left: 0; top: 0; pointer-events: auto; min-height: 44px; padding: 5px 12px 6px; border: 3px solid #fff; border-radius: 16px; background: #3F5873; color: #fff; text-decoration: none; text-align: center; white-space: nowrap; font-size: 18px; font-weight: 900; line-height: 1.15; box-shadow: 0 3px 10px #0004; }

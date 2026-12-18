@@ -3,9 +3,14 @@ import { CATEGORIES, findTopic, topicsIn, type Category, type Level } from './co
 import { loadLevel, saveLevel } from './level.ts'
 import LevelPicker from './LevelPicker.tsx'
 import TopicPage from './TopicPage.tsx'
+import { hasWorld, type NAMES } from './scenes/worldNames.ts'
 
-// The 生活科技 shelf opens on a 3D street. three.js downloads only when this shelf is opened.
-const Street3D = lazy(() => import('./scenes/tech/Street3D.tsx'))
+// Some shelves open on a 3D world: a street for 生活科技, a solar system for 宇宙.
+// three.js downloads only when such a shelf is opened.
+const WORLDS = {
+  tech: lazy(() => import('./scenes/tech/Street3D.tsx')),
+  space: lazy(() => import('./scenes/space/Space3D.tsx')),
+} satisfies Record<keyof typeof NAMES, unknown>
 
 function hasWebGL() {
   try {
@@ -77,16 +82,21 @@ function Home({ level, onLevel }: { level: Level; onLevel: (l: Level) => void })
   )
 }
 
+function ShelfWorld({ id }: { id: keyof typeof WORLDS }) {
+  const World = WORLDS[id]
+  return (
+    <Suspense fallback={<p className="loading street-loading">3D 世界載入中… Loading the 3D world…</p>}>
+      <World ids={topicsIn(id).map((t) => t.id)} />
+    </Suspense>
+  )
+}
+
 function CategoryPage({ category }: { category: Category }) {
   return (
     <main className="home">
       <a className="back" href="#">← 回首頁 Home</a>
       <h1 className="cat-title" style={{ color: category.color }}>{category.name.zh} <span>{category.name.en}</span></h1>
-      {category.id === 'tech' && hasWebGL() && (
-        <Suspense fallback={<p className="loading street-loading">3D 街道載入中… Loading the 3D street…</p>}>
-          <Street3D ids={topicsIn('tech').map((t) => t.id)} />
-        </Suspense>
-      )}
+      {hasWorld(category.id) && hasWebGL() && <ShelfWorld id={category.id} />}
       <nav className="tiles" aria-label={`${category.name.zh} ${category.name.en}`}>
         {topicsIn(category.id).map((t) => (
           <a key={t.id} className="tile topic-tile" href={`#${t.id}`} style={{ background: category.tint, color: category.color }}>

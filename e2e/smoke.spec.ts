@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
 import { type CategoryId, topicsIn } from '../src/content/index.ts'
 
 test('a child opens Space, steps through facts, switches to 3D and answers the quiz', async ({ page }) => {
@@ -70,6 +70,12 @@ test('a video loads nothing from YouTube until a child taps play', async ({ page
   await expect(page.locator('.player iframe')).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/GSmBYqmz4Y4/)
 })
 
+/** Puts the mouse on a corner of the 3D world, where no bubble sits. */
+async function mouseOnWorld(page: Page) {
+  const r = (await page.locator('.street3d').boundingBox())!
+  await page.mouse.move(r.x + 8, r.y + 8)
+}
+
 test('the 生活科技 shelf opens on a 3D street, and a bubble opens its topic', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
@@ -86,11 +92,13 @@ test('the 生活科技 shelf opens on a 3D street, and a bubble opens its topic'
   expect(errors).toEqual([])
 })
 
-test('bubbles on the 3D street never cover each other', async ({ page }) => {
-  for (const size of [{ width: 1280, height: 900 }, { width: 820, height: 1180 }, { width: 390, height: 844 }]) {
+test('bubbles on the 3D street and in space never cover each other', async ({ page }) => {
+  for (const shelf of ['#tech', '#space']) for (const size of [{ width: 1280, height: 900 }, { width: 820, height: 1180 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(size)
-    await page.goto('/#tech')
+    await page.goto(`/${shelf}`)
     await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
+    // In space the planets stop while the mouse is on the picture.
+    await mouseOnWorld(page)
     await page.waitForTimeout(1500)
     const boxes = await page.locator('.street-pin').evaluateAll((as) => as
       .filter((a) => (a as HTMLElement).style.visibility !== 'hidden')
@@ -98,9 +106,26 @@ test('bubbles on the 3D street never cover each other', async ({ page }) => {
     for (const a of boxes) for (const b of boxes) {
       if (a.id! >= b.id!) continue
       const overlap = a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b
-      expect(overlap, `${a.id} and ${b.id} at ${size.width}px`).toBe(false)
+      expect(overlap, `${shelf}: ${a.id} and ${b.id} at ${size.width}px`).toBe(false)
     }
   }
+})
+
+test('the 宇宙 shelf opens on a solar system; the planets stop under the mouse, and a bubble opens its topic', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/#space')
+  await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
+  await expect(page.locator('.street-pin')).toHaveCount(topicsIn('space').length)
+  await mouseOnWorld(page)
+  await page.waitForTimeout(1000)
+  const where = () => page.locator('.street-pin').evaluateAll((as) => as.map((a) => (a as HTMLElement).style.transform))
+  const before = await where()
+  await page.waitForTimeout(800)
+  expect(await where()).toEqual(before)
+  await page.locator('.street-pin[href="#mars"]').click({ timeout: 5000 })
+  await expect(page.getByRole('heading', { name: /火星/ })).toBeVisible()
+  expect(errors).toEqual([])
 })
 
 test('bubbles on the 3D street hold still, so a small child can tap them', async ({ page }) => {

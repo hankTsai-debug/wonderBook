@@ -1,0 +1,135 @@
+import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
+import { type ReactNode, type RefObject, useEffect, useRef } from 'react'
+import { Box3, type Group, Vector3 } from 'three'
+
+// Parts shared by the 3D shelf worlds (the 生活科技 street, the 宇宙 solar system, ...).
+// Each thing in a world is a topic: a child taps the thing or its bubble to open the topic.
+
+export type Pins = RefObject<Record<string, HTMLAnchorElement | null>>
+export type Spots = RefObject<Record<string, Group | null>>
+export type V3 = [number, number, number]
+
+/** A box whose position is its bottom centre, so things stand on the ground. */
+export function B({ s, p = [0, 0, 0], c, glow }: { s: V3; p?: V3; c: string; glow?: string }) {
+  return (
+    <mesh position={[p[0], p[1] + s[1] / 2, p[2]]} castShadow receiveShadow>
+      <boxGeometry args={s} />
+      <meshStandardMaterial color={c} roughness={0.75} emissive={glow ?? '#000000'} emissiveIntensity={glow ? 0.6 : 0} />
+    </mesh>
+  )
+}
+
+export function Cyl({ r, h, p, c }: { r: number; h: number; p: V3; c: string }) {
+  return (
+    <mesh position={[p[0], p[1] + h / 2, p[2]]} castShadow>
+      <cylinderGeometry args={[r, r, h, 20]} />
+      <meshStandardMaterial color={c} roughness={0.75} />
+    </mesh>
+  )
+}
+
+/** One topic's thing. Tapping it opens the topic, when the topic exists. */
+/** pin: false for a second, decorative part of a topic (the long pipes); it opens the topic but carries no bubble. */
+export function Spot({ id, live, at, spots, pin = true, children }: { id: string; live: boolean; at: V3; spots: Spots; pin?: boolean; children: ReactNode }) {
+  const g = useRef<Group>(null)
+  const hot = useRef(false)
+  useEffect(() => {
+    if (!pin) return
+    const all = spots.current
+    all[id] = g.current
+    return () => { all[id] = null }
+  }, [id, spots, pin])
+  useFrame((_, dt) => {
+    if (!g.current) return
+    const s = g.current.scale.x + ((hot.current ? 1.08 : 1) - g.current.scale.x) * Math.min(1, dt * 10)
+    g.current.scale.setScalar(s)
+  })
+  const open = (e: ThreeEvent<MouseEvent>) => {
+    e.stopPropagation()
+    // A drag that turns the view is not a tap.
+    if (live && e.delta < 8) window.location.hash = id
+  }
+  const over = (on: boolean) => (e: ThreeEvent<PointerEvent>) => {
+    e.stopPropagation()
+    hot.current = on && live
+    document.body.style.cursor = hot.current ? 'pointer' : ''
+  }
+  return (
+    <group ref={g} position={at} onClick={open} onPointerOver={over(true)} onPointerOut={over(false)}>
+      {children}
+    </group>
+  )
+}
+
+/**
+ * Puts each bubble above its thing, then moves a bubble up while it overlaps one below it.
+ * Mount it after the world, so things have moved before their bubbles follow.
+ * lift: how far above the top of its thing a bubble starts (default 1).
+ * anchor: a fixed point above the spot's position, for long things such as tracks.
+ * follow: things that move around; their bubbles follow them every frame and are placed last,
+ * so they never push a still bubble. Other bubbles are measured once, so small moving parts
+ * (music notes, a hovered thing growing) do not shake them and make them hard to tap.
+ */
+export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = new Set<string>() }: {
+  spots: Spots; live: Set<string>; pins: Pins; lift?: Record<string, number>; anchor?: Record<string, V3>; follow?: Set<string>
+}) {
+  const { camera, size } = useThree()
+  const box = useRef(new Box3())
+  const anchors = useRef<Record<string, Vector3>>({})
+  useFrame(() => {
+    const placed: { x: number; y: number; w: number; h: number }[] = []
+    const order = Object.entries(spots.current)
+      .filter(([id, g]) => g && live.has(id) && pins.current[id])
+      .map(([id, g]) => {
+        let at = anchors.current[id]
+        if (!at || follow.has(id)) {
+          if (anchor[id]) at = g!.getWorldPosition(new Vector3()).add(new Vector3(...anchor[id]))
+          else {
+            box.current.setFromObject(g!)
+            at = box.current.getCenter(new Vector3())
+            at.y = box.current.max.y + (lift[id] ?? 1)
+          }
+          anchors.current[id] = at
+        }
+        const p = at.clone().project(camera)
+        // A bubble whose point is off the frame hides, so no half-cut bubbles sit at the edges.
+        return { id, x: ((p.x + 1) / 2) * size.width, y: ((1 - p.y) / 2) * size.height, off: p.z > 1 || Math.abs(p.x) > 1 || Math.abs(p.y) > 1 }
+      })
+      // Lowest first; moving things' bubbles go last.
+      .sort((a, b) => Number(follow.has(a.id)) - Number(follow.has(b.id)) || b.y - a.y)
+    for (const o of order) {
+      const el = pins.current[o.id]!
+      const w = el.offsetWidth, h = el.offsetHeight
+      // Keep the whole bubble inside the frame.
+      const x = Math.min(Math.max(o.x, w / 2 + 4), size.width - w / 2 - 4)
+      const hits = (y: number) => placed.find((q) => Math.abs(x - q.x) < (w + q.w) / 2 + 4 && y > q.y - q.h - 4 && y - h < q.y + 4)
+      // Move up past any bubble it would cover; with no room at the top, move down instead.
+      let y = Math.max(o.y, h + 4)
+      for (let q = hits(y), n = 0; q && n < 12; q = hits(y), n++) y = q.y - q.h - 6
+      if (y - h < 4) {
+        y = Math.max(o.y, h + 4)
+        for (let q = hits(y), n = 0; q && n < 12; q = hits(y), n++) y = q.y + h + 6
+      }
+      // A bubble pushed down into the hint bar at the bottom is hidden: the cards below the world
+      // still list every topic, and sliding the world brings the bubble back.
+      const off = o.off || y > size.height - 44
+      if (!off) placed.push({ x, y, w, h })
+      el.style.visibility = off ? 'hidden' : ''
+      el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`
+    }
+  })
+  return null
+}
+
+/** The bubbles themselves: plain links over the canvas, so they work with a keyboard too. */
+export function BubbleLinks({ live, pins, names }: { live: Set<string>; pins: Pins; names: Record<string, [string, string]> }) {
+  return (
+    <div className="street-pins">
+      {[...live].map((id) => (
+        <a key={id} ref={(a) => { pins.current[id] = a }} className="street-pin" href={`#${id}`} style={{ visibility: 'hidden' }}>
+          {names[id][0]}<small>{names[id][1]}</small>
+        </a>
+      ))}
+    </div>
+  )
+}

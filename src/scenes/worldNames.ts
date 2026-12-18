@@ -1,0 +1,25 @@
+// Short bubble names for the things in each 3D shelf world. The tile list below a world shows the
+// full titles. A category with an entry here gets a 3D world on its shelf page.
+import type { CategoryId } from '../content/types.ts'
+
+type Names = Record<string, [string, string]>
+const names = (n: Names) => n
+
+export const NAMES = {
+  tech: names({
+    fridge: ['冰箱', 'Fridge'], microwave: ['微波爐', 'Microwave'], 'tap-water': ['自來水', 'Tap water'], toilet: ['馬桶', 'Toilet'],
+    'traffic-light': ['紅綠燈', 'Traffic light'], 'garbage-truck': ['垃圾車', 'Garbage truck'], elevator: ['電梯', 'Elevator'],
+    'phone-call': ['手機', 'Phone call'], escalator: ['手扶梯', 'Escalator'], easycard: ['悠遊卡', 'EasyCard'], airplane: ['飛機', 'Airplane'],
+    'parking-tower': ['停車塔', 'Parking tower'], 'utility-pipes': ['地下管線', 'Pipes'], 'subway-tunnel': ['捷運隧道', 'Subway'],
+    reservoir: ['水庫', 'Reservoir'], pump: ['抽水馬達', 'Pump'], 'p-trap': ['S形水管', 'S-bend'],
+    'garbage-compactor': ['垃圾車車斗', 'Truck back'], railway: ['火車', 'Railway'], 'high-speed-rail': ['高鐵', 'High-speed rail'],
+  }),
+  space: names({
+    'solar-system': ['太陽和行星', 'Sun and planets'], 'the-moon': ['月亮', 'Moon'], mars: ['火星', 'Mars'], stars: ['星星', 'Stars'],
+    'space-station': ['太空站', 'Space station'], rocket: ['火箭', 'Rocket'], comets: ['彗星', 'Comet'], 'space-food': ['太空食物', 'Space food'],
+    'saturn-rings': ['土星光環', "Saturn's rings"], 'solar-eclipse': ['日食', 'Eclipse'],
+  }),
+} satisfies Partial<Record<CategoryId, Names>>
+
+/** The categories whose shelf page opens on a 3D world. */
+export const hasWorld = (id: CategoryId): id is keyof typeof NAMES => id in NAMES

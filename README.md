@@ -11,7 +11,8 @@ work has twenty (Hank's choices, 2026-12-17 and 2026-12-18). Eleven topics start
 YouTube channel, rewritten calmly from NASA, NIH and museum sources; that channel's videos are not used. Only 太陽和行星 has a 3D scene too, to compare the two kinds of
 animation. The 生活科技 shelf page opens on a 3D street: each thing on it is a topic, and a child taps the thing
 or its bubble to open it. The tile list stays under the street. Under the road, cut open like a cake, are
-the pipes, a utility tunnel and the MRT. Topics with a real sound (垃圾車 plays 給愛麗絲, the walk signal's 布穀,
+the pipes, a utility tunnel and the MRT. The 宇宙 shelf opens on a solar system (not to scale): the planets
+go round slowly and stop while a finger or the mouse is on the picture, so a child can tap a bubble. Topics with a real sound (垃圾車 plays 給愛麗絲, the walk signal's 布穀,
 the EasyCard 嗶) play it softly once when the page opens; `src/music.ts` makes the notes, so there are no
 recordings, and a 聲音 button turns it off. When a video ends, the player closes and our own thumbnail
 comes back, so YouTube shows no next videos (`src/VideoCard.tsx`).
@@ -23,9 +24,11 @@ comes back, so YouTube shows no next videos (`src/VideoCard.tsx`).
 - Flat scenes: SVG animated with [Motion](https://motion.dev), one file per topic in
   `src/scenes/<category>/`, listed in that folder's `index.ts` and merged in `src/scenes/registry.ts`.
 - 3D scenes: three.js through `@react-three/fiber` (`src/scenes/space/SolarSystem3D.tsx`, and the 生活科技
-  street `src/scenes/tech/Street3D.tsx`). They load only when a child picks 3D or opens that shelf, so other
-  pages stay small. A new 生活科技 topic needs a thing on the street and a short bubble name in `Street3D.tsx`;
-  without one it shows only in the tile list.
+  street `src/scenes/tech/Street3D.tsx`, the 宇宙 solar system `src/scenes/space/Space3D.tsx`). They load only
+  when a child picks 3D or opens that shelf, so other pages stay small. Shelf worlds share their bubbles and
+  tapping (`src/scenes/world3d.tsx`); a shelf with short bubble names in `src/scenes/worldNames.ts` gets a world.
+  A new topic on such a shelf needs a thing in its world and a bubble name; without one it shows only in the
+  tile list.
 - Content: `src/content/<category>.ts`, five topics each, three facts per topic. Each fact names the scene part it is about (`focus`), and the scene highlights
   that part while the fact is shown. Each fact also has a `source` link.
 - Reading levels: every fact is written three times, 小小 (4–6), 中 (7–9) and 大 (10–12), in Chinese and
