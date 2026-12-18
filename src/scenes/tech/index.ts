@@ -13,6 +13,7 @@ import TrafficLight from './TrafficLight.tsx'
 import SubwayTunnel from './SubwayTunnel.tsx'
 import ParkingTower from './ParkingTower.tsx'
 import UtilityPipes from './UtilityPipes.tsx'
+import Reservoir from './Reservoir.tsx'
 
 export const SCENES: Record<string, Scene> = {
   microwave: {
@@ -84,5 +85,10 @@ export const SCENES: Record<string, Scene> = {
     flat: UtilityPipes,
     focus: ['pipes', 'tunnel', 'manhole'],
     label: '馬路像蛋糕一樣切開：下面一層層的電力、電信、自來水、瓦斯管和大下水道，有梯子的人孔通到下水道，右邊是放著管線架、有燈和戴安全帽工人的共同管道，天上放大了畫著魚、樹、鳥的新人孔蓋 A road cut open like a cake: layers of power and phone cables, water and gas pipes and a big sewer, a manhole with a ladder down to the sewer, a utility tunnel with racks of pipes, a lamp and a worker in a helmet, and a new manhole cover with a fish, a tree and a bird shown up close',
+  },
+  reservoir: {
+    flat: Reservoir,
+    focus: ['dam', 'store', 'release'],
+    label: '山谷的剖面：下雨的雲、山上的河流進水壩後面的大湖，水壩下面的閘門和水管把水送到發電廠，河水再流到淨水場和小鎮 A valley cut open: a rain cloud, a river running down the mountain into a lake behind a dam, a gate and pipe under the dam taking water to a power plant, and the river flowing on to a water plant and a small town',
   },
 }

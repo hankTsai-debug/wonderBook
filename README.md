@@ -5,14 +5,15 @@ An animated encyclopedia for children aged 4–12, in Chinese and English. Part 
 
 Live: https://wonder-book-kids.pages.dev
 
-Nine categories, 66 topics: 宇宙 Space and 天氣 Weather have six each; 海洋 Ocean, 動物 Animals, 恐龍 Dinosaurs
-and 人體 Body have five each; 物理 Physics and 地球 Earth have ten each; 生活科技 How things work has fourteen
+Nine categories, 67 topics: 宇宙 Space and 天氣 Weather have six each; 海洋 Ocean, 動物 Animals, 恐龍 Dinosaurs
+and 人體 Body have five each; 物理 Physics and 地球 Earth have ten each; 生活科技 How things work has fifteen
 (Hank's choices, 2026-12-17 and 2026-12-18). Only 太陽和行星 has a 3D scene too, to compare the two kinds of
 animation. The 生活科技 shelf page opens on a 3D street: each thing on it is a topic, and a child taps the thing
 or its bubble to open it. The tile list stays under the street. Under the road, cut open like a cake, are
 the pipes, a utility tunnel and the MRT. Topics with a real sound (垃圾車 plays 給愛麗絲, the walk signal's 布穀,
 the EasyCard 嗶) play it softly once when the page opens; `src/music.ts` makes the notes, so there are no
-recordings, and a 聲音 button turns it off.
+recordings, and a 聲音 button turns it off. When a video ends, the player closes and our own thumbnail
+comes back, so YouTube shows no next videos (`src/VideoCard.tsx`).
 
 ## How it is built
 
@@ -37,7 +38,7 @@ recordings, and a 聲音 button turns it off.
   SpeakEnglishStory and mathStudy. Each clip is transcribed back and remade if it does not match.
   `src/speech.ts` plays them. There is no browser voice: a sentence without a clip has no 聽一聽 button.
   At the 小小 level each fact is read aloud when it opens, because those children cannot read yet.
-- Videos: one YouTube video per language per topic, in `src/content/videos.ts` (66 English, 54 Chinese;
+- Videos: one YouTube video per language per topic, in `src/content/videos.ts` (67 English, 55 Chinese;
   Chinese shows first). Thumbnails are our own copies in `public/video/`, so the page contacts no YouTube
   server until a child taps play. Then it plays in privacy-enhanced mode (`youtube-nocookie.com`, `rel=0`).
   The videos were chosen from title, channel and description; a grown-up should watch each one. The review

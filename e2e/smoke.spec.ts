@@ -142,3 +142,18 @@ test('the garbage truck plays 給愛麗絲 softly, and a child can turn the soun
   await expect(page.getByRole('button', { name: /聲音/ })).toHaveCount(0)
   expect(errors).toEqual([])
 })
+
+test('when a video ends, the player closes, so YouTube shows no next videos', async ({ page }) => {
+  // A stand-in for YouTube's player: once the page says it is listening, it reports "ended" (state 0).
+  await page.route('https://www.youtube-nocookie.com/embed/**', (route) => route.fulfill({
+    contentType: 'text/html',
+    body: `<script>addEventListener('message', (e) => {
+      if (JSON.parse(e.data).event === 'listening') setTimeout(() => parent.postMessage(JSON.stringify({ event: 'onStateChange', info: 0 }), '*'), 300)
+    })</script>`,
+  }))
+  await page.goto('/#garbage-truck')
+  await page.locator('.poster').click()
+  await expect(page.locator('.player iframe')).toHaveAttribute('src', /enablejsapi=1/)
+  await expect(page.locator('.player iframe')).toHaveCount(0)
+  await expect(page.locator('.poster')).toBeVisible()
+})

@@ -116,6 +116,16 @@ export const UTILITY_PIPES_COVER_PERMIT_TC = 'https://www.construction.taichung.
 // "例如：台北市"; an 升降機式 tower needs about 50 m² for 20–30 cars.
 const PARKING_TOWER_NLMA = 'https://www.nlma.gov.tw/uploads/files/77af1b3c2abc284a28103380a177b42d.pdf'
 const PARKING_TOWER_TNU = 'https://web.tnu.edu.tw/me/me-htdocs/study/proj/proj91/91-8%E7%AB%8B%E9%AB%94%E5%81%9C%E8%BB%8A%E5%A1%94.pdf'
+// Reservoir: 臺灣師大地理系 廖學誠's watershed course notes, "水庫": a reservoir is 利用壩…於山谷、河道…所形成
+// 的人工水域, storing water 在高流量時 and 在低流量時緩慢放水. 公視《我們的島》"台灣的水難題": 台灣的水七成來自
+// 颱風和梅雨; 山區地勢陡峭、加上河川短促，降雨大多都迅速地流入海洋; 為了留住水，蓋水庫. 臺北翡翠水庫運用要點:
+// 河道放水口 and 發電進水口; 本水庫之放水，以先經電廠發電再放流至下游供家用及公共給水取水為原則.
+const RESERVOIR_NTNU = 'https://www1.geo.ntnu.edu.tw/liaw/Courses/Watershed%20Management/TG05.doc'
+const RESERVOIR_RAIN_PTS = 'https://ourisland.pts.org.tw/content/6066'
+const RESERVOIR_RELEASE_TAIPEI = 'https://laws.gov.taipei/law/LawSearch/LawArticleContent/FL044890'
+// Supports the reservoir quiz: 翡翠水庫管理局 水資源教室 "水庫是什麼？", "我們可以把水庫想像成個水銀行，水多的時候
+// 可以存起來，缺水的時候可以拿來使用。"
+export const RESERVOIR_BANK_FEITSUI = 'https://www.feitsui.gov.taipei/News_Content.aspx?n=E756759C10260173&sms=7530E85A87340C57&s=6F8259C758A3FBB9'
 
 export const TOPICS: Topic[] = [
   {
@@ -857,6 +867,59 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '要', en: 'Yes' },
         { zh: '不用', en: 'No' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'reservoir',
+    category: 'tech',
+    title: { zh: '水庫是做什麼的', en: 'What does a reservoir do?' },
+    scene: 'reservoir',
+    facts: [
+      {
+        focus: 'dam',
+        source: RESERVOIR_NTNU,
+        text: {
+          little: { zh: '水壩擋住河水，變成一個大湖。', en: 'A dam holds back a river and makes a lake.' },
+          middle: { zh: '人們在山谷裡的河上，蓋一道牆叫做水壩。河水被擋住，就在後面積成大湖。', en: 'People build a wall called a dam across a river in a valley. The river fills the valley behind it and becomes a lake.' },
+          big: {
+            zh: '水庫是用水壩擋住山谷裡的河，做出來的人工湖。河水多的時候，水庫把水存起來。河水少的時候，再慢慢把水放出去。',
+            en: 'A reservoir is a lake people make by building a dam across a river in a valley. When the river is full, the reservoir stores water. When the river runs low, the water is let out slowly.',
+          },
+        },
+      },
+      {
+        focus: 'store',
+        source: RESERVOIR_RAIN_PTS,
+        text: {
+          little: { zh: '水庫把雨水留下來給大家用。', en: 'A reservoir keeps rainwater so we can use it.' },
+          middle: { zh: '臺灣的山很陡、河很短，雨水很快就流進大海。水庫可以把雨水留住。', en: "Taiwan's mountains are steep and its rivers are short, so rain runs to the sea fast. A reservoir holds the water back." },
+          big: {
+            zh: '臺灣的水，大約七成來自颱風和梅雨。山很陡、河很短，雨水大多很快流進大海。所以人們蓋水庫，把雨水留下來用。',
+            en: "About 70 percent of Taiwan's water comes from typhoons and the plum rain season. The mountains are steep and the rivers are short, so most rain rushes to the sea. People build reservoirs to keep some of that water.",
+          },
+        },
+      },
+      {
+        focus: 'release',
+        source: RESERVOIR_RELEASE_TAIPEI,
+        text: {
+          little: { zh: '翡翠水庫放出來的水，先拿去發電。', en: 'Water let out of Feitsui Reservoir makes electricity first.' },
+          middle: { zh: '翡翠水庫放水時，水先流過發電廠發電。然後水流到下游，被接去做自來水。', en: 'When Feitsui Reservoir lets water out, it first flows through a power plant. Then it flows down the river and is taken for tap water.' },
+          big: {
+            zh: '翡翠水庫有放水口，也有通往發電廠的進水口。放水時，水通常先經過發電廠發電，再流到下游。下游的取水口把水接走，拿去做家裡用的自來水。',
+            en: 'Feitsui Reservoir has outlets that let water into the river and into a power plant. Water usually goes through the power plant first, then flows downstream. There, it is taken in to become tap water for homes.',
+          },
+        },
+      },
+    ],
+    // The answer comes from RESERVOIR_BANK_FEITSUI: a reservoir is like a water bank.
+    quiz: {
+      question: { zh: '為什麼要蓋水庫？', en: 'Why do people build reservoirs?' },
+      answers: [
+        { zh: '水多時存起來，缺水時再用', en: 'To save water for times when it is short' },
+        { zh: '讓魚游得更快', en: 'To make fish swim faster' },
       ],
       correct: 0,
     },

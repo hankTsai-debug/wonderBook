@@ -19,9 +19,10 @@ const NAMES: Record<string, [string, string]> = {
   'traffic-light': ['紅綠燈', 'Traffic light'], 'garbage-truck': ['垃圾車', 'Garbage truck'], elevator: ['電梯', 'Elevator'],
   'phone-call': ['手機', 'Phone call'], escalator: ['手扶梯', 'Escalator'], easycard: ['悠遊卡', 'EasyCard'], airplane: ['飛機', 'Airplane'],
   'parking-tower': ['停車塔', 'Parking tower'], 'utility-pipes': ['地下管線', 'Pipes'], 'subway-tunnel': ['捷運隧道', 'Subway'],
+  reservoir: ['水庫', 'Reservoir'],
 }
 
-const LIFT: Record<string, number> = { fridge: 0.5, microwave: 2.2, 'tap-water': 1.2, toilet: 0.5, 'traffic-light': 0.8, 'garbage-truck': 1.4, elevator: -7, 'phone-call': -1.4, escalator: 0.8, easycard: 1.2, airplane: 1, 'parking-tower': 0.6, 'utility-pipes': -3, 'subway-tunnel': 0.4 }
+const LIFT: Record<string, number> = { fridge: 0.5, microwave: 2.2, 'tap-water': 1.2, toilet: 0.5, 'traffic-light': 0.8, 'garbage-truck': 1.4, elevator: -7, 'phone-call': -1.4, escalator: 0.8, easycard: 1.2, airplane: 1, 'parking-tower': 0.6, 'utility-pipes': -3, 'subway-tunnel': 0.4, reservoir: 1.6 }
 
 /** A box whose position is its bottom centre, so things stand on the ground. */
 function B({ s, p = [0, 0, 0], c, glow }: { s: V3; p?: V3; c: string; glow?: string }) {
@@ -227,6 +228,17 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
         <group ref={pallet}><B s={[1.9, 0.15, 3.4]} c="#3F5873" /><B s={[1.5, 0.9, 2.8]} p={[0, 0.15, 0]} c="#F2F5F8" /></group>
       </>)}
 
+      {/* a reservoir on the hill behind the house: the dam holds a lake, and a pipe brings water down */}
+      {s('reservoir', [-7.5, 0, -22], <>
+        <B s={[4, 5, 6]} p={[-5, 0, -1]} c="#6A9E57" />
+        <B s={[4, 5, 6]} p={[5, 0, -1]} c="#6A9E57" />
+        <B s={[6, 2, 5.6]} p={[0, 0, -1.2]} c="#7FB069" />
+        <B s={[6, 2.6, 5.2]} p={[0, 2, -1.4]} c="#4A90D9" />
+        <B s={[6.2, 4.7, 0.9]} p={[0, 0, 1.7]} c="#D5DAE0" />
+        <B s={[6.4, 0.3, 1.1]} p={[0, 4.7, 1.7]} c="#9AA5B1" />
+        <B s={[1.2, 0.9, 0.3]} p={[0, 0.6, 2.2]} c="#3F5873" />
+        <mesh position={[0, 0.25, 4.4]}><boxGeometry args={[0.9, 0.12, 4.4]} /><meshStandardMaterial color="#5FB4FF" transparent opacity={0.85} /></mesh>
+      </>)}
       {/* a house cut open: fridge, microwave, tap, toilet */}
       <group position={[-20, 0, -6]}>
         <B s={[18, 0.3, 8.5]} c="#E8D6B8" />
