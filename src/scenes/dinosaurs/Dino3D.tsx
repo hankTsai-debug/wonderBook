@@ -25,7 +25,7 @@ const LIFT: Record<string, number> = { 't-rex': 0.6, triceratops: 0.6, fossils: 
 function Egg({ s, p = [0, 0, 0], c, r = [0, 0, 0] }: { s: V3; p?: V3; c: string; r?: V3 }) {
   return (
     <mesh position={p} scale={s} rotation={r} castShadow>
-      <sphereGeometry args={[1, 20, 14]} />
+      <sphereGeometry args={[1, 40, 28]} />
       <meshStandardMaterial color={c} roughness={0.85} />
     </mesh>
   )
@@ -34,7 +34,7 @@ function Egg({ s, p = [0, 0, 0], c, r = [0, 0, 0] }: { s: V3; p?: V3; c: string;
 function Leg({ p, h, r, c }: { p: V3; h: number; r: number; c: string }) {
   return (
     <mesh position={[p[0], p[1] + h / 2, p[2]]} castShadow>
-      <cylinderGeometry args={[r, r * 0.8, h, 10]} />
+      <cylinderGeometry args={[r, r * 0.8, h, 20]} />
       <meshStandardMaterial color={c} roughness={0.85} />
     </mesh>
   )
@@ -45,11 +45,11 @@ function TRex({ head }: { head: RefObject<Group | null> }) {
   return (
     <group>
       <Egg s={[2.4, 1.5, 1.2]} p={[0, 3.6, 0]} r={[0, 0, 0.25]} c={c} />
-      <mesh position={[-3.2, 3, 0]} rotation-z={Math.PI / 2 + 0.15} castShadow><coneGeometry args={[0.9, 4.4, 12]} /><meshStandardMaterial color={c} /></mesh>
+      <mesh position={[-3.2, 3, 0]} rotation-z={Math.PI / 2 + 0.15} castShadow><coneGeometry args={[0.9, 4.4, 24]} /><meshStandardMaterial color={c} /></mesh>
       <group ref={head} position={[2.2, 5.2, 0]}>
         <B s={[2.2, 1.1, 1.2]} p={[0.6, -0.2, 0]} c={c} />
         <B s={[1.9, 0.35, 1]} p={[0.6, -0.65, 0]} c="#4C7340" />
-        {[-0.38, 0.38].map((z) => <mesh key={z} position={[0.9, 0.55, z * 1.5]}><sphereGeometry args={[0.12, 8, 6]} /><meshStandardMaterial color="#1B2238" /></mesh>)}
+        {[-0.38, 0.38].map((z) => <mesh key={z} position={[0.9, 0.55, z * 1.5]}><sphereGeometry args={[0.12, 16, 12]} /><meshStandardMaterial color="#1B2238" /></mesh>)}
         {[0.2, 0.6, 1, 1.4].map((x) => <mesh key={x} position={[x, -0.25, 0.52]} rotation-x={Math.PI}><coneGeometry args={[0.07, 0.22, 4]} /><meshStandardMaterial color="#FFFFFF" /></mesh>)}
       </group>
       {[-0.45, 0.45].map((z) => <Leg key={z} p={[0.2, 0, z * 1.6]} h={3} r={0.45} c={c} />)}
@@ -63,13 +63,13 @@ function Triceratops({ head }: { head: RefObject<Group | null> }) {
   return (
     <group>
       <Egg s={[2.6, 1.4, 1.4]} p={[0, 2.3, 0]} c={c} />
-      <mesh position={[-2.8, 2.2, 0]} rotation-z={Math.PI / 2}><coneGeometry args={[0.5, 1.8, 10]} /><meshStandardMaterial color={c} /></mesh>
+      <mesh position={[-2.8, 2.2, 0]} rotation-z={Math.PI / 2}><coneGeometry args={[0.5, 1.8, 20]} /><meshStandardMaterial color={c} /></mesh>
       {[[-1.4, -0.7], [-1.4, 0.7], [1.3, -0.7], [1.3, 0.7]].map(([x, z]) => <Leg key={`${x}${z}`} p={[x, 0, z]} h={1.6} r={0.35} c={c} />)}
       <group ref={head} position={[2.5, 2.4, 0]}>
-        <mesh position={[0.1, 0.6, 0]} rotation={[0, Math.PI / 2 - 0.5, -0.35]}><circleGeometry args={[1.7, 24]} /><meshStandardMaterial color="#D98F5A" side={2} /></mesh>
+        <mesh position={[0.1, 0.6, 0]} rotation={[0, Math.PI / 2 - 0.5, -0.35]}><circleGeometry args={[1.7, 48]} /><meshStandardMaterial color="#D98F5A" side={2} /></mesh>
         <Egg s={[1, 0.7, 0.7]} p={[0.9, -0.1, 0]} c={c} />
-        {[-0.35, 0.35].map((z) => <mesh key={z} position={[1.1, 0.7, z]} rotation-z={-1}><coneGeometry args={[0.12, 1.4, 8]} /><meshStandardMaterial color="#F2EAD8" /></mesh>)}
-        <mesh position={[1.8, 0.2, 0]} rotation-z={-1.3}><coneGeometry args={[0.1, 0.6, 8]} /><meshStandardMaterial color="#F2EAD8" /></mesh>
+        {[-0.35, 0.35].map((z) => <mesh key={z} position={[1.1, 0.7, z]} rotation-z={-1}><coneGeometry args={[0.12, 1.4, 16]} /><meshStandardMaterial color="#F2EAD8" /></mesh>)}
+        <mesh position={[1.8, 0.2, 0]} rotation-z={-1.3}><coneGeometry args={[0.1, 0.6, 16]} /><meshStandardMaterial color="#F2EAD8" /></mesh>
       </group>
     </group>
   )
@@ -80,7 +80,7 @@ function Pterosaur({ wings }: { wings: RefObject<(Mesh | null)[]> }) {
   return (
     <group>
       <Egg s={[0.9, 0.35, 0.35]} c={c} />
-      <mesh position={[1.1, 0.15, 0]} rotation-z={-Math.PI / 2}><coneGeometry args={[0.2, 1.4, 8]} /><meshStandardMaterial color="#E0B04F" /></mesh>
+      <mesh position={[1.1, 0.15, 0]} rotation-z={-Math.PI / 2}><coneGeometry args={[0.2, 1.4, 16]} /><meshStandardMaterial color="#E0B04F" /></mesh>
       <mesh position={[0.5, 0.55, 0]} rotation-z={0.9}><coneGeometry args={[0.15, 1.1, 6]} /><meshStandardMaterial color={c} /></mesh>
       {[1, -1].map((side, i) => (
         <mesh key={side} ref={(m) => { wings.current[i] = m }} position={[0, 0, side * 1.6]}>
@@ -145,20 +145,20 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
     <>
       <color attach="background" args={['#F6E2B8']} />
       <hemisphereLight args={['#FFFFFF', '#9BB07F', 1.6]} />
-      <directionalLight position={[-14, 26, 18]} intensity={2.2} castShadow shadow-mapSize={[2048, 2048]}
+      <directionalLight position={[-14, 26, 18]} intensity={2.2} castShadow shadow-mapSize={[4096, 4096]}
         shadow-camera-left={-34} shadow-camera-right={34} shadow-camera-top={24} shadow-camera-bottom={-24} />
 
       {/* the valley floor, and the ground cut open in front: layers of rock laid down over time */}
       <B s={[80, 0.4, 28]} p={[0, -0.4, -8]} c="#8CBF6A" />
       {([[-3.4, '#B08A60'], [-6.8, '#A77B52'], [-10.2, '#8C6542']] as const).map(([y, c]) => <B key={c} s={[80, 3.4, 28]} p={[0, y - 0.4, -8]} c={c} />)}
       {/* far hills and a quiet volcano */}
-      <mesh position={[-22, 0, -22]} scale={[10, 8, 6]}><sphereGeometry args={[1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#7BA35E" /></mesh>
-      <mesh position={[22, 0, -24]} scale={[12, 6, 6]}><sphereGeometry args={[1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#7BA35E" /></mesh>
-      <mesh position={[0, 6, -26]}><coneGeometry args={[9, 12, 24, 1, true]} /><meshStandardMaterial color="#8A6A55" /></mesh>
+      <mesh position={[-22, 0, -22]} scale={[10, 8, 6]}><sphereGeometry args={[1, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#7BA35E" /></mesh>
+      <mesh position={[22, 0, -24]} scale={[12, 6, 6]}><sphereGeometry args={[1, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#7BA35E" /></mesh>
+      <mesh position={[0, 6, -26]}><coneGeometry args={[9, 12, 48, 1, true]} /><meshStandardMaterial color="#8A6A55" /></mesh>
       {/* ferns and cycad trees */}
       {[[-18, -6], [-15, 2], [11, -8], [18, 1], [-4, -10], [24, -4], [-26, -2]].map(([x, z], i) => (
         <group key={`${x}${z}`} position={[x, 0, z]}>
-          <mesh position={[0, 1.2 + (i % 3) * 0.5, 0]}><cylinderGeometry args={[0.25, 0.35, 2.4 + (i % 3), 8]} /><meshStandardMaterial color="#7A5A3C" /></mesh>
+          <mesh position={[0, 1.2 + (i % 3) * 0.5, 0]}><cylinderGeometry args={[0.25, 0.35, 2.4 + (i % 3), 16]} /><meshStandardMaterial color="#7A5A3C" /></mesh>
           {[0, 1.2, 2.4, 3.6, 4.8].map((a) => (
             <mesh key={a} position={[Math.cos(a) * 0.9, 2.6 + (i % 3), Math.sin(a) * 0.9]} rotation={[Math.sin(a) * 0.7, 0, -Math.cos(a) * 0.7]}>
               <boxGeometry args={[2, 0.08, 0.5]} /><meshStandardMaterial color="#3F8A46" />
@@ -166,18 +166,18 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
           ))}
         </group>
       ))}
-      <mesh position={[3, 0.05, -2]} rotation-x={-Math.PI / 2} scale={[1.8, 1, 1]}><circleGeometry args={[2.2, 32]} /><meshStandardMaterial color="#5FB4FF" /></mesh>
+      <mesh position={[3, 0.05, -2]} rotation-x={-Math.PI / 2} scale={[1.8, 1, 1]}><circleGeometry args={[2.2, 64]} /><meshStandardMaterial color="#5FB4FF" /></mesh>
 
       {s('t-rex', [-9, 0, -1], <TRex head={rexHead} />)}
       {s('triceratops', [7, 0, -2], <Triceratops head={triHead} />)}
 
       {/* a small feathered dinosaur next to a bird on a log: birds are dinosaurs */}
       {s('birds-are-dinosaurs', [15, 0, 2], <>
-        <mesh position={[0, 0.5, 0]} rotation-z={Math.PI / 2}><cylinderGeometry args={[0.5, 0.5, 4, 12]} /><meshStandardMaterial color="#8A6A4A" /></mesh>
+        <mesh position={[0, 0.5, 0]} rotation-z={Math.PI / 2}><cylinderGeometry args={[0.5, 0.5, 4, 24]} /><meshStandardMaterial color="#8A6A4A" /></mesh>
         <group position={[-0.8, 1, 0]}>
           <Egg s={[0.7, 0.45, 0.4]} p={[0, 0.9, 0]} c="#3E7CB1" />
           <Egg s={[0.3, 0.25, 0.25]} p={[0.75, 1.3, 0]} c="#3E7CB1" />
-          <mesh position={[-0.9, 1, 0]} rotation-z={Math.PI / 2 + 0.3}><coneGeometry args={[0.25, 1.2, 8]} /><meshStandardMaterial color="#E6261F" /></mesh>
+          <mesh position={[-0.9, 1, 0]} rotation-z={Math.PI / 2 + 0.3}><coneGeometry args={[0.25, 1.2, 16]} /><meshStandardMaterial color="#E6261F" /></mesh>
           {[-0.15, 0.15].map((z) => <Leg key={z} p={[0.1, 0, z]} h={0.55} r={0.06} c="#4A3A2A" />)}
         </group>
         <group position={[1.1, 1, 0]}>
@@ -212,12 +212,12 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
         </group>
       ))}
       <group ref={tail}>
-        <mesh position={[0, 10, 0]}><coneGeometry args={[4, 20, 20, 1, true]} /><meshBasicMaterial color="#FF9F1C" transparent opacity={0.4} side={2} blending={AdditiveBlending} depthWrite={false} /></mesh>
-        <mesh position={[0, 6, 0]}><coneGeometry args={[2.4, 12, 16, 1, true]} /><meshBasicMaterial color="#FFE27A" transparent opacity={0.55} side={2} blending={AdditiveBlending} depthWrite={false} /></mesh>
+        <mesh position={[0, 10, 0]}><coneGeometry args={[4, 20, 40, 1, true]} /><meshBasicMaterial color="#FF9F1C" transparent opacity={0.4} side={2} blending={AdditiveBlending} depthWrite={false} /></mesh>
+        <mesh position={[0, 6, 0]}><coneGeometry args={[2.4, 12, 32, 1, true]} /><meshBasicMaterial color="#FFE27A" transparent opacity={0.55} side={2} blending={AdditiveBlending} depthWrite={false} /></mesh>
       </group>
       {SPARKS.map((i) => (
         <mesh key={i} ref={(m) => { sparks.current[i] = m }}>
-          <sphereGeometry args={[0.9, 12, 10]} />
+          <sphereGeometry args={[0.9, 24, 20]} />
           <meshBasicMaterial color="#FF7A1A" transparent opacity={0} depthWrite={false} />
         </mesh>
       ))}
@@ -248,7 +248,7 @@ export default function Dino3D({ ids }: { ids: string[] }) {
   useEffect(() => () => { document.body.style.cursor = '' }, [])
   return (
     <div className="street3d world-dinosaurs" role="group" aria-label="3D 恐龍山谷：點恐龍打開主題 A 3D dinosaur valley: tap a thing to open its topic" {...props}>
-      <Canvas shadows="percentage" camera={{ position: [0, 20, 40], fov: 42 }} dpr={[1, 2]}>
+      <Canvas shadows="soft" camera={{ position: [0, 20, 40], fov: 42 }} dpr={[1, 2]}>
         <Fit />
         <World live={live} pins={pins} still={still} held={held} />
         <OrbitControls target={[1, 2.5, -2]} enableDamping minDistance={12} maxDistance={80} screenSpacePanning={false}

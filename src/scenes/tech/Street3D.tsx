@@ -70,7 +70,7 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
       <color attach="background" args={['#CFE6F7']} />
       <fog attach="fog" args={['#CFE6F7', 70, 130]} />
       <hemisphereLight args={['#FFFFFF', '#9BB07F', 1.6]} />
-      <directionalLight position={[-16, 28, 20]} intensity={2.2} castShadow shadow-mapSize={[2048, 2048]}
+      <directionalLight position={[-16, 28, 20]} intensity={2.2} castShadow shadow-mapSize={[4096, 4096]}
         shadow-camera-left={-40} shadow-camera-right={40} shadow-camera-top={28} shadow-camera-bottom={-28} />
 
       {/* ground, road, pavement, trees */}
@@ -84,14 +84,14 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
       {[[-34, -4], [-10, -11], [15, -13], [36, -3], [-38, -12]].map(([x, z]) => (
         <group key={x} position={[x, 0, z]}>
           <Cyl r={0.25} h={1.4} p={[0, 0, 0]} c="#8A6A4A" />
-          <mesh position={[0, 2.6, 0]} castShadow><sphereGeometry args={[1.4, 16, 16]} /><meshStandardMaterial color="#5AA86A" /></mesh>
+          <mesh position={[0, 2.6, 0]} castShadow><sphereGeometry args={[1.4, 32, 32]} /><meshStandardMaterial color="#5AA86A" /></mesh>
         </group>
       ))}
 
       {/* pipes and cables along the whole road */}
       {s('utility-pipes', [0, 0, 0], <>
         {([[0.35, -1.3, 7.2, '#3F8EFC'], [0.25, -1.1, 6.2, '#FFC531'], [0.3, -2, 6.7, '#E6261F'], [0.2, -1.8, 7.5, '#00A05A'], [0.7, -3.3, 6.6, '#8A6A4A']] as const).map(([r, y, z, c]) => (
-          <mesh key={c} position={[0, y, z]} rotation-z={Math.PI / 2}><cylinderGeometry args={[r, r, 120, 16]} /><meshStandardMaterial color={c} roughness={0.6} /></mesh>
+          <mesh key={c} position={[0, y, z]} rotation-z={Math.PI / 2}><cylinderGeometry args={[r, r, 120, 32]} /><meshStandardMaterial color={c} roughness={0.6} /></mesh>
         ))}
       </>, false)}
       {/* a common utility tunnel with a worker, and a manhole above it */}
@@ -101,17 +101,17 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
         <B s={[0.3, 2, 2.8]} p={[-6, -6.4, 0]} c="#C9CED6" />
         <B s={[0.3, 2, 2.8]} p={[6, -6.4, 0]} c="#C9CED6" />
         {([[-5.9, '#3F8EFC'], [-5.4, '#E6261F'], [-5, '#00A05A']] as const).map(([y, c]) => (
-          <mesh key={c} position={[0, y, -0.9]} rotation-z={Math.PI / 2}><cylinderGeometry args={[0.15, 0.15, 11.4, 10]} /><meshStandardMaterial color={c} /></mesh>
+          <mesh key={c} position={[0, y, -0.9]} rotation-z={Math.PI / 2}><cylinderGeometry args={[0.15, 0.15, 11.4, 20]} /><meshStandardMaterial color={c} /></mesh>
         ))}
-        <mesh position={[2.5, -5.9, 0.4]}><capsuleGeometry args={[0.25, 0.5, 4, 10]} /><meshStandardMaterial color="#F06A1D" /></mesh>
-        <mesh position={[2.5, -5.35, 0.4]}><sphereGeometry args={[0.24, 12, 12]} /><meshStandardMaterial color="#FFD400" /></mesh>
-        <mesh position={[-3, -2.4, 0]}><cylinderGeometry args={[0.55, 0.55, 4, 16, 1, true]} /><meshStandardMaterial color="#9AA5B1" transparent opacity={0.5} side={2} /></mesh>
-        <mesh position={[-3, 0.03, 0]}><cylinderGeometry args={[0.65, 0.65, 0.06, 24]} /><meshStandardMaterial color="#3B4450" /></mesh>
+        <mesh position={[2.5, -5.9, 0.4]}><capsuleGeometry args={[0.25, 0.5, 4, 20]} /><meshStandardMaterial color="#F06A1D" /></mesh>
+        <mesh position={[2.5, -5.35, 0.4]}><sphereGeometry args={[0.24, 24, 24]} /><meshStandardMaterial color="#FFD400" /></mesh>
+        <mesh position={[-3, -2.4, 0]}><cylinderGeometry args={[0.55, 0.55, 4, 32, 1, true]} /><meshStandardMaterial color="#9AA5B1" transparent opacity={0.5} side={2} /></mesh>
+        <mesh position={[-3, 0.03, 0]}><cylinderGeometry args={[0.65, 0.65, 0.06, 48]} /><meshStandardMaterial color="#3B4450" /></mesh>
       </>)}
       {/* an MRT train in its tunnel, deep under the road */}
       {s('subway-tunnel', [0, 0, 6.6], <>
         <mesh position={[0, -8.2, 0]} rotation-z={Math.PI / 2}>
-          <cylinderGeometry args={[1.6, 1.6, 120, 24, 1, true, Math.PI / 2, Math.PI]} />
+          <cylinderGeometry args={[1.6, 1.6, 120, 48, 1, true, Math.PI / 2, Math.PI]} />
           <meshStandardMaterial color="#D6DDE6" side={2} />
         </mesh>
         <group ref={train}>
@@ -138,7 +138,7 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
       {/* a high-speed line on a long viaduct at the back; its fast white train comes out of the mountain */}
       {s('high-speed-rail', [-12, 8, -22], <>
         <B s={[103, 0.8, 3]} p={[37.5, -0.8, 0]} c="#C9CED6" />
-        <mesh position={[-15, -8, 0]} scale={[7, 11.5, 6]} castShadow><sphereGeometry args={[1, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#6A9E57" roughness={0.9} /></mesh>
+        <mesh position={[-15, -8, 0]} scale={[7, 11.5, 6]} castShadow><sphereGeometry args={[1, 56, 32, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#6A9E57" roughness={0.9} /></mesh>
         <B s={[0.4, 2.8, 3]} p={[-12.2, -0.8, 0]} c="#3B4450" />
         {Array.from({ length: 11 }, (_, i) => <B key={i} s={[1.2, 7.2, 1.6]} p={[-12 + i * 10, -8, 0]} c="#B3BAC4" />)}
         {Array.from({ length: 11 }, (_, i) => <B key={i} s={[0.15, 3.4, 0.15]} p={[-10 + i * 10, 0, -1.4]} c="#7A8796" />)}
@@ -169,20 +169,20 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
         {/* round green mountains, a big ridge behind */}
         {([[-9, -4, 6.5, 8.5, 9], [9, -4, 6.5, 8.5, 9], [0, -14, 20, 11, 7], [-15, -10, 7, 7, 8], [15, -10, 7, 7, 8]] as const).map(([x, z, sx, sy, sz]) => (
           <mesh key={`${x}${z}`} position={[x, 0, z]} scale={[sx, sy, sz]} castShadow receiveShadow>
-            <sphereGeometry args={[1, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color={z < -12 ? '#5E9150' : '#6A9E57'} roughness={0.9} />
+            <sphereGeometry args={[1, 56, 32, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color={z < -12 ? '#5E9150' : '#6A9E57'} roughness={0.9} />
           </mesh>
         ))}
         {/* the lake: an oval of water filling the valley up to just under the top of the dam */}
-        <mesh position={[0, 3.3, -4.5]} scale={[6.2, 1, 6.2]}><cylinderGeometry args={[1, 1, 6.6, 32]} /><meshStandardMaterial color="#5E9150" /></mesh>
-        <mesh position={[0, 6.62, -4.5]} scale={[6.2, 1, 6.2]}><cylinderGeometry args={[1, 1, 0.04, 32]} /><meshStandardMaterial color="#3F8EDB" roughness={0.25} metalness={0.1} /></mesh>
+        <mesh position={[0, 3.3, -4.5]} scale={[6.2, 1, 6.2]}><cylinderGeometry args={[1, 1, 6.6, 64]} /><meshStandardMaterial color="#5E9150" /></mesh>
+        <mesh position={[0, 6.62, -4.5]} scale={[6.2, 1, 6.2]}><cylinderGeometry args={[1, 1, 0.04, 64]} /><meshStandardMaterial color="#3F8EDB" roughness={0.25} metalness={0.1} /></mesh>
         {/* a curved concrete dam between the mountains, its walkway on top */}
-        <mesh position={[0, 3.6, -7]}><cylinderGeometry args={[9, 9.6, 7.2, 32, 1, true, -0.62, 1.24]} /><meshStandardMaterial color="#D5DAE0" side={2} /></mesh>
-        <mesh position={[0, 7.25, -7]}><cylinderGeometry args={[9.1, 9.1, 0.3, 32, 1, false, -0.62, 1.24]} /><meshStandardMaterial color="#9AA5B1" /></mesh>
+        <mesh position={[0, 3.6, -7]}><cylinderGeometry args={[9, 9.6, 7.2, 64, 1, true, -0.62, 1.24]} /><meshStandardMaterial color="#D5DAE0" side={2} /></mesh>
+        <mesh position={[0, 7.25, -7]}><cylinderGeometry args={[9.1, 9.1, 0.3, 64, 1, false, -0.62, 1.24]} /><meshStandardMaterial color="#9AA5B1" /></mesh>
         {/* water let out at the foot of the dam runs to the town as a stream */}
         <B s={[1.4, 1, 0.4]} p={[0, 0.2, 2.6]} c="#3F5873" />
         <mesh position={[0, 0.06, 6]}><boxGeometry args={[1.4, 0.12, 6.4]} /><meshStandardMaterial color="#5FB4FF" transparent opacity={0.85} /></mesh>
         {([[-11, 4.6, 1], [-8, 6.6, -2], [10, 5.6, 0], [12, 3.6, 3], [-5, 9.2, -13], [6, 9.6, -12]] as const).map(([x, y, z]) => (
-          <mesh key={`${x}${z}`} position={[x, y + 0.7, z]} castShadow><coneGeometry args={[0.7, 1.8, 10]} /><meshStandardMaterial color="#3F7D46" /></mesh>
+          <mesh key={`${x}${z}`} position={[x, y + 0.7, z]} castShadow><coneGeometry args={[0.7, 1.8, 20]} /><meshStandardMaterial color="#3F7D46" /></mesh>
         ))}
       </>)}
       {/* a house cut open: fridge, microwave, tap, toilet */}
@@ -211,7 +211,7 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
         <B s={[1.4, 0.08, 1]} c="#B8C4D0" />
         <Cyl r={0.07} h={0.9} p={[0, 0, -0.35]} c="#9AA5B1" />
         <B s={[0.14, 0.12, 0.5]} p={[0, 0.8, -0.15]} c="#9AA5B1" />
-        <mesh position={[0, 0.45, 0.05]}><cylinderGeometry args={[0.05, 0.05, 0.7, 10]} /><meshStandardMaterial color="#5FB4FF" transparent opacity={0.75} /></mesh>
+        <mesh position={[0, 0.45, 0.05]}><cylinderGeometry args={[0.05, 0.05, 0.7, 20]} /><meshStandardMaterial color="#5FB4FF" transparent opacity={0.75} /></mesh>
       </>)}
       {/* the S-shaped pipe under the sink: it always keeps a little water, which blocks smells */}
       {s('p-trap', [-18.6, 0.3, -8.3], <>
@@ -233,7 +233,7 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
         <B s={[0.9, 2.5, 0.8]} p={[0, 4.6, 0]} c="#2F3742" />
         {['#E6261F', '#FFB400', '#00A05A'].map((c, i) => (
           <mesh key={c} ref={(m) => { lamps.current[i] = m }} position={[0, 6.6 - i * 0.75, 0.42]}>
-            <sphereGeometry args={[0.28, 18, 18]} />
+            <sphereGeometry args={[0.28, 36, 36]} />
             <meshStandardMaterial color={c} emissive={c} emissiveIntensity={0} />
           </mesh>
         ))}
@@ -246,11 +246,11 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
         <B s={[3.4, 0.15, 2.15]} p={[-0.6, 1.8, 0]} c="#2F9A5B" />
         {[[-1.6, -1.05], [-1.6, 1.05], [1.9, -1.05], [1.9, 1.05]].map(([x, z]) => (
           <mesh key={`${x}${z}`} position={[x, 0.5, z]} rotation-x={Math.PI / 2} castShadow>
-            <cylinderGeometry args={[0.5, 0.5, 0.35, 20]} /><meshStandardMaterial color="#2B2F36" />
+            <cylinderGeometry args={[0.5, 0.5, 0.35, 40]} /><meshStandardMaterial color="#2B2F36" />
           </mesh>
         ))}
         {[0, 1, 2].map((i) => (
-          <mesh key={i} ref={(m) => { notes.current[i] = m }}><sphereGeometry args={[0.18, 12, 12]} /><meshStandardMaterial color="#3F5873" /></mesh>
+          <mesh key={i} ref={(m) => { notes.current[i] = m }}><sphereGeometry args={[0.18, 24, 24]} /><meshStandardMaterial color="#3F5873" /></mesh>
         ))}
       </>)}
       {/* the back of the truck, where the packer squeezes the trash: its own topic */}
@@ -282,7 +282,7 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
         <B s={[0.5, 0.9, 0.15]} p={[-0.25, 2, -0.2]} c="#E9EDF3" />
         {[0, 1].map((i) => (
           <mesh key={i} position={[0, 3.4, 0]} rotation-z={Math.PI / 2 - 0.3}>
-            <torusGeometry args={[0.6 + i * 0.5, 0.05, 8, 32, Math.PI / 1.4]} />
+            <torusGeometry args={[0.6 + i * 0.5, 0.05, 16, 64, Math.PI / 1.4]} />
             <meshStandardMaterial color="#E6261F" emissive="#E6261F" emissiveIntensity={0.4} />
           </mesh>
         ))}
@@ -313,7 +313,7 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
       </>)}
 
       {s('airplane', [0, 0, 0], <group ref={plane}>
-        <mesh rotation-z={Math.PI / 2} castShadow><capsuleGeometry args={[0.55, 4.2, 6, 16]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
+        <mesh rotation-z={Math.PI / 2} castShadow><capsuleGeometry args={[0.55, 4.2, 6, 32]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
         <B s={[1.4, 0.12, 7]} p={[0.2, -0.1, 0]} c="#3F5873" />
         <B s={[0.8, 1.3, 0.12]} p={[-2.3, 0.2, 0]} c="#3F5873" />
         <B s={[0.7, 0.1, 2.4]} p={[-2.3, 0.1, 0]} c="#3F5873" />
@@ -348,7 +348,7 @@ export default function Street3D({ ids }: { ids: string[] }) {
   useEffect(() => () => { document.body.style.cursor = '' }, [])
   return (
     <div className="street3d" role="group" aria-label="3D 街道：點東西打開主題 A 3D street: tap a thing to open its topic">
-      <Canvas shadows="percentage" camera={{ position: [0, 30, 40], fov: 42 }} dpr={[1, 2]}>
+      <Canvas shadows="soft" camera={{ position: [0, 30, 40], fov: 42 }} dpr={[1, 2]}>
         <Fit />
         <World live={live} pins={pins} still={still} />
         <OrbitControls target={[MID, 1, -1]} enableDamping minDistance={18} maxDistance={110} screenSpacePanning={false}

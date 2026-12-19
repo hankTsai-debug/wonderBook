@@ -50,7 +50,7 @@ function Seabed() {
 function Fish({ c, s = 1 }: { c: string; s?: number }) {
   return (
     <group scale={s}>
-      <mesh scale={[1, 0.55, 0.4]}><sphereGeometry args={[0.35, 12, 8]} /><meshStandardMaterial color={c} /></mesh>
+      <mesh scale={[1, 0.55, 0.4]}><sphereGeometry args={[0.35, 24, 16]} /><meshStandardMaterial color={c} /></mesh>
       <mesh position={[-0.42, 0, 0]} rotation-z={Math.PI / 2}><coneGeometry args={[0.2, 0.3, 4]} /><meshStandardMaterial color={c} /></mesh>
     </group>
   )
@@ -110,8 +110,8 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
         <mesh key={x} position={[x, -5, -5]} rotation-z={0.35}><boxGeometry args={[2.2, 12, 0.1]} /><meshBasicMaterial color="#FFF6C8" transparent opacity={0.12} blending={AdditiveBlending} depthWrite={false} /></mesh>
       ))}
       {/* a little island with a palm tree, above the reef */}
-      <mesh position={[-30, -1, 0]} scale={[5, 2.4, 5]}><sphereGeometry args={[1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#E8D29A" /></mesh>
-      <mesh position={[-30, 3, 0]} rotation-z={-0.15}><cylinderGeometry args={[0.18, 0.25, 4, 8]} /><meshStandardMaterial color="#8A6A4A" /></mesh>
+      <mesh position={[-30, -1, 0]} scale={[5, 2.4, 5]}><sphereGeometry args={[1, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#E8D29A" /></mesh>
+      <mesh position={[-30, 3, 0]} rotation-z={-0.15}><cylinderGeometry args={[0.18, 0.25, 4, 16]} /><meshStandardMaterial color="#8A6A4A" /></mesh>
       {[0, 1.3, 2.6, 3.9, 5.2].map((a) => (
         <mesh key={a} position={[-29.7 + Math.cos(a) * 1, 5, Math.sin(a) * 1]} rotation={[Math.sin(a) * 0.6, 0, -Math.cos(a) * 0.6]}><boxGeometry args={[2.4, 0.08, 0.6]} /><meshStandardMaterial color="#3F9A4E" /></mesh>
       ))}
@@ -119,8 +119,8 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       {s('coral-reef', [-17, -7.6, 0], <>
         {([[-2.6, 0, 1, '#FF7A7A', 1.2], [-1, 0, -1.5, '#FFB400', 0.9], [0.8, 0, 1.2, '#B46BD6', 1.1], [2.4, 0, -0.6, '#FF8FB1', 1.3], [-3.6, 0, -1.2, '#4FC3A1', 0.8], [3.6, 0, 1.4, '#FF9F1C', 0.9]] as const).map(([x, y, z, c, h]) => (
           <group key={c} position={[x, y, z]}>
-            <mesh position={[0, h, 0]} scale={[1, h, 1]}><sphereGeometry args={[0.9, 14, 10]} /><meshStandardMaterial color={c} roughness={0.9} /></mesh>
-            <mesh position={[0.5, h * 1.6, 0.2]} rotation-z={-0.4}><coneGeometry args={[0.25, h * 1.5, 8]} /><meshStandardMaterial color={c} /></mesh>
+            <mesh position={[0, h, 0]} scale={[1, h, 1]}><sphereGeometry args={[0.9, 28, 20]} /><meshStandardMaterial color={c} roughness={0.9} /></mesh>
+            <mesh position={[0.5, h * 1.6, 0.2]} rotation-z={-0.4}><coneGeometry args={[0.25, h * 1.5, 16]} /><meshStandardMaterial color={c} /></mesh>
           </group>
         ))}
         <group ref={school} position={[0, 3.5, 0]}>
@@ -130,13 +130,13 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
         </group>
       </>)}
       {[0, 1, 2, 3, 4, 5].map((i) => (
-        <mesh key={i} ref={(m) => { air.current[i] = m }}><sphereGeometry args={[0.15, 8, 6]} /><meshBasicMaterial color="#E8F6FF" transparent opacity={0.7} /></mesh>
+        <mesh key={i} ref={(m) => { air.current[i] = m }}><sphereGeometry args={[0.15, 16, 12]} /><meshBasicMaterial color="#E8F6FF" transparent opacity={0.7} /></mesh>
       ))}
 
       {s('sea-turtle', [0, 0, 1], (
         <group ref={turtle}>
-          <mesh scale={[1.5, 0.55, 1.2]}><sphereGeometry args={[1, 20, 12]} /><meshStandardMaterial color="#5E8F3E" /></mesh>
-          <mesh position={[1.6, 0.1, 0]}><sphereGeometry args={[0.45, 14, 10]} /><meshStandardMaterial color="#9CC07A" /></mesh>
+          <mesh scale={[1.5, 0.55, 1.2]}><sphereGeometry args={[1, 40, 24]} /><meshStandardMaterial color="#5E8F3E" /></mesh>
+          <mesh position={[1.6, 0.1, 0]}><sphereGeometry args={[0.45, 28, 20]} /><meshStandardMaterial color="#9CC07A" /></mesh>
           {[[0.8, 1.1, -0.5], [0.8, -1.1, 0.5], [-1, 0.9, -0.4], [-1, -0.9, 0.4]].map(([x, z, r]) => (
             <mesh key={`${x}${z}`} position={[x, -0.1, z]} rotation-y={r}><boxGeometry args={[0.9, 0.12, 0.45]} /><meshStandardMaterial color="#9CC07A" /></mesh>
           ))}
@@ -145,29 +145,29 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
 
       {s('shark', [0, 0, -1], (
         <group ref={shark}>
-          <mesh rotation-z={Math.PI / 2} scale={[1, 1, 0.8]}><capsuleGeometry args={[0.75, 3.6, 6, 16]} /><meshStandardMaterial color="#7B8EA3" /></mesh>
+          <mesh rotation-z={Math.PI / 2} scale={[1, 1, 0.8]}><capsuleGeometry args={[0.75, 3.6, 6, 32]} /><meshStandardMaterial color="#7B8EA3" /></mesh>
           <mesh position={[0.2, 0.95, 0]} rotation-z={-0.3} scale={[1, 1, 0.3]}><coneGeometry args={[0.6, 1.4, 4]} /><meshStandardMaterial color="#6A7C90" /></mesh>
           <mesh position={[-2.9, 0.3, 0]} rotation-z={0.6} scale={[1, 1, 0.25]}><coneGeometry args={[0.6, 1.6, 4]} /><meshStandardMaterial color="#6A7C90" /></mesh>
-          <mesh position={[0.4, -0.45, 0]} scale={[1.6, 0.35, 0.82]}><sphereGeometry args={[0.7, 14, 8]} /><meshStandardMaterial color="#E9EDF3" /></mesh>
+          <mesh position={[0.4, -0.45, 0]} scale={[1.6, 0.35, 0.82]}><sphereGeometry args={[0.7, 28, 16]} /><meshStandardMaterial color="#E9EDF3" /></mesh>
         </group>
       ))}
 
       {s('octopus', [-1, -15.4, 1.5], <>
-        <mesh position={[1.8, 0.6, -1]} scale={[2, 1.2, 1.5]}><sphereGeometry args={[1, 14, 10]} /><meshStandardMaterial color="#8B8F96" roughness={1} /></mesh>
-        <mesh position={[0, 1.6, 0]} scale={[1, 1.15, 1]}><sphereGeometry args={[0.9, 20, 14]} /><meshStandardMaterial color="#D9583B" /></mesh>
+        <mesh position={[1.8, 0.6, -1]} scale={[2, 1.2, 1.5]}><sphereGeometry args={[1, 28, 20]} /><meshStandardMaterial color="#8B8F96" roughness={1} /></mesh>
+        <mesh position={[0, 1.6, 0]} scale={[1, 1.15, 1]}><sphereGeometry args={[0.9, 40, 28]} /><meshStandardMaterial color="#D9583B" /></mesh>
         {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
           <group key={i} rotation-y={(i / 8) * Math.PI * 2}>
-            <mesh ref={(m) => { arms.current[i] = m }} position={[0.7, 0.5, 0]}><cylinderGeometry args={[0.08, 0.2, 1.6, 8]} /><meshStandardMaterial color="#D9583B" /></mesh>
+            <mesh ref={(m) => { arms.current[i] = m }} position={[0.7, 0.5, 0]}><cylinderGeometry args={[0.08, 0.2, 1.6, 16]} /><meshStandardMaterial color="#D9583B" /></mesh>
           </group>
         ))}
       </>)}
 
       {s('blue-whale', [0, 0, -2], (
         <group ref={whale}>
-          <mesh rotation-z={Math.PI / 2} scale={[1, 1, 0.85]}><capsuleGeometry args={[1.6, 9, 8, 20]} /><meshStandardMaterial color="#4A6A8A" /></mesh>
-          <mesh position={[1, -0.9, 0]} scale={[4.2, 0.6, 1.3]}><sphereGeometry args={[1, 16, 10]} /><meshStandardMaterial color="#9DB4C8" /></mesh>
+          <mesh rotation-z={Math.PI / 2} scale={[1, 1, 0.85]}><capsuleGeometry args={[1.6, 9, 16, 40]} /><meshStandardMaterial color="#4A6A8A" /></mesh>
+          <mesh position={[1, -0.9, 0]} scale={[4.2, 0.6, 1.3]}><sphereGeometry args={[1, 32, 20]} /><meshStandardMaterial color="#9DB4C8" /></mesh>
           <mesh position={[-6.6, 0.2, 0]} rotation-x={Math.PI / 2}><boxGeometry args={[1.2, 3.6, 0.2]} /><meshStandardMaterial color="#4A6A8A" /></mesh>
-          <mesh position={[3.4, 0.5, 1.3]}><sphereGeometry args={[0.18, 10, 8]} /><meshStandardMaterial color="#1B2238" /></mesh>
+          <mesh position={[3.4, 0.5, 1.3]}><sphereGeometry args={[0.18, 20, 16]} /><meshStandardMaterial color="#1B2238" /></mesh>
         </group>
       ))}
 

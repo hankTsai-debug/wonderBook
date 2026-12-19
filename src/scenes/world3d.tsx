@@ -22,7 +22,7 @@ export function B({ s, p = [0, 0, 0], c, glow }: { s: V3; p?: V3; c: string; glo
 export function Cyl({ r, h, p, c }: { r: number; h: number; p: V3; c: string }) {
   return (
     <mesh position={[p[0], p[1] + h / 2, p[2]]} castShadow>
-      <cylinderGeometry args={[r, r, h, 20]} />
+      <cylinderGeometry args={[r, r, h, 40]} />
       <meshStandardMaterial color={c} roughness={0.75} />
     </mesh>
   )

@@ -42,7 +42,7 @@ function landRings(t: Topo): [number, number][][] {
 }
 
 function mapTexture() {
-  const W = 2048, H = 1024
+  const W = 4096, H = 2048
   const c = document.createElement('canvas')
   c.width = W; c.height = H
   const g = c.getContext('2d')!
@@ -78,15 +78,15 @@ function mapTexture() {
     g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'
     g.beginPath(); pts.forEach(([lon, lat], k) => g[k ? 'lineTo' : 'moveTo'](...xy(lon, lat))); g.stroke()
   }
-  line([[72, 35], [78, 33], [84, 29.5], [90, 28], [96, 28.5]], 26, '#9C7A5B')
-  line([[-74, -50], [-71, -35], [-69, -22], [-72, -12], [-78, -2], [-75, 7]], 16, '#9C7A5B')
-  line([[-128, 58], [-118, 50], [-112, 43], [-107, 37], [-106, 32]], 16, '#9C7A5B')
+  line([[72, 35], [78, 33], [84, 29.5], [90, 28], [96, 28.5]], 52, '#9C7A5B')
+  line([[-74, -50], [-71, -35], [-69, -22], [-72, -12], [-78, -2], [-75, 7]], 32, '#9C7A5B')
+  line([[-128, 58], [-118, 50], [-112, 43], [-107, 37], [-106, 32]], 32, '#9C7A5B')
   g.fillStyle = '#FFFFFF'
   g.fillRect(0, 0, W, ((90 - 70) / 180) * H)
   g.fillRect(0, ((90 + 62) / 180) * H, W, H)
   g.beginPath(); g.ellipse(...xy(-41, 74), (16 / 360) * W, (9 / 180) * H, 0, 0, Math.PI * 2); g.fill()
-  line([[-50, -0.5], [-55, -2], [-60, -3.2], [-65, -3.5], [-70, -4], [-73, -4.5]], 6, '#2F8FE0')
-  line([[31, 31], [31.2, 27], [32.5, 24], [33, 20], [32.5, 15.6], [32.5, 12], [31, 8], [32, 4], [33, 1]], 5, '#2F8FE0')
+  line([[-50, -0.5], [-55, -2], [-60, -3.2], [-65, -3.5], [-70, -4], [-73, -4.5]], 12, '#2F8FE0')
+  line([[31, 31], [31.2, 27], [32.5, 24], [33, 20], [32.5, 15.6], [32.5, 12], [31, 8], [32, 4], [33, 1]], 10, '#2F8FE0')
   // The sea under the land, and sea ice round the North Pole.
   g.globalCompositeOperation = 'destination-over'
   g.fillStyle = '#EAF6FF'
@@ -95,7 +95,7 @@ function mapTexture() {
   g.fillRect(0, 0, W, H)
   const tex = new CanvasTexture(c)
   tex.colorSpace = SRGBColorSpace
-  tex.anisotropy = 4
+  tex.anisotropy = 8
   tex.wrapS = RepeatWrapping
   return tex
 }
@@ -107,7 +107,7 @@ function mapTexture() {
  */
 function cutGlobe() {
   const start = phi(CUT[1]), length = Math.PI * 2 - (phi(CUT[1]) - phi(CUT[0]))
-  const g = new SphereGeometry(R, 96, 64, start, length)
+  const g = new SphereGeometry(R, 192, 128, start, length)
   const uv = g.getAttribute('uv')
   for (let i = 0; i < uv.count; i++) uv.setX(i, (start + uv.getX(i) * length) / (Math.PI * 2))
   return g
@@ -115,7 +115,7 @@ function cutGlobe() {
 
 /** The cut face: rings for the crust, the mantle, the outer core and the inner core, to scale. */
 function layerTexture() {
-  const S = 512
+  const S = 1024
   const c = document.createElement('canvas')
   c.width = c.height = S
   const g = c.getContext('2d')!
@@ -179,7 +179,7 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
         {s('inside-earth', <>
           {[a, b].map((lon) => (
             <mesh key={lon} rotation-y={faceTurn(lon)}>
-              <circleGeometry args={[R, 96, -Math.PI / 2, Math.PI]} />
+              <circleGeometry args={[R, 192, -Math.PI / 2, Math.PI]} />
               <meshStandardMaterial map={layers} side={2} roughness={1} />
             </mesh>
           ))}
@@ -191,8 +191,8 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
             ))}
           </group>
         ))}
-        {s('north-pole', <On lat={90} lon={0}><mesh position={[0, 0.9, 0]}><cylinderGeometry args={[0.06, 0.06, 1.8, 8]} /><meshStandardMaterial color="#E6261F" /></mesh><mesh position={[0.35, 1.55, 0]}><boxGeometry args={[0.7, 0.45, 0.04]} /><meshStandardMaterial color="#2457C5" /></mesh></On>)}
-        {s('south-pole', <On lat={-90} lon={0}><mesh position={[0, 0.9, 0]}><cylinderGeometry args={[0.06, 0.06, 1.8, 8]} /><meshStandardMaterial color="#E6261F" /></mesh><mesh position={[0, 1.9, 0]}><sphereGeometry args={[0.22, 12, 8]} /><meshStandardMaterial color="#C9CED4" /></mesh></On>)}
+        {s('north-pole', <On lat={90} lon={0}><mesh position={[0, 0.9, 0]}><cylinderGeometry args={[0.06, 0.06, 1.8, 16]} /><meshStandardMaterial color="#E6261F" /></mesh><mesh position={[0.35, 1.55, 0]}><boxGeometry args={[0.7, 0.45, 0.04]} /><meshStandardMaterial color="#2457C5" /></mesh></On>)}
+        {s('south-pole', <On lat={-90} lon={0}><mesh position={[0, 0.9, 0]}><cylinderGeometry args={[0.06, 0.06, 1.8, 16]} /><meshStandardMaterial color="#E6261F" /></mesh><mesh position={[0, 1.9, 0]}><sphereGeometry args={[0.22, 24, 16]} /><meshStandardMaterial color="#C9CED4" /></mesh></On>)}
         {s('oceans-continents', <On lat={8} lon={-32}>
           <mesh position={[0, 0.2, 0]}><boxGeometry args={[0.7, 0.2, 0.3]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
           <mesh position={[0, 0.65, 0]}><coneGeometry args={[0.3, 0.8, 3]} /><meshStandardMaterial color="#E6261F" /></mesh>
@@ -200,34 +200,34 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
         {s('mountains', <On lat={29} lon={86}>
           {([[0, 0, 1.3], [-0.6, 0.3, 0.9], [0.6, -0.2, 1]] as const).map(([x, z, h]) => (
             <group key={x} position={[x, 0, z]}>
-              <mesh position={[0, h / 2, 0]}><coneGeometry args={[0.45, h, 8]} /><meshStandardMaterial color="#8C7A68" /></mesh>
-              <mesh position={[0, h * 0.85, 0]}><coneGeometry args={[0.14, h * 0.3, 8]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
+              <mesh position={[0, h / 2, 0]}><coneGeometry args={[0.45, h, 16]} /><meshStandardMaterial color="#8C7A68" /></mesh>
+              <mesh position={[0, h * 0.85, 0]}><coneGeometry args={[0.14, h * 0.3, 16]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
             </group>
           ))}
         </On>)}
         {s('volcano', <On lat={25.2} lon={121.5}>
-          <mesh position={[0, 0.45, 0]}><cylinderGeometry args={[0.15, 0.5, 0.9, 12]} /><meshStandardMaterial color="#7A5A48" /></mesh>
-          <mesh position={[0, 0.92, 0]}><cylinderGeometry args={[0.13, 0.13, 0.06, 12]} /><meshStandardMaterial color="#E6261F" emissive="#E6261F" emissiveIntensity={0.6} /></mesh>
+          <mesh position={[0, 0.45, 0]}><cylinderGeometry args={[0.15, 0.5, 0.9, 24]} /><meshStandardMaterial color="#7A5A48" /></mesh>
+          <mesh position={[0, 0.92, 0]}><cylinderGeometry args={[0.13, 0.13, 0.06, 24]} /><meshStandardMaterial color="#E6261F" emissive="#E6261F" emissiveIntensity={0.6} /></mesh>
         </On>)}
         {s('earthquake', <On lat={37} lon={140}>
           <mesh position={[0, 0.03, 0]} rotation-y={0.6}><boxGeometry args={[1.1, 0.06, 0.1]} /><meshStandardMaterial color="#5B3A29" /></mesh>
           {[0, 1].map((i) => (
             <mesh key={i} ref={(m) => { shake.current[i] = m }} rotation-x={-Math.PI / 2} position={[0, 0.06, 0]}>
-              <ringGeometry args={[0.6, 0.7, 32]} /><meshBasicMaterial color="#E6261F" transparent opacity={0.6} side={2} />
+              <ringGeometry args={[0.6, 0.7, 64]} /><meshBasicMaterial color="#E6261F" transparent opacity={0.6} side={2} />
             </mesh>
           ))}
         </On>)}
-        {s('rivers', <On lat={-3.2} lon={-60}><mesh position={[0, 0.08, 0]} scale={[1.4, 1, 0.5]}><cylinderGeometry args={[0.35, 0.35, 0.1, 16]} /><meshStandardMaterial color="#2F8FE0" /></mesh></On>)}
+        {s('rivers', <On lat={-3.2} lon={-60}><mesh position={[0, 0.08, 0]} scale={[1.4, 1, 0.5]}><cylinderGeometry args={[0.35, 0.35, 0.1, 32]} /><meshStandardMaterial color="#2F8FE0" /></mesh></On>)}
         {s('glaciers', <On lat={-49} lon={-73}>
           <mesh position={[0, 0.35, 0]}><coneGeometry args={[0.45, 0.7, 6]} /><meshStandardMaterial color="#8C7A68" /></mesh>
           <mesh position={[0.35, 0.18, 0]} rotation-z={-0.5}><boxGeometry args={[0.8, 0.2, 0.35]} /><meshStandardMaterial color="#DDF3FF" /></mesh>
         </On>)}
         {s('green-sahara', <On lat={22} lon={12}>
           {([[0, 0], [0.5, 0.3], [-0.4, 0.2]] as const).map(([x, z]) => (
-            <mesh key={x} position={[x, 0, z]} scale={[1, 0.45, 1]}><sphereGeometry args={[0.35, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#E3C27A" /></mesh>
+            <mesh key={x} position={[x, 0, z]} scale={[1, 0.45, 1]}><sphereGeometry args={[0.35, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#E3C27A" /></mesh>
           ))}
           <mesh position={[-0.1, 0.45, -0.4]}><cylinderGeometry args={[0.04, 0.05, 0.9, 6]} /><meshStandardMaterial color="#8A6A4A" /></mesh>
-          <mesh position={[-0.1, 0.92, -0.4]}><sphereGeometry args={[0.25, 10, 8]} /><meshStandardMaterial color="#3F9A4E" /></mesh>
+          <mesh position={[-0.1, 0.92, -0.4]}><sphereGeometry args={[0.25, 20, 16]} /><meshStandardMaterial color="#3F9A4E" /></mesh>
         </On>)}
       </group>
       <Bubbles spots={spots} live={live} pins={pins} lift={LIFT} anchor={ANCHOR} follow={follow} behind={behind} />

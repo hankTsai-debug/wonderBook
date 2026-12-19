@@ -29,7 +29,7 @@ const at = (r: number, a: number): V3 => [Math.cos(a) * r, 0, -Math.sin(a) * r]
 function Ball({ r, c, glow = 0, children }: { r: number; c: string; glow?: number; children?: ReactNode }) {
   return (
     <mesh>
-      <sphereGeometry args={[r, 32, 20]} />
+      <sphereGeometry args={[r, 64, 40]} />
       <meshStandardMaterial color={c} roughness={0.8} emissive={c} emissiveIntensity={glow} />
       {children}
     </mesh>
@@ -39,7 +39,7 @@ function Ball({ r, c, glow = 0, children }: { r: number; c: string; glow?: numbe
 function Orbit({ r }: { r: number }) {
   return (
     <mesh rotation-x={-Math.PI / 2}>
-      <ringGeometry args={[r - 0.06, r + 0.06, 128]} />
+      <ringGeometry args={[r - 0.06, r + 0.06, 256]} />
       <meshBasicMaterial color="#6F84B8" transparent opacity={0.35} />
     </mesh>
   )
@@ -120,9 +120,9 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       <StarField />
 
       {s('solar-system', [0, 0, 0], <>
-        <mesh><sphereGeometry args={[5, 48, 32]} /><meshBasicMaterial color="#FFD43B" toneMapped={false} /></mesh>
+        <mesh><sphereGeometry args={[5, 96, 64]} /><meshBasicMaterial color="#FFD43B" toneMapped={false} /></mesh>
         {([[5.7, 0.55], [6.8, 0.25]] as const).map(([r, o]) => (
-          <mesh key={r}><sphereGeometry args={[r, 48, 32]} /><meshBasicMaterial color="#FFB400" transparent opacity={o} blending={AdditiveBlending} toneMapped={false} depthWrite={false} /></mesh>
+          <mesh key={r}><sphereGeometry args={[r, 96, 64]} /><meshBasicMaterial color="#FFB400" transparent opacity={o} blending={AdditiveBlending} toneMapped={false} depthWrite={false} /></mesh>
         ))}
       </>)}
       {PLANETS.map(([, , d]) => <Orbit key={d} r={d} />)}
@@ -134,7 +134,7 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
             <Ball r={r} c={c} glow={0.3} />
             {i === SATURN && (
               <mesh rotation-x={-Math.PI / 2 + 0.45}>
-                <ringGeometry args={[r * 1.35, r * 2.2, 64]} />
+                <ringGeometry args={[r * 1.35, r * 2.2, 128]} />
                 <meshStandardMaterial color="#E9D7A8" side={2} transparent opacity={0.85} />
               </mesh>
             )}
@@ -147,11 +147,11 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
 
       {/* the Earth's neighbourhood, which moves with the Earth */}
       <group ref={earth}>
-        <mesh rotation-x={-Math.PI / 2}><ringGeometry args={[4.55, 4.65, 64]} /><meshBasicMaterial color="#8FA3CF" transparent opacity={0.3} /></mesh>
+        <mesh rotation-x={-Math.PI / 2}><ringGeometry args={[4.55, 4.65, 128]} /><meshBasicMaterial color="#8FA3CF" transparent opacity={0.3} /></mesh>
         {s('the-moon', [0, 0, 0], <group ref={moon}><Ball r={0.55} c="#D8D8D8" /></group>)}
         {s('solar-eclipse', [0, 0, 0], (
           <group ref={shadow}>
-            <mesh position={[0, 0, 0]}><coneGeometry args={[0.55, 5.2, 24, 1, true]} /><meshBasicMaterial color="#1B2238" transparent opacity={0.55} side={2} /></mesh>
+            <mesh position={[0, 0, 0]}><coneGeometry args={[0.55, 5.2, 48, 1, true]} /><meshBasicMaterial color="#1B2238" transparent opacity={0.55} side={2} /></mesh>
           </group>
         ))}
         {s('space-station', [0, 0, 0], (
@@ -167,17 +167,17 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
         ))}
         {s('rocket', [0, 0, 0], (
           <group ref={rocket}>
-            <mesh><cylinderGeometry args={[0.22, 0.22, 1, 16]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
-            <mesh position={[0, 0.7, 0]}><coneGeometry args={[0.22, 0.4, 16]} /><meshStandardMaterial color="#E6261F" /></mesh>
-            <mesh position={[0, -0.75, 0]} rotation-x={Math.PI}><coneGeometry args={[0.16, 0.6, 12]} /><meshBasicMaterial color="#FFB400" /></mesh>
+            <mesh><cylinderGeometry args={[0.22, 0.22, 1, 32]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
+            <mesh position={[0, 0.7, 0]}><coneGeometry args={[0.22, 0.4, 32]} /><meshStandardMaterial color="#E6261F" /></mesh>
+            <mesh position={[0, -0.75, 0]} rotation-x={Math.PI}><coneGeometry args={[0.16, 0.6, 24]} /><meshBasicMaterial color="#FFB400" /></mesh>
           </group>
         ))}
       </group>
 
       {s('comets', [0, 0, 0], (
         <group ref={comet}>
-          <mesh><sphereGeometry args={[0.8, 20, 14]} /><meshStandardMaterial color="#E8F4FF" emissive="#BFE3FF" emissiveIntensity={0.8} /></mesh>
-          <mesh position={[0, 4.2, 0]}><coneGeometry args={[0.9, 7.5, 20, 1, true]} /><meshBasicMaterial color="#BFE3FF" transparent opacity={0.35} side={2} /></mesh>
+          <mesh><sphereGeometry args={[0.8, 40, 28]} /><meshStandardMaterial color="#E8F4FF" emissive="#BFE3FF" emissiveIntensity={0.8} /></mesh>
+          <mesh position={[0, 4.2, 0]}><coneGeometry args={[0.9, 7.5, 40, 1, true]} /><meshBasicMaterial color="#BFE3FF" transparent opacity={0.35} side={2} /></mesh>
         </group>
       ))}
 
@@ -188,7 +188,7 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
           {[0, Math.PI / 2].map((z) => (
             <mesh key={z} rotation-z={z} scale={[0.35, 1.7, 0.35]}><octahedronGeometry args={[1.6, 0]} /><meshBasicMaterial color="#FFF6A0" toneMapped={false} /></mesh>
           ))}
-          <mesh><sphereGeometry args={[0.7, 16, 12]} /><meshBasicMaterial color="#FFFFFF" toneMapped={false} /></mesh>
+          <mesh><sphereGeometry args={[0.7, 32, 24]} /><meshBasicMaterial color="#FFFFFF" toneMapped={false} /></mesh>
         </mesh>
       ))}
 
@@ -205,8 +205,8 @@ function SpaceFood({ station }: { station: RefObject<Group | null> }) {
   })
   return (
     <group ref={g}>
-      <mesh><capsuleGeometry args={[0.2, 0.3, 4, 10]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
-      <mesh position={[0, 0.38, 0]}><sphereGeometry args={[0.2, 14, 10]} /><meshStandardMaterial color="#FFB400" /></mesh>
+      <mesh><capsuleGeometry args={[0.2, 0.3, 4, 20]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
+      <mesh position={[0, 0.38, 0]}><sphereGeometry args={[0.2, 28, 20]} /><meshStandardMaterial color="#FFB400" /></mesh>
       <mesh position={[0.28, 0.05, 0]}><boxGeometry args={[0.18, 0.24, 0.06]} /><meshStandardMaterial color="#E6261F" /></mesh>
     </group>
   )
