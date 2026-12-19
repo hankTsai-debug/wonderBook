@@ -4,7 +4,7 @@ import { useReducedMotion } from 'motion/react'
 import { type ReactNode, useEffect, useRef } from 'react'
 import { type Group, type Mesh, type MeshStandardMaterial, Vector3 } from 'three'
 import { NAMES } from '../worldNames.ts'
-import { B, BubbleLinks, Bubbles, Cyl, type Pins, Spot, type V3 } from '../world3d.tsx'
+import { B, BubbleLinks, Bubbles, Cyl, Egg, type Pins, Rod, Spot, type V3 } from '../world3d.tsx'
 
 // 生活科技 shelf page: a toy street in 3D. Each thing on the street is a topic. A child taps the
 // thing or its bubble to open the topic. The tile list stays under the street, for keyboards,
@@ -17,6 +17,73 @@ const LIFT: Record<string, number> = { fridge: 0.5, microwave: 2.2, 'tap-water':
 const ANCHOR: Record<string, V3> = { railway: [0, 3.5, 0], 'high-speed-rail': [0, 6.5, 0] }
 // The plane flies about; its bubble follows it.
 const FOLLOW = new Set(['airplane'])
+
+/** A small car, long along z: a body, a cabin with windows, lights and four wheels. */
+function Car({ c, p = [0, 0, 0] }: { c: string; p?: V3 }) {
+  return (
+    <group position={p}>
+      <B s={[1.5, 0.5, 2.8]} p={[0, 0.2, 0]} c={c} />
+      <B s={[1.3, 0.45, 1.5]} p={[0, 0.7, -0.15]} c={c} />
+      <B s={[1.32, 0.32, 1.3]} p={[0, 0.75, -0.15]} c="#BFE1FF" />
+      <B s={[1.1, 0.33, 0.05]} p={[0, 0.74, 0.62]} c="#9CCBF0" />
+      {[-0.5, 0.5].map((x) => <B key={x} s={[0.3, 0.14, 0.04]} p={[x, 0.42, 1.4]} c="#FFF6C8" glow="#FFE27A" />)}
+      {[-0.5, 0.5].map((x) => <B key={`r${x}`} s={[0.3, 0.12, 0.04]} p={[x, 0.42, -1.4]} c="#E6261F" />)}
+      {[[-0.72, 0.9], [0.72, 0.9], [-0.72, -0.9], [0.72, -0.9]].map(([x, z]) => (
+        <group key={`${x}${z}`} position={[x, 0.22, z]} rotation-z={Math.PI / 2}>
+          <mesh><cylinderGeometry args={[0.24, 0.24, 0.18, 24]} /><meshStandardMaterial color="#2B2F36" /></mesh>
+          <mesh><cylinderGeometry args={[0.12, 0.12, 0.2, 16]} /><meshStandardMaterial color="#C9CED6" /></mesh>
+        </group>
+      ))}
+    </group>
+  )
+}
+
+/** A row of windows along both sides of a train car or building, long along x. */
+function Windows({ n, w, h, gap, y, z, c = '#2F4A6A', x0 = 0 }: { n: number; w: number; h: number; gap: number; y: number; z: number; c?: string; x0?: number }) {
+  return (
+    <>
+      {Array.from({ length: n }, (_, i) => [z, -z].map((zz) => (
+        <B key={`${i}${zz}`} s={[w, h, 0.04]} p={[x0 + (i - (n - 1) / 2) * gap, y, zz]} c={c} />
+      )))}
+    </>
+  )
+}
+
+/** Train wheels: pairs of dark wheels under a car, long along x. */
+function Wheels({ xs, y, z, r }: { xs: number[]; y: number; z: number; r: number }) {
+  return (
+    <>
+      {xs.flatMap((x) => [z, -z].map((zz) => (
+        <mesh key={`${x}${zz}`} position={[x, y, zz]} rotation-x={Math.PI / 2}><cylinderGeometry args={[r, r, 0.15, 24]} /><meshStandardMaterial color="#2B2F36" /></mesh>
+      )))}
+    </>
+  )
+}
+
+/** A leafy tree: a trunk and three round clumps of leaves. */
+function Tree({ k = 1 }: { k?: number }) {
+  return (
+    <group scale={k}>
+      <Rod p={[0, 1, 0]} h={2} r={0.2} r2={0.3} c="#8A6A4A" />
+      <Rod p={[0.4, 1.9, 0]} h={0.9} r={0.08} r2={0.12} c="#8A6A4A" rz={-0.7} />
+      <mesh position={[0, 2.8, 0]} castShadow><sphereGeometry args={[1.2, 32, 24]} /><meshStandardMaterial color="#5AA86A" /></mesh>
+      <mesh position={[0.8, 2.4, 0.3]} castShadow><sphereGeometry args={[0.85, 28, 20]} /><meshStandardMaterial color="#4E9A5E" /></mesh>
+      <mesh position={[-0.7, 2.5, -0.2]} castShadow><sphereGeometry args={[0.9, 28, 20]} /><meshStandardMaterial color="#66B476" /></mesh>
+    </group>
+  )
+}
+
+/** A street lamp on the pavement. */
+function Lamp() {
+  return (
+    <group>
+      <Rod p={[0, 2, 0]} h={4} r={0.07} r2={0.1} c="#3B4450" />
+      <Rod p={[0.4, 4, 0]} h={0.9} r={0.05} c="#3B4450" rz={-1.3} />
+      <mesh position={[0.85, 3.95, 0]}><sphereGeometry args={[0.2, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#3B4450" side={2} /></mesh>
+      <mesh position={[0.85, 3.9, 0]}><sphereGeometry args={[0.12, 16, 12]} /><meshStandardMaterial color="#FFF6C8" emissive="#FFE27A" emissiveIntensity={0.6} /></mesh>
+    </group>
+  )
+}
 
 function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: boolean }) {
   const spots = useRef<Record<string, Group | null>>({})
@@ -81,10 +148,17 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
       <B s={[120, 0.06, 7]} p={[0, 0, 4.5]} c="#5B6470" />
       {Array.from({ length: 21 }, (_, i) => <B key={i} s={[2.4, 0.08, 0.3]} p={[-50 + i * 5, 0, 4.5]} c="#FFFFFF" />)}
       <B s={[120, 0.2, 2.4]} p={[0, 0, -0.2]} c="#DDD6C6" />
-      {[[-34, -4], [-10, -11], [15, -13], [36, -3], [-38, -12]].map(([x, z]) => (
-        <group key={x} position={[x, 0, z]}>
-          <Cyl r={0.25} h={1.4} p={[0, 0, 0]} c="#8A6A4A" />
-          <mesh position={[0, 2.6, 0]} castShadow><sphereGeometry args={[1.4, 32, 32]} /><meshStandardMaterial color="#5AA86A" /></mesh>
+      {[[-34, -4], [-10, -11], [15, -13], [36, -3], [-38, -12]].map(([x, z], i) => (
+        <group key={x} position={[x, 0, z]} rotation-y={i * 1.7}><Tree /></group>
+      ))}
+      {/* street lamps, a zebra crossing by the lights, and two post boxes (green and red) */}
+      {[-30, -16, 4, 14, 32].map((x) => <group key={x} position={[x, 0.2, 0.7]} rotation-y={-Math.PI / 2}><Lamp /></group>)}
+      {Array.from({ length: 6 }, (_, i) => <B key={i} s={[0.6, 0.08, 6]} p={[-8.6 + i * 1.1, 0.01, 4.5]} c="#FFFFFF" />)}
+      {(['#00A05A', '#E6261F'] as const).map((c, i) => (
+        <group key={c} position={[-2.6 + i * 0.9, 0.2, 0.3]}>
+          <B s={[0.7, 1.1, 0.6]} c={c} />
+          <mesh position={[0, 1.1, 0]} rotation-x={Math.PI / 2} scale={[1, 0.86, 1]}><cylinderGeometry args={[0.35, 0.35, 0.6, 24, 1, false, 0, Math.PI]} /><meshStandardMaterial color={c} /></mesh>
+          <B s={[0.4, 0.06, 0.04]} p={[0, 0.8, 0.31]} c="#2B2F36" />
         </group>
       ))}
 
@@ -115,8 +189,14 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
           <meshStandardMaterial color="#D6DDE6" side={2} />
         </mesh>
         <group ref={train}>
-          <B s={[9, 1.5, 1.3]} p={[0, -9.5, 0]} c="#FFFFFF" />
-          <B s={[9, 0.3, 1.32]} p={[0, -8.9, 0]} c="#0A5CFF" />
+          {[-4.6, 0, 4.6].map((x) => (
+            <group key={x} position={[x, 0, 0]}>
+              <B s={[4.4, 1.5, 1.3]} p={[0, -9.5, 0]} c="#FFFFFF" />
+              <B s={[4.4, 0.3, 1.32]} p={[0, -8.9, 0]} c="#0A5CFF" />
+              <Windows n={3} w={0.8} h={0.45} gap={1.3} y={-9.1} z={0.66} />
+              <B s={[0.6, 1.1, 1.34]} p={[0, -9.45, 0]} c="#C9CED6" />
+            </group>
+          ))}
         </group>
       </>)}
 
@@ -131,6 +211,9 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
               <B s={[4.6, 2, 2.2]} p={[0, 0.3, 0]} c="#F2F5F8" />
               <B s={[4.6, 0.35, 2.24]} p={[0, 1, 0]} c="#1E5BB8" />
               <B s={[4.6, 0.2, 2.24]} p={[0, 1.6, 0]} c="#FFC531" />
+              <Windows n={3} w={0.9} h={0.5} gap={1.35} y={1.5} z={1.12} />
+              <B s={[4.4, 0.12, 2]} p={[0, 2.3, 0]} c="#C9CED6" />
+              <Wheels xs={[-1.5, -0.9, 0.9, 1.5]} y={0.25} z={0.75} r={0.3} />
             </group>
           ))}
         </group>
@@ -146,9 +229,11 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
         <group ref={hsr}>
           <B s={[15, 1.9, 2.2]} p={[-1.5, 0, 0]} c="#FFFFFF" />
           <B s={[15, 0.25, 2.24]} p={[-1.5, 0.75, 0]} c="#F28C28" />
-          <mesh position={[7.5, 0.75, 0]} rotation-z={-Math.PI / 2} scale={[1, 1, 1.1]}>
-            <coneGeometry args={[1, 3.5, 4, 1]} /><meshStandardMaterial color="#FFFFFF" />
-          </mesh>
+          {/* a long smooth nose with a dark windscreen */}
+          <Egg s={[3.6, 0.95, 1.1]} p={[6, 0.95, 0]} c="#FFFFFF" />
+          <Egg s={[1.2, 0.35, 0.8]} p={[7, 1.45, 0]} r={[0, 0, -0.25]} c="#2F4A6A" />
+          <Windows n={9} w={0.7} h={0.45} gap={1.5} y={1.2} z={1.11} x0={-1.5} />
+          {[-6, 1].map((x) => <B key={x} s={[0.08, 1.2, 2.26]} p={[x, 0.2, 0]} c="#C9CED6" />)}
           <B s={[0.1, 1.3, 0.1]} p={[0, 1.9, 0]} c="#3B4450" />
         </group>
       </>)}
@@ -158,9 +243,9 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
         {[-3.1, 3.1].map((x) => <B key={x} s={[0.3, 12, 4]} p={[x, 0, 0]} c="#B8C4D0" />)}
         {[0, 2.4, 4.8, 7.2, 9.6, 12].map((y) => [-2.1, 2.1].map((x) => <B key={`${x}${y}`} s={[1.9, 0.15, 3.6]} p={[x, y, 0]} c="#9AA5B1" />))}
         {([[-2.1, 0.15, '#E6261F'], [2.1, 2.55, '#0A5CFF'], [-2.1, 4.95, '#00A05A'], [2.1, 7.35, '#FFB400'], [-2.1, 9.75, '#7A8796']] as const).map(([x, y, c]) => (
-          <B key={c} s={[1.5, 0.9, 2.8]} p={[x, y, 0]} c={c} />
+          <Car key={c} c={c} p={[x, y, 0]} />
         ))}
-        <group ref={pallet}><B s={[1.9, 0.15, 3.4]} c="#3F5873" /><B s={[1.5, 0.9, 2.8]} p={[0, 0.15, 0]} c="#F2F5F8" /></group>
+        <group ref={pallet}><B s={[1.9, 0.15, 3.4]} c="#3F5873" /><Car c="#F2F5F8" p={[0, 0.15, 0]} /></group>
       </>)}
 
       {/* a reservoir at the left end of the street, where the town's water comes from: the dam faces
@@ -196,16 +281,50 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
         <B s={[0.8, 0.6, 9.1]} p={[9, 5.4, 0]} c="#E6261F" />
         <B s={[0.3, 3.6, 3.4]} p={[4.6, 0.3, 1.2]} c="#E0E7EF" />
         <B s={[7.6, 1.7, 1.4]} p={[-1, 0.3, -3.2]} c="#C79D6D" />
+        {/* cupboard doors and a worktop on the kitchen counter */}
+        <B s={[7.7, 0.1, 1.5]} p={[-1, 2, -3.2]} c="#8E6A48" />
+        {[-4, -2.5, -1, 0.5, 2].map((x) => <B key={x} s={[1.3, 1.3, 0.04]} p={[x, 0.5, -2.48]} c="#D9B07F" />)}
+        {/* windows and a door in the walls, a picture and a lamp */}
+        {[-5, 1].map((x) => (
+          <group key={x} position={[x, 2.4, -3.98]}>
+            <B s={[2.2, 1.6, 0.06]} c="#BFE1FF" />
+            <B s={[2.4, 0.12, 0.1]} p={[0, -0.06, 0]} c="#C9CED6" />
+            <B s={[0.1, 1.6, 0.08]} c="#C9CED6" />
+          </group>
+        ))}
+        <B s={[0.06, 3.4, 1.6]} p={[8.78, 0.15, -1]} c="#B07A4A" />
+        <B s={[1.2, 0.9, 0.06]} p={[6.5, 3, -3.98]} c="#FFB400" />
+        <B s={[1, 0.7, 0.07]} p={[6.5, 3.1, -3.97]} c="#7ACB8C" />
+        {/* a dining table with two chairs, a rug and a plant */}
+        <B s={[4, 0.04, 2.6]} p={[-4.5, 0.15, 1.2]} c="#E88B7A" />
+        <B s={[2.2, 0.12, 1.3]} p={[-4.5, 1.4, 1.2]} c="#B07A4A" />
+        {[[-5.4, 0.7], [-3.6, 0.7], [-5.4, 1.7], [-3.6, 1.7]].map(([x, z]) => <B key={`${x}${z}`} s={[0.1, 1.25, 0.1]} p={[x, 0.15, z]} c="#8E6A48" />)}
+        {[-6.1, -2.9].map((x) => (
+          <group key={x} position={[x, 0.15, 1.2]}>
+            <B s={[0.7, 0.1, 0.7]} p={[0, 0.8, 0]} c="#6A9BD1" />
+            <B s={[0.1, 1, 0.7]} p={[x < -4 ? -0.3 : 0.3, 0.9, 0]} c="#6A9BD1" />
+            {[[-0.28, -0.28], [0.28, -0.28], [-0.28, 0.28], [0.28, 0.28]].map(([a, b]) => <B key={`${a}${b}`} s={[0.07, 0.8, 0.07]} p={[a, 0, b]} c="#3F5873" />)}
+          </group>
+        ))}
+        <group position={[-8, 0.15, 3]}>
+          <mesh position={[0, 0.3, 0]}><cylinderGeometry args={[0.35, 0.25, 0.6, 20]} /><meshStandardMaterial color="#C0603A" /></mesh>
+          {[0, 1, 2, 3].map((i) => <Egg key={i} s={[0.2, 0.55, 0.12]} p={[Math.cos(i * 1.6) * 0.2, 1, Math.sin(i * 1.6) * 0.2]} r={[Math.sin(i * 1.6) * 0.4, 0, -Math.cos(i * 1.6) * 0.4]} c="#3F9A4E" />)}
+        </group>
+        <Rod p={[-4.5, 4.8, 1.2]} h={1.2} r={0.02} c="#3B4450" />
+        <mesh position={[-4.5, 4.1, 1.2]}><coneGeometry args={[0.45, 0.4, 24, 1, true]} /><meshStandardMaterial color="#FFB400" side={2} /></mesh>
       </group>
       {s('fridge', [-26.6, 0.3, -8.8], <>
         <B s={[1.9, 3.8, 1.5]} c="#F2F5F8" />
         <B s={[1.92, 0.06, 1.52]} p={[0, 2.5, 0]} c="#9AA5B1" />
         <B s={[0.12, 0.9, 0.12]} p={[0.7, 2.8, 0.8]} c="#9AA5B1" />
         <B s={[0.12, 0.7, 0.12]} p={[0.7, 1.4, 0.8]} c="#9AA5B1" />
+        {[['#E6261F', -0.4, 3], ['#FFB400', -0.1, 3.3], ['#0A5CFF', -0.5, 1.8]].map(([c, x, y]) => <mesh key={c} position={[x as number, y as number, 0.76]}><cylinderGeometry args={[0.08, 0.08, 0.04, 16]} /><meshStandardMaterial color={c as string} /></mesh>)}
       </>)}
       {s('microwave', [-22.8, 2, -9.2], <>
         <B s={[1.6, 0.9, 1]} c="#2F3742" />
         <B s={[0.9, 0.6, 0.05]} p={[-0.2, 0.15, 0.51]} c="#FFCF4D" glow="#FFB400" />
+        {[0, 1, 2].map((i) => <B key={i} s={[0.25, 0.1, 0.04]} p={[0.55, 0.6 - i * 0.18, 0.51]} c="#9AA5B1" />)}
+        <B s={[0.25, 0.1, 0.04]} p={[0.55, 0.12, 0.51]} c="#00A05A" />
       </>)}
       {s('tap-water', [-18.4, 2, -9.2], <>
         <B s={[1.4, 0.08, 1]} c="#B8C4D0" />
@@ -223,9 +342,13 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
         <B s={[0.5, 0.1, 0.18]} p={[0.22, 0.83, 0]} c="#5FB4FF" />
       </>)}
       {s('toilet', [-13, 0.3, -5.6], <>
-        <B s={[1, 1, 1.4]} p={[0, 0, 0.2]} c="#FFFFFF" />
+        {/* a round bowl on a foot, a seat ring, and a tank with a flush button */}
+        <mesh position={[0, 0.35, 0.2]} castShadow><cylinderGeometry args={[0.3, 0.38, 0.7, 24]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
+        <Egg s={[0.5, 0.32, 0.65]} p={[0, 0.75, 0.3]} c="#FFFFFF" />
+        <mesh position={[0, 1.04, 0.3]} rotation-x={Math.PI / 2} scale={[1, 1.3, 1]}><torusGeometry args={[0.38, 0.08, 12, 32]} /><meshStandardMaterial color="#DFE6EE" /></mesh>
         <B s={[1.1, 1.3, 0.45]} p={[0, 0.9, -0.6]} c="#FFFFFF" />
-        <B s={[1.05, 0.08, 1.2]} p={[0, 1, 0.25]} c="#DFE6EE" />
+        <B s={[1.16, 0.1, 0.5]} p={[0, 2.2, -0.6]} c="#DFE6EE" />
+        <mesh position={[0, 2.32, -0.6]}><cylinderGeometry args={[0.12, 0.12, 0.06, 20]} /><meshStandardMaterial color="#9AA5B1" /></mesh>
       </>)}
 
       {s('traffic-light', [-6, 0, 0.4], <>
@@ -237,17 +360,30 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
             <meshStandardMaterial color={c} emissive={c} emissiveIntensity={0} />
           </mesh>
         ))}
+        {[0, 1, 2].map((i) => (
+          <mesh key={`v${i}`} position={[0, 6.75 - i * 0.75, 0.55]} rotation-x={Math.PI / 2}>
+            <cylinderGeometry args={[0.34, 0.34, 0.35, 24, 1, true, -Math.PI / 2, Math.PI]} /><meshStandardMaterial color="#2F3742" side={2} />
+          </mesh>
+        ))}
       </>)}
 
       {s('garbage-truck', [1, 0, 2.8], <>
         <B s={[3.6, 2.2, 2.1]} p={[-0.6, 0.5, 0]} c="#FFB400" />
         <B s={[1.5, 1.8, 2.1]} p={[2, 0.5, 0]} c="#FFB400" />
         <B s={[0.1, 0.7, 1.7]} p={[2.76, 1.4, 0]} c="#BFE1FF" />
+        {[1.06, -1.06].map((z) => <B key={z} s={[0.9, 0.6, 0.04]} p={[2.1, 1.45, z]} c="#BFE1FF" />)}
+        {[0.7, -0.7].map((z) => <B key={`l${z}`} s={[0.06, 0.25, 0.4]} p={[2.77, 0.75, z]} c="#FFF6C8" glow="#FFE27A" />)}
+        <B s={[0.2, 0.3, 2.2]} p={[2.8, 0.35, 0]} c="#9AA5B1" />
+        {[1.2, -1.2].map((z) => <B key={`m${z}`} s={[0.08, 0.35, 0.2]} p={[2.6, 1.7, z]} c="#2B2F36" />)}
+        {[-1.5, -0.6, 0.3].map((x) => <B key={`r${x}`} s={[0.08, 1.4, 2.14]} p={[x, 0.85, 0]} c="#E8A800" />)}
         <B s={[3.4, 0.15, 2.15]} p={[-0.6, 1.8, 0]} c="#2F9A5B" />
         {[[-1.6, -1.05], [-1.6, 1.05], [1.9, -1.05], [1.9, 1.05]].map(([x, z]) => (
           <mesh key={`${x}${z}`} position={[x, 0.5, z]} rotation-x={Math.PI / 2} castShadow>
             <cylinderGeometry args={[0.5, 0.5, 0.35, 40]} /><meshStandardMaterial color="#2B2F36" />
           </mesh>
+        ))}
+        {[[-1.6, -1.24], [-1.6, 1.24], [1.9, -1.24], [1.9, 1.24]].map(([x, z]) => (
+          <mesh key={`h${x}${z}`} position={[x, 0.5, z]} rotation-x={Math.PI / 2}><cylinderGeometry args={[0.24, 0.24, 0.04, 24]} /><meshStandardMaterial color="#C9CED6" /></mesh>
         ))}
         {[0, 1, 2].map((i) => (
           <mesh key={i} ref={(m) => { notes.current[i] = m }}><sphereGeometry args={[0.18, 24, 24]} /><meshStandardMaterial color="#3F5873" /></mesh>
@@ -263,6 +399,10 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
       <group position={[9, 0, -7]}>
         <B s={[5, 15, 5]} c="#F4F6F8" />
         {[1.5, 3.7, 5.9, 8.1, 10.3, 12.5].flatMap((y) => [-1.6, 1.6].map((x) => <B key={`${x}${y}`} s={[1.1, 1.1, 0.1]} p={[x, y, 2.52]} c="#BCD7EE" />))}
+        {[1.5, 3.7, 5.9, 8.1, 10.3, 12.5].flatMap((y) => [-1.6, 1.6].map((x) => <B key={`s${x}${y}`} s={[1.3, 0.1, 0.25]} p={[x, y - 0.1, 2.6]} c="#C9CED6" />))}
+        {[3.6, 5.8, 8, 10.2, 12.4].map((y) => <B key={`f${y}`} s={[5.1, 0.12, 5.1]} p={[0, y - 0.6, 0]} c="#DDE3EA" />)}
+        <B s={[5.3, 0.5, 5.3]} p={[0, 15, 0]} c="#C9CED6" />
+        <B s={[1.4, 0.4, 0.3]} p={[-2.6, 2.2, 1]} c="#E6261F" />
       </group>
       {/* a pump beside the tall building lifts water up a pipe to the tank on its roof */}
       {s('pump', [5.4, 0, -5.4], <>
@@ -294,6 +434,14 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
         <B s={[18, 6.5, 0.4]} p={[0, 0, -4.2]} c="#FFFFFF" />
         <B s={[18.6, 1, 0.9]} p={[0, 6.5, -4.2]} c="#0A5CFF" />
         <B s={[0.4, 6.5, 8.5]} p={[9, 0, 0]} c="#FFFFFF" />
+        {/* a route map and a clock on the wall, and a bench */}
+        <B s={[3.6, 1.6, 0.06]} p={[-2, 3.5, -3.98]} c="#FFFFFF" />
+        {(['#E6261F', '#0A5CFF', '#00A05A', '#FFB400'] as const).map((c, i) => <B key={c} s={[3.2, 0.08, 0.07]} p={[-2, 3.8 + i * 0.3, -3.97]} c={c} />)}
+        <mesh position={[5, 5, -3.95]} rotation-x={Math.PI / 2}><cylinderGeometry args={[0.5, 0.5, 0.08, 32]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
+        <B s={[0.05, 0.4, 0.04]} p={[5, 4.95, -3.9]} c="#2B2F36" />
+        <B s={[0.3, 0.05, 0.04]} p={[5.12, 5, -3.9]} c="#2B2F36" />
+        <B s={[3, 0.15, 0.8]} p={[6, 0.8, -3.4]} c="#3F5873" />
+        {[4.8, 7.2].map((x) => <B key={x} s={[0.12, 0.8, 0.7]} p={[x, 0, -3.4]} c="#3B4450" />)}
       </group>
       {s('escalator', [19.5, 0.3, -6.5], <>
         <mesh position={[0, 2.3, 0]} rotation-z={0.78} castShadow><boxGeometry args={[6, 0.5, 1.6]} /><meshStandardMaterial color="#9AA5B1" /></mesh>
@@ -310,13 +458,26 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
         <B s={[0.6, 1.4, 1.8]} p={[1.2, 0, 0]} c="#2F3742" />
         <B s={[0.45, 0.08, 0.45]} p={[-1.2, 1.4, 0.4]} c="#00A05A" glow="#00A05A" />
         <group ref={card} position={[-1.2, 2, 0.4]}><B s={[0.8, 0.06, 0.5]} c="#FFB400" /></group>
+        {[-0.75, 0.75].map((x) => <B key={x} s={[0.3, 0.7, 0.06]} p={[x, 0.6, 0]} c="#E6261F" />)}
       </>)}
 
       {s('airplane', [0, 0, 0], <group ref={plane}>
         <mesh rotation-z={Math.PI / 2} castShadow><capsuleGeometry args={[0.55, 4.2, 6, 32]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
         <B s={[1.4, 0.12, 7]} p={[0.2, -0.1, 0]} c="#3F5873" />
-        <B s={[0.8, 1.3, 0.12]} p={[-2.3, 0.2, 0]} c="#3F5873" />
+        <mesh position={[-2.4, 0.75, 0]} rotation={[0, 0, 0.5]}><boxGeometry args={[1, 1.3, 0.12]} /><meshStandardMaterial color="#3F5873" /></mesh>
         <B s={[0.7, 0.1, 2.4]} p={[-2.3, 0.1, 0]} c="#3F5873" />
+        {/* cabin windows, the cockpit, and an engine under each wing */}
+        {Array.from({ length: 9 }, (_, i) => [0.56, -0.56].map((z) => (
+          <mesh key={`${i}${z}`} position={[-1.6 + i * 0.36, 0.15, z]}><sphereGeometry args={[0.08, 12, 8]} /><meshStandardMaterial color="#2F4A6A" /></mesh>
+        )))}
+        <Egg s={[0.35, 0.18, 0.4]} p={[2.45, 0.25, 0]} c="#2F4A6A" />
+        {[1.8, -1.8].map((z) => (
+          <group key={z} position={[0.6, -0.45, z]}>
+            <mesh rotation-z={Math.PI / 2}><cylinderGeometry args={[0.28, 0.24, 1, 24]} /><meshStandardMaterial color="#C9CED6" /></mesh>
+            <mesh position={[0.51, 0, 0]} rotation-z={Math.PI / 2}><cylinderGeometry args={[0.2, 0.2, 0.02, 20]} /><meshStandardMaterial color="#2B2F36" /></mesh>
+          </group>
+        ))}
+        <B s={[4.4, 0.12, 1.12]} p={[0, -0.05, 0]} c="#0A5CFF" />
       </group>)}
       <Bubbles spots={spots} live={live} pins={pins} lift={LIFT} anchor={ANCHOR} follow={FOLLOW} />
     </>
