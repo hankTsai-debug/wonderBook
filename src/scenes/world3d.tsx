@@ -1,6 +1,6 @@
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { type ReactNode, type RefObject, useEffect, useRef } from 'react'
-import { Box3, type Group, Vector3 } from 'three'
+import { Box3, type Group, Shape, Vector3 } from 'three'
 
 // Parts shared by the 3D shelf worlds (the 生活科技 street, the 宇宙 solar system, ...).
 // Each thing in a world is a topic: a child taps the thing or its bubble to open the topic.
@@ -161,3 +161,64 @@ export function useHold() {
   }
   return { held, props }
 }
+
+// Body parts the animal worlds share.
+
+/** A ball stretched into an egg shape, for bodies and heads. */
+export function Egg({ s, p = [0, 0, 0], c, r = [0, 0, 0] }: { s: V3; p?: V3; c: string; r?: V3 }) {
+  return (
+    <mesh position={p} scale={s} rotation={r} castShadow>
+      <sphereGeometry args={[1, 40, 28]} />
+      <meshStandardMaterial color={c} roughness={0.85} />
+    </mesh>
+  )
+}
+
+/** A rod: a cylinder from its middle, tipped by rz (and ry). */
+export function Rod({ p, h, r, c, rz = 0, ry = 0, r2 = r }: { p: V3; h: number; r: number; c: string; rz?: number; ry?: number; r2?: number }) {
+  return (
+    <mesh position={p} rotation={[0, ry, rz]} castShadow>
+      <cylinderGeometry args={[r, r2, h, 20]} />
+      <meshStandardMaterial color={c} roughness={0.85} />
+    </mesh>
+  )
+}
+
+/** A pointed thing (horn, tooth, claw, toe): a cone whose tip points along rz from straight up. */
+export function Point({ p, h, r, c, rz = 0, rx = 0, ry = 0 }: { p: V3; h: number; r: number; c: string; rz?: number; rx?: number; ry?: number }) {
+  return (
+    <mesh position={p} rotation={[rx, ry, rz]} castShadow>
+      <coneGeometry args={[r, h, 16]} />
+      <meshStandardMaterial color={c} roughness={0.7} />
+    </mesh>
+  )
+}
+
+/** An eye: a white ball with a dark pupil looking out to the side. */
+export function Eye({ p, r, side }: { p: V3; r: number; side: number }) {
+  return (
+    <group position={p}>
+      <mesh><sphereGeometry args={[r, 20, 16]} /><meshStandardMaterial color="#FFF8E7" roughness={0.3} /></mesh>
+      <mesh position={[r * 0.25, r * 0.05, side * r * 0.7]}><sphereGeometry args={[r * 0.55, 16, 12]} /><meshStandardMaterial color="#1B2238" roughness={0.2} /></mesh>
+    </group>
+  )
+}
+
+/** A fern frond: a long leaf with toothed edges, like a comb. */
+export const FROND = (() => {
+  const f = new Shape()
+  f.moveTo(0, 0)
+  const n = 9, L = 2.4
+  for (let i = 1; i <= n; i++) {
+    const x = (i / n) * L, w = 0.32 * Math.sin((i / n) * Math.PI * 0.9 + 0.2)
+    f.lineTo(x - L / n / 2, w * 0.45)
+    f.lineTo(x, w)
+  }
+  for (let i = n; i >= 1; i--) {
+    const x = (i / n) * L, w = 0.32 * Math.sin((i / n) * Math.PI * 0.9 + 0.2)
+    f.lineTo(x, -w)
+    f.lineTo(x - L / n / 2, -w * 0.45)
+  }
+  return f
+})()
+

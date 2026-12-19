@@ -4,7 +4,7 @@ import { useReducedMotion } from 'motion/react'
 import { type ReactNode, type RefObject, useEffect, useRef } from 'react'
 import { AdditiveBlending, type Group, type Mesh, type MeshBasicMaterial, Shape, Vector3 } from 'three'
 import { NAMES } from '../worldNames.ts'
-import { B, BubbleLinks, Bubbles, type Pins, Spot, useHold, type V3 } from '../world3d.tsx'
+import { B, BubbleLinks, Bubbles, Egg, Eye, FROND, type Pins, Point, Rod, Spot, useHold, type V3 } from '../world3d.tsx'
 
 // 恐龍 shelf page: a valley long ago, with the ground cut open in front like a cake to show a fossil.
 // Each thing is a topic: a T-rex, a Triceratops, pterosaurs flying over, a small feathered dinosaur
@@ -20,46 +20,6 @@ const BACK = ROCK_FROM.clone().sub(ROCK_TO).normalize()
 const UP = new Vector3(0, 1, 0)
 const SPARKS = [0, 1, 2, 3, 4, 5, 6, 7]
 const LIFT: Record<string, number> = { 't-rex': 0.6, triceratops: 0.6, fossils: 0.4, 'birds-are-dinosaurs': 0.6, 'dinosaur-extinction': 0.6, pterosaurs: 0.4 }
-
-/** A ball stretched into an egg shape, for bodies and heads. */
-function Egg({ s, p = [0, 0, 0], c, r = [0, 0, 0] }: { s: V3; p?: V3; c: string; r?: V3 }) {
-  return (
-    <mesh position={p} scale={s} rotation={r} castShadow>
-      <sphereGeometry args={[1, 40, 28]} />
-      <meshStandardMaterial color={c} roughness={0.85} />
-    </mesh>
-  )
-}
-
-/** A rod: a cylinder from its middle, tipped by rz (and ry). */
-function Rod({ p, h, r, c, rz = 0, ry = 0, r2 = r }: { p: V3; h: number; r: number; c: string; rz?: number; ry?: number; r2?: number }) {
-  return (
-    <mesh position={p} rotation={[0, ry, rz]} castShadow>
-      <cylinderGeometry args={[r, r2, h, 20]} />
-      <meshStandardMaterial color={c} roughness={0.85} />
-    </mesh>
-  )
-}
-
-/** A pointed thing (horn, tooth, claw, toe): a cone whose tip points along rz from straight up. */
-function Point({ p, h, r, c, rz = 0, rx = 0, ry = 0 }: { p: V3; h: number; r: number; c: string; rz?: number; rx?: number; ry?: number }) {
-  return (
-    <mesh position={p} rotation={[rx, ry, rz]} castShadow>
-      <coneGeometry args={[r, h, 16]} />
-      <meshStandardMaterial color={c} roughness={0.7} />
-    </mesh>
-  )
-}
-
-/** An eye: a white ball with a dark pupil looking out to the side. */
-function Eye({ p, r, side }: { p: V3; r: number; side: number }) {
-  return (
-    <group position={p}>
-      <mesh><sphereGeometry args={[r, 20, 16]} /><meshStandardMaterial color="#FFF8E7" roughness={0.3} /></mesh>
-      <mesh position={[r * 0.25, r * 0.05, side * r * 0.7]}><sphereGeometry args={[r * 0.55, 16, 12]} /><meshStandardMaterial color="#1B2238" roughness={0.2} /></mesh>
-    </group>
-  )
-}
 
 /** A three-toed foot with claws, pointing forward (+x). */
 function Foot({ p, k, c }: { p: V3; k: number; c: string }) {
@@ -220,24 +180,6 @@ function Pterosaur({ wings }: { wings: RefObject<(Group | null)[]> }) {
     </group>
   )
 }
-
-/** A fern frond: a long leaf with toothed edges, like a comb. */
-const FROND = (() => {
-  const f = new Shape()
-  f.moveTo(0, 0)
-  const n = 9, L = 2.4
-  for (let i = 1; i <= n; i++) {
-    const x = (i / n) * L, w = 0.32 * Math.sin((i / n) * Math.PI * 0.9 + 0.2)
-    f.lineTo(x - L / n / 2, w * 0.45)
-    f.lineTo(x, w)
-  }
-  for (let i = n; i >= 1; i--) {
-    const x = (i / n) * L, w = 0.32 * Math.sin((i / n) * Math.PI * 0.9 + 0.2)
-    f.lineTo(x, -w)
-    f.lineTo(x - L / n / 2, -w * 0.45)
-  }
-  return f
-})()
 
 function Cycad({ h }: { h: number }) {
   const rings = Math.round(h / 0.5)
