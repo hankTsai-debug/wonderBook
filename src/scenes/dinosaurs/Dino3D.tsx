@@ -15,10 +15,10 @@ import { B, BubbleLinks, Bubbles, type Pins, Spot, useHold, type V3 } from '../w
 const names = NAMES.dinosaurs
 const FOLLOW = new Set(['pterosaurs', 'dinosaur-extinction'])
 // The space rock's path across the far sky, behind the hills.
-const ROCK_FROM = new Vector3(-8, 13, -34), ROCK_TO = new Vector3(30, 2, -34)
+const ROCK_FROM = new Vector3(-10, 13, -40), ROCK_TO = new Vector3(34, 1, -40)
 const BACK = ROCK_FROM.clone().sub(ROCK_TO).normalize()
 const UP = new Vector3(0, 1, 0)
-const SPARKS = [0, 1, 2, 3, 4, 5]
+const SPARKS = [0, 1, 2, 3, 4, 5, 6, 7]
 const LIFT: Record<string, number> = { 't-rex': 0.6, triceratops: 0.6, fossils: 0.4, 'birds-are-dinosaurs': 0.6, 'dinosaur-extinction': 0.6, pterosaurs: 0.4 }
 
 /** A ball stretched into an egg shape, for bodies and heads. */
@@ -129,7 +129,7 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
     sparks.current.forEach((m, i) => {
       if (!m || !rock.current) return
       const age = ((t + i * 0.45) % 2.7) / 2.7
-      m.position.copy(rock.current.position).addScaledVector(BACK, 2 + age * 6).add(new Vector3(Math.sin(i * 2.1) * 1.2, -age * 2.5, Math.cos(i * 1.7) * 0.8))
+      m.position.copy(rock.current.position).addScaledVector(BACK, 4.5 + age * 10).add(new Vector3(Math.sin(i * 2.1) * 2.4, -age * 5, Math.cos(i * 1.7) * 1.6))
       m.scale.setScalar((1 - age) * rock.current.scale.x)
       ;(m.material as MeshBasicMaterial).opacity = still ? 0 : 0.9 * (1 - age)
     })
@@ -208,17 +208,17 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       {/* the rock alone is the topic, so its bubble sits on the rock, not above the long tail */}
       {s('dinosaur-extinction', [0, 0, 0], (
         <group ref={rock}>
-          <mesh><dodecahedronGeometry args={[2.2, 0]} /><meshStandardMaterial color="#6B5B4E" emissive="#FF7A1A" emissiveIntensity={0.35} /></mesh>
+          <mesh><dodecahedronGeometry args={[4.4, 0]} /><meshStandardMaterial color="#6B5B4E" emissive="#FF7A1A" emissiveIntensity={0.35} /></mesh>
         </group>
       ))}
       <group ref={tail}>
-        <mesh position={[0, 5, 0]}><coneGeometry args={[2, 10, 20, 1, true]} /><meshBasicMaterial color="#FF9F1C" transparent opacity={0.4} side={2} blending={AdditiveBlending} depthWrite={false} /></mesh>
-        <mesh position={[0, 3, 0]}><coneGeometry args={[1.2, 6, 16, 1, true]} /><meshBasicMaterial color="#FFE27A" transparent opacity={0.55} side={2} blending={AdditiveBlending} depthWrite={false} /></mesh>
+        <mesh position={[0, 10, 0]}><coneGeometry args={[4, 20, 20, 1, true]} /><meshBasicMaterial color="#FF9F1C" transparent opacity={0.4} side={2} blending={AdditiveBlending} depthWrite={false} /></mesh>
+        <mesh position={[0, 6, 0]}><coneGeometry args={[2.4, 12, 16, 1, true]} /><meshBasicMaterial color="#FFE27A" transparent opacity={0.55} side={2} blending={AdditiveBlending} depthWrite={false} /></mesh>
       </group>
       {SPARKS.map((i) => (
         <mesh key={i} ref={(m) => { sparks.current[i] = m }}>
-          <sphereGeometry args={[0.35, 10, 8]} />
-          <meshBasicMaterial color="#FFC531" transparent opacity={0} blending={AdditiveBlending} depthWrite={false} />
+          <sphereGeometry args={[0.9, 12, 10]} />
+          <meshBasicMaterial color="#FF7A1A" transparent opacity={0} depthWrite={false} />
         </mesh>
       ))}
 
