@@ -2,9 +2,9 @@ import { OrbitControls } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useReducedMotion } from 'motion/react'
 import { type ReactNode, type RefObject, useEffect, useMemo, useRef } from 'react'
-import { AdditiveBlending, BufferAttribute, BufferGeometry, type Group, type Mesh, Vector3 } from 'three'
+import { AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, type Group, type Mesh, SRGBColorSpace, Vector3 } from 'three'
 import { NAMES } from '../worldNames.ts'
-import { BubbleLinks, Bubbles, type Pins, Spot, useHold, type V3 } from '../world3d.tsx'
+import { BubbleLinks, Bubbles, Egg, type Pins, Point, Rod, Spot, useHold, type V3 } from '../world3d.tsx'
 
 // 宇宙 shelf page: a solar system in 3D, not to scale. Each thing is a topic: the Sun, Mars,
 // Saturn, the Moon, the space station, a rocket, a comet, a far star, the Moon's shadow (eclipse)
@@ -26,11 +26,88 @@ const LIFT: Record<string, number> = { 'solar-system': 1.2, 'the-moon': 0.4, 'sp
 
 const at = (r: number, a: number): V3 => [Math.cos(a) * r, 0, -Math.sin(a) * r]
 
-function Ball({ r, c, glow = 0, children }: { r: number; c: string; glow?: number; children?: ReactNode }) {
+// What each planet's surface looks like, painted once on a small canvas. Not real maps: just enough
+// for a child to tell them apart (Jupiter's stripes and red spot, Mars's dark patches and ice cap...).
+type Look = 'rocky' | 'venus' | 'earth' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune' | 'moon' | 'sun'
+const LOOKS: Look[] = ['rocky', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune']
+
+function paint(look: Look, base: string) {
+  const W = 512, H = 256
+  const cv = document.createElement('canvas')
+  cv.width = W
+  cv.height = H
+  const g = cv.getContext('2d')!
+  let seed = look.length * 977
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+  g.fillStyle = base
+  g.fillRect(0, 0, W, H)
+  const blob = (x: number, y: number, rx: number, ry: number, c: string, a = 1) => {
+    g.globalAlpha = a
+    g.fillStyle = c
+    for (const dx of [-W, 0, W]) { g.beginPath(); g.ellipse(x + dx, y, rx, ry, 0, 0, Math.PI * 2); g.fill() }
+    g.globalAlpha = 1
+  }
+  const bands = (cs: string[], wobble: number) => {
+    let y = 0
+    while (y < H) {
+      const h = 6 + rnd() * 22
+      g.fillStyle = cs[Math.floor(rnd() * cs.length)]
+      g.beginPath()
+      g.moveTo(0, y)
+      for (let x = 0; x <= W; x += 16) g.lineTo(x, y + Math.sin(x / 40 + y) * wobble)
+      for (let x = W; x >= 0; x -= 16) g.lineTo(x, y + h + Math.sin(x / 40 + y + 1) * wobble)
+      g.fill()
+      y += h
+    }
+  }
+  const craters = (n: number, dark: string, light: string) => {
+    for (let i = 0; i < n; i++) {
+      const x = rnd() * W, y = 20 + rnd() * (H - 40), r = 3 + rnd() * 12
+      blob(x + 1.5, y + 1.5, r, r * 0.9, light, 0.6)
+      blob(x, y, r, r * 0.9, dark, 0.7)
+    }
+  }
+  if (look === 'sun') {
+    for (let i = 0; i < 400; i++) blob(rnd() * W, rnd() * H, 4 + rnd() * 10, 3 + rnd() * 6, rnd() > 0.5 ? '#FFE680' : '#FF9F1C', 0.35)
+    for (let i = 0; i < 4; i++) blob(rnd() * W, H / 2 + (rnd() - 0.5) * 80, 5, 4, '#B8560F', 0.8)
+  }
+  if (look === 'rocky' || look === 'moon') {
+    for (let i = 0; i < 12; i++) blob(rnd() * W, rnd() * H, 30 + rnd() * 50, 20 + rnd() * 30, '#8E867C', 0.35)
+    craters(look === 'moon' ? 40 : 60, '#7F786F', '#E3DDD3')
+  }
+  if (look === 'venus') { bands(['#E8C27A', '#F2D59B', '#D9AE63'], 8) }
+  if (look === 'earth') {
+    for (let i = 0; i < 14; i++) blob(rnd() * W, 50 + rnd() * (H - 100), 20 + rnd() * 40, 12 + rnd() * 26, i % 4 ? '#5DA855' : '#C9A866')
+    g.fillStyle = '#FFFFFF'
+    g.fillRect(0, 0, W, 16)
+    g.fillRect(0, H - 20, W, 20)
+    for (let i = 0; i < 30; i++) blob(rnd() * W, rnd() * H, 18 + rnd() * 30, 4 + rnd() * 6, '#FFFFFF', 0.6)
+  }
+  if (look === 'mars') {
+    for (let i = 0; i < 16; i++) blob(rnd() * W, 40 + rnd() * (H - 80), 20 + rnd() * 50, 8 + rnd() * 20, '#9C3B26', 0.6)
+    g.fillStyle = '#FFFFFF'
+    g.fillRect(0, 0, W, 14)
+    blob(W * 0.6, H * 0.45, 70, 5, '#7A2A1A', 0.8)
+  }
+  if (look === 'jupiter') {
+    bands(['#D8B48A', '#C49A6C', '#EAD7B7', '#B07F56', '#F3E6CF'], 3)
+    blob(W * 0.3, H * 0.66, 34, 16, '#C0533A')
+    blob(W * 0.3, H * 0.66, 24, 10, '#D9744F')
+  }
+  if (look === 'saturn') bands(['#E2C48B', '#D6B577', '#EDD8A8', '#C9A465'], 2)
+  if (look === 'uranus') bands(['#9FD8E0', '#A9DFE6', '#93CFD8'], 1)
+  if (look === 'neptune') { bands(['#4B6FD6', '#3F62C8', '#5A7EE0'], 3); blob(W * 0.55, H * 0.6, 24, 12, '#26408F') }
+  const t = new CanvasTexture(cv)
+  t.colorSpace = SRGBColorSpace
+  return t
+}
+
+function Ball({ r, c, glow = 0, look, children }: { r: number; c: string; glow?: number; look?: Look; children?: ReactNode }) {
+  const map = useMemo(() => (look ? paint(look, c) : null), [look, c])
   return (
     <mesh>
       <sphereGeometry args={[r, 64, 40]} />
-      <meshStandardMaterial color={c} roughness={0.8} emissive={c} emissiveIntensity={glow} />
+      <meshStandardMaterial color={map ? '#FFFFFF' : c} map={map} roughness={0.8} emissive={c} emissiveIntensity={glow * (map ? 0.5 : 1)} />
       {children}
     </mesh>
   )
@@ -62,6 +139,12 @@ function StarField() {
   return <points geometry={geo}><pointsMaterial color="#FFFFFF" size={0.9} sizeAttenuation /></points>
 }
 
+/** The Sun: a bright ball with brighter and darker patches on its face. */
+function Sun() {
+  const map = useMemo(() => paint('sun', '#FFC531'), [])
+  return <mesh><sphereGeometry args={[5, 96, 64]} /><meshBasicMaterial map={map} toneMapped={false} /></mesh>
+}
+
 function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; still: boolean; held: RefObject<boolean> }) {
   const spots = useRef<Record<string, Group | null>>({})
   const planets = useRef<(Group | null)[]>([])
@@ -80,7 +163,12 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
   useFrame((_, dt) => {
     if (!still && !held.current) time.current += Math.min(dt, 0.1)
     const t = time.current
-    PLANETS.forEach(([, , d, sp, a0], i) => planets.current[i]?.position.set(...at(d, a0 + t * sp * SPEED)))
+    PLANETS.forEach(([, , d, sp, a0], i) => {
+      planets.current[i]?.position.set(...at(d, a0 + t * sp * SPEED))
+      // each planet also turns slowly on its own axis
+      const ball = planets.current[i]?.children[0]
+      if (ball) ball.rotation.y = t * 0.3
+    })
     const e = planets.current[EARTH]?.position
     if (e && earth.current) earth.current.position.copy(e)
     // The Moon goes round the Earth; its shadow points away from the Sun. When the shadow
@@ -120,7 +208,7 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       <StarField />
 
       {s('solar-system', [0, 0, 0], <>
-        <mesh><sphereGeometry args={[5, 96, 64]} /><meshBasicMaterial color="#FFD43B" toneMapped={false} /></mesh>
+        <Sun />
         {([[5.7, 0.55], [6.8, 0.25]] as const).map(([r, o]) => (
           <mesh key={r}><sphereGeometry args={[r, 96, 64]} /><meshBasicMaterial color="#FFB400" transparent opacity={o} blending={AdditiveBlending} toneMapped={false} depthWrite={false} /></mesh>
         ))}
@@ -131,13 +219,14 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       {PLANETS.map(([c, r], i) => {
         const ball = (
           <group ref={(g) => { planets.current[i] = g }}>
-            <Ball r={r} c={c} glow={0.3} />
-            {i === SATURN && (
-              <mesh rotation-x={-Math.PI / 2 + 0.45}>
-                <ringGeometry args={[r * 1.35, r * 2.2, 128]} />
-                <meshStandardMaterial color="#E9D7A8" side={2} transparent opacity={0.85} />
+            <Ball r={r} c={c} glow={0.3} look={LOOKS[i]} />
+            {/* Saturn's rings: three bands, with a dark gap between the two bright ones */}
+            {i === SATURN && ([[1.3, 1.55, '#C9B48A', 0.5], [1.58, 1.9, '#EBDDB5', 0.9], [1.97, 2.25, '#D9C69C', 0.75]] as const).map(([a, b, rc, o]) => (
+              <mesh key={a} rotation-x={-Math.PI / 2 + 0.45}>
+                <ringGeometry args={[r * a, r * b, 128]} />
+                <meshStandardMaterial color={rc} side={2} transparent opacity={o} />
               </mesh>
-            )}
+            ))}
           </group>
         )
         if (i === MARS) return <group key={c}>{s('mars', [0, 0, 0], ball)}</group>
@@ -148,7 +237,7 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       {/* the Earth's neighbourhood, which moves with the Earth */}
       <group ref={earth}>
         <mesh rotation-x={-Math.PI / 2}><ringGeometry args={[4.55, 4.65, 128]} /><meshBasicMaterial color="#8FA3CF" transparent opacity={0.3} /></mesh>
-        {s('the-moon', [0, 0, 0], <group ref={moon}><Ball r={0.55} c="#D8D8D8" /></group>)}
+        {s('the-moon', [0, 0, 0], <group ref={moon}><Ball r={0.55} c="#D8D8D8" look="moon" /></group>)}
         {s('solar-eclipse', [0, 0, 0], (
           <group ref={shadow}>
             <mesh position={[0, 0, 0]}><coneGeometry args={[0.55, 5.2, 48, 1, true]} /><meshBasicMaterial color="#1B2238" transparent opacity={0.55} side={2} /></mesh>
@@ -156,8 +245,18 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
         ))}
         {s('space-station', [0, 0, 0], (
           <group ref={station}>
-            <mesh><boxGeometry args={[0.7, 0.22, 0.22]} /><meshStandardMaterial color="#E9EDF3" /></mesh>
-            {[-0.55, 0.55].map((x) => <mesh key={x} position={[x, 0, 0]}><boxGeometry args={[0.25, 0.04, 0.9]} /><meshStandardMaterial color="#2457C5" emissive="#2457C5" emissiveIntensity={0.3} /></mesh>)}
+            {/* a long truss, white modules across it, and four pairs of gold-edged solar wings */}
+            <mesh><boxGeometry args={[1.6, 0.05, 0.05]} /><meshStandardMaterial color="#C9CED6" /></mesh>
+            <mesh rotation-x={Math.PI / 2}><cylinderGeometry args={[0.08, 0.08, 0.7, 20]} /><meshStandardMaterial color="#F2F5F8" /></mesh>
+            <mesh position={[0, 0, 0.42]} rotation-x={Math.PI / 2}><cylinderGeometry args={[0.07, 0.07, 0.3, 20]} /><meshStandardMaterial color="#E9EDF3" /></mesh>
+            <mesh position={[0.15, 0, -0.2]}><cylinderGeometry args={[0.06, 0.06, 0.2, 20]} /><meshStandardMaterial color="#E9EDF3" /></mesh>
+            {[-0.8, -0.6, 0.6, 0.8].flatMap((x) => [1, -1].map((side) => (
+              <group key={`${x}${side}`} position={[x, 0, side * 0.36]}>
+                <mesh><boxGeometry args={[0.16, 0.015, 0.6]} /><meshStandardMaterial color="#2457C5" emissive="#2457C5" emissiveIntensity={0.3} /></mesh>
+                <mesh><boxGeometry args={[0.17, 0.016, 0.02]} /><meshStandardMaterial color="#E0B04F" /></mesh>
+              </group>
+            )))}
+            {[-0.3, 0.3].map((x) => <mesh key={x} position={[x, 0.15, 0]}><boxGeometry args={[0.12, 0.25, 0.01]} /><meshStandardMaterial color="#F2F5F8" /></mesh>)}
           </group>
         ))}
         {s('space-food', [0, 0, 0], (
@@ -167,17 +266,29 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
         ))}
         {s('rocket', [0, 0, 0], (
           <group ref={rocket}>
-            <mesh><cylinderGeometry args={[0.22, 0.22, 1, 32]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
-            <mesh position={[0, 0.7, 0]}><coneGeometry args={[0.22, 0.4, 32]} /><meshStandardMaterial color="#E6261F" /></mesh>
-            <mesh position={[0, -0.75, 0]} rotation-x={Math.PI}><coneGeometry args={[0.16, 0.6, 24]} /><meshBasicMaterial color="#FFB400" /></mesh>
+            <Rod p={[0, 0, 0]} h={1} r={0.22} c="#FFFFFF" />
+            <Rod p={[0, 0.3, 0]} h={0.1} r={0.225} c="#E6261F" />
+            <Point p={[0, 0.7, 0]} h={0.4} r={0.22} c="#E6261F" />
+            <mesh position={[0, 0.12, 0.2]} rotation-x={Math.PI / 2}><cylinderGeometry args={[0.07, 0.07, 0.04, 20]} /><meshStandardMaterial color="#5FB4FF" emissive="#5FB4FF" emissiveIntensity={0.4} /></mesh>
+            {[0, 1, 2].map((i) => (
+              <group key={i} rotation-y={(i / 3) * Math.PI * 2}>
+                <mesh position={[0.28, -0.38, 0]} rotation-z={-0.3}><boxGeometry args={[0.18, 0.32, 0.03]} /><meshStandardMaterial color="#E6261F" /></mesh>
+              </group>
+            ))}
+            <Rod p={[0, -0.58, 0]} h={0.18} r={0.12} r2={0.18} c="#3B4450" />
+            <mesh position={[0, -0.95, 0]} rotation-x={Math.PI}><coneGeometry args={[0.17, 0.65, 24]} /><meshBasicMaterial color="#FF7A1A" toneMapped={false} /></mesh>
+            <mesh position={[0, -0.85, 0]} rotation-x={Math.PI}><coneGeometry args={[0.09, 0.42, 20]} /><meshBasicMaterial color="#FFF2A8" toneMapped={false} /></mesh>
           </group>
         ))}
       </group>
 
       {s('comets', [0, 0, 0], (
         <group ref={comet}>
-          <mesh><sphereGeometry args={[0.8, 40, 28]} /><meshStandardMaterial color="#E8F4FF" emissive="#BFE3FF" emissiveIntensity={0.8} /></mesh>
-          <mesh position={[0, 4.2, 0]}><coneGeometry args={[0.9, 7.5, 40, 1, true]} /><meshBasicMaterial color="#BFE3FF" transparent opacity={0.35} side={2} /></mesh>
+          {/* a dirty-ice nucleus in a glowing cloud, a wide dust tail and a thin blue gas tail */}
+          <mesh><dodecahedronGeometry args={[0.6, 1]} /><meshStandardMaterial color="#B8B2A8" flatShading /></mesh>
+          <mesh><sphereGeometry args={[1.1, 32, 24]} /><meshBasicMaterial color="#DDF0FF" transparent opacity={0.35} blending={AdditiveBlending} depthWrite={false} /></mesh>
+          <mesh position={[0.5, 4.2, 0]} rotation-z={-0.12}><coneGeometry args={[1.3, 7.5, 40, 1, true]} /><meshBasicMaterial color="#FFF2D0" transparent opacity={0.28} side={2} blending={AdditiveBlending} depthWrite={false} /></mesh>
+          <mesh position={[0, 5, 0]}><coneGeometry args={[0.35, 9, 24, 1, true]} /><meshBasicMaterial color="#7FC8FF" transparent opacity={0.5} side={2} blending={AdditiveBlending} depthWrite={false} /></mesh>
         </group>
       ))}
 
@@ -205,9 +316,16 @@ function SpaceFood({ station }: { station: RefObject<Group | null> }) {
   })
   return (
     <group ref={g}>
-      <mesh><capsuleGeometry args={[0.2, 0.3, 4, 20]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
-      <mesh position={[0, 0.38, 0]}><sphereGeometry args={[0.2, 28, 20]} /><meshStandardMaterial color="#FFB400" /></mesh>
-      <mesh position={[0.28, 0.05, 0]}><boxGeometry args={[0.18, 0.24, 0.06]} /><meshStandardMaterial color="#E6261F" /></mesh>
+      {/* a white suit with a backpack, a helmet with a gold visor, arms and legs, and a food pouch */}
+      <Egg s={[0.2, 0.26, 0.17]} c="#FFFFFF" />
+      <mesh position={[-0.17, 0.03, 0]}><boxGeometry args={[0.12, 0.34, 0.28]} /><meshStandardMaterial color="#DDE3EA" /></mesh>
+      <mesh position={[0, 0.4, 0]}><sphereGeometry args={[0.19, 28, 20]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
+      <Egg s={[0.08, 0.12, 0.14]} p={[0.13, 0.4, 0]} c="#E0B04F" />
+      <Rod p={[0.17, 0.05, 0.16]} h={0.28} r={0.06} c="#FFFFFF" rz={-1} />
+      <Rod p={[0.05, -0.05, -0.18]} h={0.28} r={0.06} c="#FFFFFF" rz={0.4} />
+      {[0.08, -0.08].map((z) => <Rod key={z} p={[0.04, -0.36, z]} h={0.32} r={0.07} c="#FFFFFF" rz={0.25} />)}
+      <mesh position={[0.32, 0.17, 0.16]}><boxGeometry args={[0.16, 0.2, 0.05]} /><meshStandardMaterial color="#E6261F" /></mesh>
+      <mesh position={[0.32, 0.29, 0.16]}><boxGeometry args={[0.06, 0.05, 0.05]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
     </group>
   )
 }
