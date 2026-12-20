@@ -34,7 +34,7 @@ export const NAMES = {
   }),
   weather: names({
     'water-cycle': ['雨', 'Rain'], lightning: ['閃電', 'Lightning'], rainbow: ['彩虹', 'Rainbow'], clouds: ['雲', 'Clouds'],
-    typhoon: ['颱風', 'Typhoon'], seasons: ['四季', 'Seasons'], aurora: ['極光', 'Aurora'],
+    typhoon: ['颱風', 'Typhoon'], tornado: ['龍捲風', 'Tornado'], seasons: ['四季', 'Seasons'], aurora: ['極光', 'Aurora'],
   }),
   body: names({
     heart: ['心臟', 'Heart'], bones: ['骨頭', 'Bones'], teeth: ['牙齒', 'Teeth'], brain: ['大腦', 'Brain'], lungs: ['肺', 'Lungs'],

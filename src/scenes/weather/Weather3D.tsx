@@ -9,12 +9,12 @@ import { B, BubbleLinks, Bubbles, Egg, type Pins, Point, Rod, Spot, useHold, typ
 // 天氣 shelf page: a small town by the sea under a big sky. Day is on the left and night on the right.
 // Each thing in the sky is a topic: the sea, a rain cloud and the river show where rain comes from;
 // fluffy clouds drift; a thunder cloud flashes now and then; a rainbow stands over the town; a typhoon
-// turns out at sea; a tree on the hill changes with the four seasons; an aurora waves in the night sky.
+// turns out at sea; a tornado reaches down from the thunder cloud to the far plain; a tree on the hill changes with the four seasons; an aurora waves in the night sky.
 // While a finger or the mouse is on the picture, everything stops, so a small child can tap a bubble.
 
 const names = NAMES.weather
-const LIFT: Record<string, number> = { 'water-cycle': 0.6, lightning: 0.6, rainbow: 0.4, clouds: 0.6, typhoon: 0.8, seasons: 0.5, aurora: 0.4 }
-const ANCHOR: Record<string, V3> = { 'water-cycle': [0, 3.6, 0], lightning: [0, 3.4, 0], aurora: [0, 9, 0], typhoon: [0, 2.6, 0] }
+const LIFT: Record<string, number> = { 'water-cycle': 0.6, lightning: 0.6, rainbow: 0.4, clouds: 0.6, typhoon: 0.8, seasons: 0.5, aurora: 0.4, tornado: 0.4 }
+const ANCHOR: Record<string, V3> = { 'water-cycle': [0, 3.6, 0], lightning: [0, 3.4, 0], aurora: [0, 9, 0], typhoon: [0, 2.6, 0], tornado: [0, 3.2, 0] }
 
 const DAY = '#8ED2F6', DUSK = '#F7C6A3', NIGHT = '#141D4A'
 
@@ -101,6 +101,12 @@ function Tree({ c = '#4FA34A', k = 1 }: { c?: string; k?: number }) {
 /** A zig-zag lightning bolt from the bottom of the thunder cloud to the hill. */
 const BOLT: [number, number][] = [[0, 0], [-0.8, -1.6], [0.3, -1.9], [-0.6, -3.8], [0.5, -4.1], [-0.3, -6.4]]
 
+/** The tornado's column, from the ground up: height, bottom and top radius, sideways bend. */
+const TWIST: [number, number, number, number][] = Array.from({ length: 16 }, (_, i) => {
+  const r = (k: number) => 0.3 + (k / 16) ** 1.8 * 2.1
+  return [0.5 + i * 0.85, r(i), r(i + 1), Math.sin(i * 0.35) * 0.5]
+})
+
 /** The four seasons for the tree on the hill: blossom, summer leaves, autumn leaves, snow. */
 const SEASONS = ['#F7A8C8', '#3F9A3E', '#E8892B', '#F4F8FF']
 
@@ -111,6 +117,9 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
   const drift = useRef<Group>(null)
   const bolt = useRef<Group>(null)
   const storm = useRef<Group>(null)
+  const twister = useRef<Group>(null)
+  const twirl = useRef<Group>(null)
+  const debris = useRef<(Mesh | null)[]>([])
   const leaves = useRef<(MeshStandardMaterial | null)[]>([])
   const snow = useRef<Group>(null)
   const curtains = useRef<(Group | null)[]>([])
@@ -143,6 +152,15 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
     if (bolt.current) bolt.current.visible = !still && (t % 5) > 4.55 && (t % 5) < 4.8
     // The typhoon turns slowly; in the north its arms turn anticlockwise seen from above.
     if (storm.current) storm.current.rotation.y = t * 0.35
+    // The tornado spins fast and sways a little; dust and bits whirl round its foot.
+    if (twirl.current) twirl.current.rotation.y = t * 2.4
+    if (twister.current) twister.current.rotation.z = still ? 0 : Math.sin(t * 0.7) * 0.05
+    debris.current.forEach((m, i) => {
+      if (!m) return
+      const a = t * 3 + i * 1.3, r = 1.1 + (i % 3) * 0.35
+      m.position.set(Math.cos(a) * r, 0.4 + (i % 4) * 0.45 + Math.sin(t * 2 + i) * 0.2, Math.sin(a) * r)
+      m.rotation.set(a, a * 0.7, 0)
+    })
     // The tree on the hill goes through the four seasons, about four seconds each.
     const k = still ? 1 : (t / 4) % 4
     const a = Math.floor(k), b = (a + 1) % 4, mix = Math.max(0, (k - a - 0.75) / 0.25)
@@ -282,6 +300,25 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
           })}
         </group>
       </>)}
+
+      {/* a tornado: a spinning column of air from the thunder cloud down to the far plain */}
+      {s('tornado', [14.2, 0, -11], (
+        <group ref={twister}>
+          <group ref={twirl}>
+            {TWIST.map(([y, r0, r1, dx], i) => (
+              <group key={i} position={[dx, y, 0]}>
+                <mesh><cylinderGeometry args={[r1, r0, 0.9, 40, 1, true]} /><meshStandardMaterial color="#A3ACB3" transparent opacity={0.85} side={2} roughness={1} /></mesh>
+                {/* streaks of wind round the column show it turning */}
+                <mesh position={[0, 0.2, 0]} rotation={[Math.PI / 2, 0, i * 0.8]}><torusGeometry args={[(r0 + r1) / 2 + 0.04, 0.045, 6, 32, Math.PI * 0.9]} /><meshStandardMaterial color="#E6EAEE" /></mesh>
+              </group>
+            ))}
+          </group>
+          <mesh position={[0, 0.5, 0]} scale={[2.2, 0.8, 2.2]}><sphereGeometry args={[1, 32, 16]} /><meshStandardMaterial color="#A88B66" transparent opacity={0.55} depthWrite={false} /></mesh>
+          {Array.from({ length: 9 }, (_, i) => (
+            <mesh key={i} ref={(m) => { debris.current[i] = m }}><boxGeometry args={[0.18, 0.08, 0.12]} /><meshStandardMaterial color={i % 2 ? '#7A5A3A' : '#5E7A3A'} /></mesh>
+          ))}
+        </group>
+      ))}
 
       {/* a rainbow over the town, after the rain: red outside, violet inside */}
       {s('rainbow', [-4, 0, -9], <>

@@ -9,7 +9,8 @@ import { B, BubbleLinks, Bubbles, Egg, type Pins, Point, Rod, Spot, useHold, typ
 // 動物 shelf page: an animal park in four zones side by side, like a picture book. In the meadow a
 // monarch butterfly flies round the milkweed it grew up on, bees buzz round their hive, and a fly sits
 // on a flower with its big eyes. In the pond a frog sits on a lily pad with tadpoles round it. On the
-// grassland an Asian elephant and her calf flap their ears. On the ice an emperor penguin dad keeps
+// grassland an Asian elephant and her calf flap their ears. Across a strip of cold sea, on an ice
+// shelf of its own (penguins live far away, round Antarctica), an emperor penguin dad keeps
 // an egg warm on his feet beside the chicks. Insects are drawn much bigger than life, so a child can see
 // them. While a finger or the mouse is on the picture, everything stops.
 
@@ -285,7 +286,7 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
     snow.current.forEach((m, i) => {
       if (!m) return
       const k = (t * 0.12 + i * 0.071) % 1
-      m.position.set(13 + ((i * 37) % 12) + Math.sin(t + i) * 0.3, 11 - k * 11, -6 + ((i * 53) % 12))
+      m.position.set(16.5 + ((i * 37) % 9) + Math.sin(t + i) * 0.3, 11 - k * 11, -6 + ((i * 53) % 12))
       m.visible = !still
     })
   })
@@ -301,13 +302,20 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       <directionalLight position={[-14, 24, 16]} intensity={2.1} castShadow shadow-mapSize={[4096, 4096]}
         shadow-camera-left={-32} shadow-camera-right={32} shadow-camera-top={20} shadow-camera-bottom={-16} />
 
-      {/* the four zones: meadow, pond, grassland and ice, each with its own ground */}
-      {([[-18, 12, '#8CCB5E'], [-6, 12, '#7DBF5A'], [6, 12, '#D9C27A'], [18, 12, '#EEF6FF']] as const).map(([x, w, c]) => (
+      {/* the land zones: meadow, pond and grassland, each with its own ground */}
+      {([[-18, 12, '#8CCB5E'], [-6, 12, '#7DBF5A'], [6, 12, '#D9C27A']] as const).map(([x, w, c]) => (
         <B key={x} s={[w, 0.6, 20]} p={[x, -0.6, -2]} c={c} />
       ))}
-      <B s={[48, 2.6, 20]} p={[0, -3.2, -2]} c="#9C7A52" />
-      {/* a low wooden fence between the zones */}
-      {[-12, 0, 12].map((x) => (
+      <B s={[36, 2.6, 20]} p={[-6, -3.2, -2]} c="#9C7A52" />
+      {/* a strip of cold sea with floating ice, and beyond it an ice shelf: the penguins' home is far from the elephants' */}
+      <B s={[4, 2.85, 20]} p={[14, -3.2, -2]} c="#2F7FC0" />
+      {[[13.2, -6, 0.9], [14.6, -1, 0.7], [13.6, 4, 1]].map(([x, z, k], i) => (
+        <mesh key={`floe${i}`} position={[x, -0.3, z]} rotation-y={i * 1.3} scale={[k, 0.25, k * 0.8]}><dodecahedronGeometry args={[1, 0]} /><meshStandardMaterial color="#F4FAFF" flatShading /></mesh>
+      ))}
+      <B s={[10, 0.6, 20]} p={[21, -0.6, -2]} c="#EEF6FF" />
+      <B s={[10, 2.6, 20]} p={[21, -3.2, -2]} c="#BFDDF2" />
+      {/* a low wooden fence between the land zones */}
+      {[-12, 0].map((x) => (
         <group key={x} position={[x, 0, -2]}>
           {[-8, -5, -2, 1, 4, 7].map((z) => <Rod key={z} p={[0, 0.5, z]} h={1} r={0.1} c="#9A6538" />)}
           {[0.35, 0.75].map((y) => <B key={y} s={[0.1, 0.12, 15]} p={[0, y, -0.5]} c="#B07A4A" />)}
@@ -482,19 +490,19 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       </>)}
 
       {/* the ice: snowdrifts, blocks of ice, an iceberg and the cold sea behind */}
-      <mesh rotation-x={-Math.PI / 2} position={[18, 0.04, -10]}><planeGeometry args={[12, 4]} /><meshStandardMaterial color="#2B6FA8" roughness={0.3} /></mesh>
-      <group position={[20, 0, -10]}>
+      <mesh rotation-x={-Math.PI / 2} position={[21, 0.04, -10]}><planeGeometry args={[10, 4]} /><meshStandardMaterial color="#2B6FA8" roughness={0.3} /></mesh>
+      <group position={[22, 0, -10]}>
         <mesh position={[0, 1.4, 0]} rotation-y={0.4}><cylinderGeometry args={[1.6, 2.4, 3, 6]} /><meshStandardMaterial color="#DDF1FF" flatShading /></mesh>
         <mesh position={[0.3, 3.3, 0]} rotation-y={0.9}><coneGeometry args={[1.5, 1.6, 6]} /><meshStandardMaterial color="#EEF8FF" flatShading /></mesh>
       </group>
-      {[[14, -5, 1.4], [22.5, -3, 1.1], [23, 4, 1.6], [13.5, 5, 1]].map(([x, z, k], i) => (
+      {[[17, -5, 1.4], [24.5, -3, 1.1], [24.5, 4, 1.6], [16.8, 5, 1]].map(([x, z, k], i) => (
         <mesh key={`i${i}`} position={[x, 0.3 * k, z]} rotation-y={i} scale={[k, k * 0.6, k]}><dodecahedronGeometry args={[0.8, 0]} /><meshStandardMaterial color="#CFEAFB" flatShading /></mesh>
       ))}
-      {[[15, 2], [21, -6], [19, 6]].map(([x, z]) => <mesh key={`d${x}`} position={[x, 0, z]} scale={[2, 0.5, 1.4]}><sphereGeometry args={[1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#FFFFFF" /></mesh>)}
+      {[[17.5, 2], [23, -6], [21.5, 6]].map(([x, z]) => <mesh key={`d${x}`} position={[x, 0, z]} scale={[2, 0.5, 1.4]}><sphereGeometry args={[1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#FFFFFF" /></mesh>)}
       {Array.from({ length: 30 }, (_, i) => <mesh key={`s${i}`} ref={(m) => { snow.current[i] = m }}><sphereGeometry args={[0.07, 8, 6]} /><meshBasicMaterial color="#FFFFFF" /></mesh>)}
 
       {/* an emperor penguin dad with the egg on his feet, and chicks huddled close */}
-      {s('penguin', [17.5, 0, 0], <>
+      {s('penguin', [20.2, 0, 0], <>
         <group rotation-y={-0.2}><Penguin flippers={flippers} egg /></group>
         <group position={[-1.8, 0, -0.8]} rotation-y={0.4}><Penguin k={0.95} /></group>
         {[[1.4, 0.8], [2.2, 0.1], [1.7, -0.7]].map(([x, z], i) => (
@@ -513,8 +521,8 @@ function Fit() {
   useEffect(() => {
     const cam = camera as typeof camera & { fov: number }
     const tan = Math.tan((cam.fov * Math.PI) / 360) * (size.width / size.height)
-    const d = (size.width < size.height ? 11 : 20.5) / tan
-    camera.position.copy(new Vector3(-1, 2.5, 0).add(new Vector3(0, 0.45, 0.9).normalize().multiplyScalar(d)))
+    const d = (size.width < size.height ? 11 : 21.5) / tan
+    camera.position.copy(new Vector3(0.5, 2.5, 0).add(new Vector3(0, 0.45, 0.9).normalize().multiplyScalar(d)))
   }, [camera, size.width, size.height])
   return null
 }
@@ -531,11 +539,11 @@ export default function Animals3D({ ids }: { ids: string[] }) {
       <Canvas shadows="soft" camera={{ position: [0, 20, 40], fov: 42 }} dpr={[1, 2]}>
         <Fit />
         <World live={live} pins={pins} still={still} held={held} />
-        <OrbitControls target={[-1, 2.5, 0]} enableDamping minDistance={8} maxDistance={70} screenSpacePanning={false}
+        <OrbitControls target={[0.5, 2.5, 0]} enableDamping minDistance={8} maxDistance={70} screenSpacePanning={false}
           onChange={(e) => {
             // Sliding stays in the park: only left and right.
             const t = (e?.target as unknown as { target: Vector3 } | undefined)?.target
-            if (t) t.set(Math.max(-19, Math.min(18, t.x)), 2.5, 0)
+            if (t) t.set(Math.max(-19, Math.min(20, t.x)), 2.5, 0)
           }}
           minPolarAngle={0.6} maxPolarAngle={1.5} minAzimuthAngle={-0.9} maxAzimuthAngle={0.9} />
       </Canvas>

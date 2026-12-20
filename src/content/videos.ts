@@ -81,6 +81,10 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     en: { id: "yod3wMbFHUY", title: "Types Of Clouds - The Dr. Binocs Show | Best Learning Videos For Kids | Peekaboo Kidz", channel: "Peekaboo Kidz", seconds: 254 },
     zh: { id: "LtnPXGUCBKg", title: "看見自然EP17：看雲預測天氣", channel: "看見系列", seconds: 464 },
   },
+  "tornado": {
+    en: { id: "-s3UwOq1P1E", title: "What is a Tornado? | Weather Science | SciShow Kids", channel: "SciShow Kids", seconds: 226 },
+    zh: { id: "x4nhCo-H-ew", title: "101自然教室：認識龍捲風", channel: "國家地理雜誌 National Geographic Magazine", seconds: 185 },
+  },
   "typhoon": {
     en: { id: "bikHUJh-WzY", title: "Discovering hurricanes: The science behind nature's epic storms explained | | CBC Kids News", channel: "CBC Kids News", seconds: 184 },
     zh: { id: "RT1RmMOuDSQ", title: "系列41_颱風的形成、路徑與颱風眼", channel: "CWA氣象署", seconds: 219 },

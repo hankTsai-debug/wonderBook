@@ -11,6 +11,9 @@ const CLOUDS_FORM = 'https://www.noaa.gov/jetstream/clouds/how-clouds-form'
 const CLOUD_TYPES = 'https://www.noaa.gov/jetstream/clouds/four-core-types-of-clouds'
 const TYPHOON_CWA_KIDS = 'https://pweb.cwa.gov.tw/PopularScience/wt/wt_14.html'
 const TYPHOON_CWA_FAQ = 'https://www.cwa.gov.tw/V8/C/K/Encyclopedia/typhoon/index.html'
+const TORNADO_BASICS = 'https://www.nssl.noaa.gov/education/svrwx101/tornadoes/'
+const TORNADO_FAQ = 'https://www.nssl.noaa.gov/education/svrwx101/tornadoes/faq/'
+const TORNADO_SAFETY = 'https://www.weather.gov/safety/tornado-during'
 const SEASONS_TILT = 'https://www.planetary.org/articles/solstices-equinoxes-and-seasons'
 const SEASONS_NOAA = 'https://www.nesdis.noaa.gov/about/k-12-education/understanding-our-planet/why-does-earth-have-seasons'
 const AURORA_MAGNET_JAXA = 'https://iss.jaxa.jp/kids/en/space/502.html'
@@ -275,6 +278,67 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '颱風眼經過', en: 'The eye passing over' },
         { zh: '颱風走了', en: 'The typhoon has gone' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'tornado',
+    category: 'weather',
+    title: { zh: '龍捲風', en: 'Tornadoes' },
+    scene: 'tornado',
+    facts: [
+      {
+        focus: 'funnel',
+        source: TORNADO_BASICS,
+        text: {
+          little: { zh: '龍捲風是一根轉得很快的空氣柱子。', en: 'A tornado is a fast-spinning column of air.' },
+          middle: {
+            zh: '龍捲風從雷雨雲往下伸，一直碰到地面。如果還沒碰到地面，就叫做漏斗雲。',
+            en: 'A tornado reaches down from a thunderstorm cloud all the way to the ground. If it has not touched the ground, it is called a funnel cloud.',
+          },
+          big: {
+            zh: '龍捲風是一根很窄、轉得很猛的空氣柱，從雷雨雲一直連到地面。最強的龍捲風，常常來自會旋轉的大雷雨，叫做超大胞。科學家到現在還沒有完全弄懂龍捲風怎麼形成。',
+            en: 'A tornado is a narrow, violently spinning column of air that reaches from a thunderstorm to the ground. The strongest ones often come from big rotating thunderstorms called supercells. Scientists still do not fully understand how tornadoes form.',
+          },
+        },
+      },
+      {
+        focus: 'wind',
+        source: TORNADO_FAQ,
+        text: {
+          little: { zh: '龍捲風的風非常非常強。', en: 'A tornado’s winds are very, very strong.' },
+          middle: {
+            zh: '龍捲風很窄，常常只有大約 90 公尺寬。可是最強的龍捲風，風速每小時可以到大約 480 公里。',
+            en: 'A tornado is narrow, often only about 90 metres across. But in the strongest tornadoes, the wind can reach about 480 kilometres per hour.',
+          },
+          big: {
+            zh: '龍捲風常常只有大約 90 公尺寬，平均只維持大約 5 分鐘。測到最快的風速，是 1999 年美國奧克拉荷馬州的每小時大約 512 公里。龍捲風不像颱風，它沒有「眼」。',
+            en: 'A tornado is often only about 90 metres wide, and on average it lasts about five minutes. The fastest wind measured in one was about 512 kilometres per hour, in Oklahoma, USA, in 1999. Unlike a typhoon, a tornado has no eye.',
+          },
+        },
+      },
+      {
+        focus: 'safety',
+        source: TORNADO_SAFETY,
+        text: {
+          little: { zh: '龍捲風來了，要躲進沒有窗戶的小房間。', en: 'In a tornado, hide in a room with no windows.' },
+          middle: {
+            zh: '有龍捲風警報時，要躲到地下室，或沒有窗戶的室內房間。',
+            en: 'In a tornado warning, go to a basement, or an inside room with no windows.',
+          },
+          big: {
+            zh: '有龍捲風警報時，要躲到地下室、避難室，或遠離窗戶的室內房間。不要待在體育館、禮堂這種大空間。工具間、帳篷和組合屋都不安全。',
+            en: 'In a tornado warning, go to a basement, a safe room, or an inside room away from windows. Stay out of big open rooms like gyms and halls. Sheds, tents and mobile homes are not safe.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '龍捲風來了，躲在哪裡最安全？', en: 'If a tornado comes, where is the safest place to hide?' },
+      answers: [
+        { zh: '沒有窗戶的室內房間', en: 'An inside room with no windows' },
+        { zh: '窗戶旁邊', en: 'Next to a window' },
       ],
       correct: 0,
     },

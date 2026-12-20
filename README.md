@@ -5,7 +5,7 @@ An animated encyclopedia for children aged 4–12, in Chinese and English. Part 
 
 Live: https://wonder-book-kids.pages.dev
 
-Nine categories, 83 topics: 宇宙 Space has ten; 天氣 Weather and 人體 Body have seven each; 動物 Animals and
+Nine categories, 84 topics: 宇宙 Space has ten; 天氣 Weather has eight; 人體 Body has seven; 動物 Animals and
 恐龍 Dinosaurs have six each; 海洋 Ocean has five; 物理 Physics and 地球 Earth have eleven each; 生活科技 How things
 work has twenty (Hank's choices, 2026-12-17 and 2026-12-18). Eleven topics started as questions from the "What If"
 YouTube channel, rewritten calmly from NASA, NIH and museum sources; that channel's videos are not used. Only 太陽和行星 has a 3D scene too, to compare the two kinds of
