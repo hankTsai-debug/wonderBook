@@ -6,7 +6,8 @@ import TopicPage from './TopicPage.tsx'
 import { hasWorld, type NAMES } from './scenes/worldNames.ts'
 
 // Some shelves open on a 3D world: a street for 生活科技, a solar system for 宇宙, a sea for 海洋,
-// a valley long ago for 恐龍, a globe for 地球.
+// a valley long ago for 恐龍, a globe for 地球, a town under a big sky for 天氣,
+// a see-through kid for 人體, an animal park for 動物.
 // three.js downloads only when such a shelf is opened.
 const WORLDS = {
   tech: lazy(() => import('./scenes/tech/Street3D.tsx')),
@@ -14,6 +15,9 @@ const WORLDS = {
   ocean: lazy(() => import('./scenes/ocean/Ocean3D.tsx')),
   dinosaurs: lazy(() => import('./scenes/dinosaurs/Dino3D.tsx')),
   earth: lazy(() => import('./scenes/earth/Earth3D.tsx')),
+  weather: lazy(() => import('./scenes/weather/Weather3D.tsx')),
+  body: lazy(() => import('./scenes/body/Body3D.tsx')),
+  animals: lazy(() => import('./scenes/animals/Animals3D.tsx')),
 } satisfies Record<keyof typeof NAMES, unknown>
 
 function hasWebGL() {

@@ -32,6 +32,18 @@ export const NAMES = {
     mountains: ['高山', 'Mountains'], volcano: ['火山', 'Volcano'], earthquake: ['地震', 'Earthquake'], rivers: ['河流', 'Rivers'],
     glaciers: ['冰河', 'Glaciers'], 'green-sahara': ['撒哈拉', 'Sahara'], rocks: ['岩石', 'Rocks'], 'inside-earth': ['地球內部', 'Inside the Earth'],
   }),
+  weather: names({
+    'water-cycle': ['雨', 'Rain'], lightning: ['閃電', 'Lightning'], rainbow: ['彩虹', 'Rainbow'], clouds: ['雲', 'Clouds'],
+    typhoon: ['颱風', 'Typhoon'], seasons: ['四季', 'Seasons'], aurora: ['極光', 'Aurora'],
+  }),
+  body: names({
+    heart: ['心臟', 'Heart'], bones: ['骨頭', 'Bones'], teeth: ['牙齒', 'Teeth'], brain: ['大腦', 'Brain'], lungs: ['肺', 'Lungs'],
+    sleep: ['睡覺', 'Sleep'], blinking: ['眨眼', 'Blinking'],
+  }),
+  animals: names({
+    butterfly: ['蝴蝶', 'Butterfly'], honeybee: ['蜜蜂', 'Honeybee'], elephant: ['亞洲象', 'Elephant'], penguin: ['皇帝企鵝', 'Penguin'],
+    frog: ['青蛙', 'Frog'], 'fly-eyes': ['蒼蠅', 'Fly'],
+  }),
 } satisfies Partial<Record<CategoryId, Names>>
 
 /** The categories whose shelf page opens on a 3D world. */

@@ -1,0 +1,355 @@
+import { OrbitControls } from '@react-three/drei'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { useReducedMotion } from 'motion/react'
+import { type ReactNode, type RefObject, useEffect, useMemo, useRef } from 'react'
+import { type Group, LatheGeometry, type Mesh, SphereGeometry, Vector2, Vector3 } from 'three'
+import { NAMES } from '../worldNames.ts'
+import { B, BubbleLinks, Bubbles, Egg, type Pins, Rod, Spot, useHold, type V3 } from '../world3d.tsx'
+
+// 人體 shelf page: a friendly see-through kid in a bedroom, like a museum model. Inside the kid are
+// topics: the brain, the lungs, the heart and the bones. Beside the kid stand a big tooth cut in half
+// (teeth), a big eye that blinks (blinking) and a bed under the moon (sleep). The heart beats, the lungs
+// breathe and the eye blinks; while a finger or the mouse is on the picture they stop.
+
+const names = NAMES.body
+const LIFT: Record<string, number> = { brain: 0.5, teeth: 0.5, blinking: 0.5, sleep: 0.6 }
+// Bubbles that would sit on top of each other on the chest point at their own part instead
+// (points are in each thing's own space).
+const ANCHOR: Record<string, V3> = { lungs: [-0.8, 8.05, 0.3], heart: [0.05, 0.75, 0.05], bones: [0.75, 2.4, 0.3] }
+
+const SKIN = '#FFC9A3', BONE = '#F6EEDC'
+
+/** The see-through skin: pale, so the parts inside show through. It never catches a tap. */
+function SkinPart({ s, p, r = [0, 0, 0] }: { s: V3; p: V3; r?: V3 }) {
+  return (
+    <mesh position={p} scale={s} rotation={r} raycast={() => null}>
+      <sphereGeometry args={[1, 48, 32]} />
+      <meshStandardMaterial color={SKIN} transparent opacity={0.3} depthWrite={false} roughness={0.6} />
+    </mesh>
+  )
+}
+
+function SkinRod({ p, h, r, rz = 0 }: { p: V3; h: number; r: number; rz?: number }) {
+  return (
+    <mesh position={p} rotation-z={rz} raycast={() => null}>
+      <capsuleGeometry args={[r, h, 12, 32]} />
+      <meshStandardMaterial color={SKIN} transparent opacity={0.3} depthWrite={false} roughness={0.6} />
+    </mesh>
+  )
+}
+
+/** A brain: a bumpy, folded ball with a groove down the middle. */
+function useBrain() {
+  return useMemo(() => {
+    const g = new SphereGeometry(1, 96, 64)
+    const pos = g.getAttribute('position')
+    const v = new Vector3()
+    for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i)
+      const folds = 0.045 * Math.sin(v.x * 13 + Math.sin(v.y * 9) * 2) * Math.sin(v.y * 11 + Math.sin(v.z * 8) * 2) + 0.03 * Math.sin(v.z * 15 + v.x * 5)
+      const groove = v.y > 0 ? 0.14 * Math.exp(-((v.x / 0.09) ** 2)) : 0
+      v.multiplyScalar(1 + folds - groove)
+      pos.setXYZ(i, v.x, v.y, v.z)
+    }
+    g.computeVertexNormals()
+    return g
+  }, [])
+}
+
+/** A tooth cut in half: white enamel on the crown, cream dentin, pink pulp in the middle, and roots. */
+function useTooth() {
+  return useMemo(() => {
+    const lathe = (pts: [number, number][]) => new LatheGeometry(pts.map(([x, y]) => new Vector2(x, y)), 64, Math.PI / 2, Math.PI)
+    return {
+      dentin: lathe([[0.001, 0], [0.3, 0.05], [0.55, 1.2], [0.75, 2.2], [1, 2.6], [1.15, 3.2], [1.1, 3.7], [0.85, 3.95], [0.001, 3.9]]),
+      enamel: lathe([[1.04, 2.55], [1.21, 3.2], [1.16, 3.75], [0.9, 4.02], [0.001, 3.98]]),
+      pulp: lathe([[0.001, 0.25], [0.1, 0.3], [0.22, 1.5], [0.38, 2.6], [0.42, 3], [0.001, 3.15]]),
+    }
+  }, [])
+}
+
+/** A letter Z made of three bars, for the sleepy Zzz over the bed. */
+function Zed() {
+  const c = '#4F63C9'
+  return (
+    <group>
+      <B s={[0.7, 0.14, 0.12]} p={[0, 0.5, 0]} c={c} />
+      <B s={[0.7, 0.14, 0.12]} p={[0, -0.14, 0]} c={c} />
+      <mesh position={[0, 0.25, 0]} rotation-z={0.86}><boxGeometry args={[0.85, 0.14, 0.12]} /><meshStandardMaterial color={c} /></mesh>
+    </group>
+  )
+}
+
+function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; still: boolean; held: RefObject<boolean> }) {
+  const spots = useRef<Record<string, Group | null>>({})
+  const heart = useRef<Group>(null)
+  const lungs = useRef<(Group | null)[]>([])
+  const lid = useRef<Group>(null)
+  const zzz = useRef<(Group | null)[]>([])
+  const glow = useRef<Mesh>(null)
+  const time = useRef(1)
+  const brain = useBrain()
+  const tooth = useTooth()
+
+  useFrame((_, dt) => {
+    if (!still && !held.current) time.current += Math.min(dt, 0.1)
+    const t = time.current
+    // The heart beats a little faster than once a second, like a child's heart at rest.
+    const beat = still ? 0 : Math.max(0, Math.sin(t * Math.PI * 2.2)) ** 6
+    heart.current?.scale.setScalar(1 + beat * 0.1)
+    // The lungs fill and empty about every four seconds.
+    const breath = still ? 0 : Math.sin(t * 1.5) * 0.07
+    lungs.current.forEach((g) => g?.scale.set(1 + breath, 1 + breath * 0.6, 1 + breath))
+    // The big eye blinks about every three seconds; a blink is very quick.
+    const b = t % 3.2
+    if (lid.current) lid.current.rotation.x = !still && b > 3 ? 1.5 - Math.abs(b - 3.1) * 8 : -0.25
+    // The sleepy Zzz float up over the bed and fade.
+    zzz.current.forEach((g, i) => {
+      if (!g) return
+      const k = still ? i / 3 : (t * 0.25 + i / 3) % 1
+      g.position.set(1.2 + k * 1.5, 2.4 + k * 2.6, 0)
+      g.scale.setScalar(0.5 + k * 0.6)
+      g.visible = still || k < 0.9
+    })
+    if (glow.current) glow.current.scale.setScalar(still ? 1 : 1 + Math.sin(t * 0.8) * 0.05)
+  })
+
+  const s = (id: string, where: V3, children: ReactNode) => (
+    <Spot id={id} live={live.has(id)} at={where} spots={spots}>{children}</Spot>
+  )
+
+  return (
+    <>
+      <color attach="background" args={['#DDEFF0']} />
+      <hemisphereLight args={['#FFFFFF', '#C9A77E', 1.6]} />
+      <directionalLight position={[-8, 18, 14]} intensity={1.8} castShadow shadow-mapSize={[4096, 4096]}
+        shadow-camera-left={-16} shadow-camera-right={16} shadow-camera-top={16} shadow-camera-bottom={-4} />
+
+      {/* the room: a wooden floor, a round rug, a pale wall with a height chart */}
+      <mesh rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[34, 18]} /><meshStandardMaterial color="#E6C79C" roughness={0.9} /></mesh>
+      {Array.from({ length: 12 }, (_, i) => <mesh key={i} rotation-x={-Math.PI / 2} position={[-16.5 + i * 3, 0.005, 0]}><planeGeometry args={[0.04, 18]} /><meshBasicMaterial color="#C9A577" /></mesh>)}
+      <mesh rotation-x={-Math.PI / 2} position={[0, 0.02, 0.5]} receiveShadow><circleGeometry args={[4.2, 64]} /><meshStandardMaterial color="#7FC8C0" /></mesh>
+      <mesh rotation-x={-Math.PI / 2} position={[0, 0.03, 0.5]}><ringGeometry args={[3.4, 3.7, 64]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
+      <B s={[34, 15, 0.4]} p={[0, 0, -7.2]} c="#F3EAD8" />
+      <B s={[34, 0.6, 0.3]} p={[0, 0, -6.9]} c="#C9A577" />
+      {/* the height chart on the wall, behind the kid */}
+      <B s={[1.2, 13, 0.1]} p={[-3, 0.6, -6.95]} c="#FFFFFF" />
+      {Array.from({ length: 13 }, (_, i) => <B key={i} s={[i % 2 ? 0.5 : 0.9, 0.08, 0.1]} p={[-3.15, 1 + i, -6.88]} c={['#E6261F', '#FFB400', '#4CB84C', '#2F8FDB'][i % 4]} />)}
+      {/* a shelf with books */}
+      <B s={[4, 0.2, 1]} p={[-10, 7, -6.5]} c="#B07A4A" />
+      {['#E6261F', '#2F8FDB', '#FFB400', '#4CB84C', '#8E4FC0'].map((c, i) => <B key={c} s={[0.35, 1.1 + (i % 2) * 0.25, 0.8]} p={[-11.4 + i * 0.5, 7.2, -6.5]} c={c} />)}
+
+      {/* the see-through kid */}
+      <group>
+        <SkinPart s={[2.2, 2.15, 2.1]} p={[0, 10.4, 0]} />
+        <SkinRod p={[0, 8.2, 0]} h={0.5} r={0.6} />
+        <SkinPart s={[1.85, 2.15, 1.25]} p={[0, 6.4, 0]} />
+        <SkinPart s={[1.55, 0.95, 1.1]} p={[0, 4.55, 0]} />
+        {[1, -1].map((side) => (
+          <group key={side}>
+            <SkinRod p={[side * 2.25, 6.25, 0]} h={2.4} r={0.45} rz={side * 0.25} />
+            <SkinPart s={[0.5, 0.55, 0.4]} p={[side * 2.72, 4.55, 0]} />
+            <SkinRod p={[side * 0.72, 2.5, 0]} h={3.2} r={0.55} />
+          </group>
+        ))}
+      </group>
+      {/* the kid's face, hair and shoes are solid */}
+      {[1, -1].map((side) => (
+        <group key={side}>
+          <mesh position={[side * 0.75, 10.35, 2.05]}><sphereGeometry args={[0.32, 24, 18]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
+          <mesh position={[side * 0.75, 10.35, 2.33]}><sphereGeometry args={[0.17, 20, 14]} /><meshStandardMaterial color="#2B2238" /></mesh>
+          <mesh position={[side * 0.69, 10.42, 2.47]}><sphereGeometry args={[0.05, 10, 8]} /><meshBasicMaterial color="#FFFFFF" /></mesh>
+          <mesh position={[side * 1.3, 9.75, 1.72]} scale={[1, 0.6, 0.3]}><sphereGeometry args={[0.3, 20, 12]} /><meshStandardMaterial color="#FF8FA3" transparent opacity={0.8} /></mesh>
+          <Egg s={[0.55, 0.35, 0.85]} p={[side * 0.75, 0.32, 0.25]} c="#E6503A" />
+          <B s={[0.9, 0.08, 0.2]} p={[side * 0.75, 0.55, 0.65]} c="#FFFFFF" />
+        </group>
+      ))}
+      <mesh position={[0, 9.43, 1.98]} rotation={[0.2, 0, Math.PI]}><torusGeometry args={[0.45, 0.07, 10, 32, Math.PI]} /><meshStandardMaterial color="#C2413B" /></mesh>
+      {/* a tuft of hair, so the brain still shows */}
+      {[-0.5, 0, 0.5].map((x, i) => <mesh key={x} position={[x * 0.8, 12.5, -0.3 + i * 0.1]} rotation-z={-x} scale={[0.6, 0.35, 0.5]}><sphereGeometry args={[0.6, 20, 14]} /><meshStandardMaterial color="#6B4428" /></mesh>)}
+
+      {s('brain', [0, 10.85, -0.15], <>
+        <mesh geometry={brain} scale={[1.45, 1.05, 1.3]}><meshStandardMaterial color="#F4A6B8" roughness={0.7} /></mesh>
+        {/* the cerebellum at the back, which keeps your balance, and the brain stem */}
+        <group position={[0, -0.85, -0.85]}>
+          <mesh scale={[0.7, 0.4, 0.5]}><sphereGeometry args={[1, 32, 20]} /><meshStandardMaterial color="#E58AA2" /></mesh>
+          {[-0.15, 0, 0.15].map((y) => <mesh key={y} position={[0, y, 0]} rotation-x={Math.PI / 2} scale={[0.71, 0.51, 1]}><torusGeometry args={[Math.sqrt(1 - (y / 0.4) ** 2), 0.03, 6, 40]} /><meshStandardMaterial color="#C96F88" /></mesh>)}
+        </group>
+        <Rod p={[0, -1.6, -0.45]} h={1.3} r={0.16} r2={0.22} c="#E8A0B0" />
+      </>)}
+
+      {s('lungs', [0, 0, 0], <>
+        {/* the windpipe, with rings, splitting into two tubes */}
+        <Rod p={[0, 8.1, 0.15]} h={1.1} r={0.15} c="#F2C6C0" />
+        {[7.75, 8, 8.25, 8.5].map((y) => <mesh key={y} position={[0, y, 0.15]} rotation-x={Math.PI / 2}><torusGeometry args={[0.16, 0.03, 6, 20]} /><meshStandardMaterial color="#FFFFFF" /></mesh>)}
+        {[1, -1].map((side, i) => (
+          <group key={side} ref={(g) => { lungs.current[i] = g }} position={[side * 0.8, 6.75, 0.05]}>
+            <Rod p={[-side * 0.4, 0.9, 0.1]} h={0.8} r={0.09} c="#F2C6C0" rz={side * 0.8} />
+            <mesh scale={[0.62, 1.1, 0.58]}><sphereGeometry args={[1, 40, 28]} /><meshStandardMaterial color="#F28FA0" roughness={0.8} /></mesh>
+            {/* the airways inside, like the branches of a tree */}
+            {[-0.5, 0, 0.5].map((a) => <Rod key={a} p={[-side * 0.1 + Math.sin(a) * 0.3, 0.1 - Math.abs(a) * 0.2, 0.45]} h={0.9} r={0.035} c="#D9677E" rz={a} />)}
+          </group>
+        ))}
+      </>)}
+
+      {s('heart', [0.38, 6.75, 0.65], (
+        <group ref={heart} rotation-z={-0.35}>
+          {/* a heart shape: two round tops and a point, with the big blood vessels on top */}
+          {[-0.22, 0.22].map((x) => <mesh key={x} position={[x, 0.15, 0]}><sphereGeometry args={[0.34, 28, 20]} /><meshStandardMaterial color="#E23B4E" roughness={0.5} /></mesh>)}
+          <mesh position={[0, -0.25, 0]} rotation-z={Math.PI}><coneGeometry args={[0.52, 0.8, 28]} /><meshStandardMaterial color="#E23B4E" roughness={0.5} /></mesh>
+          <mesh position={[0.05, 0.55, -0.05]}><torusGeometry args={[0.2, 0.09, 12, 24, Math.PI]} /><meshStandardMaterial color="#E8505F" /></mesh>
+          <Rod p={[-0.2, 0.6, -0.05]} h={0.4} r={0.08} c="#5A7BD8" />
+        </group>
+      ))}
+
+      {s('bones', [0, 0, 0], <>
+        {/* the backbone */}
+        {Array.from({ length: 14 }, (_, i) => <mesh key={i} position={[0, 4.75 + i * 0.28, -0.55]}><cylinderGeometry args={[0.17, 0.17, 0.2, 16]} /><meshStandardMaterial color={BONE} /></mesh>)}
+        {/* ribs round the chest, open at the front for the breastbone */}
+        {Array.from({ length: 6 }, (_, i) => (
+          <group key={i} position={[0, 7.65 - i * 0.36, -0.05]} rotation-x={Math.PI / 2 - 0.15} scale={[1.45 - Math.abs(i - 2) * 0.05, 1, 1]}>
+            <mesh rotation-z={Math.PI / 2 + 0.45}><torusGeometry args={[1.02, 0.055, 8, 40, Math.PI * 2 - 0.9]} /><meshStandardMaterial color={BONE} /></mesh>
+          </group>
+        ))}
+        <B s={[0.28, 1.9, 0.1]} p={[0, 5.85, 1.02]} c={BONE} />
+        {/* collarbones and shoulder balls */}
+        {[1, -1].map((side) => <Rod key={side} p={[side * 0.95, 7.95, 0.35]} h={1.6} r={0.07} c={BONE} rz={Math.PI / 2 - side * 0.12} />)}
+        {/* the hip bones */}
+        <mesh position={[0, 4.5, -0.05]} rotation-x={Math.PI / 2 - 0.3} scale={[1, 0.7, 1]}><torusGeometry args={[0.85, 0.17, 12, 40]} /><meshStandardMaterial color={BONE} /></mesh>
+        {[1, -1].map((side) => (
+          <group key={side}>
+            {/* arm: upper arm, elbow, lower arm, hand */}
+            <mesh position={[side * 1.95, 7.6, 0]}><sphereGeometry args={[0.2, 16, 12]} /><meshStandardMaterial color={BONE} /></mesh>
+            <Rod p={[side * 2.1, 6.85, 0]} h={1.4} r={0.1} c={BONE} rz={side * 0.22} />
+            <mesh position={[side * 2.27, 6.1, 0]}><sphereGeometry args={[0.15, 16, 12]} /><meshStandardMaterial color={BONE} /></mesh>
+            {[-0.07, 0.07].map((z) => <Rod key={z} p={[side * 2.47, 5.4, z]} h={1.35} r={0.06} c={BONE} rz={side * 0.3} />)}
+            {[-0.24, -0.08, 0.08, 0.24].map((z, j) => <Rod key={z} p={[side * (2.75 + Math.abs(z) * 0.2), 4.35 - (j === 1 || j === 2 ? 0.08 : 0), z]} h={0.55} r={0.04} c={BONE} rz={side * 0.15} />)}
+            {/* leg: thigh bone, kneecap, shin bones */}
+            <mesh position={[side * 0.68, 4.25, 0]}><sphereGeometry args={[0.2, 16, 12]} /><meshStandardMaterial color={BONE} /></mesh>
+            <Rod p={[side * 0.72, 3.25, 0]} h={1.9} r={0.13} c={BONE} />
+            <mesh position={[side * 0.72, 2.25, 0.18]} scale={[1, 1, 0.6]}><sphereGeometry args={[0.2, 16, 12]} /><meshStandardMaterial color={BONE} /></mesh>
+            {[-0.08, 0.1].map((x, j) => <Rod key={x} p={[side * 0.72 + x, 1.25, 0]} h={1.75} r={j ? 0.06 : 0.1} c={BONE} />)}
+          </group>
+        ))}
+      </>)}
+
+      {/* a big tooth, cut in half to show what is inside, standing on the gum */}
+      {s('teeth', [-6.3, 0, 1.5], <>
+        <B s={[2.6, 1.2, 2.6]} c="#FFFFFF" />
+        <B s={[2.8, 0.2, 2.8]} p={[0, 1.2, 0]} c="#7FC8C0" />
+        <group position={[0, 1.4, 0]} scale={1.15}>
+          <mesh position={[0, 1.6, 0]} scale={[1.25, 0.5, 1.25]}><sphereGeometry args={[1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#F28FA0" /></mesh>
+          <mesh geometry={tooth.dentin} castShadow><meshStandardMaterial color="#F5E3B8" side={2} /></mesh>
+          <mesh geometry={tooth.enamel}><meshStandardMaterial color="#FFFFFF" roughness={0.15} side={2} /></mesh>
+          <mesh geometry={tooth.pulp}><meshStandardMaterial color="#E8506A" side={2} /></mesh>
+          {[[0.5, -0.4], [-0.5, -0.4], [0.4, -0.85], [-0.4, -0.85]].map(([x, z]) => <mesh key={`${x}${z}`} position={[x, 3.95, z]}><sphereGeometry args={[0.35, 20, 14]} /><meshStandardMaterial color="#FFFFFF" roughness={0.15} /></mesh>)}
+        </group>
+        {/* a big toothbrush leaning on the stand */}
+        <group position={[1.5, 0, -0.9]} rotation-z={-0.2}>
+          <Rod p={[0, 2.4, 0]} h={4.6} r={0.14} c="#2F8FDB" />
+          <B s={[0.36, 0.9, 0.5]} p={[0.18, 4.1, 0]} c="#FFFFFF" />
+        </group>
+      </>)}
+
+      {/* a big eye on a stand; its eyelid blinks to clean and wet the eye */}
+      {s('blinking', [-11, 0, -4.5], <>
+        <Rod p={[0, 2.3, 0]} h={4.6} r={0.12} c="#8A96A3" />
+        <mesh position={[0, 0.05, 0]} scale={[1, 0.15, 1]}><sphereGeometry args={[0.9, 24, 12]} /><meshStandardMaterial color="#8A96A3" /></mesh>
+        <group position={[0, 5.9, 0]} rotation-y={0.45}>
+          <mesh castShadow><sphereGeometry args={[1.3, 48, 32]} /><meshStandardMaterial color="#FFFFFF" roughness={0.25} /></mesh>
+          <mesh position={[0, 0, 1.18]} scale={[1, 1, 0.35]}><sphereGeometry args={[0.6, 32, 20]} /><meshStandardMaterial color="#3F8FD0" /></mesh>
+          <mesh position={[0, 0, 1.36]} scale={[1, 1, 0.3]}><sphereGeometry args={[0.28, 24, 16]} /><meshStandardMaterial color="#14182A" /></mesh>
+          <mesh position={[0.18, 0.2, 1.43]}><sphereGeometry args={[0.08, 12, 10]} /><meshBasicMaterial color="#FFFFFF" /></mesh>
+          {/* the upper eyelid with its lashes */}
+          <group ref={lid} rotation-x={-0.25}>
+            <mesh><sphereGeometry args={[1.38, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color={SKIN} side={2} /></mesh>
+            {Array.from({ length: 9 }, (_, i) => {
+              const a = 0.55 + i * 0.255
+              return <Rod key={i} p={[Math.cos(a) * 1.5, 0.12, Math.sin(a) * 1.5]} h={0.4} r={0.025} c="#2B2238" rz={-Math.cos(a) * 0.5} />
+            })}
+          </group>
+          <mesh rotation-x={Math.PI}><sphereGeometry args={[1.36, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2 - 0.9]} /><meshStandardMaterial color={SKIN} side={2} /></mesh>
+        </group>
+      </>)}
+
+      {/* a window with the moon and stars over the bed */}
+      <group position={[8.5, 7.5, -6.95]}>
+        <B s={[5, 4, 0.1]} p={[0, -2, 0]} c="#1E2A5A" />
+        <mesh ref={glow} position={[1.2, 0.8, 0.1]}><circleGeometry args={[0.7, 32]} /><meshBasicMaterial color="#FFF4C2" /></mesh>
+        <mesh position={[1.5, 1, 0.12]}><circleGeometry args={[0.62, 32]} /><meshBasicMaterial color="#1E2A5A" /></mesh>
+        {[[-1.6, 1.2], [-0.6, 0.5], [-1.8, -0.9], [0.4, -1.3], [1.8, -0.6], [-0.3, 1.5]].map(([x, y]) => <mesh key={`${x}${y}`} position={[x, y, 0.1]}><circleGeometry args={[0.08, 8]} /><meshBasicMaterial color="#FFFFFF" /></mesh>)}
+        <B s={[5.4, 0.25, 0.3]} p={[0, 2, 0]} c="#FFFFFF" />
+        <B s={[5.4, 0.25, 0.3]} p={[0, -2.25, 0]} c="#FFFFFF" />
+        <B s={[0.2, 4, 0.3]} p={[0, -2, 0]} c="#FFFFFF" />
+        <B s={[0.2, 4, 0.3]} p={[-2.6, -2, 0]} c="#FFFFFF" />
+        <B s={[0.2, 4, 0.3]} p={[2.6, -2, 0]} c="#FFFFFF" />
+      </group>
+
+      {/* a bed for sleep: a frame, a mattress, a pillow, a striped blanket and a teddy bear */}
+      {s('sleep', [8.5, 0, -2.5], <>
+        <B s={[3.4, 0.7, 6]} p={[0, 0.3, 0]} c="#B07A4A" />
+        <B s={[3.4, 2.6, 0.3]} p={[0, 0, -3]} c="#9A6538" />
+        <B s={[3.4, 1.4, 0.3]} p={[0, 0, 3]} c="#9A6538" />
+        <B s={[3.2, 0.5, 5.6]} p={[0, 1, 0]} c="#FFFFFF" />
+        <Egg s={[1.2, 0.35, 0.65]} p={[0, 1.75, -2.2]} c="#FFF8E7" />
+        <B s={[3.3, 0.35, 3.6]} p={[0, 1.4, 1]} c="#6FA8DC" />
+        {[0, 1, 2].map((i) => <B key={i} s={[3.32, 0.37, 0.3]} p={[0, 1.4, -0.2 + i * 1.2]} c="#FFD23F" />)}
+        <group position={[0.8, 1.75, -1.4]}>
+          <Egg s={[0.38, 0.45, 0.32]} c="#B9824F" />
+          <mesh position={[0, 0.65, 0]}><sphereGeometry args={[0.32, 20, 16]} /><meshStandardMaterial color="#B9824F" /></mesh>
+          {[-0.22, 0.22].map((x) => <mesh key={x} position={[x, 0.92, 0]}><sphereGeometry args={[0.12, 14, 10]} /><meshStandardMaterial color="#9A6538" /></mesh>)}
+          <mesh position={[0, 0.6, 0.28]}><sphereGeometry args={[0.1, 14, 10]} /><meshStandardMaterial color="#EBD2B0" /></mesh>
+        </group>
+        <group position={[0, 0, -2]}>
+          {[0, 1, 2].map((i) => <group key={i} ref={(g) => { zzz.current[i] = g }}><Zed /></group>)}
+        </group>
+        {/* a little night lamp */}
+        <group position={[2.6, 0, -2.4]}>
+          <B s={[1, 1.4, 1]} c="#C9A577" />
+          <Rod p={[0, 1.8, 0]} h={0.8} r={0.06} c="#6B5B4E" />
+          <mesh position={[0, 2.4, 0]}><coneGeometry args={[0.5, 0.6, 24, 1, true]} /><meshStandardMaterial color="#FFE7A0" emissive="#FFC24A" emissiveIntensity={0.8} side={2} /></mesh>
+        </group>
+      </>)}
+
+      <Bubbles spots={spots} live={live} pins={pins} lift={LIFT} anchor={ANCHOR} />
+    </>
+  )
+}
+
+/** Keeps the whole room in view; a tall phone shows the kid, and two fingers slide. */
+function Fit() {
+  const { camera, size } = useThree()
+  useEffect(() => {
+    const cam = camera as typeof camera & { fov: number }
+    const tan = Math.tan((cam.fov * Math.PI) / 360) * (size.width / size.height)
+    const d = Math.max((size.width < size.height ? 6.5 : 13.5) / tan, 21)
+    camera.position.copy(new Vector3(0, 6.2, 0).add(new Vector3(0, 0.12, 1).normalize().multiplyScalar(d)))
+  }, [camera, size.width, size.height])
+  return null
+}
+
+/** ids: the shelf's topics that exist. */
+export default function Body3D({ ids }: { ids: string[] }) {
+  const still = useReducedMotion() ?? false
+  const pins = useRef<Record<string, HTMLAnchorElement | null>>({})
+  const { held, props } = useHold()
+  const live = new Set(ids.filter((id) => id in names))
+  useEffect(() => () => { document.body.style.cursor = '' }, [])
+  return (
+    <div className="street3d world-body" role="group" aria-label="3D 人體：點身體的部分打開主題 A 3D body: tap a part to open its topic" {...props}>
+      <Canvas shadows="soft" camera={{ position: [0, 9, 30], fov: 42 }} dpr={[1, 2]}>
+        <Fit />
+        <World live={live} pins={pins} still={still} held={held} />
+        <OrbitControls target={[0, 6.2, 0]} enableDamping minDistance={8} maxDistance={50} screenSpacePanning={false}
+          onChange={(e) => {
+            // Sliding stays in the room: only left and right.
+            const t = (e?.target as unknown as { target: Vector3 } | undefined)?.target
+            if (t) t.set(Math.max(-9, Math.min(9, t.x)), 6.2, 0)
+          }}
+          minPolarAngle={0.9} maxPolarAngle={1.62} minAzimuthAngle={-1.1} maxAzimuthAngle={1.1} />
+      </Canvas>
+      <BubbleLinks live={live} pins={pins} names={names} />
+      <p className="scene-hint">一指轉，兩指滑或縮放，點身體或泡泡；手放上去，會動的東西會停 One finger turns, two slide or zoom. Touch it and moving things stop</p>
+    </div>
+  )
+}

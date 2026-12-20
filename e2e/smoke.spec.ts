@@ -93,7 +93,7 @@ test('the 生活科技 shelf opens on a 3D street, and a bubble opens its topic'
 })
 
 test('bubbles in the 3D worlds never cover each other', async ({ page }) => {
-  for (const shelf of ['#tech', '#space', '#ocean', '#dinosaurs', '#earth']) for (const size of [{ width: 1280, height: 900 }, { width: 820, height: 1180 }, { width: 390, height: 844 }]) {
+  for (const shelf of ['#tech', '#space', '#ocean', '#dinosaurs', '#earth', '#weather', '#body', '#animals']) for (const size of [{ width: 1280, height: 900 }, { width: 820, height: 1180 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(size)
     await page.goto(`/${shelf}`)
     await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
@@ -111,7 +111,8 @@ test('bubbles in the 3D worlds never cover each other', async ({ page }) => {
   }
 })
 
-for (const [shelf, open, heading] of [['space', 'mars', /火星/], ['ocean', 'octopus', /章魚/], ['dinosaurs', 'pterosaurs', /翼龍/], ['earth', 'volcano', /火山/]] as const)
+for (const [shelf, open, heading] of [['space', 'mars', /火星/], ['ocean', 'octopus', /章魚/], ['dinosaurs', 'pterosaurs', /翼龍/], ['earth', 'volcano', /火山/],
+  ['weather', 'rainbow', /彩虹/], ['body', 'heart', /心臟/], ['animals', 'frog', /青蛙/]] as const)
 test(`the ${shelf} world stops moving under the mouse, and a bubble opens its topic`, async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
