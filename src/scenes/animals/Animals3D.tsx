@@ -304,16 +304,16 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
 
       {/* the land zones: meadow, pond and grassland, each with its own ground */}
       {([[-18, 12, '#8CCB5E'], [-6, 12, '#7DBF5A'], [6, 12, '#D9C27A']] as const).map(([x, w, c]) => (
-        <B key={x} s={[w, 0.6, 20]} p={[x, -0.6, -2]} c={c} />
+        <B key={x} s={[w, 0.6, 28]} p={[x, -0.6, -6]} c={c} />
       ))}
-      <B s={[36, 2.6, 20]} p={[-6, -3.2, -2]} c="#9C7A52" />
+      <B s={[36, 2.6, 28]} p={[-6, -3.2, -6]} c="#9C7A52" />
       {/* a strip of cold sea with floating ice, and beyond it an ice shelf: the penguins' home is far from the elephants' */}
-      <B s={[4, 2.85, 20]} p={[14, -3.2, -2]} c="#2F7FC0" />
+      <B s={[4, 2.85, 28]} p={[14, -3.2, -6]} c="#2F7FC0" />
       {[[13.2, -6, 0.9], [14.6, -1, 0.7], [13.6, 4, 1]].map(([x, z, k], i) => (
         <mesh key={`floe${i}`} position={[x, -0.3, z]} rotation-y={i * 1.3} scale={[k, 0.25, k * 0.8]}><dodecahedronGeometry args={[1, 0]} /><meshStandardMaterial color="#F4FAFF" flatShading /></mesh>
       ))}
-      <B s={[10, 0.6, 20]} p={[21, -0.6, -2]} c="#EEF6FF" />
-      <B s={[10, 2.6, 20]} p={[21, -3.2, -2]} c="#BFDDF2" />
+      <B s={[10, 0.6, 28]} p={[21, -0.6, -6]} c="#EEF6FF" />
+      <B s={[10, 2.6, 28]} p={[21, -3.2, -6]} c="#BFDDF2" />
       {/* a low wooden fence between the land zones */}
       {[-12, 0].map((x) => (
         <group key={x} position={[x, 0, -2]}>
@@ -321,9 +321,9 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
           {[0.35, 0.75].map((y) => <B key={y} s={[0.1, 0.12, 15]} p={[0, y, -0.5]} c="#B07A4A" />)}
         </group>
       ))}
-      {/* the far hills, trees and the sun */}
-      <mesh position={[-16, 0, -18]} scale={[14, 6, 5]}><sphereGeometry args={[1, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#79B356" /></mesh>
-      <mesh position={[4, 0, -19]} scale={[12, 5, 5]}><sphereGeometry args={[1, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#B9A65E" /></mesh>
+      {/* the far hills stand on the land's back strip, so no sky shows under them; then trees and the sun */}
+      <mesh position={[-14, 0, -16]} scale={[10, 6, 3.9]}><sphereGeometry args={[1, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#79B356" /></mesh>
+      <mesh position={[3, 0, -16]} scale={[9, 5, 3.9]}><sphereGeometry args={[1, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#B9A65E" /></mesh>
       <mesh position={[-26, 22, -30]}><sphereGeometry args={[2, 32, 24]} /><meshBasicMaterial color="#FFD23F" /></mesh>
       {[[-20, -10], [-9, -11], [-14, -12]].map(([x, z], i) => (
         <group key={x} position={[x, 0, z]} scale={1 + (i % 2) * 0.3}>
