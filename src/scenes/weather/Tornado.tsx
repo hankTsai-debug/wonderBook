@@ -66,9 +66,9 @@ export default function Tornado({ focus }: SceneProps) {
           <path d="M500 318q10-12 20 0" stroke="#F2C9A0" strokeWidth="5" fill="none" strokeLinecap="round" />
         </motion.g>
       )}
-      {funnel && <text x={360} y={300} textAnchor="middle" className="label">碰到地面 It touches the ground</text>}
-      {wind && <text x={400} y={160} textAnchor="middle" className="label">轉得很快 It spins very fast</text>}
-      {safe && <text x={510} y={385} textAnchor="middle" className="label">沒有窗戶的房間 A room with no windows</text>}
+      {funnel && <text x={225} y={392} textAnchor="middle" className="label">碰到地面 It touches the ground</text>}
+      {wind && <text x={470} y={176} textAnchor="middle" className="label">轉得很快 It spins very fast</text>}
+      {safe && <text x={420} y={398} textAnchor="middle" className="label">沒有窗戶的房間 A room with no windows</text>}
     </svg>
   )
 }
