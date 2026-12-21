@@ -70,10 +70,10 @@ export default function Crane({ focus }: SceneProps) {
       </motion.g>
 
       {/* The mast: a lattice tower with a ladder inside. */}
-      <rect x={MAST - 12} y={TOP + 26} width={24} height={GROUND - TOP - 30} fill="none" stroke={YELLOW} strokeWidth="4" />
+      <rect x={MAST - 12} y={TOP + 14} width={24} height={GROUND - TOP - 18} fill="none" stroke={YELLOW} strokeWidth="4" />
       {Array.from({ length: 10 }, (_, i) => {
-        const y = TOP + 26 + i * 21
-        return <path key={i} d={`M${MAST - 12} ${y}L${MAST + 12} ${y + 21}`} stroke={DARK_YELLOW} strokeWidth="2" />
+        const y = TOP + 14 + i * 22
+        return <path key={i} d={`M${MAST - 12} ${y}L${MAST + 12} ${y + 22}`} stroke={DARK_YELLOW} strokeWidth="2" />
       })}
       {/* The operator climbing the ladder in `cab`. */}
       {cab && (
@@ -86,14 +86,14 @@ export default function Crane({ focus }: SceneProps) {
 
       {/* The top part: jib, counter-jib and cab. */}
       {/* The tip of the jib and the counter-jib, held up by tie lines from the peak. */}
-      <path d={`M${MAST} ${TOP - 34}L${JIB_END - 40} ${TOP + 2}M${MAST} ${TOP - 34}L${CJ_END + 20} ${TOP + 2}`} stroke="#6B7785" strokeWidth="2" />
+      <path d={`M${MAST} ${TOP - 34}L${JIB_END - 40} ${TOP + 2}M${MAST} ${TOP - 34}L${CJ_END + 50} ${TOP + 2}`} stroke="#6B7785" strokeWidth="2" />
       <rect x={MAST - 5} y={TOP - 36} width={10} height={40} fill={YELLOW} />
       {/* The long jib. */}
       <rect x={MAST} y={TOP} width={JIB_END - MAST} height={14} fill="none" stroke={YELLOW} strokeWidth="3" />
       {Array.from({ length: 16 }, (_, i) => (
         <path key={i} d={`M${MAST + i * 20} ${TOP + 14}L${MAST + i * 20 + 10} ${TOP}L${MAST + i * 20 + 20} ${TOP + 14}`} fill="none" stroke={DARK_YELLOW} strokeWidth="1.5" />
       ))}
-      <Name x={JIB_END - 30} y={TOP - 18} zh="長手臂" en="Jib" />
+      <Name x={JIB_END - 10} y={TOP - 40} zh="長手臂" en="Jib" />
       {/* The short counter-jib with its counterweights. */}
       <rect x={CJ_END} y={TOP} width={MAST - CJ_END} height={12} fill={YELLOW} />
       {[0, 1, 2].map((i) => (
@@ -101,7 +101,7 @@ export default function Crane({ focus }: SceneProps) {
           animate={{ fill: balance ? HIGHLIGHT : '#B9B3A8' }} transition={fade} />
       ))}
       <Name x={CJ_END + 30} y={TOP + 66} zh="配重" en="Counterweight" />
-      <Name x={CJ_END - 6} y={TOP + 4} zh="短手臂" en="Counter-jib" anchor="end" />
+      <Name x={CJ_END + 12} y={TOP - 24} zh="短手臂" en="Counter-jib" />
       {/* The cab, just under the jib, beside the mast. */}
       <motion.rect x={MAST + 14} y={TOP + 14} width={30} height={26} rx={4} strokeWidth="3" initial={false}
         animate={{ fill: cab ? '#FBEBCF' : '#FFFFFF', stroke: cab ? HIGHLIGHT : '#6B7785' }} transition={fade} />
@@ -116,8 +116,12 @@ export default function Crane({ focus }: SceneProps) {
       <motion.g initial={{ x: moving ? -140 : 0 }} animate={trolley} transition={moving ? loop(3.2) : fade}>
         <motion.rect x={458} y={TOP + 12} width={24} height={10} rx={2} initial={false}
           animate={{ fill: hook ? HIGHLIGHT : '#6B7785' }} transition={fade} />
+        {/* The hook line always starts at the trolley: it gets longer as the hook goes down. */}
+        {[465.25, 473.25].map((x) => (
+          <motion.rect key={x} x={x} y={TOP + 22} width={1.5} fill={INK} initial={{ height: moving ? 170 : 98 }}
+            animate={moving ? { height: [170, 98] } : { height: 98 }} transition={moving ? loop(3.2, 0.4) : fade} />
+        ))}
         <motion.g initial={{ y: moving ? 72 : 0 }} animate={drop} transition={moving ? loop(3.2, 0.4) : fade}>
-          <path d={`M466 ${TOP + 22}V${TOP + 120}M474 ${TOP + 22}V${TOP + 120}`} stroke={INK} strokeWidth="1.5" />
           <path d={`M470 ${TOP + 120}v10a6 6 0 1 1 -6 6`} fill="none" stroke={hook ? HIGHLIGHT : INK} strokeWidth="3.5" strokeLinecap="round" />
           <path d={`M470 ${TOP + 136}L446 ${TOP + 154}M470 ${TOP + 136}L494 ${TOP + 154}`} stroke={INK} strokeWidth="1.5" />
           {/* The load: a bundle of steel beams. */}
