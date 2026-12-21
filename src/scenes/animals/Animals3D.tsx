@@ -1,10 +1,10 @@
 import { OrbitControls } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useReducedMotion } from 'motion/react'
-import { type ReactNode, type RefObject, useEffect, useRef } from 'react'
-import { type Group, type Mesh, Shape, Vector3 } from 'three'
+import { type ReactNode, type RefObject, useEffect, useLayoutEffect, useRef } from 'react'
+import { type Group, type InstancedMesh, type Mesh, Object3D, Shape, Vector3 } from 'three'
 import { NAMES } from '../worldNames.ts'
-import { B, BubbleLinks, Bubbles, Egg, type Pins, Point, Rod, Spot, useHold, type V3 } from '../world3d.tsx'
+import { B, BubbleLinks, Bubbles, Egg, FROND, type Pins, Point, Rod, Spot, useHold, type V3 } from '../world3d.tsx'
 
 // 動物 shelf page: an animal park in zones side by side, like a picture book. In the meadow a
 // monarch butterfly flies round the milkweed it grew up on, bees buzz round their hive, and a fly sits
@@ -22,6 +22,88 @@ const LIFT: Record<string, number> = { 'fly-eyes': 0.4, frog: 0.5, elephant: 0.5
 // The butterfly and the bees fly about; their bubbles sit on the plant and the hive they fly round.
 // The bear's bubble sits over the mother, not the tree; the krill swim under the water.
 const ANCHOR: Record<string, V3> = { butterfly: [0, 4.4, 0], honeybee: [0, 3.4, 0], 'black-bear': [0, 3.6, 0.3], krill: [0, 0.9, 0] }
+
+/** A number from 0 to 1 that looks random but is the same on every visit. */
+const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x) }
+
+/** Where one copy of a small repeated thing goes: x, y, z, its turn about x, y and z, and its size in x, y and z. */
+type Place = [number, number, number, number, number, number, number, number, number]
+const dummy = new Object3D()
+
+/** Many copies of one small shape (grass, pebbles, petals) drawn in one go, so the park stays quick. */
+function Many({ at, shadow = false, children }: { at: Place[]; shadow?: boolean; children: ReactNode }) {
+  const ref = useRef<InstancedMesh>(null)
+  useLayoutEffect(() => {
+    const m = ref.current
+    if (!m) return
+    at.forEach(([x, y, z, rx, ry, rz, sx, sy, sz], i) => {
+      dummy.position.set(x, y, z)
+      dummy.rotation.set(rx, ry, rz)
+      dummy.scale.set(sx, sy, sz)
+      dummy.updateMatrix()
+      m.setMatrixAt(i, dummy.matrix)
+    })
+    m.instanceMatrix.needsUpdate = true
+    m.computeBoundingSphere()
+  }, [at])
+  return <instancedMesh ref={ref} args={[undefined, undefined, at.length]} castShadow={shadow} receiveShadow raycast={() => null}>{children}</instancedMesh>
+}
+
+/** Spots on the ground that scattered things keep away from: x, z and a radius. */
+type Keep = [number, number, number]
+/** Points spread over a box of ground, skipping the kept spots; `seed` makes each spread different. */
+function spread(n: number, seed: number, x0: number, x1: number, z0: number, z1: number, keep: Keep[] = []): [number, number][] {
+  const out: [number, number][] = []
+  for (let i = 0; out.length < n && i < n * 8; i++) {
+    const x = x0 + rnd(seed + i * 2) * (x1 - x0), z = z0 + rnd(seed + i * 2 + 1) * (z1 - z0)
+    if (keep.some(([kx, kz, r]) => (x - kx) ** 2 + (z - kz) ** 2 < r * r)) continue
+    out.push([x, z])
+  }
+  return out
+}
+/** Grass blades: each tuft is three to four thin blades leaning out. */
+function blades(points: [number, number][], h: number, seed: number): Place[] {
+  return points.flatMap(([x, z], i) => [0, 1, 2, 3].slice(0, 3 + (i % 2)).map((j): Place => {
+    const k = 0.7 + rnd(seed + i * 7 + j) * 0.6
+    return [x + (j - 1.5) * 0.08, (h * k) / 2, z + (rnd(seed + i + j * 3) - 0.5) * 0.12, (rnd(seed + i * 3 + j) - 0.5) * 0.5, rnd(i + j) * 3, (j - 1.5) * 0.35, k, k, k]
+  }))
+}
+/** Pebbles and rocks: squashed, turned a little each. */
+function stones(points: [number, number][], r: number, seed: number): Place[] {
+  return points.map(([x, z], i) => {
+    const k = r * (0.6 + rnd(seed + i) * 0.8)
+    return [x, k * 0.25, z, rnd(seed + i * 5) * 0.4, rnd(seed + i * 3) * 6, 0, k, k * (0.5 + rnd(i) * 0.3), k * (0.8 + rnd(seed - i) * 0.3)]
+  })
+}
+
+/** Where the animals stand, so grass and stones keep clear of them. */
+const KEEP: Keep[] = [[-18.8, 0, 1.8], [-15, -5, 2.6], [-10.2, 3.6, 1.4], [-8.4, 1.2, 1.8], [4.2, -1.5, 3.4], [7.4, 0.7, 1.8], [10, -2, 1.8],
+  [11.5, -2.6, 1.2], [4.6, 6, 2.2], [7.6, 4.6, 2.2], [17, -1, 2.4], [21.4, -2.2, 1.6], [-20, -10, 1.6], [-9, -11, 1.6], [-14, -12, 1.6], [2, -7, 2.4]]
+const POND: Keep[] = Array.from({ length: 12 }, (_, i): Keep => [-5.5 + Math.cos((i / 12) * Math.PI * 2) * 3.4, Math.sin((i / 12) * Math.PI * 2) * 2.4, 3.1])
+const MEADOW_GRASS = blades(spread(70, 11, -23.6, -12.4, -19, 7.5, KEEP), 0.55, 3)
+const MEADOW_GRASS2 = blades(spread(50, 91, -23.6, -12.4, -19, 7.5, KEEP), 0.45, 9)
+const POND_GRASS = blades(spread(55, 23, -11.6, -0.4, -19, 7.5, [...KEEP, ...POND]), 0.6, 5)
+const FOREST_GRASS = blades(spread(45, 37, 0.6, 12.4, -19, 7.5, KEEP), 0.5, 7)
+const SAVANNA_GRASS = blades(spread(75, 53, 13.6, 22.4, -19, 7.5, KEEP), 0.95, 13)
+const ROCKS = stones([...spread(8, 61, -23.5, -12.5, -18, 7, KEEP), ...spread(6, 67, 0.5, 12.5, -18, 7, KEEP), ...spread(8, 71, 13.5, 22.5, -18, 7, KEEP)], 0.4, 17)
+// Pebbles round the pond's bank.
+const PEBBLES: Place[] = Array.from({ length: 46 }, (_, i): Place => {
+  const a = (i / 46) * Math.PI * 2 + rnd(i) * 0.1, k = 0.12 + rnd(i + 40) * 0.14
+  return [-5.5 + Math.cos(a) * 5.55, 0.05, Math.sin(a) * 4.27, 0, rnd(i * 3) * 6, 0, k, k * 0.55, k * 0.9]
+})
+// Small flowers in the meadow and by the pond: a stem, a head of petals and a middle.
+const FLOWER_AT = [...spread(34, 83, -23.6, -12.4, -19, 7.5, KEEP), ...spread(12, 89, -11.6, -0.4, -19, 7.5, [...KEEP, ...POND])]
+const STEMS: Place[] = FLOWER_AT.map(([x, z], i) => { const h = 0.4 + rnd(i + 5) * 0.35; return [x, h / 2, z, 0, 0, (rnd(i) - 0.5) * 0.2, 1, h, 1] })
+const HEADS: Place[][] = [0, 1, 2].map((c) => FLOWER_AT.flatMap(([x, z], i): Place[] => i % 3 === c ? [[x, 0.42 + rnd(i + 5) * 0.35, z, 0, rnd(i) * 6, 0, 1, 0.35, 1]] : []))
+const MIDDLES: Place[] = FLOWER_AT.map(([x, z], i) => [x, 0.46 + rnd(i + 5) * 0.35, z, 0, 0, 0, 1, 0.6, 1])
+// Cracks in the ice shelf and footprints the penguins left.
+const CRACKS: Place[] = Array.from({ length: 14 }, (_, i): Place => [28 + rnd(i + 100) * 8.5, 0.02, -18 + rnd(i + 120) * 24, 0, rnd(i + 140) * 3, 0, 0.6 + rnd(i) * 1.6, 1, 1])
+const PRINTS: Place[] = Array.from({ length: 16 }, (_, i): Place => [29.2 + i * 0.16 + (i % 2) * 0.05, 0.015, 2.6 - i * 0.22 + (i % 2) * 0.18, 0, 0.6, 0, 1, 1, 1])
+
+/** The little white shine in an eye, which makes it look alive. */
+function Shine({ p, r }: { p: V3; r: number }) {
+  return <mesh position={p}><sphereGeometry args={[r, 12, 8]} /><meshBasicMaterial color="#FFFFFF" /></mesh>
+}
 
 /** A wing in two dimensions: x points forward, y points out from the body. */
 const FOREWING = (() => {
@@ -89,6 +171,9 @@ function Bee({ wings, n }: { wings: RefObject<(Group | null)[]>; n: number }) {
       <Egg s={[0.3, 0.27, 0.27]} p={[0.22, 0.03, 0]} c="#8A5A2B" />
       <mesh position={[0.55, 0.03, 0]}><sphereGeometry args={[0.22, 20, 14]} /><meshStandardMaterial color="#2A1D12" /></mesh>
       {[1, -1].map((side) => <Egg key={side} s={[0.12, 0.16, 0.08]} p={[0.6, 0.06, side * 0.15]} c="#111111" />)}
+      {[1, -1].map((side) => <Shine key={`s${side}`} p={[0.68, 0.12, side * 0.2]} r={0.03} />)}
+      {/* fuzzy hair: a pale collar round the neck */}
+      <mesh position={[0.36, 0.03, 0]} rotation-y={Math.PI / 2}><torusGeometry args={[0.2, 0.05, 10, 24]} /><meshStandardMaterial color="#D9B36A" roughness={1} /></mesh>
       <Point p={[-0.95, -0.02, 0]} h={0.25} r={0.04} c="#2A1D12" rz={Math.PI / 2} />
       {[1, -1].map((side) => <Rod key={`a${side}`} p={[0.75, 0.28, side * 0.1]} h={0.35} r={0.015} c="#2A1D12" rz={-0.6} />)}
       {[-0.1, 0.15, 0.35].flatMap((x) => [1, -1].map((side) => <Rod key={`l${x}${side}`} p={[x, -0.3, side * 0.18]} h={0.4} r={0.02} c="#2A1D12" rz={0.2} ry={side * 0.4} />))}
@@ -142,7 +227,8 @@ function Sunflower({ h }: { h: number }) {
   )
 }
 
-/** An Asian elephant: a high, double-domed head, small round ears, a long trunk and small tusks. */
+/** An Asian elephant: a high, double-domed head, small ears with a folded top, pink freckles, wrinkly
+ * legs, and a trunk with one "finger". Only some males have tusks; the mother and calf have none. */
 function Elephant({ ears, trunk, k = 1, tusks = true }: { ears: RefObject<(Group | null)[]>; trunk: RefObject<(Group | null)[]>; k?: number; tusks?: boolean }) {
   const c = '#8E9AA6', dark = '#7A8692'
   const n = 7
@@ -152,7 +238,12 @@ function Elephant({ ears, trunk, k = 1, tusks = true }: { ears: RefObject<(Group
     return (
       <group ref={(g) => { trunk.current[j] = g }} position={[0, j === 0 ? 0 : -r * 1.8, 0]}>
         <mesh scale={[1, 1.4, 1]} castShadow><sphereGeometry args={[r, 20, 14]} /><meshStandardMaterial color={c} roughness={0.95} /></mesh>
-        {j < n - 1 && <mesh position={[r * 0.6, -r * 0.3, 0]} rotation-z={Math.PI / 2}><torusGeometry args={[r * 0.75, 0.012, 4, 16, Math.PI]} /><meshStandardMaterial color={dark} /></mesh>}
+        {j < n - 1 && [-0.3, 0.2].map((d) => <mesh key={d} position={[r * 0.6, r * d, 0]} rotation-z={Math.PI / 2}><torusGeometry args={[r * 0.75, 0.012, 6, 24, Math.PI]} /><meshStandardMaterial color={dark} /></mesh>)}
+        {/* an Asian elephant's trunk ends in one small "finger" on top, for picking things up */}
+        {j === n - 1 && <>
+          <Point p={[r * 0.55, -r * 1.1, 0]} h={r * 0.9} r={r * 0.32} c={c} rz={0.5} />
+          <mesh position={[0, -r * 1.38, 0]} rotation-x={Math.PI / 2}><circleGeometry args={[r * 0.55, 24]} /><meshStandardMaterial color="#4A4A52" side={2} /></mesh>
+        </>}
         {piece(j + 1)}
       </group>
     )
@@ -166,7 +257,9 @@ function Elephant({ ears, trunk, k = 1, tusks = true }: { ears: RefObject<(Group
       {[[1.3, 0.75], [1.3, -0.75], [-1.3, 0.75], [-1.3, -0.75]].map(([x, z]) => (
         <group key={`${x}${z}`} position={[x, 0, z]}>
           <Rod p={[0, 1.15, 0]} h={2.3} r={0.48} r2={0.55} c={c} />
-          {[-0.25, 0, 0.25].map((d) => <mesh key={d} position={[0.48, 0.12, d]} scale={[0.6, 0.8, 1]}><sphereGeometry args={[0.13, 12, 8]} /><meshStandardMaterial color="#EDE6D6" /></mesh>)}
+          {/* wrinkly skin round the knees and ankles */}
+          {[0.55, 0.7, 1.3, 1.42].map((y) => <mesh key={y} position={[0, y, 0]} rotation-x={Math.PI / 2}><torusGeometry args={[0.52 - y * 0.03, 0.014, 6, 40]} /><meshStandardMaterial color={dark} /></mesh>)}
+          {[-0.25, 0, 0.25].map((d) => <mesh key={d} position={[0.48, 0.12, d]} scale={[0.6, 0.8, 1]}><sphereGeometry args={[0.13, 16, 12]} /><meshStandardMaterial color="#EDE6D6" /></mesh>)}
         </group>
       ))}
       <Rod p={[-2.35, 2.9, 0]} h={1.5} r={0.05} c={dark} rz={-0.35} />
@@ -177,11 +270,19 @@ function Elephant({ ears, trunk, k = 1, tusks = true }: { ears: RefObject<(Group
         {[0.32, -0.32].map((z) => <mesh key={z} position={[-0.1, 1, z]}><sphereGeometry args={[0.45, 24, 16]} /><meshStandardMaterial color={c} /></mesh>)}
         {[1, -1].map((side) => (
           <group key={side}>
-            <mesh position={[0.62, 0.15, side * 0.62]}><sphereGeometry args={[0.1, 14, 10]} /><meshStandardMaterial color="#2B2238" /></mesh>
+            {/* a small amber-brown eye with a shine and a wrinkled lid */}
+            <mesh position={[0.62, 0.15, side * 0.62]}><sphereGeometry args={[0.1, 20, 14]} /><meshStandardMaterial color="#4A3020" roughness={0.3} /></mesh>
+            <Shine p={[0.69, 0.19, side * 0.68]} r={0.025} />
+            <mesh position={[0.6, 0.2, side * 0.6]} rotation={[side * -0.9, 0, 0.2]}><torusGeometry args={[0.12, 0.018, 6, 20, Math.PI]} /><meshStandardMaterial color={dark} /></mesh>
+            {/* Asian elephants have pink freckles on the face and ears */}
+            {[[0.7, -0.2, 0.5], [0.8, -0.05, 0.4], [0.62, -0.35, 0.55], [0.85, -0.3, 0.3]].map(([x, y, z]) => <mesh key={`${x}${y}`} position={[x, y, side * z]} scale={[0.5, 1, 1]}><sphereGeometry args={[0.06, 12, 8]} /><meshStandardMaterial color="#D9A8A0" /></mesh>)}
             {tusks && <Point p={[0.85, -0.75, side * 0.35]} h={0.6} r={0.08} c="#FFF8E7" rz={-2.3} />}
             {/* a small round ear, flapping to keep cool */}
             <group ref={(g) => { ears.current[side > 0 ? 0 : 1] = g }} position={[-0.35, 0.2, side * 0.8]}>
-              <mesh position={[-0.55, -0.1, side * 0.05]} scale={[0.75, 0.95, 0.12]} castShadow><sphereGeometry args={[1, 28, 16]} /><meshStandardMaterial color={dark} /></mesh>
+              <mesh position={[-0.55, -0.1, side * 0.05]} scale={[0.75, 0.95, 0.12]} castShadow><sphereGeometry args={[1, 40, 24]} /><meshStandardMaterial color={dark} /></mesh>
+              {/* the top edge of an Asian elephant's ear folds over */}
+              <mesh position={[-0.55, -0.1, side * 0.1]} rotation-z={0.25} scale={[0.72, 0.9, 1]}><torusGeometry args={[1, 0.07, 10, 48, Math.PI * 0.8]} /><meshStandardMaterial color={c} /></mesh>
+              {[[-0.3, -0.35], [-0.7, -0.5], [-0.5, 0.1]].map(([x, y]) => <mesh key={`${x}${y}`} position={[x, y, side * 0.16]} scale={[1, 0.8, 0.3]}><sphereGeometry args={[0.07, 12, 8]} /><meshStandardMaterial color="#D9A8A0" /></mesh>)}
             </group>
           </group>
         ))}
@@ -202,11 +303,14 @@ function Penguin({ flippers, k = 1, egg = false }: { flippers?: RefObject<(Group
       {[1, -1].map((side) => (
         <group key={side}>
           <Egg s={[0.12, 0.22, 0.1]} p={[side * 0.42, 2.85, 0.15]} r={[0, 0, side * 0.3]} c="#FFB21A" />
-          <mesh position={[side * 0.2, 3.2, 0.38]}><sphereGeometry args={[0.06, 12, 8]} /><meshStandardMaterial color="#111111" /></mesh>
+          <mesh position={[side * 0.2, 3.2, 0.38]}><sphereGeometry args={[0.06, 16, 12]} /><meshStandardMaterial color="#111111" roughness={0.2} /></mesh>
+          <Shine p={[side * 0.2 + 0.02, 3.23, 0.43]} r={0.016} />
           <group ref={(g) => { if (flippers) flippers.current[side > 0 ? 0 : 1] = g }} position={[side * 0.72, 2.2, 0]}>
             <Egg s={[0.12, 0.75, 0.3]} p={[side * 0.05, -0.6, 0]} r={[0, 0, side * 0.15]} c="#1E2433" />
           </group>
-          <Egg s={[0.22, 0.08, 0.32]} p={[side * 0.25, 0.08, 0.25]} c="#2A2A2A" />
+          {/* feet with three clawed toes */}
+          <Egg s={[0.2, 0.07, 0.22]} p={[side * 0.25, 0.07, 0.25]} c="#2A2A2A" />
+          {[-0.3, 0, 0.3].map((a) => <Egg key={a} s={[0.05, 0.045, 0.14]} p={[side * 0.25 + Math.sin(a) * 0.16, 0.05, 0.42]} r={[0, a, 0]} c="#2A2A2A" />)}
         </group>
       ))}
       <Point p={[0, 3.02, 0.66]} h={0.5} r={0.08} c="#1E2433" rx={Math.PI / 2 + 0.2} />
@@ -227,7 +331,9 @@ function Chick() {
       <Egg s={[0.55, 0.75, 0.5]} p={[0, 0.75, 0]} c="#A9AFB8" />
       <mesh position={[0, 1.65, 0]}><sphereGeometry args={[0.38, 24, 18]} /><meshStandardMaterial color="#1E2433" /></mesh>
       <Egg s={[0.28, 0.22, 0.2]} p={[0, 1.6, 0.24]} c="#FFFFFF" />
-      {[1, -1].map((side) => <mesh key={side} position={[side * 0.12, 1.66, 0.4]}><sphereGeometry args={[0.045, 10, 8]} /><meshStandardMaterial color="#111111" /></mesh>)}
+      {[1, -1].map((side) => <mesh key={side} position={[side * 0.12, 1.66, 0.4]}><sphereGeometry args={[0.045, 14, 10]} /><meshStandardMaterial color="#111111" roughness={0.2} /></mesh>)}
+      {[1, -1].map((side) => <Shine key={`s${side}`} p={[side * 0.12 + 0.015, 1.68, 0.44]} r={0.012} />)}
+      {[1, -1].map((side) => <Egg key={`f${side}`} s={[0.14, 0.05, 0.2]} p={[side * 0.16, 0.05, 0.2]} c="#2A2A2A" />)}
       <Point p={[0, 1.55, 0.48]} h={0.18} r={0.04} c="#1E2433" rx={Math.PI / 2} />
     </group>
   )
@@ -250,16 +356,24 @@ function BlackBear({ k = 1, v = true }: { k?: number; v?: boolean }) {
         <group key={side}>
           <mesh position={[side * 0.38, 2.9, 0]}><sphereGeometry args={[0.17, 16, 12]} /><meshStandardMaterial color={c} /></mesh>
           <mesh position={[side * 0.38, 2.9, 0.1]}><sphereGeometry args={[0.08, 12, 8]} /><meshStandardMaterial color="#3A3A3C" /></mesh>
-          <mesh position={[side * 0.17, 2.62, 0.43]}><sphereGeometry args={[0.07, 12, 8]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
-          <mesh position={[side * 0.17, 2.62, 0.49]}><sphereGeometry args={[0.04, 10, 8]} /><meshStandardMaterial color="#111111" /></mesh>
+          <mesh position={[side * 0.17, 2.64, 0.45]}><sphereGeometry args={[0.065, 16, 12]} /><meshStandardMaterial color="#3A2A1E" roughness={0.25} /></mesh>
+          <Shine p={[side * 0.17 + 0.02, 2.67, 0.505]} r={0.018} />
           {/* arms, with pale claws */}
           <Egg s={[0.22, 0.62, 0.24]} p={[side * 0.72, 1.45, 0.15]} r={[0, 0, side * 0.3]} c={c} />
           {[-0.08, 0, 0.08].map((d) => <Point key={d} p={[side * 0.86 + d, 0.86, 0.3]} h={0.16} r={0.03} c="#E9E2CF" rx={0.4} rz={Math.PI} />)}
           <Egg s={[0.3, 0.25, 0.45]} p={[side * 0.42, 0.2, 0.3]} c={c} />
+          {/* foot pads and claws on the back feet */}
+          <Egg s={[0.18, 0.12, 0.04]} p={[side * 0.42, 0.18, 0.74]} c="#3E3A36" />
+          {[-0.1, 0, 0.1].map((d) => <Point key={`t${d}`} p={[side * 0.42 + d, 0.08, 0.78]} h={0.1} r={0.025} c="#E9E2CF" rx={Math.PI / 2} />)}
         </group>
       ))}
+      {/* shaggy fur: a thicker ruff round the neck in a slightly browner black */}
+      <Egg s={[0.62, 0.3, 0.55]} p={[0, 2.08, 0]} c="#26221F" />
+      <Egg s={[0.3, 0.12, 0.25]} p={[0, 0.85, 0.45]} c="#2A2622" />
+      <Egg s={[0.12, 0.12, 0.1]} p={[0, 0.55, -0.62]} c={c} />
       <Egg s={[0.26, 0.19, 0.24]} p={[0, 2.38, 0.44]} c="#8C6A4A" />
-      <mesh position={[0, 2.46, 0.66]}><sphereGeometry args={[0.07, 12, 8]} /><meshStandardMaterial color="#111111" /></mesh>
+      <mesh position={[0, 2.46, 0.66]}><sphereGeometry args={[0.07, 16, 12]} /><meshStandardMaterial color="#111111" roughness={0.3} /></mesh>
+      <mesh position={[0, 2.29, 0.62]} rotation={[0.3, 0, Math.PI]}><torusGeometry args={[0.07, 0.012, 6, 16, Math.PI]} /><meshStandardMaterial color="#3A2A1E" /></mesh>
     </group>
   )
 }
@@ -276,7 +390,15 @@ function LeopardCat({ tail }: { tail: RefObject<Group | null> }) {
           <sphereGeometry args={[0.055, 10, 8]} /><meshStandardMaterial color={dark} />
         </mesh>
       )))}
-      {[[0.38, 0.12], [0.38, -0.12], [-0.38, 0.12], [-0.38, -0.12]].map(([x, z]) => <Rod key={`${x}${z}`} p={[x, 0.27, z]} h={0.54} r={0.065} c={c} />)}
+      {[[0.38, 0.12], [0.38, -0.12], [-0.38, 0.12], [-0.38, -0.12]].map(([x, z]) => (
+        <group key={`${x}${z}`}>
+          <Rod p={[x, 0.29, z]} h={0.5} r={0.06} r2={0.065} c={c} />
+          {/* pale paws, and a dark spot or two on each leg */}
+          <Egg s={[0.09, 0.045, 0.075]} p={[x + 0.03, 0.04, z]} c="#EDE3CF" />
+          <mesh position={[x + 0.05, 0.35, z]} scale={[0.5, 1, 1]}><sphereGeometry args={[0.03, 8, 6]} /><meshStandardMaterial color={dark} /></mesh>
+        </group>
+      ))}
+      <Egg s={[0.35, 0.12, 0.16]} p={[0.1, 0.48, 0]} c="#EDE3CF" />
       <group ref={tail} position={[-0.55, 0.7, 0]}>
         {[0, 1, 2, 3, 4].map((i) => <Rod key={i} p={[-0.1 - i * 0.11, 0.1 + i * 0.07, 0]} h={0.12} r={0.06} c={i % 2 ? dark : c} rz={1} />)}
       </group>
@@ -289,7 +411,11 @@ function LeopardCat({ tail }: { tail: RefObject<Group | null> }) {
         {[1, -1].map((side) => (
           <group key={side}>
             <mesh position={[0.17, 0.04, side * 0.1]}><sphereGeometry args={[0.045, 12, 8]} /><meshStandardMaterial color="#6B8A2F" /></mesh>
-            <mesh position={[0.205, 0.04, side * 0.105]}><sphereGeometry args={[0.022, 8, 6]} /><meshStandardMaterial color="#111111" /></mesh>
+            <mesh position={[0.205, 0.04, side * 0.105]} scale={[0.5, 1.3, 1]}><sphereGeometry args={[0.022, 12, 8]} /><meshStandardMaterial color="#111111" /></mesh>
+            <Shine p={[0.21, 0.06, side * 0.115]} r={0.01} />
+            {/* white whiskers and a pale cheek stripe */}
+            {[-0.02, 0.01, 0.04].map((d) => <Rod key={d} p={[0.29, -0.06 + d, side * 0.12]} h={0.22} r={0.003} c="#FFFFFF" rz={Math.PI / 2 + d * 3} ry={side * 0.6} />)}
+            <Egg s={[0.08, 0.02, 0.03]} p={[0.12, -0.02, side * 0.18]} r={[0, side * 0.6, -0.3]} c="#F4EEE0" />
             {/* black ears, a white spot on the back of each */}
             <Point p={[-0.02, 0.24, side * 0.12]} h={0.18} r={0.075} c="#2A2118" rx={side * 0.2} />
             <mesh position={[-0.07, 0.22, side * 0.12]}><sphereGeometry args={[0.032, 8, 6]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
@@ -300,7 +426,8 @@ function LeopardCat({ tail }: { tail: RefObject<Group | null> }) {
   )
 }
 
-/** A giraffe: long legs and neck, a brown patchy coat, ossicones on the head, and a dark tongue. */
+/** A giraffe: long legs with knobbly knees, a brown patchy coat, a short mane, ossicones on the head,
+ * long-lashed eyes, and a dark tongue. */
 function Giraffe({ neck, k = 1 }: { neck?: RefObject<Group | null>; k?: number }) {
   const c = '#F2C46B', patch = '#B5651D'
   const body: V3[] = []
@@ -310,6 +437,9 @@ function Giraffe({ neck, k = 1 }: { neck?: RefObject<Group | null>; k?: number }
       {[[0.7, 0.3], [0.7, -0.3], [-0.7, 0.3], [-0.7, -0.3]].map(([x, z]) => (
         <group key={`${x}${z}`}>
           <Rod p={[x, 1.3, z]} h={2.6} r={0.1} r2={0.13} c={c} />
+          {/* knobbly knees, and patches high on the legs */}
+          <mesh position={[x, 1.25, z]}><sphereGeometry args={[0.13, 16, 12]} /><meshStandardMaterial color={c} /></mesh>
+          {[2.05, 2.35].map((y) => <mesh key={y} position={[x + 0.05, y, z * 1.32]} scale={[1, 0.85, 0.4]}><sphereGeometry args={[0.07, 10, 8]} /><meshStandardMaterial color={patch} /></mesh>)}
           <Rod p={[x, 0.06, z]} h={0.12} r={0.12} c="#4A3A2A" />
         </group>
       ))}
@@ -323,6 +453,11 @@ function Giraffe({ neck, k = 1 }: { neck?: RefObject<Group | null>; k?: number }
       {/* the neck and head lean forward from the shoulders, swaying gently as she eats */}
       <group ref={neck} position={[0.95, 3.1, 0]}>
         <Rod p={[0.61, 1.26, 0]} h={2.8} r={0.15} r2={0.28} c={c} rz={-0.45} />
+        {/* a short brown mane down the back of the neck */}
+        {Array.from({ length: 11 }, (_, j) => {
+          const along = 0.15 + j * 0.25, r = 0.3 - j * 0.014
+          return <mesh key={`m${j}`} position={[along * 0.435 - r * 0.9, along * 0.9 + r * 0.435 - 0.06, 0]} rotation-z={-0.45}><boxGeometry args={[0.1, 0.2, 0.06]} /><meshStandardMaterial color="#8A4A1A" /></mesh>
+        })}
         {[0.5, 1, 1.5, 2].map((d) => [1, -1].map((side) => (
           <mesh key={`${d}${side}`} position={[d * 0.435 + 0.08, d * 0.9, side * (0.24 - d * 0.04)]} scale={[1, 0.85, 0.35]}>
             <sphereGeometry args={[0.1, 10, 8]} /><meshStandardMaterial color={patch} />
@@ -330,12 +465,18 @@ function Giraffe({ neck, k = 1 }: { neck?: RefObject<Group | null>; k?: number }
         )))}
         <group position={[1.32, 2.6, 0]}>
           <Egg s={[0.45, 0.2, 0.2]} p={[0.15, 0, 0]} r={[0, 0, -0.3]} c={c} />
+          <Egg s={[0.16, 0.13, 0.15]} p={[0.48, -0.1, 0]} r={[0, 0, -0.3]} c="#C9955A" />
+          {[1, -1].map((side) => <mesh key={`n${side}`} position={[0.6, -0.06, side * 0.06]}><sphereGeometry args={[0.018, 8, 6]} /><meshStandardMaterial color="#3A2A1A" /></mesh>)}
           {[1, -1].map((side) => (
             <group key={side}>
               <Rod p={[-0.08, 0.28, side * 0.08]} h={0.3} r={0.035} c={c} />
               <mesh position={[-0.08, 0.44, side * 0.08]}><sphereGeometry args={[0.055, 10, 8]} /><meshStandardMaterial color="#4A3A2A" /></mesh>
               <Egg s={[0.14, 0.05, 0.06]} p={[-0.2, 0.15, side * 0.2]} r={[0, side * 0.5, 0]} c={c} />
-              <mesh position={[0.08, 0.1, side * 0.16]}><sphereGeometry args={[0.04, 10, 8]} /><meshStandardMaterial color="#1C1C1E" /></mesh>
+              <Egg s={[0.09, 0.02, 0.035]} p={[-0.2, 0.15, side * 0.23]} r={[0, side * 0.5, 0]} c="#E9A89A" />
+              {/* big dark eyes with long lashes */}
+              <mesh position={[0.08, 0.1, side * 0.16]}><sphereGeometry args={[0.045, 16, 12]} /><meshStandardMaterial color="#1C1C1E" roughness={0.2} /></mesh>
+              <Shine p={[0.11, 0.12, side * 0.195]} r={0.012} />
+              {[-0.02, 0.02].map((d) => <Rod key={d} p={[0.1 + d, 0.15, side * 0.19]} h={0.05} r={0.004} c="#1C1C1E" rz={-0.6} />)}
             </group>
           ))}
           {/* the long dark tongue reaches up to the leaves */}
@@ -352,7 +493,7 @@ function Seal() {
     <group>
       <Egg s={[1.15, 0.4, 0.48]} p={[0, 0.38, 0]} c="#5E6773" />
       <Egg s={[1, 0.26, 0.4]} p={[0, 0.24, 0]} c="#B9C2CC" />
-      {[[-0.6, 0.15], [-0.2, -0.2], [0.25, 0.18], [0.55, -0.1], [-0.85, -0.1], [0, 0.05]].map(([x, z]) => (
+      {[[-0.6, 0.15], [-0.2, -0.2], [0.25, 0.18], [0.55, -0.1], [-0.85, -0.1], [0, 0.05], [-0.4, 0.3], [0.4, -0.3], [-1, 0.2], [0.8, 0.2], [-0.15, 0.36], [0.15, -0.38]].map(([x, z]) => (
         <mesh key={`${x}${z}`} position={[x, 0.7, z]} scale={[1, 0.3, 0.8]}><sphereGeometry args={[0.09, 10, 8]} /><meshStandardMaterial color="#C7CDD4" /></mesh>
       ))}
       <mesh position={[1.2, 0.52, 0]} castShadow><sphereGeometry args={[0.34, 24, 18]} /><meshStandardMaterial color="#5E6773" /></mesh>
@@ -360,7 +501,11 @@ function Seal() {
       <mesh position={[1.63, 0.48, 0]}><sphereGeometry args={[0.035, 8, 6]} /><meshStandardMaterial color="#111111" /></mesh>
       {[1, -1].map((side) => (
         <group key={side}>
-          <mesh position={[1.4, 0.64, side * 0.17]}><sphereGeometry args={[0.06, 12, 8]} /><meshStandardMaterial color="#111111" /></mesh>
+          <mesh position={[1.4, 0.64, side * 0.17]}><sphereGeometry args={[0.065, 16, 12]} /><meshStandardMaterial color="#111111" roughness={0.15} /></mesh>
+          <Shine p={[1.45, 0.67, side * 0.2]} r={0.016} />
+          <mesh position={[1.62, 0.5, side * 0.04]}><sphereGeometry args={[0.018, 8, 6]} /><meshStandardMaterial color="#2A2E33" /></mesh>
+          {/* small claws on the front flippers */}
+          {[-0.04, 0.04].map((d) => <Point key={`c${d}`} p={[0.68 + d, 0.12, side * 0.55]} h={0.06} r={0.012} c="#2A2E33" rz={-Math.PI / 2} />)}
           <Egg s={[0.3, 0.05, 0.12]} p={[0.5, 0.15, side * 0.45]} r={[0, side * 0.5, 0]} c="#4B535E" />
           <Egg s={[0.32, 0.06, 0.13]} p={[-1.3, 0.25, side * 0.15]} r={[0, side * 0.35, 0]} c="#4B535E" />
           {[-0.04, 0.04].map((d) => <Rod key={d} p={[1.58, 0.44 + d, side * 0.14]} h={0.22} r={0.006} c="#E6E9ED" rz={Math.PI / 2} ry={side * 0.5} />)}
@@ -381,16 +526,82 @@ function Krill() {
   )
 }
 
-/** A flat-topped acacia tree of the savanna, with a forked trunk and thorny twigs. */
+/** A flat-topped acacia tree of the savanna: a forked trunk, spreading branches, layers of small
+ * leaves in flat clouds, and white thorns. */
 function Acacia() {
   return (
     <group>
-      <Rod p={[0, 1.8, 0]} h={3.6} r={0.16} r2={0.24} c="#6B4A2E" />
-      <Rod p={[-0.6, 4, 0]} h={1.6} r={0.1} c="#6B4A2E" rz={0.6} />
-      <Rod p={[0.6, 4.1, 0]} h={1.6} r={0.1} c="#6B4A2E" rz={-0.6} />
-      <Egg s={[2.3, 0.4, 1.7]} p={[0, 5.1, 0]} c="#6E9A3A" />
-      <Egg s={[1.6, 0.3, 1.2]} p={[0.3, 5.45, 0.1]} c="#7DAA45" />
-      {[[-1.6, 0.5], [1.5, -0.6], [0.2, 1.3], [-0.6, -1.2]].map(([x, z]) => <Point key={`${x}${z}`} p={[x, 4.6, z]} h={0.25} r={0.025} c="#F4F0E0" rz={Math.PI} />)}
+      <Rod p={[0, 1.6, 0]} h={3.2} r={0.15} r2={0.26} c="#6B4A2E" />
+      {[[-0.75, 3.9, 0.1, 0.55, 0.2], [0.7, 4, -0.1, -0.6, -0.2], [0.1, 4.2, 0.6, 0.05, 0.6], [-0.2, 4.1, -0.6, 0.1, -0.6]].map(([x, y, z, rz, rx]) => (
+        <mesh key={`${x}${z}`} position={[x, y, z]} rotation={[rx, 0, rz]} castShadow><cylinderGeometry args={[0.06, 0.11, 1.8, 16]} /><meshStandardMaterial color="#6B4A2E" roughness={0.9} /></mesh>
+      ))}
+      {[[0, 5.05, 0, 2.4, 1.8, '#6E9A3A'], [-1.1, 4.85, 0.4, 1.3, 1, '#628E34'], [1.2, 4.9, -0.3, 1.4, 1.1, '#7DAA45'], [0.3, 5.35, 0.2, 1.7, 1.2, '#86B24E'], [-0.4, 5.2, -0.8, 1.2, 0.9, '#729F3E']].map(([x, y, z, w, d, c]) => (
+        <Egg key={`${x}${z}`} s={[w as number, 0.32, d as number]} p={[x as number, y as number, z as number]} c={c as string} />
+      ))}
+      {[[-1.6, 0.5], [1.5, -0.6], [0.2, 1.3], [-0.6, -1.2], [1.9, 0.6], [-1.9, -0.5]].map(([x, z]) => <Point key={`${x}${z}`} p={[x, 4.75, z]} h={0.25} r={0.025} c="#F4F0E0" rz={Math.PI} />)}
+    </group>
+  )
+}
+
+/** A leafy tree: a trunk that widens at the roots, two branches, and a crown of round clumps in a few greens. */
+function Tree({ greens = ['#3F9A3E', '#358A38', '#4FAA46'], h = 2.2 }: { greens?: string[]; h?: number }) {
+  return (
+    <group>
+      <Rod p={[0, h / 2, 0]} h={h} r={0.2} r2={0.3} c="#7A5636" />
+      {[1, -1].map((side) => <Point key={side} p={[side * 0.26, 0.1, side * 0.1]} h={0.3} r={0.14} c="#6E4C2E" rz={side * -1.2} />)}
+      {[1, -1].map((side) => <Rod key={`b${side}`} p={[side * 0.42, h + 0.15, 0]} h={1} r={0.07} r2={0.12} c="#7A5636" rz={side * -0.7} />)}
+      {[[0, h + 1, 0, 1.15, 0], [0.75, h + 0.6, 0.3, 0.8, 1], [-0.75, h + 0.6, -0.2, 0.85, 2], [0.2, h + 1.55, -0.2, 0.75, 2], [-0.35, h + 0.85, 0.65, 0.7, 1], [0.45, h + 1.2, -0.6, 0.7, 0]].map(([x, y, z, r, g]) => (
+        <mesh key={`${x}${z}`} position={[x, y, z]} castShadow><sphereGeometry args={[r, 28, 20]} /><meshStandardMaterial color={greens[g]} roughness={0.9} /></mesh>
+      ))}
+    </group>
+  )
+}
+
+/** A fern: toothed fronds arching out from the middle, in two greens. */
+function Fern({ k = 1, seed = 0 }: { k?: number; seed?: number }) {
+  return (
+    <group scale={k} rotation-y={seed}>
+      {Array.from({ length: 7 }, (_, j) => (
+        <group key={j} rotation={[0, (j / 7) * Math.PI * 2, 0.55 + (j % 2) * 0.15]}>
+          <mesh rotation-x={-Math.PI / 2} position={[0, 0.05, 0]} scale={0.38}>
+            <shapeGeometry args={[FROND]} /><meshStandardMaterial color={j % 2 ? '#2F7A35' : '#3C8A3A'} side={2} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  )
+}
+
+/** A small wooden signpost with a coloured board, one for each part of the park. */
+function Signpost({ c, icon }: { c: string; icon: string }) {
+  return (
+    <group>
+      <Rod p={[0, 0.7, 0]} h={1.4} r={0.06} c="#8A5A32" />
+      <B s={[0.9, 0.5, 0.08]} p={[0, 1.15, 0]} c={c} />
+      <B s={[0.98, 0.06, 0.1]} p={[0, 1.66, 0]} c="#8A5A32" />
+      <mesh position={[0, 1.4, 0.05]}><circleGeometry args={[0.15, 32]} /><meshStandardMaterial color={icon} /></mesh>
+    </group>
+  )
+}
+
+/** A termite mound on the savanna: tall knobbly towers of red earth. */
+function TermiteMound() {
+  return (
+    <group>
+      <Point p={[0, 1.1, 0]} h={2.2} r={0.55} c="#B0703E" />
+      <Point p={[0.4, 0.7, 0.15]} h={1.4} r={0.38} c="#A5683A" rz={-0.15} />
+      <Point p={[-0.35, 0.55, -0.1]} h={1.1} r={0.33} c="#B97A46" rz={0.2} />
+      <Egg s={[0.75, 0.3, 0.7]} p={[0, 0.1, 0]} c="#A5683A" />
+      {[[0.2, 1.3, 0.3], [-0.15, 0.9, 0.38], [0.45, 0.6, 0.38]].map(([x, y, z]) => <mesh key={y} position={[x, y, z]}><sphereGeometry args={[0.05, 12, 8]} /><meshStandardMaterial color="#4A2A14" /></mesh>)}
+    </group>
+  )
+}
+
+/** A bamboo leaf spray: thin leaves fanning out from a node. */
+function BambooLeaves({ y, a }: { y: number; a: number }) {
+  return (
+    <group position={[0, y, 0]} rotation-y={a}>
+      {[-0.5, 0, 0.5, 1].map((d, j) => <Egg key={d} s={[0.55, 0.03, 0.09]} p={[0.42, -0.08 - j * 0.03, d * 0.12]} r={[0, d * 0.5, -0.45]} c={j % 2 ? '#5E9A35' : '#73AE45'} />)}
     </group>
   )
 }
@@ -512,8 +723,13 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       {/* a low wooden fence between the land zones */}
       {[-12, 0, 13].map((x) => (
         <group key={x} position={[x, 0, -2]}>
-          {[-8, -5, -2, 1, 4, 7].map((z) => <Rod key={z} p={[0, 0.5, z]} h={1} r={0.1} c="#9A6538" />)}
-          {[0.35, 0.75].map((y) => <B key={y} s={[0.1, 0.12, 15]} p={[0, y, -0.5]} c="#B07A4A" />)}
+          {[-8, -6.5, -5, -3.5, -2, -0.5, 1, 2.5, 4, 5.5, 7].map((z, i) => (
+            <group key={z} position={[0, 0, z]}>
+              <Rod p={[0, 0.5, 0]} h={1} r={0.09} c={i % 2 ? '#94603A' : '#9A6538'} />
+              <Point p={[0, 1.07, 0]} h={0.14} r={0.1} c="#85552F" />
+            </group>
+          ))}
+          {[0.35, 0.75].map((y) => <B key={y} s={[0.08, 0.1, 15]} p={[0, y, -0.5]} c="#B07A4A" />)}
         </group>
       ))}
       {/* the far hills stand on the land's back strip, so no sky shows under them; then trees and the sun */}
@@ -521,18 +737,26 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       <mesh position={[4, 0, -16]} scale={[9, 6.5, 3.9]}><sphereGeometry args={[1, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#4F8F45" /></mesh>
       <mesh position={[18, 0, -16]} scale={[5, 3.5, 3.9]}><sphereGeometry args={[1, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#B9A65E" /></mesh>
       <mesh position={[-26, 22, -30]}><sphereGeometry args={[2, 32, 24]} /><meshBasicMaterial color="#FFD23F" /></mesh>
-      {[[-20, -10], [-9, -11], [-14, -12]].map(([x, z], i) => (
-        <group key={x} position={[x, 0, z]} scale={1 + (i % 2) * 0.3}>
-          <Rod p={[0, 1, 0]} h={2} r={0.2} r2={0.28} c="#7A5636" />
-          {[[0, 2.6, 0, 1.2], [0.7, 2.2, 0.3, 0.8], [-0.7, 2.2, -0.2, 0.85]].map(([x2, y, z2, r]) => <mesh key={x2} position={[x2, y, z2]} castShadow><sphereGeometry args={[r, 24, 18]} /><meshStandardMaterial color="#3F9A3E" /></mesh>)}
+      {[[-20, -10], [-9, -11], [-14, -12], [-23, -15], [-6, -15]].map(([x, z], i) => (
+        <group key={x} position={[x, 0, z]} scale={0.8 + (i % 2) * 0.3} rotation-y={i * 1.3}>
+          <Tree greens={i % 2 ? ['#3F9A3E', '#358A38', '#5CB04F'] : ['#4AA344', '#3C913C', '#66B856']} h={1.6} />
         </group>
       ))}
 
-      {/* meadow: grass tufts and small flowers */}
-      {Array.from({ length: 16 }, (_, i) => (
-        <group key={i} position={[-23 + ((i * 7) % 11), 0, -8 + ((i * 5) % 15)]}>
-          {[0, 1, 2].map((j) => <Point key={j} p={[(j - 1) * 0.1, 0.25, 0]} h={0.5} r={0.05} c="#4FA34A" rz={(j - 1) * 0.35} />)}
-        </group>
+      {/* grass in every zone, many small flowers, rocks and pebbles: each kind drawn in one go */}
+      <Many at={MEADOW_GRASS}><coneGeometry args={[0.045, 0.55, 6]} /><meshStandardMaterial color="#4FA34A" /></Many>
+      <Many at={MEADOW_GRASS2}><coneGeometry args={[0.04, 0.45, 6]} /><meshStandardMaterial color="#63B556" /></Many>
+      <Many at={POND_GRASS}><coneGeometry args={[0.045, 0.6, 6]} /><meshStandardMaterial color="#4A9C46" /></Many>
+      <Many at={FOREST_GRASS}><coneGeometry args={[0.045, 0.5, 6]} /><meshStandardMaterial color="#2F7A35" /></Many>
+      <Many at={SAVANNA_GRASS}><coneGeometry args={[0.05, 0.95, 6]} /><meshStandardMaterial color="#C2A852" /></Many>
+      <Many at={STEMS}><cylinderGeometry args={[0.018, 0.018, 1, 6]} /><meshStandardMaterial color="#3E8A3E" /></Many>
+      {['#FF8FB1', '#FFFFFF', '#B46BD6'].map((c, i) => <Many key={c} at={HEADS[i]}><sphereGeometry args={[0.13, 16, 8]} /><meshStandardMaterial color={c} /></Many>)}
+      <Many at={MIDDLES}><sphereGeometry args={[0.05, 10, 8]} /><meshStandardMaterial color="#FFD23F" /></Many>
+      <Many at={ROCKS} shadow><dodecahedronGeometry args={[1, 1]} /><meshStandardMaterial color="#9C9A94" roughness={0.95} flatShading /></Many>
+      <Many at={PEBBLES}><dodecahedronGeometry args={[1, 1]} /><meshStandardMaterial color="#A8A196" roughness={0.9} flatShading /></Many>
+      {/* a signpost at the front of each part of the park */}
+      {([[-22.8, 7, '#F4B942', '#FF8FB1'], [-11, 7, '#5FA8D3', '#5DBB4A'], [0.8, 7.3, '#3C7A3A', '#F4F0E0'], [14.2, 7, '#C98A3A', '#F2C46B'], [30.5, 7.3, '#5E8FBF', '#FFFFFF']] as const).map(([x, z, c, icon]) => (
+        <group key={x} position={[x, 0, z]} rotation-y={0.15}><Signpost c={c} icon={icon} /></group>
       ))}
       {[[-22, 4], [-14, 5], [-19, -6], [-13, -1], [-23, -2]].map(([x, z], i) => (
         <group key={`f${x}${z}`} position={[x, 0, z]}><Flower c={['#FF8FB1', '#FFFFFF', '#B46BD6'][i % 3]} k={0.7} /></group>
@@ -643,17 +867,21 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
             <group key={side} position={[0.42, 0.95, side * 0.25]}>
               <mesh><sphereGeometry args={[0.2, 20, 16]} /><meshStandardMaterial color="#5DBB4A" /></mesh>
               <mesh position={[0.08, 0.06, side * 0.06]}><sphereGeometry args={[0.15, 20, 16]} /><meshStandardMaterial color="#F2C230" /></mesh>
-              <mesh position={[0.17, 0.08, side * 0.09]} scale={[0.3, 0.4, 1]}><sphereGeometry args={[0.1, 14, 10]} /><meshStandardMaterial color="#111111" /></mesh>
+              <mesh position={[0.17, 0.08, side * 0.09]} scale={[0.3, 0.4, 1]}><sphereGeometry args={[0.1, 16, 12]} /><meshStandardMaterial color="#111111" roughness={0.15} /></mesh>
+              <Shine p={[0.2, 0.13, side * 0.11]} r={0.022} />
             </group>
           ))}
           <mesh position={[0.62, 0.5, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.32, 0.02, 6, 24, Math.PI]} /><meshStandardMaterial color="#2E6A2A" /></mesh>
-          {[[-0.3, 0.75], [-0.4, 1.2]].map(([x, z]) => <Egg key={z} s={[0.1, 0.1, 0.1]} p={[x, 0.7, (z - 1) * 0.3]} c="#3F8A3A" />)}
+          {[[-0.3, 0.75], [-0.4, 1.2], [-0.1, 1.05], [-0.5, 0.9], [0.05, 0.8], [-0.2, 1.3]].map(([x, z]) => <Egg key={z} s={[0.09, 0.05, 0.09]} p={[x, 0.78 - Math.abs(x) * 0.2, (z - 1) * 0.35]} c="#2F7A2E" />)}
+          {[1, -1].map((side) => <Egg key={`ridge${side}`} s={[0.45, 0.04, 0.04]} p={[-0.1, 0.72, side * 0.26]} r={[0, 0, 0.3]} c="#8FD06A" />)}
           {/* folded back legs with webbed feet, and front legs */}
           {[1, -1].map((side) => (
             <group key={side}>
               <Egg s={[0.5, 0.22, 0.22]} p={[-0.35, 0.25, side * 0.55]} r={[0, side * 0.3, 0]} c="#4FAE3E" />
               <Egg s={[0.4, 0.12, 0.14]} p={[0, 0.12, side * 0.7]} r={[0, -side * 0.3, 0]} c="#4FAE3E" />
               {[-0.3, 0, 0.3].map((a) => <Egg key={a} s={[0.18, 0.03, 0.05]} p={[0.3 + Math.cos(a) * 0.1, 0.03, side * 0.78 + Math.sin(a) * 0.2]} r={[0, -a, 0]} c="#3F9A34" />)}
+              {/* thin webs of skin between the toes, for swimming */}
+              <mesh rotation-x={-Math.PI / 2} position={[0.32, 0.035, side * 0.78]}><circleGeometry args={[0.2, 24, -0.32, 0.64]} /><meshStandardMaterial color="#7FC46A" side={2} transparent opacity={0.85} /></mesh>
               <Rod p={[0.45, 0.18, side * 0.32]} h={0.35} r={0.06} c="#4FAE3E" rz={0.3} />
             </group>
           ))}
@@ -665,33 +893,25 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
         <group key={`b${x}${z}`} position={[x, 0, z]}>
           {Array.from({ length: 6 + (i % 3) }, (_, j) => <Rod key={j} p={[0, 0.4 + j * 0.8, 0]} h={0.78} r={0.11} c={j % 2 ? '#6FA83A' : '#7DB845'} />)}
           {Array.from({ length: 5 + (i % 3) }, (_, j) => <mesh key={`n${j}`} position={[0, 0.8 + j * 0.8, 0]}><cylinderGeometry args={[0.13, 0.13, 0.06, 12]} /><meshStandardMaterial color="#4F7F2A" /></mesh>)}
-          {[0, 1, 2].map((j) => <Egg key={`l${j}`} s={[0.5, 0.04, 0.12]} p={[0.3, 3 + j * 1.2 + (i % 3) * 0.4, 0]} r={[0, j * 2, -0.4]} c="#5E9A35" />)}
+          {Array.from({ length: 3 + (i % 3) }, (_, j) => <BambooLeaves key={`l${j}`} y={2.4 + j * 0.8} a={j * 2.1 + i} />)}
         </group>
       ))}
-      {[[0.9, 3.6], [1.8, 6.6], [7.6, 6.9], [12, 1.4], [12.4, 5.8], [8.4, -7.4], [5.6, -8.2], [10.6, 6.4]].map(([x, z], i) => (
-        <group key={`fern${i}`} position={[x, 0, z]} rotation-y={i * 1.1}>
-          {Array.from({ length: 7 }, (_, j) => (
-            <group key={j} rotation-y={(j / 7) * Math.PI * 2}>
-              <Egg s={[0.55, 0.05, 0.14]} p={[0.45, 0.32, 0]} r={[0, 0, 0.55]} c={j % 2 ? '#2F7A35' : '#3C8A3A'} />
-            </group>
-          ))}
-        </group>
+      {[[0.9, 3.6], [2.2, 5.8], [7.6, 6.9], [12, 1.4], [12.4, 5.8], [8.4, -7.4], [5.6, -8.2], [10.6, 6.4]].map(([x, z], i) => (
+        <group key={`fern${i}`} position={[x, 0, z]}><Fern seed={i * 1.1} k={0.85 + (i % 3) * 0.15} /></group>
       ))}
       {[[9, -9, 1.1], [3.8, -10.5, 1], [12, -10.2, 0.9]].map(([x, z, k]) => (
-        <group key={`ft${x}`} position={[x, 0, z]} scale={k}>
-          <Rod p={[0, 1.6, 0]} h={3.2} r={0.22} r2={0.32} c="#5E4630" />
-          {[[0, 3.8, 0, 1.4], [0.9, 3.2, 0.3, 1], [-0.9, 3.3, -0.2, 1.05], [0.2, 4.6, -0.2, 1]].map(([x2, y, z2, r]) => <mesh key={x2} position={[x2, y, z2]} castShadow><sphereGeometry args={[r, 24, 18]} /><meshStandardMaterial color="#2E7A3A" /></mesh>)}
+        <group key={`ft${x}`} position={[x, 0, z]} scale={k * 1.25}>
+          <Tree greens={['#2E7A3A', '#25693A', '#3B8A40']} h={2.6} />
         </group>
       ))}
-      <group position={[2, 0, -7]}>
-        <Rod p={[0, 1.6, 0]} h={3.2} r={0.25} r2={0.35} c="#7A5636" />
-        {[[-1.2, 3.4, 0, 1.6], [1, 3.6, 0.2, 1.5], [0, 4.2, -0.3, 1.6], [0.3, 3.4, 0.9, 1.1]].map(([x, y, z, r]) => <mesh key={x} position={[x, y, z]} scale={[1, 0.6, 1]} castShadow><sphereGeometry args={[r, 24, 16]} /><meshStandardMaterial color="#3F8A35" /></mesh>)}
+      <group position={[2, 0, -7]} scale={1.3}>
+        <Tree greens={['#3F8A35', '#347A30', '#4E9A40']} h={2.5} />
       </group>
       <mesh rotation-x={-Math.PI / 2} position={[7.6, 0.03, 4.6]} scale={[1.4, 1, 1]}><circleGeometry args={[1.4, 40]} /><meshStandardMaterial color="#7A5A3A" roughness={0.6} /></mesh>
 
       {/* an Asian elephant and her calf */}
       {s('elephant', [4.2, 0, -1.5], <>
-        <group rotation-y={0.3}><Elephant ears={ears} trunk={trunk} /></group>
+        <group rotation-y={0.3}><Elephant ears={ears} trunk={trunk} tusks={false} /></group>
         <group position={[3.2, 0, 2.2]} rotation-y={0.6}><Elephant ears={calfEars} trunk={calfTrunk} k={0.48} tusks={false} /></group>
       </>)}
 
@@ -699,7 +919,8 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       {s('black-bear', [10, 0, -2], <>
         <group position={[1.5, 0, -0.6]}>
           <Rod p={[0, 2.8, 0]} h={5.6} r={0.32} r2={0.42} c="#5E4630" />
-          {[[0, 6.2, 0, 1.5], [1, 5.6, 0.3, 1.1], [-1, 5.7, -0.2, 1.1], [0.2, 6.9, -0.2, 1]].map(([x, y, z, r]) => <mesh key={x} position={[x, y, z]} castShadow><sphereGeometry args={[r, 24, 18]} /><meshStandardMaterial color="#2E7A3A" /></mesh>)}
+          {[1, -1].map((side) => <Rod key={side} p={[side * 0.5, 5.3, 0]} h={1.2} r={0.08} r2={0.14} c="#5E4630" rz={side * -0.7} />)}
+          {[[0, 6.2, 0, 1.5, '#2E7A3A'], [1, 5.6, 0.3, 1.1, '#25693A'], [-1, 5.7, -0.2, 1.1, '#3B8A40'], [0.2, 6.9, -0.2, 1, '#3B8A40'], [-0.5, 6.5, 0.7, 0.8, '#25693A'], [0.7, 6.4, -0.7, 0.85, '#2E7A3A']].map(([x, y, z, r, c]) => <mesh key={`${x}${z}`} position={[x as number, y as number, z as number]} castShadow><sphereGeometry args={[r as number, 28, 20]} /><meshStandardMaterial color={c as string} roughness={0.9} /></mesh>)}
           <group ref={cub} position={[0, 1.6, 0.42]} rotation-y={Math.PI}>
             <BlackBear k={0.42} v={false} />
           </group>
@@ -712,13 +933,10 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
         <group ref={cat} scale={2}><LeopardCat tail={catTail} /></group>
       </>)}
 
-      {/* African savanna: dry grass tufts and flat-topped acacia trees */}
-      {Array.from({ length: 14 }, (_, i) => (
-        <group key={`g${i}`} position={[13.8 + ((i * 7) % 9), 0, -8 + ((i * 5) % 15)]}>
-          {[0, 1, 2, 3].map((j) => <Point key={j} p={[(j - 1.5) * 0.12, 0.45, 0]} h={0.9} r={0.06} c="#B8A04A" rz={(j - 1.5) * 0.3} />)}
-        </group>
-      ))}
-      {[[15, -8, 0.8], [21.5, -6.5, 0.9]].map(([x, z, k]) => (
+      {/* African savanna: dry grass (above), termite mounds and flat-topped acacia trees */}
+      <group position={[20.8, 0, 4.6]}><TermiteMound /></group>
+      <group position={[14.6, 0, -12]} scale={0.7}><TermiteMound /></group>
+      {[[15, -8, 0.8], [21.5, -6.5, 0.9], [19, -15, 0.75]].map(([x, z, k]) => (
         <group key={`ac${x}`} position={[x, 0, z]} scale={k}><Acacia /></group>
       ))}
 
@@ -738,7 +956,9 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       {[[28, -5, 1.4], [35.5, -3, 1.1], [35.5, 4, 1.6], [27.8, 6.5, 1]].map(([x, z, k], i) => (
         <mesh key={`i${i}`} position={[x, 0.3 * k, z]} rotation-y={i} scale={[k, k * 0.6, k]}><dodecahedronGeometry args={[0.8, 0]} /><meshStandardMaterial color="#CFEAFB" flatShading /></mesh>
       ))}
-      {[[28.4, 1.5], [34, -6], [33.5, 6.5]].map(([x, z]) => <mesh key={`d${x}`} position={[x, 0, z]} scale={[2, 0.5, 1.4]}><sphereGeometry args={[1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#FFFFFF" /></mesh>)}
+      <Many at={CRACKS}><boxGeometry args={[1, 0.01, 0.05]} /><meshBasicMaterial color="#9CC3DE" /></Many>
+      <Many at={PRINTS}><boxGeometry args={[0.12, 0.01, 0.08]} /><meshBasicMaterial color="#C9DDEB" /></Many>
+      {[[28.4, 1.5], [34, -6], [33.5, 6.5], [29, -14], [35.5, -15], [30.5, -8]].map(([x, z]) => <mesh key={`d${x}`} position={[x, 0, z]} scale={[2, 0.5, 1.4]}><sphereGeometry args={[1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#FFFFFF" /></mesh>)}
       {Array.from({ length: 30 }, (_, i) => <mesh key={`s${i}`} ref={(m) => { snow.current[i] = m }}><sphereGeometry args={[0.07, 8, 6]} /><meshBasicMaterial color="#FFFFFF" /></mesh>)}
 
       {/* an emperor penguin dad with the egg on his feet, and chicks huddled close */}
@@ -758,7 +978,9 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
         <group ref={sealHead} position={[2.4, 0, 0.3]}>
           <mesh position={[0, 0.18, 0]}><sphereGeometry args={[0.3, 20, 16]} /><meshStandardMaterial color="#5E6773" /></mesh>
           <Egg s={[0.12, 0.1, 0.14]} p={[0.06, 0.14, 0.24]} c="#8A929C" />
-          {[1, -1].map((side) => <mesh key={side} position={[side * 0.12, 0.27, 0.22]}><sphereGeometry args={[0.05, 10, 8]} /><meshStandardMaterial color="#111111" /></mesh>)}
+          {[1, -1].map((side) => <mesh key={side} position={[side * 0.12, 0.27, 0.22]}><sphereGeometry args={[0.05, 14, 10]} /><meshStandardMaterial color="#111111" roughness={0.15} /></mesh>)}
+          {[1, -1].map((side) => <Shine key={`s${side}`} p={[side * 0.12 + 0.012, 0.29, 0.265]} r={0.013} />)}
+          {[1, -1].map((side) => [-0.02, 0.02].map((d) => <Rod key={`w${side}${d}`} p={[side * 0.14, 0.13 + d, 0.33]} h={0.2} r={0.004} c="#E6E9ED" rz={Math.PI / 2} ry={side * -0.4} />))}
         </group>
       </>)}
 
