@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { CATEGORIES, topicsIn, type Level, type Topic } from './content/index.ts'
 import LevelPicker from './LevelPicker.tsx'
 import { answerOrder } from './content/quizOrder.ts'
@@ -60,22 +60,17 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
     say([{ text: reply.zh, lang: 'zh' }, { text: reply.en, lang: 'en' }])
   }
   const canListen = canSay([{ text: t.zh, lang: 'zh' }, { text: t.en, lang: 'en' }])
-  // The little level (4–6) can't read yet, so the first fact is read aloud as the page opens, and
-  // again when a child switches to 小小. Once per topic and level, so it doesn't repeat itself.
-  // A topic with its own tune (the garbage truck's 給愛麗絲) lets the tune play instead: the voice
-  // would stop it, and the Listen button pulses for the fact.
+  // The little level (4–6) can't read yet, so the current fact is read aloud as the page opens, and
+  // when a child switches to 小小: only a new topic, a new level or the clips arriving start a
+  // reading, not a new fact. Leaving the level stops the reading. A topic with its own tune (the
+  // garbage truck's 給愛麗絲) lets the tune play instead, and the Listen button pulses for the fact.
   const first = topic.facts[0].text[level]
   const clipsIn = canSay([{ text: first.zh, lang: 'zh' }, { text: first.en, lang: 'en' }])
-  const readOnce = useRef('')
   useEffect(() => {
-    const key = `${topic.id}/${level}`
-    if (level !== 'little' || !clipsIn || !canListen || readOnce.current === key) return
-    readOnce.current = key
+    if (level !== 'little' || !clipsIn) return
     if (hasTune && musicOn()) setNudge(true)
     else readFact(fact, () => setNudge(true))
-    // React's dev mode mounts twice and the first unmount hushes the voice: read again then.
-    return () => { readOnce.current = '' }
-    // Only a new topic, a new level or the clips arriving start a reading, not a new fact.
+    return hush
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [topic.id, level, clipsIn])
   const siblings = topicsIn(topic.category)

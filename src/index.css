@@ -146,13 +146,15 @@ a.tile:hover { transform: translateY(-3px); }
 /* A thing off the picture: a round dot at the edge with one character of its name and an arrow
    to the side it is on. The whole name stays in the link (font-size 0) for screen readers. */
 .street-pin.edge { width: 44px; height: 44px; padding: 0; border-radius: 50%; font-size: 0; line-height: 38px; }
-.street-pin.edge small { display: none; }
-.street-pin.edge::after { content: attr(data-dot); position: static; margin: 0; border: 0; font-size: 18px; }
+/* The English name stays readable to screen readers, only hidden from sight. */
+.street-pin.edge small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* The "/ ''" gives the dot letter and the arrows no spoken text; browsers without it keep the line before. */
+.street-pin.edge::after { content: attr(data-dot); content: attr(data-dot) / ""; position: static; margin: 0; border: 0; font-size: 18px; }
 .street-pin.edge[data-side]::before { position: absolute; top: 50%; margin-top: -6px; font-size: 12px; line-height: 12px; color: #3F5873; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
-.street-pin.edge[data-side="left"]::before { content: "◀"; left: -15px; }
-.street-pin.edge[data-side="right"]::before { content: "▶"; right: -15px; }
-.street-pin.edge[data-side="top"]::before { content: "▲"; top: -14px; left: 50%; margin: 0 0 0 -6px; }
-.street-pin.edge[data-side="bottom"]::before { content: "▼"; top: auto; bottom: -14px; left: 50%; margin: 0 0 0 -6px; }
+.street-pin.edge[data-side="left"]::before { content: "◀"; content: "◀" / ""; left: -15px; }
+.street-pin.edge[data-side="right"]::before { content: "▶"; content: "▶" / ""; right: -15px; }
+.street-pin.edge[data-side="top"]::before { content: "▲"; content: "▲" / ""; top: -14px; left: 50%; margin: 0 0 0 -6px; }
+.street-pin.edge[data-side="bottom"]::before { content: "▼"; content: "▼" / ""; top: auto; bottom: -14px; left: 50%; margin: 0 0 0 -6px; }
 .street-pin:hover, .street-pin:focus-visible { background: #E6261F; outline: 3px solid #FFB400; outline-offset: 2px; }
 @media (max-width: 600px) { .street3d, .street-loading { height: auto; min-height: 0; aspect-ratio: 4 / 5; } }
 @media (max-width: 600px) { .street3d .scene-hint { font-size: 12px; } }
