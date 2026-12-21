@@ -53,4 +53,11 @@ export const NAMES = {
 } satisfies Partial<Record<CategoryId, Names>>
 
 /** The categories whose shelf page opens on a 3D world. */
+// The one character on a thing's edge dot (a thing off a phone's picture). It is the name's first
+// character, except where that would repeat another thing's in the same world.
+const DOT: Record<string, string> = {
+  'garbage-compactor': '斗', escalator: '梯', 'space-station': '站', 'space-food': '食', rocket: '箭', 'inside-earth': '核',
+}
+export const dotOf = (id: string, name: string) => DOT[id] ?? [...name][0]
+
 export const hasWorld = (id: CategoryId): id is keyof typeof NAMES => id in NAMES

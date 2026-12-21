@@ -1,6 +1,7 @@
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { type ReactNode, type RefObject, useEffect, useRef } from 'react'
 import { Box3, type Group, Shape, Vector3 } from 'three'
+import { dotOf } from './worldNames.ts'
 
 // Parts shared by the 3D shelf worlds (the 生活科技 street, the 宇宙 solar system, ...).
 // Each thing in a world is a topic: a child taps the thing or its bubble to open the topic.
@@ -80,6 +81,10 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
   const { camera, size } = useThree()
   const box = useRef(new Box3())
   const anchors = useRef<Record<string, Vector3>>({})
+  // Each bubble's own size, kept while it is shown as a dot (a dot measures 44 × 44).
+  const sizes = useRef<Record<string, { w: number; h: number }>>({})
+  // The top of the hint bar, measured again only when the world changes size.
+  const floorAt = useRef({ width: 0, height: 0, floor: 0 })
   useFrame(() => {
     const placed: { x: number; y: number; w: number; h: number }[] = []
     const order = Object.entries(spots.current)
@@ -96,10 +101,11 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
           anchors.current[id] = at
         }
         const p = at.clone().project(camera)
-        // A bubble whose point is off the frame hides, so no half-cut bubbles sit at the edges.
+        // A thing off the frame gets an edge dot instead of a half-cut bubble (see below).
         const back = p.z > 1 || Boolean(behind?.(at, camera.position))
         const out = Math.abs(p.x) > 1 || Math.abs(p.y) > 1
-        const side = p.x < -1 ? 'left' : p.x > 1 ? 'right' : p.y > 1 ? 'top' : 'bottom'
+        // Which edge the thing is past; none for a thing on the picture whose bubble had no room.
+        const side = p.x < -1 ? 'left' : p.x > 1 ? 'right' : p.y > 1 ? 'top' : p.y < -1 ? 'bottom' : ''
         return { id, x: ((p.x + 1) / 2) * size.width, y: ((1 - p.y) / 2) * size.height, off: back || out, back, side }
       })
       // Lowest first; moving things' bubbles go last.
@@ -107,12 +113,25 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
     const dots: typeof order = []
     // Bubbles and dots stay above the hint bar at the bottom of the world; on a phone it wraps onto
     // two or three lines, so its real top is measured.
-    const first = Object.values(pins.current).find(Boolean)
-    const hint = first?.closest('.street3d')?.querySelector<HTMLElement>('.scene-hint')
-    const floor = hint ? hint.offsetTop - 6 : size.height - 44
+    if (floorAt.current.width !== size.width || floorAt.current.height !== size.height) {
+      const first = Object.values(pins.current).find(Boolean)
+      const hint = first?.closest('.street3d')?.querySelector<HTMLElement>('.scene-hint')
+      floorAt.current = { width: size.width, height: size.height, floor: hint ? hint.offsetTop - 6 : size.height - 44 }
+    }
+    const floor = floorAt.current.floor
     for (const o of order) {
       const el = pins.current[o.id]!
-      const w = el.offsetWidth, h = el.offsetHeight
+      if (o.off) {
+        if (!o.back) dots.push(o)
+        continue
+      }
+      // A dot turning back into a bubble is measured as a bubble, not as a dot.
+      let measured = sizes.current[o.id]
+      if (!measured || !el.classList.contains('edge')) {
+        el.classList.remove('edge')
+        measured = sizes.current[o.id] = { w: el.offsetWidth, h: el.offsetHeight }
+      }
+      const { w, h } = measured
       // Keep the whole bubble inside the frame.
       const x = Math.min(Math.max(o.x, w / 2 + 4), size.width - w / 2 - 4)
       const hits = (y: number) => placed.find((q) => Math.abs(x - q.x) < (w + q.w) / 2 + 4 && y > q.y - q.h - 4 && y - h < q.y + 4)
@@ -123,32 +142,30 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
         y = Math.max(o.y, h + 4)
         for (let q = hits(y), n = 0; q && n < 12; q = hits(y), n++) y = q.y + h + 6
       }
-      // A bubble pushed down into the hint bar at the bottom is hidden: the cards below the world
-      // still list every topic, and sliding the world brings the bubble back.
-      const off = o.off || y > floor
-      if (off) {
-        // Not on the picture (or no room for it): it becomes a dot, unless it is round the back of
-        // something, where turning the world brings it into view.
-        if (!o.back) dots.push(o)
+      // A bubble pushed down into the hint bar at the bottom becomes a dot.
+      if (y > floor) {
+        dots.push(o)
         continue
       }
       placed.push({ x, y, w, h })
-      el.classList.remove('edge')
+      if (el.classList.contains('edge')) el.classList.remove('edge')
       el.style.visibility = ''
       el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`
     }
     // A thing off the picture shows as a small dot at the edge on its side, with an arrow to it, so
     // every topic can still be found in the world (a phone shows only part of it). A dot opens its
     // topic, like a bubble. Dots never cover a bubble or each other.
+    // Things round the back of something hide: turning the world brings them into view.
     for (const o of order) if (o.back) pins.current[o.id]!.style.visibility = 'hidden'
     const D = 44, half = D / 2
-    const top = half + 4, bottom = floor - half
+    // Room above the top dots for their ▲.
+    const top = half + 18, bottom = floor - half
     for (const o of dots) {
       const el = pins.current[o.id]!
       // A dot at the left or right hugs that edge, and a full column spills into the next one,
       // further in. A dot above or below the picture tries its own place, then steps sideways.
       let spot: { x: number; y: number } | null = null
-      const tries = o.side === 'left' || o.side === 'right' ? [0, 1, 2, 3] : [0, 1, -1, 2, -2, 3, -3]
+      const tries = o.side === 'left' || o.side === 'right' ? [0, 1, 2, 3] : [0, 1, -1, 2, -2, 3, -3, 4, -4]
       for (let k = 0; k < tries.length && !spot; k++) {
         const inset = half + 16 + tries[k] * (D + 8)
         const x = o.side === 'left' ? inset : o.side === 'right' ? size.width - inset
@@ -162,8 +179,8 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
         }
         if (y >= top && y <= bottom && !hits(y)) spot = { x, y }
       }
-      el.classList.add('edge')
-      el.dataset.side = o.side
+      if (!el.classList.contains('edge')) el.classList.add('edge')
+      if (el.dataset.side !== o.side) el.dataset.side = o.side
       el.style.visibility = spot ? '' : 'hidden'
       if (!spot) continue
       el.style.transform = `translate(${spot.x}px, ${spot.y}px) translate(-50%, -50%)`
@@ -176,10 +193,11 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
 
 /** The bubbles themselves: plain links over the canvas, so they work with a keyboard too. */
 export function BubbleLinks({ live, pins, names }: { live: Set<string>; pins: Pins; names: Record<string, [string, string]> }) {
+  // data-dot is the one character an edge dot shows (see worldNames.ts).
   return (
     <div className="street-pins">
       {[...live].map((id) => (
-        <a key={id} ref={(a) => { pins.current[id] = a }} className="street-pin" href={`#${id}`} style={{ visibility: 'hidden' }}>
+        <a key={id} ref={(a) => { pins.current[id] = a }} className="street-pin" href={`#${id}`} data-dot={dotOf(id, names[id][0])} style={{ visibility: 'hidden' }}>
           {names[id][0]}<small>{names[id][1]}</small>
         </a>
       ))}

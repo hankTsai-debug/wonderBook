@@ -194,10 +194,12 @@ test('a topic links to related topics, and a link opens that topic', async ({ pa
   await expect(page.getByRole('navigation', { name: /也看看/ }).getByRole('link', { name: /皮膚/ })).toBeVisible()
 })
 
-// Records every sound the page starts, so a test can see what was read aloud.
+// Records every sound the page starts and every pause, so a test can see what was read aloud and
+// that nothing stopped it straight away.
 const recordPlays = (page: Page, refuse = false) => page.addInitScript((refuse) => {
   const w = window as unknown as { plays: string[] }
   w.plays = []
+  HTMLMediaElement.prototype.pause = function () { w.plays.push('pause') }
   HTMLMediaElement.prototype.play = function () {
     w.plays.push(this.src)
     return refuse && !this.src.startsWith('data:')
@@ -215,6 +217,9 @@ test('at 小小, a topic reads its first fact aloud as it opens', async ({ page 
   await page.getByRole('link', { name: /太陽和行星/ }).click()
   await expect(page.getByText('太陽比地球大很多很多。')).toBeVisible()
   await expect.poll(() => voicePlays(page)).not.toEqual([])
+  // The reading is still going: the last thing that happened is a clip starting, not a pause.
+  await page.waitForTimeout(800)
+  expect(await page.evaluate(() => (window as unknown as { plays: string[] }).plays.at(-1))).toContain('/voice/')
   await expect(page.locator('.listen.nudge')).toHaveCount(0)
 })
 
@@ -246,6 +251,17 @@ test('on a phone, every thing in a 3D world has a bubble or an edge dot, and a d
     const hidden = await page.locator('.street-pin').evaluateAll((as) => as
       .filter((a) => (a as HTMLElement).style.visibility === 'hidden').map((a) => a.getAttribute('href')))
     expect(hidden, shelf).toEqual([])
+    // Each dot sits inside the picture and above the hint bar, and covers no bubble or dot.
+    const world = (await page.locator('.street3d').boundingBox())!
+    const hintTop = (await page.locator('.street3d .scene-hint').boundingBox())!.y
+    const boxes = await page.locator('.street-pin').evaluateAll((as) => as.map((a) => {
+      const r = a.getBoundingClientRect()
+      return { id: a.getAttribute('href')!, dot: a.classList.contains('edge'), l: r.left, r: r.right, t: r.top, b: r.bottom }
+    }))
+    for (const d of boxes.filter((b) => b.dot)) {
+      expect(d.l >= world.x && d.r <= world.x + world.width && d.t >= world.y && d.b <= hintTop, `${shelf}: ${d.id} inside`).toBe(true)
+      for (const o of boxes) if (o.id !== d.id) expect(d.l < o.r && o.l < d.r && d.t < o.b && o.t < d.b, `${shelf}: ${d.id} covers ${o.id}`).toBe(false)
+    }
   }
   // The giraffe stands far right of the park, off a phone's picture.
   await page.goto('/#animals')

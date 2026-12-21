@@ -143,12 +143,11 @@ a.tile:hover { transform: translateY(-3px); }
 .street-pin { position: absolute; left: 0; top: 0; pointer-events: auto; min-height: 44px; padding: 5px 12px 6px; border: 3px solid #fff; border-radius: 16px; background: #3F5873; color: #fff; text-decoration: none; text-align: center; white-space: nowrap; font-size: 18px; font-weight: 900; line-height: 1.15; box-shadow: 0 3px 10px #0004; }
 .street-pin small { display: block; font-size: 12px; font-weight: 700; opacity: 0.9; }
 .street-pin::after { content: ""; position: absolute; left: 50%; bottom: -11px; margin-left: -8px; border: 8px solid transparent; border-top-color: #fff; }
-/* A thing off the picture: a round dot at the edge with the name's first character and an arrow
+/* A thing off the picture: a round dot at the edge with one character of its name and an arrow
    to the side it is on. The whole name stays in the link (font-size 0) for screen readers. */
 .street-pin.edge { width: 44px; height: 44px; padding: 0; border-radius: 50%; font-size: 0; line-height: 38px; }
-.street-pin.edge::first-letter { font-size: 18px; }
 .street-pin.edge small { display: none; }
-.street-pin.edge::after { content: none; }
+.street-pin.edge::after { content: attr(data-dot); position: static; margin: 0; border: 0; font-size: 18px; }
 .street-pin.edge[data-side]::before { position: absolute; top: 50%; margin-top: -6px; font-size: 12px; line-height: 12px; color: #3F5873; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
 .street-pin.edge[data-side="left"]::before { content: "◀"; left: -15px; }
 .street-pin.edge[data-side="right"]::before { content: "▶"; right: -15px; }

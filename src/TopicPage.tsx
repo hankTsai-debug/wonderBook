@@ -51,6 +51,7 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
   // The little level (4–6) can't read yet, so each new fact is read aloud as soon as it is tapped.
   const goTo = (i: number) => {
     setFact(i)
+    setNudge(false)
     if (level === 'little') readFact(i)
   }
   const choose = (i: number) => {
@@ -63,14 +64,20 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
   // again when a child switches to 小小. Once per topic and level, so it doesn't repeat itself.
   // A topic with its own tune (the garbage truck's 給愛麗絲) lets the tune play instead: the voice
   // would stop it, and the Listen button pulses for the fact.
+  const first = topic.facts[0].text[level]
+  const clipsIn = canSay([{ text: first.zh, lang: 'zh' }, { text: first.en, lang: 'en' }])
   const readOnce = useRef('')
   useEffect(() => {
     const key = `${topic.id}/${level}`
-    if (level !== 'little' || !canListen || readOnce.current === key) return
+    if (level !== 'little' || !clipsIn || !canListen || readOnce.current === key) return
     readOnce.current = key
     if (hasTune && musicOn()) setNudge(true)
     else readFact(fact, () => setNudge(true))
-  })
+    // React's dev mode mounts twice and the first unmount hushes the voice: read again then.
+    return () => { readOnce.current = '' }
+    // Only a new topic, a new level or the clips arriving start a reading, not a new fact.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [topic.id, level, clipsIn])
   const siblings = topicsIn(topic.category)
   const nextTopic = siblings[(siblings.indexOf(topic) + 1) % siblings.length]
   const related = relatedTo(topic.id)

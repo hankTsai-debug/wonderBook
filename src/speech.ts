@@ -34,23 +34,27 @@ let turn = 0
 // started it once. So the child's first tap anywhere (on a card or a bubble, to reach a topic) plays
 // this silence, and after that a page can read aloud by itself, for example the first fact at 小小.
 const SILENCE = 'data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA'
+// The events a browser counts as a real tap: a finger's pointerdown/touchstart does not count, only
+// the moment it lifts. The unlock stays armed until a play actually works, so a refused try is
+// tried again on the next tap.
+const TAPS = ['pointerup', 'touchend', 'click', 'keydown'] as const
 let unlocked = false
+function done() {
+  unlocked = true
+  for (const t of TAPS) removeEventListener(t, unlock, true)
+}
 function unlock() {
   if (unlocked || !player) return
-  unlocked = true
-  removeEventListener('pointerdown', unlock, true)
-  removeEventListener('keydown', unlock, true)
-  if (player.src && !player.paused) return // A clip is already playing, so the element is unlocked.
+  if (player.src && !player.paused) return // A clip is playing; when it started, done() ran.
+  // Forget any refused reading, so the silence ending doesn't start its next sentence.
+  turn++
+  player.onended = null
   player.src = SILENCE
-  player.play().catch(() => {
-    // A real clip replaced the silence before it started, which is fine; or the browser refused,
-    // and then say() reports the refusal to the page.
+  player.play().then(done, () => {
+    // A real clip replaced the silence before it started, or the browser refused: try next tap.
   })
 }
-if (player) {
-  addEventListener('pointerdown', unlock, true)
-  addEventListener('keydown', unlock, true)
-}
+if (player) for (const t of TAPS) addEventListener(t, unlock, true)
 
 /**
  * Reads the parts in order, Chinese first when given first. Call it from a tap, or after the first
@@ -66,7 +70,7 @@ export function say(parts: { text: string; lang: Lang }[], onBlocked?: () => voi
     if (mine !== turn || i >= queue.length) return
     player.src = BASE + queue[i]
     player.onended = () => next(i + 1)
-    player.play().catch((err: unknown) => {
+    player.play().then(done, (err: unknown) => {
       if (err instanceof DOMException && err.name === 'NotAllowedError' && onBlocked) onBlocked()
       else console.warn('Voice clip did not play', err)
     })
