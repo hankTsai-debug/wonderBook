@@ -10,11 +10,12 @@ import { B, BubbleLinks, Bubbles, Egg, type Pins, Rod, Spot, useHold, type V3 } 
 // topics: the brain, the lungs, the heart, the stomach and gut, and the bones. Beside the kid stand a
 // big tooth cut in half (teeth), a big eye that blinks (blinking), a bed under the moon (sleep), an arm
 // model that lifts a ball (muscles), a cut-open ear that hears a drum (ears) and a loop of blood vessel
-// with a pumping heart (blood). The heart beats, the lungs breathe, the stomach squeezes, the eye
-// blinks, the arm lifts and blood cells flow; while a finger or the mouse is on the picture they stop.
+// with a pumping heart (blood), a block of skin cut open (skin), a big hair in its follicle (hair), five
+// friends with different skin colours under a sun (skin colour) and a play corner (getting stronger). The heart beats, the lungs breathe, the stomach squeezes, the eye
+// blinks, the arm lifts, blood cells flow, a sweat drop rises, new hair cells climb and a ball bounces; while a finger or the mouse is on the picture they stop.
 
 const names = NAMES.body
-const LIFT: Record<string, number> = { brain: 0.5, teeth: 0.5, blinking: 0.5, sleep: 0.6, muscles: 0.4, ears: 0.4, blood: 0.4 }
+const LIFT: Record<string, number> = { brain: 0.5, teeth: 0.5, blinking: 0.5, sleep: 0.6, muscles: 0.4, ears: 0.4, blood: 0.4, skin: 0.4, hair: 0.3, 'skin-color': 0.4, stronger: 0.4 }
 // Bubbles that would sit on top of each other on the chest point at their own part instead
 // (points are in each thing's own space).
 const ANCHOR: Record<string, V3> = { lungs: [-0.8, 8.05, 0.3], heart: [0.05, 0.75, 0.05], bones: [0.75, 2.4, 0.3], stomach: [0.6, 5.55, 0.9], muscles: [-1.1, 4.3, 0] }
@@ -141,6 +142,10 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
   const ossicles = useRef<Group>(null)
   const cells = useRef<(Group | null)[]>([])
   const pump = useRef<Group>(null)
+  const sweat = useRef<Mesh>(null)
+  const hairCells = useRef<(Mesh | null)[]>([])
+  const friends = useRef<(Group | null)[]>([])
+  const ball = useRef<Mesh>(null)
   const time = useRef(1)
   const brain = useBrain()
   const tooth = useTooth()
@@ -196,6 +201,23 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       g.rotation.set(t * 0.7 + i, i, t * 0.4)
     })
     pump.current?.scale.setScalar(1 + beat * 0.12)
+    // A sweat drop comes up out of the pore, sits on the skin and fades.
+    if (sweat.current) {
+      const k = still ? 0.6 : (t * 0.35) % 1
+      sweat.current.position.y = 4.15 + Math.min(k, 0.5) * 0.5
+      sweat.current.scale.setScalar(k < 0.85 ? 0.6 + k * 0.6 : (1 - k) * 7)
+    }
+    // New cells at the bottom of the follicle push the hair up.
+    hairCells.current.forEach((m, i) => {
+      if (!m) return
+      const k = still ? i / 4 : (t * 0.3 + i / 4) % 1
+      m.position.y = 2.1 + k * 1.2
+      m.scale.setScalar(1 - k * 0.6)
+    })
+    // The five friends wave a little, one after another.
+    friends.current.forEach((g, i) => { if (g) g.position.y = still ? 0 : Math.max(0, Math.sin(t * 2.4 - i * 0.6)) * 0.18 })
+    // The ball bounces on the mat.
+    if (ball.current) ball.current.position.y = 0.4 + (still ? 0 : Math.abs(Math.sin(t * 2.6)) * 1.1)
   })
 
   const s = (id: string, where: V3, children: ReactNode) => (
@@ -207,15 +229,15 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       <color attach="background" args={['#DDEFF0']} />
       <hemisphereLight args={['#FFFFFF', '#C9A77E', 1.6]} />
       <directionalLight position={[-8, 18, 14]} intensity={1.8} castShadow shadow-mapSize={[4096, 4096]}
-        shadow-camera-left={-16} shadow-camera-right={16} shadow-camera-top={16} shadow-camera-bottom={-4} />
+        shadow-camera-left={-20} shadow-camera-right={20} shadow-camera-top={16} shadow-camera-bottom={-4} />
 
       {/* the room: a wooden floor, a round rug, a pale wall with a height chart */}
-      <mesh rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[34, 18]} /><meshStandardMaterial color="#E6C79C" roughness={0.9} /></mesh>
-      {Array.from({ length: 12 }, (_, i) => <mesh key={i} rotation-x={-Math.PI / 2} position={[-16.5 + i * 3, 0.005, 0]}><planeGeometry args={[0.04, 18]} /><meshBasicMaterial color="#C9A577" /></mesh>)}
+      <mesh rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[40, 18]} /><meshStandardMaterial color="#E6C79C" roughness={0.9} /></mesh>
+      {Array.from({ length: 14 }, (_, i) => <mesh key={i} rotation-x={-Math.PI / 2} position={[-19.5 + i * 3, 0.005, 0]}><planeGeometry args={[0.04, 18]} /><meshBasicMaterial color="#C9A577" /></mesh>)}
       <mesh rotation-x={-Math.PI / 2} position={[0, 0.02, 0.5]} receiveShadow><circleGeometry args={[4.2, 64]} /><meshStandardMaterial color="#7FC8C0" /></mesh>
       <mesh rotation-x={-Math.PI / 2} position={[0, 0.03, 0.5]}><ringGeometry args={[3.4, 3.7, 64]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
-      <B s={[34, 15, 0.4]} p={[0, 0, -7.2]} c="#F3EAD8" />
-      <B s={[34, 0.6, 0.3]} p={[0, 0, -6.9]} c="#C9A577" />
+      <B s={[40, 15, 0.4]} p={[0, 0, -7.2]} c="#F3EAD8" />
+      <B s={[40, 0.6, 0.3]} p={[0, 0, -6.9]} c="#C9A577" />
       {/* the height chart on the wall, behind the kid */}
       <B s={[1.2, 13, 0.1]} p={[-3, 0.6, -6.95]} c="#FFFFFF" />
       {Array.from({ length: 13 }, (_, i) => <B key={i} s={[i % 2 ? 0.5 : 0.9, 0.08, 0.1]} p={[-3.15, 1 + i, -6.88]} c={['#E6261F', '#FFB400', '#4CB84C', '#2F8FDB'][i % 4]} />)}
@@ -488,6 +510,92 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
         })}
       </>)}
 
+      {/* a block of skin cut open like a cake: fat at the bottom, the thick dermis with blood vessels,
+          a sweat gland and a hair, and the thin epidermis on top */}
+      {s('skin', [-16, 0, -4.2], <>
+        <mesh position={[0, 0.06, 0]} scale={[1, 0.12, 1]}><sphereGeometry args={[0.9, 24, 12]} /><meshStandardMaterial color="#8A96A3" /></mesh>
+        <Rod p={[0, 1.2, 0]} h={2.4} r={0.1} c="#8A96A3" />
+        <B s={[2.8, 0.7, 1.6]} p={[0, 2.4, 0]} c="#FFE29A" />
+        {[-1, -0.35, 0.3, 0.95].map((x) => <mesh key={x} position={[x, 2.75, 0.8]} scale={[1, 0.8, 0.25]}><sphereGeometry args={[0.3, 20, 14]} /><meshStandardMaterial color="#FFD36B" /></mesh>)}
+        <B s={[2.8, 0.95, 1.6]} p={[0, 3.1, 0]} c="#F5A9A2" />
+        <B s={[2.8, 0.18, 1.6]} p={[0, 4.05, 0]} c="#F3C4A2" />
+        {/* a red and a blue blood vessel run through the dermis */}
+        {[[3.3, '#D7263D'], [3.5, '#3B5BDB']].map(([y, c]) => (
+          <mesh key={String(y)} position={[0, Number(y), 0.8]} rotation-z={Math.PI / 2}><cylinderGeometry args={[0.07, 0.07, 2.84, 14]} /><meshStandardMaterial color={String(c)} /></mesh>
+        ))}
+        {/* the sweat gland: a coil deep down and a tube up to a pore, with a drop of sweat */}
+        <mesh position={[0.75, 3.3, 0.82]}><torusGeometry args={[0.18, 0.06, 10, 24]} /><meshStandardMaterial color="#5E9ED0" /></mesh>
+        <mesh position={[0.75, 3.75, 0.82]}><cylinderGeometry args={[0.035, 0.035, 0.85, 10]} /><meshStandardMaterial color="#7FB8E0" /></mesh>
+        <mesh ref={sweat} position={[0.75, 4.2, 0.78]}><sphereGeometry args={[0.12, 20, 14]} /><meshStandardMaterial color="#6CC6F2" transparent opacity={0.85} roughness={0.1} /></mesh>
+        {/* a hair grows from its follicle up through the top */}
+        <mesh position={[-0.7, 3.55, 0.78]}><cylinderGeometry args={[0.12, 0.09, 0.9, 14]} /><meshStandardMaterial color="#C97C6B" /></mesh>
+        <mesh position={[-0.7, 4.3, 0.78]} rotation-z={0.15}><cylinderGeometry args={[0.03, 0.035, 1.7, 8]} /><meshStandardMaterial color="#3A2A20" /></mesh>
+        {/* a nerve: a thin yellow line */}
+        <mesh position={[-0.05, 3.7, 0.81]} rotation-z={1.2}><cylinderGeometry args={[0.025, 0.025, 0.9, 8]} /><meshStandardMaterial color="#F2C94C" /></mesh>
+      </>)}
+
+      {/* a big hair in its follicle: see-through skin, the follicle, the bulb fed by a blood vessel, new
+          cells climbing up, and the hair coming out the top; a comb lies on the stand's foot */}
+      {s('hair', [8, 0, 4.6], <>
+        <mesh position={[0, 0.06, 0]} scale={[1, 0.12, 1]}><sphereGeometry args={[0.9, 24, 12]} /><meshStandardMaterial color="#8A96A3" /></mesh>
+        <Rod p={[0, 0.9, 0]} h={1.8} r={0.1} c="#8A96A3" />
+        <mesh position={[0, 2.6, 0]}><boxGeometry args={[2, 1.6, 1.3]} /><meshStandardMaterial color="#F5B9A6" transparent opacity={0.45} depthWrite={false} /></mesh>
+        <B s={[2, 0.16, 1.3]} p={[0, 3.4, 0]} c="#EFA88F" />
+        <mesh position={[0, 2.75, 0]}><cylinderGeometry args={[0.26, 0.2, 1.3, 20, 1, true]} /><meshStandardMaterial color="#E48C7A" side={2} /></mesh>
+        <mesh position={[0, 2.05, 0]}><sphereGeometry args={[0.26, 22, 16]} /><meshStandardMaterial color="#C0485A" /></mesh>
+        <mesh position={[0, 1.88, 0]}><cylinderGeometry args={[0.045, 0.045, 0.3, 8]} /><meshStandardMaterial color="#D7263D" /></mesh>
+        <mesh position={[0, 3.8, 0]}><cylinderGeometry args={[0.1, 0.11, 3.4, 16]} /><meshStandardMaterial color="#3A2A20" roughness={0.6} /></mesh>
+        {[0, 1, 2, 3].map((i) => (
+          <mesh key={i} ref={(m) => { hairCells.current[i] = m }} position={[0, 2.1, 0]}><sphereGeometry args={[0.08, 12, 10]} /><meshStandardMaterial color="#FFD23F" /></mesh>
+        ))}
+        <group position={[0.35, 0.16, 0.55]} rotation-y={0.5}>
+          <B s={[0.9, 0.05, 0.18]} p={[0, 0, 0]} c="#E2554F" />
+          {Array.from({ length: 8 }, (_, i) => <B key={i} s={[0.04, 0.05, 0.2]} p={[-0.38 + i * 0.11, 0, 0.17]} c="#E2554F" />)}
+        </group>
+      </>)}
+
+      {/* five friends with different skin colours and hair, the same smile, under a bright sun */}
+      {s('skin-color', [-15, 0, 2], <>
+        <B s={[4.8, 0.25, 1.5]} p={[0, 0, 0]} c="#B07A4A" />
+        <mesh position={[0, 4.6, -0.6]}><sphereGeometry args={[0.45, 24, 18]} /><meshStandardMaterial color="#FFC93C" emissive="#FFB000" emissiveIntensity={0.6} /></mesh>
+        {Array.from({ length: 8 }, (_, i) => (
+          <mesh key={i} position={[Math.cos(i * 0.785) * 0.72, 4.6 + Math.sin(i * 0.785) * 0.72, -0.6]} rotation-z={i * 0.785 - Math.PI / 2}><coneGeometry args={[0.08, 0.28, 10]} /><meshStandardMaterial color="#FFC93C" /></mesh>
+        ))}
+        {[['#F8DCC8', '#E3B95A', '#FF8A5C'], ['#EBBE98', '#6B3F22', '#5EC8FF'], ['#C98D60', '#2E1F16', '#7BC043'], ['#94603E', '#1E1510', '#FFD23F'], ['#5F3D2A', '#140E0B', '#B98AF2']].map(([skin, hair, shirt], i) => (
+          <group key={i} position={[-1.8 + i * 0.9, 0.25, 0]}>
+            <group ref={(g) => { friends.current[i] = g }}>
+              {[-0.1, 0.1].map((x) => <mesh key={x} position={[x, 0.3, 0]}><cylinderGeometry args={[0.07, 0.07, 0.6, 10]} /><meshStandardMaterial color="#3B5BDB" /></mesh>)}
+              <mesh position={[0, 0.9, 0]}><capsuleGeometry args={[0.22, 0.35, 8, 18]} /><meshStandardMaterial color={shirt} /></mesh>
+              {[-1, 1].map((side) => <mesh key={side} position={[side * 0.3, 1.0, 0]} rotation-z={side * -0.5}><capsuleGeometry args={[0.06, 0.32, 6, 12]} /><meshStandardMaterial color={skin} /></mesh>)}
+              <mesh position={[0, 1.55, 0]}><sphereGeometry args={[0.3, 28, 20]} /><meshStandardMaterial color={skin} /></mesh>
+              <mesh position={[0, 1.62, -0.03]}><sphereGeometry args={[0.31, 28, 20, 0, Math.PI * 2, 0, Math.PI / 2.2]} /><meshStandardMaterial color={hair} /></mesh>
+              {[-1, 1].map((side) => <mesh key={side} position={[side * 0.1, 1.58, 0.27]}><sphereGeometry args={[0.04, 10, 8]} /><meshStandardMaterial color="#1B1B1B" /></mesh>)}
+              <mesh position={[0, 1.47, 0.27]} rotation={[0.2, 0, Math.PI]}><torusGeometry args={[0.09, 0.02, 6, 16, Math.PI]} /><meshStandardMaterial color="#7A2E2E" /></mesh>
+            </group>
+          </group>
+        ))}
+      </>)}
+
+      {/* a play corner: a climbing wall, a mat with a bouncing ball, a bowl of fruit and a cup of milk */}
+      {s('stronger', [16.2, 0, 2.2], <>
+        <B s={[2.6, 4.2, 0.25]} p={[0, 0, -1]} c="#F2D7A6" />
+        {Array.from({ length: 12 }, (_, i) => (
+          <mesh key={i} position={[-1 + (i % 4) * 0.66 + (Math.floor(i / 4) % 2) * 0.25, 0.8 + Math.floor(i / 4) * 1.15, -0.82]}><sphereGeometry args={[0.13, 14, 10]} /><meshStandardMaterial color={['#E2554F', '#2F8FDB', '#FFB400', '#4CB84C'][i % 4]} /></mesh>
+        ))}
+        <B s={[2.6, 0.12, 1.6]} p={[0, 0, 0]} c="#3B7FD0" />
+        <mesh ref={ball} position={[-0.5, 0.4, 0.3]} castShadow><sphereGeometry args={[0.3, 28, 20]} /><meshStandardMaterial color="#E2554F" /></mesh>
+        <group position={[0.9, 0, 0.7]}>
+          <Rod p={[0, 0.45, 0]} h={0.9} r={0.06} c="#B07A4A" />
+          <mesh position={[0, 0.92, 0]}><cylinderGeometry args={[0.55, 0.55, 0.06, 24]} /><meshStandardMaterial color="#C9A577" /></mesh>
+          <mesh position={[-0.15, 1.05, 0]} rotation-x={Math.PI}><sphereGeometry args={[0.28, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#FFFFFF" side={2} /></mesh>
+          <mesh position={[-0.22, 1.1, 0.02]}><sphereGeometry args={[0.11, 16, 12]} /><meshStandardMaterial color="#E8223A" /></mesh>
+          <mesh position={[-0.05, 1.1, 0.06]}><sphereGeometry args={[0.1, 16, 12]} /><meshStandardMaterial color="#FF9F1A" /></mesh>
+          <mesh position={[-0.15, 1.14, -0.08]} rotation-z={1.2}><capsuleGeometry args={[0.04, 0.22, 6, 10]} /><meshStandardMaterial color="#F4E04D" /></mesh>
+          <mesh position={[0.3, 1.1, 0.05]}><cylinderGeometry args={[0.1, 0.09, 0.3, 18]} /><meshStandardMaterial color="#FFFFFF" transparent opacity={0.8} /></mesh>
+          <mesh position={[0.3, 1.08, 0.05]}><cylinderGeometry args={[0.085, 0.08, 0.24, 18]} /><meshStandardMaterial color="#F7FBFF" /></mesh>
+        </group>
+      </>)}
+
       <Bubbles spots={spots} live={live} pins={pins} lift={LIFT} anchor={ANCHOR} />
     </>
   )
@@ -499,7 +607,7 @@ function Fit() {
   useEffect(() => {
     const cam = camera as typeof camera & { fov: number }
     const tan = Math.tan((cam.fov * Math.PI) / 360) * (size.width / size.height)
-    const d = Math.max((size.width < size.height ? 6.5 : 15) / tan, 21)
+    const d = Math.max((size.width < size.height ? 6.5 : 19.5) / tan, 21)
     camera.position.copy(new Vector3(0, 6.2, 0).add(new Vector3(0, 0.12, 1).normalize().multiplyScalar(d)))
   }, [camera, size.width, size.height])
   return null
@@ -521,7 +629,7 @@ export default function Body3D({ ids }: { ids: string[] }) {
           onChange={(e) => {
             // Sliding stays in the room: only left and right.
             const t = (e?.target as unknown as { target: Vector3 } | undefined)?.target
-            if (t) t.set(Math.max(-11, Math.min(11, t.x)), 6.2, 0)
+            if (t) t.set(Math.max(-13.5, Math.min(13.5, t.x)), 6.2, 0)
           }}
           minPolarAngle={0.9} maxPolarAngle={1.62} minAzimuthAngle={-1.1} maxAzimuthAngle={1.1} />
       </Canvas>

@@ -5,7 +5,7 @@ An animated encyclopedia for children aged 4–12, in Chinese and English. Part 
 
 Live: https://wonder-book-kids.pages.dev
 
-Nine categories, 97 topics: 天氣 Weather has twelve; 動物 Animals and 人體 Body have eleven each; 宇宙 Space has ten;
+Nine categories, 101 topics: 人體 Body has fifteen; 天氣 Weather has twelve; 動物 Animals has eleven; 宇宙 Space has ten;
 恐龍 Dinosaurs has six; 海洋 Ocean has five; 物理 Physics and 地球 Earth have eleven each; 生活科技 How things
 work has twenty (Hank's choices, 2026-12-17 to 2026-12-21). Eleven topics started as questions from the "What If"
 YouTube channel, rewritten calmly from NASA, NIH and museum sources; that channel's videos are not used. Only 太陽和行星 has a 3D scene too, to compare the two kinds of
@@ -18,7 +18,8 @@ shelf opens on a valley long ago, with a fossil in the rock cut open below. The 
 opens on a turning globe with a slice cut out to show the layers inside; its land shapes are Natural
 Earth's (public domain, from the `world-atlas` package). The 天氣 shelf opens on a town by the sea under a big sky, day
 on one side and night on the other. The 人體 shelf opens on a see-through kid in a bedroom, with a tooth cut
-in half, a big blinking eye, a bed, an ear and an arm on stands, and a loop of blood. The 動物 shelf opens on an animal park with a meadow, a pond, an Asian
+in half, a big blinking eye, a bed, an ear and an arm on stands, a loop of blood, a cut-open block of skin, a hair growing from its root, five friends
+with different skin tones, and a play corner. The 動物 shelf opens on an animal park with a meadow, a pond, an Asian
 forest, an African savanna, a cold sea with krill, and ice with penguins and seals; its insects are drawn much bigger than life. Topics with a real sound (垃圾車 plays 給愛麗絲, the walk signal's 布穀,
 the EasyCard 嗶) play it softly once when the page opens; `src/music.ts` makes the notes, so there are no
 recordings, and a 聲音 button turns it off. When a video ends, the player closes and our own thumbnail

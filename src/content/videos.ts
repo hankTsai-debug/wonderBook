@@ -373,4 +373,20 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     en: { id: "_cD4TcgKaLg", title: "Don't Miss A Beat: All About Blood", channel: "Children's National", seconds: 222 },
     zh: { id: "I4vY9TOBkLs", title: "2024年12月號學習版【不可思議的大發現】血液的祕密", channel: "巧虎TV（台灣巧連智官方頻道）", seconds: 379 },
   },
+  "skin": {
+    en: { id: "aMGgCxUyXT8", title: "How Your Skin Works", channel: "Nemours KidsHealth", seconds: 388 },
+    zh: { id: "2z_s2ZXPvAs", title: "【＃未來小學堂】皮膚好神奇！為什麼我們的皮膚長得這樣？｜未來兒童｜未來親子TV", channel: "未來親子TV", seconds: 626 },
+  },
+  "hair": {
+    en: { id: "jWPuYog0pXg", title: "How Your Hair Works", channel: "Nemours KidsHealth", seconds: 311 },
+    zh: { id: "fFjPodWMN4k", title: "剪頭髮、剪指甲，為什麼不會痛？｜星可跟卡勒・今晚三個為什麼 #17-2", channel: "星可與卡勒的三個為什麼", seconds: 251 },
+  },
+  "skin-color": {
+    en: { id: "Dk_HYAiS26I", title: "Wondering About Skin Color", channel: "Sesame Workshop", seconds: 188 },
+    zh: { id: "D39MY8yzJqw", title: "皮肤颜色为什么会不一样？ | 朱妮托尼兒歌 | 黑色素 | 人体小奥秘 | Kids Song in Chinese | 兒歌童謠 | 卡通動畫 | 朱妮托尼童話故事 | JunyTony", channel: "朱妮托尼 中文 - 儿歌童话", seconds: 205 },
+  },
+  "stronger": {
+    en: { id: "lSuekPtI_Kc", title: "PHYSICAL EXERCISE for Children 🏃‍♂️ Benefits of SPORTS for Children 🏋️ Physical Education", channel: "Smile and Learn - English", seconds: 335 },
+    zh: { id: "iTvuMXWPpzs", title: "「我的餐盤」均衡飲食_兒童篇", channel: "衛生福利部國民健康署", seconds: 75 },
+  },
 }

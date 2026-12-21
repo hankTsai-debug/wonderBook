@@ -41,6 +41,7 @@ export const NAMES = {
     heart: ['心臟', 'Heart'], bones: ['骨頭', 'Bones'], teeth: ['牙齒', 'Teeth'], brain: ['大腦', 'Brain'], lungs: ['肺', 'Lungs'],
     sleep: ['睡覺', 'Sleep'], blinking: ['眨眼', 'Blinking'],
     stomach: ['胃', 'Stomach'], muscles: ['肌肉', 'Muscles'], ears: ['耳朵', 'Ears'], blood: ['血液', 'Blood'],
+    skin: ['皮膚', 'Skin'], hair: ['頭髮', 'Hair'], 'skin-color': ['膚色', 'Skin colour'], stronger: ['變強壯', 'Get stronger'],
   }),
   animals: names({
     butterfly: ['蝴蝶', 'Butterfly'], honeybee: ['蜜蜂', 'Honeybee'], elephant: ['亞洲象', 'Elephant'], penguin: ['皇帝企鵝', 'Penguin'],

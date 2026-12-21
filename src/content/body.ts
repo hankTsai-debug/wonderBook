@@ -17,6 +17,11 @@ const MUSCLES = BONES
 const EARS = 'https://www.nemours.org/kidshealth/parents/articles/ears.html'
 const HEARING_NIDCD = 'https://www.nidcd.nih.gov/health/how-do-we-hear'
 const BLOOD = 'https://www.nemours.org/kidshealth/parents/articles/blood.html'
+const SKIN = 'https://www.nemours.org/kidshealth/parents/articles/skin.html'
+const HAIR_SKIN_NAILS = 'https://www.nemours.org/kidshealth/parents/articles/skin-hair-nails.html'
+const SUN_SAFETY = 'https://www.nemours.org/kidshealth/parents/articles/sun-safety.html'
+const EXERCISE = 'https://www.nemours.org/kidshealth/parents/articles/exercise.html'
+const HEALTHY_EATING = 'https://www.nemours.org/kidshealth/parents/articles/habits.html'
 
 export const TOPICS: Topic[] = [
   {
@@ -668,6 +673,250 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '白血球', en: 'White blood cells' },
         { zh: '紅血球', en: 'Red blood cells' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'skin',
+    category: 'body',
+    title: { zh: '皮膚', en: 'Skin' },
+    scene: 'skin',
+    facts: [
+      {
+        focus: 'shield',
+        source: SKIN,
+        text: {
+          little: { zh: '皮膚是身體最大的器官。', en: 'Skin is your body\'s biggest organ.' },
+          middle: {
+            zh: '皮膚包住整個身體。它像一面盾牌，把細菌擋在外面。',
+            en: 'Skin covers your whole body. It works like a shield and keeps germs out.',
+          },
+          big: {
+            zh: '皮膚是身體最大的器官，保護身體裡面的一切。它擋住細菌和有害的東西。它也把水留在身體裡，洗澡時也不會像海綿一樣吸水。',
+            en: 'Skin is your body\'s biggest organ, and it protects everything inside. It keeps germs and harmful things out. It also keeps water in, so you don\'t soak up bath water like a sponge.',
+          },
+        },
+      },
+      {
+        focus: 'layers',
+        source: HAIR_SKIN_NAILS,
+        text: {
+          little: { zh: '皮膚有三層。', en: 'Skin has three layers.' },
+          middle: {
+            zh: '最外面一層一直在做新的細胞。舊的細胞會慢慢掉下來。',
+            en: 'The outer layer keeps making new cells. Old cells slowly flake off the top.',
+          },
+          big: {
+            zh: '最外層叫表皮，大約每 28 天全部換新，所以小傷口好得快。中間的真皮有血管、神經和毛囊。最下面一層存著脂肪，幫身體保暖。',
+            en: 'The outer layer, the epidermis, is replaced about every 28 days, so small cuts heal fast. The middle layer, the dermis, has blood vessels, nerves and hair roots. The bottom layer stores fat and keeps you warm.',
+          },
+        },
+      },
+      {
+        focus: 'sweat',
+        source: SKIN,
+        text: {
+          little: { zh: '流汗會讓身體涼下來。', en: 'Sweat helps your body cool down.' },
+          middle: {
+            zh: '皮膚裡有很多汗腺。身體太熱的時候，汗腺就會做出汗水。',
+            en: 'Your skin has lots of sweat glands. When you get too hot, they make sweat.',
+          },
+          big: {
+            zh: '汗腺在真皮裡，熱的時候做出汗，幫身體降溫。冷的時候，皮膚幫忙把熱留在身體裡。皮膚裡的神經，讓你感覺到冷、熱和痛。',
+            en: 'Sweat glands in the dermis make sweat to cool you when you are hot. When you are cold, skin helps keep heat in. Nerves in your skin let you feel cold, heat and pain.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '皮膚會幫身體做什麼？', en: 'What does your skin do?' },
+      answers: [
+        { zh: '把細菌擋在外面', en: 'Keeps germs out' },
+        { zh: '幫你消化食物', en: 'Digests your food' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'hair',
+    category: 'body',
+    title: { zh: '頭髮', en: 'Hair' },
+    scene: 'hair',
+    facts: [
+      {
+        focus: 'root',
+        source: HAIR_SKIN_NAILS,
+        text: {
+          little: { zh: '頭髮從皮膚裡的毛囊長出來。', en: 'Hair grows from tiny pits in your skin.' },
+          middle: {
+            zh: '每根頭髮都從毛囊長出來。毛囊底部的細胞一直做新的頭髮。',
+            en: 'Each hair grows from a pit called a follicle. Cells at the bottom keep making new hair.',
+          },
+          big: {
+            zh: '毛囊是皮膚裡像小袋子的洞。最底部有血管送養分，新的細胞在那裡一直長出來。毛囊的形狀，決定頭髮是捲的還是直的。',
+            en: 'A follicle is a small pit in your skin. At its bottom, a blood vessel feeds the cells that make new hair. The shape of the follicle makes hair curly or straight.',
+          },
+        },
+      },
+      {
+        focus: 'cut',
+        source: HAIR_SKIN_NAILS,
+        text: {
+          little: { zh: '剪頭髮不會痛。', en: 'A haircut doesn\'t hurt.' },
+          middle: {
+            zh: '頭髮沒有神經，也沒有血管。所以剪頭髮的時候不會痛。',
+            en: 'Hair has no nerves and no blood. That\'s why cutting it doesn\'t hurt.',
+          },
+          big: {
+            zh: '頭髮主要是一種很硬的蛋白質，叫角蛋白，指甲裡也有。細胞往上推的時候，會變成角蛋白，然後死掉。我們看到的頭髮，已經不是活的了。',
+            en: 'Hair is made mostly of a hard protein called keratin, like your nails. As hair cells move up, they turn into keratin and die. The hair you can see is not alive.',
+          },
+        },
+      },
+      {
+        focus: 'guard',
+        source: HAIR_SKIN_NAILS,
+        text: {
+          little: { zh: '眉毛和睫毛保護眼睛。', en: 'Eyebrows and eyelashes protect your eyes.' },
+          middle: {
+            zh: '睫毛和眉毛擋住灰塵和強光。鼻子裡的毛也會擋住灰塵。',
+            en: 'Eyelashes and eyebrows block dust and bright light. Hairs in your nose catch dust too.',
+          },
+          big: {
+            zh: '頭上的頭髮擋太陽，也幫頭保暖。身體上細細的毛也能保暖。頭髮在夏天長得比冬天快。',
+            en: 'Hair on your head blocks the sun and keeps your head warm. Fine hair on your body keeps you warm too. Hair grows faster in summer than in winter.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '剪頭髮為什麼不會痛？', en: 'Why doesn\'t a haircut hurt?' },
+      answers: [
+        { zh: '頭髮沒有神經', en: 'Hair has no nerves' },
+        { zh: '頭髮很軟', en: 'Hair is soft' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'skin-color',
+    category: 'body',
+    title: { zh: '膚色', en: 'Skin colour' },
+    scene: 'skin-color',
+    facts: [
+      {
+        focus: 'melanin',
+        source: SKIN,
+        text: {
+          little: { zh: '黑色素讓皮膚有顏色。', en: 'Melanin gives skin its colour.' },
+          middle: {
+            zh: '皮膚裡有細胞會做黑色素。黑色素多，皮膚就深；黑色素少，皮膚就淺。',
+            en: 'Some skin cells make melanin. More melanin makes darker skin, and less makes lighter skin.',
+          },
+          big: {
+            zh: '表皮裡的黑色素細胞會做出黑色素。黑色素越多，皮膚顏色越深。頭髮的顏色，也是黑色素給的。',
+            en: 'Cells called melanocytes in the outer skin make melanin. The more melanin they make, the darker the skin. Melanin gives hair its colour too.',
+          },
+        },
+      },
+      {
+        focus: 'same',
+        source: HAIR_SKIN_NAILS,
+        text: {
+          little: { zh: '每個人都有做黑色素的細胞。', en: 'Everyone has cells that make melanin.' },
+          middle: {
+            zh: '每個人的黑色素細胞差不多一樣多。不一樣的是，它們做了多少黑色素。',
+            en: 'Everyone has about the same number of melanin cells. The difference is how much melanin they make.',
+          },
+          big: {
+            zh: '每個人的黑色素細胞，數量差不多一樣。有些人的細胞做比較多黑色素，有些人做比較少。所以世界上有好多好多種膚色。',
+            en: 'All people have about the same number of melanin cells. Some make more melanin, and some make less. That is why people have so many different skin colours.',
+          },
+        },
+      },
+      {
+        focus: 'sun',
+        source: SUN_SAFETY,
+        text: {
+          little: { zh: '每種膚色都要防曬。', en: 'Every skin colour needs sun protection.' },
+          middle: {
+            zh: '黑色素會吸收太陽的紫外線。膚色越深，黑色素越多。',
+            en: 'Melanin soaks up the sun\'s UV rays. Darker skin has more melanin.',
+          },
+          big: {
+            zh: '黑色素越多，能吸收的紫外線越多。可是曬黑代表皮膚已經受傷了。不管什麼膚色，出門都要擦防曬、戴帽子。',
+            en: 'More melanin can soak up more UV rays. But a tan means the skin is already hurt. Every child, with any skin colour, needs sunscreen and a hat.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '皮膚的顏色是哪一種東西給的？', en: 'What gives skin its colour?' },
+      answers: [
+        { zh: '黑色素', en: 'Melanin' },
+        { zh: '血液', en: 'Blood' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'stronger',
+    category: 'body',
+    title: { zh: '怎樣讓身體變強壯', en: 'How to grow strong' },
+    scene: 'stronger',
+    facts: [
+      {
+        focus: 'play',
+        source: EXERCISE,
+        text: {
+          little: { zh: '每天跑跑跳跳，身體會變強壯。', en: 'Play hard every day to grow strong.' },
+          middle: {
+            zh: '小朋友每天最好動一個小時以上。跑步、跳躍、爬攀爬架都算。',
+            en: 'Kids should move for at least an hour a day. Running, jumping and climbing all count.',
+          },
+          big: {
+            zh: '攀爬、倒立和伏地挺身讓肌肉變強壯。跑、跳和單腳跳讓骨頭變強壯。變強壯不一定要舉重，玩耍就是很好的運動。',
+            en: 'Climbing, handstands and push-ups make muscles stronger. Running, jumping and hopping build strong bones. Getting strong doesn\'t have to mean lifting weights, because play counts.',
+          },
+        },
+      },
+      {
+        focus: 'food',
+        source: HEALTHY_EATING,
+        text: {
+          little: { zh: '吃很多種食物，身體才會強壯。', en: 'Eat lots of different foods to grow strong.' },
+          middle: {
+            zh: '每一餐都吃一些水果或蔬菜。吃很多種不同的食物最好。',
+            en: 'Eat some fruit or vegetables at every meal. A mix of many foods is best.',
+          },
+          big: {
+            zh: '蛋、魚、豆子和堅果都有蛋白質。每一餐都吃水果或蔬菜，一天至少五份。少喝汽水和含糖飲料。',
+            en: 'Eggs, fish, beans and nuts give you protein. Eat fruit or vegetables at every meal, at least five servings a day. Drink fewer sodas and sugary drinks.',
+          },
+        },
+      },
+      {
+        focus: 'rest',
+        source: SLEEP_NHLBI_WHY,
+        text: {
+          little: { zh: '睡飽覺，身體才會長大。', en: 'A good sleep helps your body grow.' },
+          middle: {
+            zh: '睡覺的時候，身體還在努力工作。它幫你長大，也讓你保持健康。',
+            en: 'While you sleep, your body keeps working. It helps you grow and stay healthy.',
+          },
+          big: {
+            zh: '小朋友睡覺時，身體會幫忙長大和發育。睡覺時，大腦和身體也在保持健康。運動、吃得好、睡得飽，三件事一起做，身體就會越來越強壯。',
+            en: 'In children, sleep helps the body grow and develop. During sleep, your brain and body keep themselves healthy. Play, good food and good sleep together make you stronger.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '哪一種方法能讓骨頭變強壯？', en: 'Which helps build strong bones?' },
+      answers: [
+        { zh: '跑跑跳跳', en: 'Running and jumping' },
+        { zh: '一直坐著看電視', en: 'Sitting and watching TV' },
       ],
       correct: 0,
     },
