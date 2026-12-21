@@ -326,3 +326,37 @@ test('a safety question the facts do not teach is called a safety tip, not a qui
   await page.goto('/#solar-system')
   await expect(page.getByRole('region', { name: '小測驗 Quick quiz' })).toBeVisible()
 })
+
+test('a 3D world fills the screen with ⤢, or by itself when a phone is turned sideways', async ({ page }) => {
+  const frame = page.locator('.world-frame')
+  const world = async () => { const b = (await page.locator('.street3d').boundingBox())!; return [Math.round(b.width), Math.round(b.height)] }
+  await page.goto('/#tech')
+  await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
+  await expect(frame).not.toHaveClass(/big/)
+  // Upright: ⤢ fills the screen below a bar with ✕, says once to turn the phone, and ✕ goes back.
+  await page.getByRole('button', { name: /全螢幕 Full screen/ }).click()
+  await expect(frame).toHaveClass(/big/)
+  expect((await world())[0]).toBe(390)
+  expect((await world())[1]).toBeGreaterThan(700)
+  await expect(page.getByRole('status')).toContainText('Turn sideways')
+  await expect(page.getByRole('button', { name: /Close full screen/ })).toBeFocused()
+  await page.getByRole('button', { name: /Close full screen/ }).click()
+  await expect(frame).not.toHaveClass(/big/)
+  await page.getByRole('button', { name: /全螢幕 Full screen/ }).click()
+  await expect(page.getByRole('status')).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(frame).not.toHaveClass(/big/)
+  // Sideways: the world fills the screen by itself; upright again, the page comes back.
+  await page.setViewportSize({ width: 844, height: 390 })
+  await expect(frame).toHaveClass(/big/)
+  expect((await world())[0]).toBe(844)
+  // Sideways the world is short, so its labels stay dots.
+  await page.waitForTimeout(1000)
+  expect(await page.locator('.street-pin:not(.edge)').count()).toBe(0)
+  await page.getByRole('button', { name: /Close full screen/ }).click()
+  await expect(frame).not.toHaveClass(/big/)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(frame).not.toHaveClass(/big/)
+  await page.setViewportSize({ width: 844, height: 390 })
+  await expect(frame).toHaveClass(/big/)
+})

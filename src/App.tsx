@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { CATEGORIES, findTopic, topicsIn, type Category, type Level } from './content/index.ts'
 import { loadLevel, saveLevel } from './level.ts'
 import LevelPicker from './LevelPicker.tsx'
@@ -90,12 +90,79 @@ function Home({ level, onLevel }: { level: Level; onLevel: (l: Level) => void })
   )
 }
 
-function ShelfWorld({ id }: { id: keyof typeof WORLDS }) {
+// A phone held sideways: wide but short.
+const SIDEWAYS = '(orientation: landscape) and (max-height: 500px)'
+const TURN_HINT = 'wonderbook.turnHint'
+
+/**
+ * A world can fill the whole screen: with the ⤢ button, or by itself when a phone is turned
+ * sideways (a phone shows only part of a world when held upright). Turning the phone again, the
+ * ✕ button or Escape goes back to the page.
+ */
+function ShelfWorld({ id, name }: { id: keyof typeof WORLDS; name: string }) {
   const World = WORLDS[id]
+  const [opened, setOpened] = useState(false)
+  const [sideways, setSideways] = useState(() => matchMedia(SIDEWAYS).matches)
+  const [closedSideways, setClosedSideways] = useState(false)
+  const [hint, setHint] = useState(false)
+  const close = useRef<HTMLButtonElement>(null)
+  const big = opened || (sideways && !closedSideways)
+  useEffect(() => {
+    const m = matchMedia(SIDEWAYS)
+    const turn = () => {
+      setSideways(m.matches)
+      setOpened(false)
+      setClosedSideways(false)
+      setHint(false)
+    }
+    m.addEventListener('change', turn)
+    return () => m.removeEventListener('change', turn)
+  }, [])
+  useEffect(() => {
+    if (!big) return
+    document.documentElement.classList.add('world-big')
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') shut() }
+    addEventListener('keydown', esc)
+    return () => {
+      document.documentElement.classList.remove('world-big')
+      removeEventListener('keydown', esc)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [big])
+  useEffect(() => {
+    if (!hint) return
+    const t = setTimeout(() => setHint(false), 4000)
+    return () => clearTimeout(t)
+  }, [hint])
+  const open = () => {
+    setOpened(true)
+    // Held upright, say once that turning the phone shows more.
+    if (!sideways && innerWidth < 600 && !localStorage.getItem(TURN_HINT)) {
+      localStorage.setItem(TURN_HINT, '1')
+      setHint(true)
+    }
+    requestAnimationFrame(() => close.current?.focus())
+  }
+  function shut() {
+    setOpened(false)
+    if (sideways) setClosedSideways(true)
+    setHint(false)
+  }
   return (
-    <Suspense fallback={<p className="loading street-loading">3D 世界載入中… Loading the 3D world…</p>}>
-      <World ids={topicsIn(id).map((t) => t.id)} />
-    </Suspense>
+    <div className={big ? 'world-frame big' : 'world-frame'}>
+      {big ? (
+        <div className="world-bar">
+          <span>{name}</span>
+          <button ref={close} type="button" className="world-close" onClick={shut} aria-label="關閉全螢幕 Close full screen">✕</button>
+        </div>
+      ) : (
+        <button type="button" className="world-open" onClick={open}>⤢ 全螢幕 Full screen</button>
+      )}
+      {hint && <p className="world-turn" role="status">📱↻ 轉橫看更多 Turn sideways to see more</p>}
+      <Suspense fallback={<p className="loading street-loading">3D 世界載入中… Loading the 3D world…</p>}>
+        <World ids={topicsIn(id).map((t) => t.id)} />
+      </Suspense>
+    </div>
   )
 }
 
@@ -104,7 +171,7 @@ function CategoryPage({ category }: { category: Category }) {
     <main className="home">
       <a className="back" href="#">← 回首頁 Home</a>
       <h1 className="cat-title" style={{ color: category.color }}>{category.name.zh} <span>{category.name.en}</span></h1>
-      {hasWorld(category.id) && hasWebGL() && <ShelfWorld id={category.id} />}
+      {hasWorld(category.id) && hasWebGL() && <ShelfWorld id={category.id} name={`${category.name.zh} ${category.name.en}`} />}
       <nav className="tiles" aria-label={`${category.name.zh} ${category.name.en}`}>
         {topicsIn(category.id).map((t) => (
           <a key={t.id} className="tile topic-tile" href={`#${t.id}`} style={{ background: category.tint, color: category.color }}>

@@ -92,7 +92,8 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
   useFrame(() => {
     // On a phone every thing shows as a dot, so labels never flash between a bubble and a dot as
     // things move. A tapped dot grows into its full name (see BubbleLinks).
-    const compact = size.width < 560
+    // A phone held sideways is wide but short, so it gets dots too.
+    const compact = size.width < 560 || size.height < 420
     const placed: { x: number; y: number; w: number; h: number }[] = []
     const order = Object.entries(spots.current)
       .filter(([id, g]) => g && live.has(id) && pins.current[id])

@@ -163,6 +163,17 @@ a.tile:hover { transform: translateY(-3px); }
 .street-pin.grown::after { display: none; }
 .street-pin.grown small::after { content: " · 打開 Open ›"; content: " · 打開 Open ›" / ""; }
 .street-pin:hover, .street-pin:focus-visible { background: #E6261F; outline: 3px solid #FFB400; outline-offset: 2px; }
+/* Full screen: the ⤢ button, or a phone turned sideways. The bar on top holds the ✕, so it never
+   covers a dot in the world. */
+.world-frame { position: relative; }
+.world-open { display: block; margin: 0 0 8px auto; min-height: 44px; padding: 6px 14px; border: 0; border-radius: 22px; background: #3F5873; color: #fff; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+.world-frame.big { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; background: #FFF8EC; }
+.world-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: none; padding: 4px 8px 4px 16px; font-weight: 900; color: #3F5873; }
+.world-close { width: 48px; height: 48px; border: 0; border-radius: 50%; background: #3F5873; color: #fff; font-size: 24px; font-weight: 900; cursor: pointer; }
+.world-open:focus-visible, .world-close:focus-visible { outline: 3px solid #FFB400; outline-offset: 2px; }
+.world-frame.big .street3d, .world-frame.big .street-loading { flex: 1; height: auto; min-height: 0; aspect-ratio: auto; margin: 0; border-radius: 0; }
+.world-turn { position: absolute; left: 50%; top: 64px; z-index: 2; transform: translateX(-50%); margin: 0; padding: 8px 16px; border-radius: 20px; background: #3F5873; color: #fff; font-weight: 800; white-space: nowrap; pointer-events: none; }
+html.world-big, html.world-big body { overflow: hidden; }
 @media (max-width: 600px) { .street3d, .street-loading { height: auto; min-height: 0; aspect-ratio: 4 / 5; } }
 @media (max-width: 600px) { .street3d .scene-hint { font-size: 12px; } }
 /* 也看看 See also: chips in each topic's shelf colour, big enough for a small finger */
