@@ -2,7 +2,7 @@ import { OrbitControls } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useReducedMotion } from 'motion/react'
 import { type ReactNode, type RefObject, useEffect, useMemo, useRef } from 'react'
-import { AdditiveBlending, BoxGeometry, BufferAttribute, type BufferGeometry, Color, ConeGeometry, CylinderGeometry, Euler, type Group, Matrix4, type Mesh, type MeshBasicMaterial, type MeshStandardMaterial, PlaneGeometry, Quaternion, SphereGeometry, TorusGeometry, Vector3 } from 'three'
+import { AdditiveBlending, BoxGeometry, BufferAttribute, CanvasTexture, type BufferGeometry, Color, ConeGeometry, CylinderGeometry, Euler, type Group, Matrix4, type Mesh, type MeshBasicMaterial, type MeshStandardMaterial, PlaneGeometry, Quaternion, SphereGeometry, type Sprite, type SpriteMaterial, TorusGeometry, Vector3 } from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { NAMES } from '../worldNames.ts'
 import { B, BubbleLinks, Bubbles, Egg, type Pins, Point, Rod, Spot, useHold, type V3 } from '../world3d.tsx'
@@ -266,6 +266,46 @@ function Peak({ r, h, c, rock, snowColor = '#FFFFFF', snow, pines = 0, seed = 0 
   )
 }
 
+/** Fog puffs: [x, y, z, size, opacity, speed]. A thick layer lies on the water, thinner wisps sit higher up. */
+const FOG: [number, number, number, number, number, number][] = Array.from({ length: 44 }, (_, i) => {
+  const layer = i < 22 ? 0 : i < 36 ? 1 : 2
+  const r = (n: number) => (Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1
+  const a = Math.abs(r(1)), b = Math.abs(r(2)), c = Math.abs(r(3))
+  return [-7 + a * 14, [0.35, 1.1, 2][layer] + b * 0.4, -3 + c * 6, [3.4, 2.8, 2][layer] + b * 1,
+    [0.85, 0.7, 0.45][layer], 0.012 + c * 0.012]
+})
+
+/** A soft round puff: white in the middle, fading to nothing at the edge. Made once and shared. */
+let fogTexture: CanvasTexture | null = null
+function puffTexture() {
+  if (fogTexture) return fogTexture
+  const c = document.createElement('canvas')
+  c.width = c.height = 128
+  const g = c.getContext('2d')!
+  const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64)
+  grad.addColorStop(0, 'rgba(255,255,255,1)')
+  grad.addColorStop(0.5, 'rgba(255,255,255,0.85)')
+  grad.addColorStop(1, 'rgba(255,255,255,0)')
+  g.fillStyle = grad
+  g.fillRect(0, 0, 128, 128)
+  fogTexture = new CanvasTexture(c)
+  return fogTexture
+}
+
+/** Fog in the early-morning harbour: soft puffs that always face the camera, so the fog looks thick from every side. */
+function FogPuffs({ banks }: { banks: RefObject<(Sprite | null)[]> }) {
+  const map = useMemo(puffTexture, [])
+  return (
+    <>
+      {FOG.map(([x, y, z, size, alpha], i) => (
+        <sprite key={i} ref={(m) => { banks.current[i] = m }} position={[x, y, z]} scale={[size * 1.5, size, 1]} renderOrder={2}>
+          <spriteMaterial map={map} color={i % 3 === 0 ? '#F7EFE6' : '#F3F6F8'} transparent opacity={alpha} depthWrite={false} />
+        </sprite>
+      ))}
+    </>
+  )
+}
+
 /** Rocks round the lighthouse's foot, and the posts of its balcony rail. */
 const LH_ROCKS = once(() => merge(Array.from({ length: 9 }, (_, i) => {
   const a = (i / 9) * Math.PI * 2
@@ -506,7 +546,7 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
   const blades = useRef<Group>(null)
   const sock = useRef<Group>(null)
   const gusts = useRef<(Mesh | null)[]>([])
-  const banks = useRef<(Mesh | null)[]>([])
+  const banks = useRef<(Sprite | null)[]>([])
   const hail = useRef<(Mesh | null)[]>([])
   const flakes = useRef<(Mesh | null)[]>([])
   const birds = useRef<(Group | null)[]>([])
@@ -583,10 +623,15 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       m.rotation.set(k * 12, k * 7, 0)
     })
     // Banks of fog drift slowly over the harbour.
+    // Each puff drifts along, rises and sinks a little, and fades in and out at the ends of its path.
     banks.current.forEach((m, i) => {
       if (!m) return
-      m.position.x = -6 + ((t * 0.35 + i * 2.6) % 13)
-      ;(m.material as MeshBasicMaterial).opacity = still ? 0.6 : 0.65 * Math.sin((((t * 0.35 + i * 2.6) % 13) / 13) * Math.PI)
+      const [x0, y0, z, size, alpha, speed] = FOG[i]
+      const k = still ? 0.5 : ((t * speed + (x0 + 7) / 14) % 1)
+      m.position.set(-7 + k * 14, y0 + (still ? 0 : Math.sin(t * 0.4 + i) * 0.12), z)
+      const grow = still ? 1 : 1 + Math.sin(t * 0.3 + i * 1.7) * 0.08
+      m.scale.set(size * 1.5 * grow, size * grow, 1)
+      ;(m.material as SpriteMaterial).opacity = alpha * Math.min(1, Math.sin(k * Math.PI) * 3)
     })
     // Hail falls from the storm cloud and bounces off the car roof or the field.
     hail.current.forEach((m, i) => {
@@ -857,13 +902,7 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       </group>)}
 
       {/* fog in the early-morning harbour, rolling round the lighthouse and the boats */}
-      {s('fog', [-15, 0, 4], <>
-        {Array.from({ length: 6 }, (_, i) => (
-          <mesh key={i} ref={(m) => { banks.current[i] = m }} position={[0, 0.7 + (i % 3) * 0.55, -1.6 + (i % 4) * 1.1]} scale={[3.2, 0.8, 1.6]}>
-            <sphereGeometry args={[1, 24, 14]} /><meshBasicMaterial color="#F2F6F8" transparent opacity={0.6} depthWrite={false} />
-          </mesh>
-        ))}
-      </>)}
+      {s('fog', [-15, 0, 4], <FogPuffs banks={banks} />)}
 
       {/* hail under the storm: hailstones bounce off a car on the farm road */}
       {s('hail', [16.5, 0, -2], <group scale={1.3}>
