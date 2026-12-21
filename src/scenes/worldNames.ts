@@ -35,14 +35,18 @@ export const NAMES = {
   weather: names({
     'water-cycle': ['雨', 'Rain'], lightning: ['閃電', 'Lightning'], rainbow: ['彩虹', 'Rainbow'], clouds: ['雲', 'Clouds'],
     typhoon: ['颱風', 'Typhoon'], tornado: ['龍捲風', 'Tornado'], seasons: ['四季', 'Seasons'], aurora: ['極光', 'Aurora'],
+    snowflake: ['雪花', 'Snowflake'], wind: ['風', 'Wind'], hail: ['冰雹', 'Hail'], fog: ['霧', 'Fog'],
   }),
   body: names({
     heart: ['心臟', 'Heart'], bones: ['骨頭', 'Bones'], teeth: ['牙齒', 'Teeth'], brain: ['大腦', 'Brain'], lungs: ['肺', 'Lungs'],
     sleep: ['睡覺', 'Sleep'], blinking: ['眨眼', 'Blinking'],
+    stomach: ['胃', 'Stomach'], muscles: ['肌肉', 'Muscles'], ears: ['耳朵', 'Ears'], blood: ['血液', 'Blood'],
   }),
   animals: names({
     butterfly: ['蝴蝶', 'Butterfly'], honeybee: ['蜜蜂', 'Honeybee'], elephant: ['亞洲象', 'Elephant'], penguin: ['皇帝企鵝', 'Penguin'],
     frog: ['青蛙', 'Frog'], 'fly-eyes': ['蒼蠅', 'Fly'],
+    'black-bear': ['臺灣黑熊', 'Black bear'], 'leopard-cat': ['石虎', 'Leopard cat'], giraffe: ['長頸鹿', 'Giraffe'],
+    'weddell-seal': ['威德爾海豹', 'Seal'], krill: ['磷蝦', 'Krill'],
   }),
 } satisfies Partial<Record<CategoryId, Names>>
 

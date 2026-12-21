@@ -323,4 +323,54 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     en: { id: "oL-AOAOSTFw", title: "How Japan’s High-Speed Bullet Train Works | Rise Of The Machines", channel: "Quest TV", seconds: 473 },
     zh: { id: "R-EwfRzjZBA", title: "【YOYO小博士】｜為什麼高鐵比火車快？", channel: "YOYOTV", seconds: 288 },
   },
+  "wind": {
+    en: { id: "oHUVxkx8QRo", title: "Where Does Wind Come From? | The Science of Flying | SciShow Kids", channel: "SciShow Kids", seconds: 319 },
+    zh: { id: "mFBS3py1ZMI", title: "【科學人來瘋實驗系列】讓我們來認識風的形成", channel: "小牛頓愛科學", seconds: 180 },
+  },
+  "fog": {
+    en: { id: "kSlq08dm89I", title: "Where Does Fog Come From? | Weather Science | SciShow Kids", channel: "SciShow Kids", seconds: 233 },
+    zh: { id: "EW67jxamqh8", title: "氣象局影音白板--霧短片", channel: "CWA氣象署", seconds: 153 },
+  },
+  "hail": {
+    en: { id: "UIJ1PrQOyLM", title: "What is hail, and how does it happen? | CBC Kids News", channel: "CBC Kids News", seconds: 147 },
+    zh: { id: "zuYxbZs1xmY", title: "為什麼會有冰雹？｜小行星樂樂TV【天氣小知識】", channel: "樂樂TV", seconds: 172 },
+  },
+  "snowflake": {
+    en: { id: "-M48RfaWcWA", title: "Where Do Snowflakes Come From? | Weather Science | SciShow Kids", channel: "SciShow Kids", seconds: 221 },
+    zh: { id: "L91__KB3eSY", title: "下雪為什麼要低溫？下雪和雨的關係是什麼？臺灣哪裡看得到雪景？｜小行星樂樂TV【天氣小知識】", channel: "樂樂TV", seconds: 181 },
+  },
+  "black-bear": {
+    en: { id: "G2e_8WO1uzc", title: "Bears in Crisis: The Past and The Present of Formosan Black Bear｜Beeru On the Island｜TaiwanPlus", channel: "TaiwanPlus", seconds: 289 },
+    zh: { id: "eWUD_skWb98", title: "臺灣黑熊研究與保育之路－保育成果 《國家地理》雜誌", channel: "國家地理雜誌 National Geographic Magazine", seconds: 156 },
+  },
+  "leopard-cat": {
+    en: { id: "JzBfhebDFKE", title: "Rewilding Taiwan's Endangered Leopard Cat | TaiwanPlus News", channel: "TaiwanPlus News", seconds: 96 },
+    zh: { id: "HVZ6opCEu0w", title: "【臺灣石虎的小祕密】石虎是誰？跟貓咪有什麼不一樣？兒童科普睡前故事 EP.2｜附30秒石虎帶動跳兒歌！3-6歲兒童故事、動物小百科", channel: "故事列車 Story Train", seconds: 288 },
+  },
+  "giraffe": {
+    en: { id: "M1tKDmVB674", title: "San Diego Zoo Kids - Giraffe", channel: "San Diego Zoo Safari Park", seconds: 124 },
+    zh: { id: "cMmJU1nbTVQ", title: "巧虎【知識小補帖】長頸鹿", channel: "巧虎TV（台灣巧連智官方頻道）", seconds: 331 },
+  },
+  "weddell-seal": {
+    en: { id: "1ERtNCWFcRE", title: "Weddell Seals: Antarctica's Permanent Resident | Snow Animals | BBC Earth Kids", channel: "BBC Earth Kids", seconds: 192 },
+  },
+  "krill": {
+    en: { id: "QruXk_u5eDs", title: "Life of Krill", channel: "@AusAntarctic", seconds: 116 },
+  },
+  "stomach": {
+    en: { id: "VwrsL-lCZYo", title: "How the Digestive System Works", channel: "Nemours KidsHealth", seconds: 308 },
+    zh: { id: "bkBqAsejofg", title: "2024年9月號成長版【自然大發現】消化", channel: "巧虎TV（台灣巧連智官方頻道）", seconds: 252 },
+  },
+  "muscles": {
+    en: { id: "f_F5UwtdPOc", title: "How Your Muscles Work", channel: "Nemours KidsHealth", seconds: 348 },
+    zh: { id: "kpv5H7Uvjlw", title: "舉起水壺，肌肉是推還是拉？認識肌肉｜好奇有理 第四季 EP02", channel: "好奇有理", seconds: 276 },
+  },
+  "ears": {
+    en: { id: "HMXoHKwWmU8", title: "How Your Ears Work", channel: "Nemours KidsHealth", seconds: 308 },
+    zh: { id: "EBdZvF86ihI", title: "兒童聽力保健動畫 3 聲音的旅行", channel: "婦聯聽覺健康基金會", seconds: 191 },
+  },
+  "blood": {
+    en: { id: "_cD4TcgKaLg", title: "Don't Miss A Beat: All About Blood", channel: "Children's National", seconds: 222 },
+    zh: { id: "I4vY9TOBkLs", title: "2024年12月號學習版【不可思議的大發現】血液的祕密", channel: "巧虎TV（台灣巧連智官方頻道）", seconds: 379 },
+  },
 }

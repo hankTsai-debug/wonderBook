@@ -2,7 +2,8 @@ import { OrbitControls } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useReducedMotion } from 'motion/react'
 import { type ReactNode, type RefObject, useEffect, useMemo, useRef } from 'react'
-import { AdditiveBlending, BufferAttribute, Color, type Group, type Mesh, type MeshBasicMaterial, type MeshStandardMaterial, PlaneGeometry, Vector3 } from 'three'
+import { AdditiveBlending, BoxGeometry, BufferAttribute, Color, type Group, type Mesh, type MeshBasicMaterial, type MeshStandardMaterial, PlaneGeometry, Vector3 } from 'three'
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { NAMES } from '../worldNames.ts'
 import { B, BubbleLinks, Bubbles, Egg, type Pins, Point, Rod, Spot, useHold, type V3 } from '../world3d.tsx'
 
@@ -10,11 +11,16 @@ import { B, BubbleLinks, Bubbles, Egg, type Pins, Point, Rod, Spot, useHold, typ
 // Each thing in the sky is a topic: the sea, a rain cloud and the river show where rain comes from;
 // fluffy clouds drift; a thunder cloud flashes now and then; a rainbow stands over the town; a typhoon
 // turns out at sea; a tornado reaches down from the thunder cloud to the far plain; a tree on the hill changes with the four seasons; an aurora waves in the night sky.
+// Down on the ground, a wind turbine and a windsock stand in the wind; fog rolls over the harbour and the lighthouse; hail bounces
+// off a car under a small storm cloud; big six-armed snowflakes fall slowly round a snowy peak on the night side.
 // While a finger or the mouse is on the picture, everything stops, so a small child can tap a bubble.
 
 const names = NAMES.weather
 const LIFT: Record<string, number> = { 'water-cycle': 0.6, lightning: 0.6, rainbow: 0.4, clouds: 0.6, typhoon: 0.8, seasons: 0.5, aurora: 0.4, tornado: 0.4 }
-const ANCHOR: Record<string, V3> = { 'water-cycle': [0, 3.6, 0], lightning: [0, 3.4, 0], aurora: [0, 9, 0], typhoon: [0, 2.6, 0], tornado: [0, 3.2, 0] }
+const ANCHOR: Record<string, V3> = {
+  'water-cycle': [0, 3.6, 0], lightning: [0, 3.4, 0], aurora: [0, 9, 0], typhoon: [0, 2.6, 0], tornado: [0, 3.2, 0],
+  wind: [0, 8.6, 0], fog: [0, 3.2, 0], hail: [0, 8, 0], snowflake: [0, 8.6, 1.5],
+}
 
 const DAY = '#8ED2F6', DUSK = '#F7C6A3', NIGHT = '#141D4A'
 
@@ -107,6 +113,25 @@ const TWIST: [number, number, number, number][] = Array.from({ length: 16 }, (_,
   return [0.5 + i * 0.85, r(i), r(i + 1), Math.sin(i * 0.35) * 0.5]
 })
 
+/** One six-armed snowflake, flat in its own x-y plane: three crossing bars, and two side branches on every arm. */
+function useFlake() {
+  return useMemo(() => {
+    const parts: BoxGeometry[] = []
+    for (let k = 0; k < 3; k++) parts.push(new BoxGeometry(1.2, 0.09, 0.04).rotateZ((k * Math.PI) / 3))
+    for (let k = 0; k < 6; k++) {
+      const a = (k * Math.PI) / 3
+      for (const side of [1, -1]) {
+        const b = new BoxGeometry(0.26, 0.06, 0.04).translate(0.11, 0, 0).rotateZ(side * (Math.PI / 3))
+        parts.push(b.translate(0.33, 0, 0).rotateZ(a))
+      }
+    }
+    return mergeGeometries(parts)
+  }, [])
+}
+
+/** Hailstones falling from the small storm cloud: x and z, start delay. The car is between x -1.1 and 1.1. */
+const HAIL: [number, number, number][] = [[-2, 0.3, 0], [-1.4, -0.2, 0.31], [-0.7, 0.2, 0.62], [-0.1, -0.1, 0.17], [0.5, 0.25, 0.48], [0.9, -0.3, 0.79], [1.6, 0.1, 0.27], [2.1, -0.2, 0.58], [-0.3, 0.4, 0.9], [0.2, -0.4, 0.4]]
+
 /** The four seasons for the tree on the hill: blossom, summer leaves, autumn leaves, snow. */
 const SEASONS = ['#F7A8C8', '#3F9A3E', '#E8892B', '#F4F8FF']
 
@@ -125,9 +150,16 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
   const curtains = useRef<(Group | null)[]>([])
   const boats = useRef<(Group | null)[]>([])
   const river = useRef<(Mesh | null)[]>([])
+  const blades = useRef<Group>(null)
+  const sock = useRef<Group>(null)
+  const gusts = useRef<(Mesh | null)[]>([])
+  const banks = useRef<(Mesh | null)[]>([])
+  const hail = useRef<(Mesh | null)[]>([])
+  const flakes = useRef<(Mesh | null)[]>([])
   const time = useRef(2)
   const tint = useMemo(() => new Color(), [])
   const curtain = useCurtain()
+  const flake = useFlake()
 
   useFrame((_, dt) => {
     if (!still && !held.current) time.current += Math.min(dt, 0.1)
@@ -174,6 +206,37 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       g.scale.y = 1 + (still ? 0 : Math.sin(t * 0.7 + i * 1.3) * 0.12)
     })
     boats.current.forEach((g, i) => { if (g) g.rotation.z = still ? 0 : Math.sin(t * 1.4 + i * 2) * 0.08 })
+    // The wind turbine turns, the windsock flutters, and leaves blow inland from the sea.
+    if (blades.current) blades.current.rotation.z = -t * 1.6
+    if (sock.current) sock.current.rotation.y = still ? 0 : Math.sin(t * 3) * 0.12
+    gusts.current.forEach((m, i) => {
+      if (!m) return
+      const k = (t * 0.25 + i / gusts.current.length) % 1
+      m.position.set(-4 + k * 9, 0.5 + (i % 3) * 0.7 + Math.sin(k * 9 + i) * 0.35, -0.6 + (i % 2) * 1.2)
+      m.rotation.set(k * 12, k * 7, 0)
+    })
+    // Banks of fog drift slowly over the harbour.
+    banks.current.forEach((m, i) => {
+      if (!m) return
+      m.position.x = -6 + ((t * 0.35 + i * 2.6) % 13)
+      ;(m.material as MeshBasicMaterial).opacity = still ? 0.6 : 0.65 * Math.sin((((t * 0.35 + i * 2.6) % 13) / 13) * Math.PI)
+    })
+    // Hail falls from the small storm cloud and bounces off the car roof or the ground.
+    hail.current.forEach((m, i) => {
+      if (!m) return
+      const [x, z, d] = HAIL[i]
+      const floor = Math.abs(x) < 1.1 && Math.abs(z) < 0.6 ? 1.32 : 0.12
+      const k = (t * 0.8 + d) % 1
+      const y = k < 0.7 ? 4.3 - (k / 0.7) ** 2 * (4.3 - floor) : floor + Math.sin(((k - 0.7) / 0.3) * Math.PI) * 0.45
+      m.position.set(x + (k > 0.7 ? (k - 0.7) * (x > 0 ? 1 : -1) : 0), still ? floor : y, z)
+    })
+    // Big snowflakes fall slowly round the snowy peak, turning as they go.
+    flakes.current.forEach((m, i) => {
+      if (!m) return
+      const k = (t * 0.06 + i / flakes.current.length) % 1
+      m.position.set(Math.sin(i * 2.1) * 3.2 + Math.sin(t * 0.5 + i) * 0.4, 9.5 - k * 9, 2.4 + Math.cos(i * 1.7) * 0.8)
+      m.rotation.set(Math.sin(t * 0.4 + i) * 0.5, t * 0.3 + i, 0)
+    })
     river.current.forEach((m, i) => { if (m) m.position.x = 14 - ((t * 0.8 + i * 4.5) % 27) })
   })
 
@@ -364,13 +427,82 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
           </group>
         ))}
       </>)}
-      {/* snowy peaks under the aurora */}
-      {[[22, -20, 5, 7], [29, -22, 6, 9]].map(([x, z, r, h]) => (
+      {/* big six-armed snowflakes falling slowly round a snowy peak */}
+      {s('snowflake', [22, 0, -20], <>
+        <mesh position={[0, 3.5, 0]}><coneGeometry args={[5, 7, 40]} /><meshStandardMaterial color="#3E4E6E" /></mesh>
+        <mesh position={[0, 5.6, 0]}><coneGeometry args={[2.05, 2.87, 40]} /><meshStandardMaterial color="#E8EEFF" /></mesh>
+        {Array.from({ length: 9 }, (_, i) => (
+          <mesh key={i} ref={(m) => { flakes.current[i] = m }} geometry={flake} scale={1.25 + (i % 3) * 0.3}>
+            <meshStandardMaterial color="#F4FAFF" emissive="#BFE6FA" emissiveIntensity={0.5} />
+          </mesh>
+        ))}
+      </>)}
+      {/* the taller snowy peak under the aurora */}
+      {[[29, -22, 6, 9]].map(([x, z, r, h]) => (
         <group key={x} position={[x, 0, z]}>
           <mesh position={[0, h / 2, 0]}><coneGeometry args={[r, h, 40]} /><meshStandardMaterial color="#3E4E6E" /></mesh>
           <mesh position={[0, h * 0.8, 0]}><coneGeometry args={[r * 0.41, h * 0.41, 40]} /><meshStandardMaterial color="#E8EEFF" /></mesh>
         </group>
       ))}
+
+      {/* wind by the shore: a wind turbine and a windsock, with leaves blowing in from the sea */}
+      {s('wind', [-6.5, 0, 7], <group scale={1.35}>
+        <Rod p={[0, 2.6, 0]} h={5.2} r={0.12} r2={0.2} c="#F4F6F8" />
+        <B s={[0.5, 0.4, 0.9]} p={[0, 5.1, -0.1]} c="#E6EAEE" />
+        <group ref={blades} position={[0, 5.3, 0.4]}>
+          <mesh><sphereGeometry args={[0.22, 16, 12]} /><meshStandardMaterial color="#E6EAEE" /></mesh>
+          {[0, 1, 2].map((k) => (
+            <group key={k} rotation-z={(k * 2 * Math.PI) / 3}>
+              <mesh position={[0, 1.2, 0]} castShadow><boxGeometry args={[0.34, 2.3, 0.08]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
+            </group>
+          ))}
+        </group>
+        <group position={[2, 0, 0.6]}>
+          <Rod p={[0, 1.2, 0]} h={2.4} r={0.05} c="#6B4A2A" />
+          {/* the sock points away from the wind, inland */}
+          <group ref={sock} position={[0.05, 2.3, 0]}>
+            {[0, 1, 2, 3].map((k) => (
+              <mesh key={k} position={[0.2 + k * 0.32, 0, 0]} rotation-z={-Math.PI / 2}>
+                <cylinderGeometry args={[0.26 - k * 0.035, 0.26 - (k + 1) * 0.035, 0.32, 20, 1, true]} />
+                <meshStandardMaterial color={k % 2 ? '#FFFFFF' : '#E8503A'} side={2} />
+              </mesh>
+            ))}
+          </group>
+        </group>
+        {Array.from({ length: 8 }, (_, i) => (
+          <mesh key={i} ref={(m) => { gusts.current[i] = m }} scale={[0.22, 0.05, 0.13]}>
+            <sphereGeometry args={[1, 12, 8]} /><meshStandardMaterial color={i % 3 ? '#5E9A35' : '#E2A23A'} />
+          </mesh>
+        ))}
+      </group>)}
+
+      {/* fog rolling over the harbour, round the lighthouse and the boats */}
+      {s('fog', [-15, 0, 4], <>
+        {Array.from({ length: 6 }, (_, i) => (
+          <mesh key={i} ref={(m) => { banks.current[i] = m }} position={[0, 0.7 + (i % 3) * 0.55, -1.6 + (i % 4) * 1.1]} scale={[3.2, 0.8, 1.6]}>
+            <sphereGeometry args={[1, 24, 14]} /><meshBasicMaterial color="#F2F6F8" transparent opacity={0.6} depthWrite={false} />
+          </mesh>
+        ))}
+      </>)}
+
+      {/* hail bouncing off a car under a small, dark storm cloud */}
+      {s('hail', [3.2, 0, 7.2], <group scale={1.3}>
+        <group position={[0, 5, 0]}><Cloud c="#6E7888" k={0.55} /></group>
+        <mesh rotation-x={-Math.PI / 2} position={[0, 0.05, 0]}><planeGeometry args={[5.4, 1.6]} /><meshStandardMaterial color="#5A6470" /></mesh>
+        <B s={[2.2, 0.55, 1.1]} p={[0, 0.3, 0]} c="#E8503A" />
+        <B s={[1.2, 0.45, 1]} p={[-0.1, 0.85, 0]} c="#E8503A" />
+        <B s={[1.05, 0.34, 1.02]} p={[-0.1, 0.9, 0]} c="#BFE6FA" />
+        {[[-0.7, 0.55], [0.7, 0.55], [-0.7, -0.55], [0.7, -0.55]].map(([x, z]) => (
+          <mesh key={`${x}${z}`} position={[x, 0.3, z]} rotation-x={Math.PI / 2}><cylinderGeometry args={[0.24, 0.24, 0.14, 20]} /><meshStandardMaterial color="#222222" /></mesh>
+        ))}
+        {HAIL.map(([x, z], i) => (
+          <mesh key={i} ref={(m) => { hail.current[i] = m }} position={[x, 2, z]}><sphereGeometry args={[0.11 + (i % 3) * 0.03, 12, 10]} /><meshStandardMaterial color="#F4FAFF" roughness={0.4} /></mesh>
+        ))}
+        {/* hailstones already lying on the ground */}
+        {Array.from({ length: 10 }, (_, i) => (
+          <mesh key={`g${i}`} position={[Math.sin(i * 2.7) * 2.4, 0.1, Math.cos(i * 1.9) * 0.9]}><sphereGeometry args={[0.09, 10, 8]} /><meshStandardMaterial color="#F4FAFF" /></mesh>
+        ))}
+      </group>)}
 
       <Bubbles spots={spots} live={live} pins={pins} lift={LIFT} anchor={ANCHOR} />
     </>

@@ -8,6 +8,13 @@ const FROG = 'https://www.nps.gov/upde/learn/nature/frogs-and-toads.htm'
 const FLY_EYES_ABER = 'https://www.aber.ac.uk/en/news/archive/2025/09/title-284247-en.html'
 const FLY_EYES_AIP = 'https://publishing.aip.org/publications/latest-content/pesky-insect-inspires-practical-technology/'
 const FLY_EYES_CONVERSATION = 'https://theconversation.com/flies-evade-your-swatting-thanks-to-sophisticated-vision-and-neural-shortcuts-187051'
+const BEAR = 'https://zoo.kcg.gov.tw/zh-tw/animal/17/'
+// 石虎: the agriculture ministry's magazine page (with photos from the endemic species centre), and Taipei Zoo's learning sheet.
+const LEOPARD_CAT = 'https://www.moa.gov.tw/ws.php?id=2508352'
+const LEOPARD_CAT_ZOO = 'https://www-ws.gov.taipei/001/Upload/432/relfile/57289/8446574/208fb4a9-91a5-4692-ac3b-4fe1edeb1936.pdf'
+const GIRAFFE = 'https://animals.sandiegozoo.org/animals/giraffe'
+const WEDDELL_SEAL = 'https://www.antarctica.gov.au/about-antarctica/animals/seals/weddell-seal/'
+const KRILL = 'https://www.antarctica.gov.au/about-antarctica/animals/krill/'
 
 export const TOPICS: Topic[] = [
   {
@@ -333,6 +340,221 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '很多小眼睛', en: 'Many tiny eyes' },
         { zh: '一個大鏡片', en: 'One big lens' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'black-bear',
+    category: 'animals',
+    title: { zh: '臺灣黑熊', en: 'The Formosan black bear' },
+    scene: 'black-bear',
+    facts: [
+      {
+        focus: 'mark',
+        source: BEAR,
+        text: {
+          little: { zh: '臺灣黑熊胸前有白色的V字。', en: 'This bear has a white V on its chest.' },
+          middle: { zh: '臺灣黑熊胸前有V字形的白色斑紋。這個斑紋像彎彎的月亮，所以牠也叫「月熊」。', en: 'A Formosan black bear has a white V-shaped mark on its chest. It looks like a crescent moon, so it is also called a moon bear.' },
+          big: { zh: '臺灣黑熊是臺灣唯一的原生熊，只住在臺灣。牠胸前有V字形的白色斑紋，像彎彎的月亮。所以牠也叫做「月熊」。', en: "The Formosan black bear is Taiwan's only native bear, and it lives nowhere else. Its chest has a white V-shaped mark like a crescent moon. That is why it is also called the moon bear." },
+        },
+      },
+      {
+        focus: 'climb',
+        source: BEAR,
+        text: {
+          little: { zh: '黑熊很會爬樹，也會游泳。', en: 'Black bears are good at climbing trees and swimming.' },
+          middle: { zh: '黑熊用長長的爪子爬樹。牠也很會游泳。', en: 'Black bears use their long claws to climb trees. They are good swimmers, too.' },
+          big: { zh: '黑熊用長長的爪子爬樹，也很會游泳。牠沒有固定的家，會做臨時的窩。臺灣黑熊不冬眠。', en: 'Black bears climb trees with their long claws, and they swim well. They have no fixed home and make short-term nests instead. Formosan black bears do not hibernate.' },
+        },
+      },
+      {
+        focus: 'food',
+        source: BEAR,
+        text: {
+          little: { zh: '黑熊大多吃植物。', en: 'Black bears eat mostly plants.' },
+          middle: { zh: '黑熊的食物大約八成是植物。牠用靈敏的鼻子找食物。', en: "About 80 percent of a black bear's food is plants. It finds food with its keen nose." },
+          big: { zh: '黑熊的食物大約八成是植物，因為植物在野外比較好找。牠用靈敏的鼻子找食物。牠常在清晨和黃昏出來覓食。', en: "About 80 percent of a black bear's food is plants, because plants are easier to find in the wild. It sniffs out food with its keen nose. It looks for food at dawn and dusk." },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '臺灣黑熊胸前的白色斑紋是什麼形狀？', en: "What shape is the white mark on the bear's chest?" },
+      answers: [
+        { zh: 'V字形', en: 'A V' },
+        { zh: '圓點', en: 'Round dots' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'leopard-cat',
+    category: 'animals',
+    title: { zh: '石虎', en: 'The leopard cat' },
+    scene: 'leopard-cat',
+    facts: [
+      {
+        focus: 'look',
+        source: LEOPARD_CAT,
+        text: {
+          little: { zh: '石虎是臺灣僅存的原生野貓。', en: "The leopard cat is Taiwan's last native wild cat." },
+          middle: { zh: '石虎長得很像家貓。不同的是，牠的耳朵後面是黑底白斑。', en: 'A leopard cat looks a lot like a pet cat. But the backs of its ears are black with a white spot.' },
+          big: { zh: '石虎是臺灣僅存的原生貓科動物，長得很像家貓。牠的耳朵後面是黑底白斑，兩眼之間有白色條紋。牠的毛上還有像錢幣大小的黑斑點。', en: "The leopard cat is Taiwan's last native wild cat, and it looks like a pet cat. The backs of its ears are black with white spots, and it has white stripes between its eyes. Its fur has dark spots the size of coins." },
+        },
+      },
+      {
+        focus: 'night',
+        source: LEOPARD_CAT,
+        text: {
+          little: { zh: '石虎常在清晨和黃昏出來。', en: 'Leopard cats come out at dawn and dusk.' },
+          middle: { zh: '石虎大多在清晨和黃昏活動。牠會抓老鼠、松鼠和野兔來吃。', en: 'Leopard cats are most active at dawn and dusk. They hunt mice, squirrels and wild rabbits.' },
+          big: { zh: '石虎大多在清晨和黃昏活動，而且喜歡獨來獨往。牠住在淺山的森林、草地和農田旁邊。牠吃老鼠、松鼠和野兔，也吃鳥、青蛙和蜥蜴。', en: 'Leopard cats are most active at dawn and dusk, and they live alone. They live in low hill forests next to grassland and farms. They eat mice, squirrels and rabbits, plus birds, frogs and lizards.' },
+        },
+      },
+      {
+        focus: 'help',
+        source: LEOPARD_CAT_ZOO,
+        text: {
+          little: { zh: '在郊區開車要慢，保護石虎。', en: 'Drive slowly in the countryside to protect leopard cats.' },
+          middle: { zh: '石虎是瀕臨絕種的動物。在郊區開車要放慢速度，才不會撞到牠。', en: 'Leopard cats are endangered. Drivers should slow down in the countryside so they do not hit them.' },
+          big: { zh: '石虎是瀕臨絕種的動物，需要大家保護。在郊區開車要放慢速度。到處亂跑的狗和貓，也會傷害石虎。', en: 'Leopard cats are endangered, so they need our help. Drivers should slow down in the countryside. Stray dogs and cats can also hurt leopard cats.' },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '怎樣做可以幫助石虎？', en: 'How can we help leopard cats?' },
+      answers: [
+        { zh: '在郊區開車慢慢開', en: 'Drive slowly in the countryside' },
+        { zh: '拿飼料餵石虎', en: 'Feed them pet food' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'giraffe',
+    category: 'animals',
+    title: { zh: '長頸鹿', en: 'The giraffe' },
+    scene: 'giraffe',
+    facts: [
+      {
+        focus: 'neck',
+        source: GIRAFFE,
+        text: {
+          little: { zh: '長頸鹿是最高的陸地動物。', en: 'Giraffes are the tallest animals on land.' },
+          middle: { zh: '長頸鹿是最高的陸地動物。牠的脖子和我們一樣，只有 7 塊骨頭。', en: 'Giraffes are the tallest land animals. Their necks have just seven bones, like ours.' },
+          big: { zh: '長頸鹿是最高的陸地動物，脖子大約 1.8 公尺長。牠的脖子和我們一樣，只有 7 塊骨頭。可是每一塊都可以超過 25 公分長！', en: 'Giraffes are the tallest land animals, with necks about 1.8 metres long. Their necks have just seven bones, the same as ours. But each bone can be over 25 centimetres long!' },
+        },
+      },
+      {
+        focus: 'tongue',
+        source: GIRAFFE,
+        text: {
+          little: { zh: '長頸鹿的舌頭很長，顏色很深。', en: "A giraffe's tongue is long and dark." },
+          middle: { zh: '長頸鹿最愛吃金合歡樹的葉子。牠用長舌頭繞過尖刺，把葉子拉下來。', en: 'Giraffes love acacia leaves. They reach around the sharp thorns with their long tongues.' },
+          big: { zh: '長頸鹿最愛吃金合歡樹的葉子，可是樹上有長長的尖刺。牠用 46 公分長的舌頭和嘴唇，繞過尖刺吃葉子。深色的舌頭可能可以防止曬傷。', en: 'Giraffes love acacia leaves, even though acacia trees have long thorns. They reach around the thorns with their lips and 46-centimetre tongues. The dark tongue may protect it from sunburn.' },
+        },
+      },
+      {
+        focus: 'calf',
+        source: GIRAFFE,
+        text: {
+          little: { zh: '長頸鹿寶寶一出生就掉到地上。', en: 'A baby giraffe drops to the ground at birth.' },
+          middle: { zh: '長頸鹿寶寶出生時，會掉到地上。大約一小時後，牠就能站起來走路。', en: 'A baby giraffe falls to the ground when it is born. It can stand and walk after about an hour.' },
+          big: { zh: '長頸鹿寶寶出生時，前腳先出來，然後掉到地上。這一摔不會受傷，反而讓牠大口吸氣。大約一小時後，寶寶就能站起來走路。', en: 'A baby giraffe is born front feet first, then drops to the ground. The fall does not hurt, and it makes the calf take a big breath. After about an hour, it can stand and walk.' },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '長頸鹿的脖子有幾塊骨頭？', en: "How many bones are in a giraffe's neck?" },
+      answers: [
+        { zh: '7 塊', en: 'Seven' },
+        { zh: '70 塊', en: 'Seventy' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'weddell-seal',
+    category: 'animals',
+    title: { zh: '威德爾海豹', en: 'The Weddell seal' },
+    scene: 'weddell-seal',
+    facts: [
+      {
+        focus: 'home',
+        source: WEDDELL_SEAL,
+        text: {
+          little: { zh: '威德爾海豹住在南極的海冰下。', en: 'Weddell seals live under the Antarctic sea ice.' },
+          middle: { zh: '威德爾海豹是住在最南邊的哺乳動物。牠們大部分時間待在海冰下面。', en: 'Weddell seals are the mammals that live farthest south. They spend much of their time under the sea ice.' },
+          big: { zh: '威德爾海豹是住在最南邊的哺乳動物。大人大約 3 公尺長，重 400 到 500 公斤。牠們會爬上冰面休息，也在冰上生寶寶。', en: 'Weddell seals are the mammals that live farthest south. Adults are about 3 metres long and weigh 400 to 500 kilograms. They climb onto the ice to rest and to have their pups.' },
+        },
+      },
+      {
+        focus: 'holes',
+        source: WEDDELL_SEAL,
+        text: {
+          little: { zh: '海豹用牙齒在冰上磨出洞。', en: 'Seals use their teeth to scrape holes in the ice.' },
+          middle: { zh: '海豹要呼吸空氣，可是冬天海面會結冰。牠用牙齒把冰磨開，留一個呼吸洞。', en: 'Seals breathe air, but the sea freezes over in winter. A Weddell seal scrapes the ice with its teeth to keep a breathing hole open.' },
+          big: { zh: '冬天時，冰上的裂縫都結冰了。威德爾海豹用前面的牙齒把新冰磨開，保持呼吸洞。磨久了，牙齒會越來越短。', en: 'In winter, the cracks in the ice freeze over. Weddell seals scrape the new ice with their front teeth to keep breathing holes open. Over time, this wears their teeth down.' },
+        },
+      },
+      {
+        focus: 'dive',
+        source: WEDDELL_SEAL,
+        text: {
+          little: { zh: '海豹可以在水裡待很久。', en: 'Weddell seals can stay underwater a long time.' },
+          middle: { zh: '威德爾海豹很會潛水。牠可以在水下待 45 分鐘。', en: 'Weddell seals are great divers. They can stay underwater for up to 45 minutes.' },
+          big: { zh: '威德爾海豹可以在水下待 45 分鐘，潛到 720 公尺深。牠們吃魚、魷魚和章魚。在黑暗的冬天，牠們還是找得到呼吸洞！', en: 'Weddell seals can stay underwater for up to 45 minutes and dive 720 metres deep. They eat fish, squid and octopus. Even in the dark winter, they find their way back to their breathing holes!' },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '威德爾海豹用什麼把冰打開？', en: 'What does a Weddell seal use to open the ice?' },
+      answers: [
+        { zh: '牙齒', en: 'Its teeth' },
+        { zh: '尾巴', en: 'Its tail' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'krill',
+    category: 'animals',
+    title: { zh: '南極磷蝦', en: 'Antarctic krill' },
+    scene: 'krill',
+    facts: [
+      {
+        focus: 'body',
+        source: KRILL,
+        text: {
+          little: { zh: '磷蝦是小小的、像蝦子的動物。', en: 'Krill are tiny animals that look like shrimp.' },
+          middle: { zh: '南極磷蝦大約 6 公分長，看起來像小蝦子。牠的身體幾乎是透明的，帶一點紅色。', en: 'Antarctic krill are about 6 centimetres long and look like small prawns. Their bodies are almost see-through, with a red tinge.' },
+          big: { zh: '南極磷蝦大約 6 公分長，看起來像小蝦子。身體幾乎透明，帶一點紅色，還有大大的黑眼睛。吃了很多海裡的小植物後，肚子常常是綠色的！', en: 'Antarctic krill are about 6 centimetres long and look like small prawns. They are almost see-through, with a red tinge and large black eyes. After eating lots of tiny ocean plants, their gut often looks green!' },
+        },
+      },
+      {
+        focus: 'swarm',
+        source: KRILL,
+        text: {
+          little: { zh: '磷蝦會一大群一起游。', en: 'Krill swim together in huge groups.' },
+          middle: { zh: '磷蝦會聚成很大的一群。多到可以把海水染成紅棕色！', en: 'Krill gather in huge swarms. There can be so many that they turn the sea reddish-brown!' },
+          big: { zh: '南極磷蝦會聚成很大的一群。在一立方公尺的海水裡，最多可以有 3 萬隻！南極海裡的磷蝦，加起來大約重 4 億公噸。', en: 'Antarctic krill gather in huge swarms. One cubic metre of sea can hold up to 30,000 of them! Together, the krill in the Southern Ocean weigh about 400 million tonnes.' },
+        },
+      },
+      {
+        focus: 'food',
+        source: KRILL,
+        text: {
+          little: { zh: '很多南極動物都吃磷蝦。', en: 'Many Antarctic animals eat krill.' },
+          middle: { zh: '磷蝦吃海裡很小的植物。海豹、鯨魚和海鳥，都要靠磷蝦生活。', en: 'Krill eat tiny ocean plants. Seals, whales and seabirds all depend on krill.' },
+          big: { zh: '磷蝦吃海裡很小的植物，冬天也吃海冰下面的藻類。南極大部分的大型動物，像海豹、鯨魚、海鳥和魷魚，都要靠磷蝦生活。所以磷蝦是南極很重要的食物。', en: 'Krill eat tiny ocean plants, and in winter they eat algae under the sea ice. Most large Antarctic animals, like seals, whales, seabirds and squid, depend on krill. That makes krill a key food in Antarctica.' },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '一大群磷蝦可以把海水變成什麼顏色？', en: 'What colour can a huge krill swarm turn the sea?' },
+      answers: [
+        { zh: '紅棕色', en: 'Reddish-brown' },
+        { zh: '紫色', en: 'Purple' },
       ],
       correct: 0,
     },

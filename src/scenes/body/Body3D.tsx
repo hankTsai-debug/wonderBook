@@ -2,20 +2,22 @@ import { OrbitControls } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useReducedMotion } from 'motion/react'
 import { type ReactNode, type RefObject, useEffect, useMemo, useRef } from 'react'
-import { type Group, LatheGeometry, type Mesh, SphereGeometry, Vector2, Vector3 } from 'three'
+import { CatmullRomCurve3, type Group, LatheGeometry, type Mesh, type MeshStandardMaterial, SphereGeometry, TubeGeometry, Vector2, Vector3 } from 'three'
 import { NAMES } from '../worldNames.ts'
 import { B, BubbleLinks, Bubbles, Egg, type Pins, Rod, Spot, useHold, type V3 } from '../world3d.tsx'
 
 // 人體 shelf page: a friendly see-through kid in a bedroom, like a museum model. Inside the kid are
-// topics: the brain, the lungs, the heart and the bones. Beside the kid stand a big tooth cut in half
-// (teeth), a big eye that blinks (blinking) and a bed under the moon (sleep). The heart beats, the lungs
-// breathe and the eye blinks; while a finger or the mouse is on the picture they stop.
+// topics: the brain, the lungs, the heart, the stomach and gut, and the bones. Beside the kid stand a
+// big tooth cut in half (teeth), a big eye that blinks (blinking), a bed under the moon (sleep), an arm
+// model that lifts a ball (muscles), a cut-open ear that hears a drum (ears) and a loop of blood vessel
+// with a pumping heart (blood). The heart beats, the lungs breathe, the stomach squeezes, the eye
+// blinks, the arm lifts and blood cells flow; while a finger or the mouse is on the picture they stop.
 
 const names = NAMES.body
-const LIFT: Record<string, number> = { brain: 0.5, teeth: 0.5, blinking: 0.5, sleep: 0.6 }
+const LIFT: Record<string, number> = { brain: 0.5, teeth: 0.5, blinking: 0.5, sleep: 0.6, muscles: 0.4, ears: 0.4, blood: 0.4 }
 // Bubbles that would sit on top of each other on the chest point at their own part instead
 // (points are in each thing's own space).
-const ANCHOR: Record<string, V3> = { lungs: [-0.8, 8.05, 0.3], heart: [0.05, 0.75, 0.05], bones: [0.75, 2.4, 0.3] }
+const ANCHOR: Record<string, V3> = { lungs: [-0.8, 8.05, 0.3], heart: [0.05, 0.75, 0.05], bones: [0.75, 2.4, 0.3], stomach: [0.6, 5.55, 0.9], muscles: [-1.1, 4.3, 0] }
 
 const SKIN = '#FFC9A3', BONE = '#F6EEDC'
 
@@ -80,6 +82,49 @@ function Zed() {
   )
 }
 
+/** The gut: a coiled small intestine framed by the wider large intestine, as tubes. */
+function useGut() {
+  return useMemo(() => {
+    const tube = (pts: V3[], r: number) => new TubeGeometry(new CatmullRomCurve3(pts.map((q) => new Vector3(...q))), 200, r, 12)
+    const coil: V3[] = []
+    for (let row = 0; row < 4; row++) {
+      const y = 4.85 - row * 0.25
+      const dir = row % 2 ? -1 : 1
+      for (let k = 0; k <= 6; k++) coil.push([dir * (-0.62 + k * 0.207), y + Math.sin(k * 1.3) * 0.04, 0.5 + Math.sin(k + row) * 0.06])
+    }
+    return {
+      small: tube([[-0.05, 5.12, 0.55], [-0.5, 5.0, 0.55], ...coil], 0.085),
+      large: tube([[-0.25, 3.82, 0.4], [-0.9, 3.95, 0.4], [-0.98, 4.6, 0.4], [-0.9, 5.08, 0.4], [0, 5.15, 0.35], [0.9, 5.08, 0.4], [0.98, 4.5, 0.4], [0.85, 3.9, 0.4]], 0.15),
+    }
+  }, [])
+}
+
+/** The loop of blood vessel for `blood`: out of the heart, round and back again. */
+function useVessel() {
+  return useMemo(() => {
+    const pts: Vector3[] = []
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2
+      pts.push(new Vector3(Math.cos(a) * 1.9, 3 + Math.sin(a) * 1.25 + Math.sin(a * 2) * 0.2, Math.sin(a * 3) * 0.15))
+    }
+    const curve = new CatmullRomCurve3(pts, true)
+    return { curve, tube: new TubeGeometry(curve, 240, 0.32, 20, true) }
+  }, [])
+}
+
+/** The cochlea: a snail-shell spiral tube. */
+function useCochlea() {
+  return useMemo(() => {
+    const pts: Vector3[] = []
+    for (let i = 0; i <= 60; i++) {
+      const a = i * 0.21
+      const r = 0.42 - i * 0.0062
+      pts.push(new Vector3(Math.cos(a) * r, Math.sin(a) * r, i * 0.006))
+    }
+    return new TubeGeometry(new CatmullRomCurve3(pts), 160, 0.07, 10)
+  }, [])
+}
+
 function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; still: boolean; held: RefObject<boolean> }) {
   const spots = useRef<Record<string, Group | null>>({})
   const heart = useRef<Group>(null)
@@ -87,9 +132,21 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
   const lid = useRef<Group>(null)
   const zzz = useRef<(Group | null)[]>([])
   const glow = useRef<Mesh>(null)
+  const belly = useRef<Group>(null)
+  const forearm = useRef<Group>(null)
+  const biceps = useRef<Mesh>(null)
+  const triceps = useRef<Mesh>(null)
+  const drum = useRef<Mesh>(null)
+  const rings = useRef<(Mesh | null)[]>([])
+  const ossicles = useRef<Group>(null)
+  const cells = useRef<(Group | null)[]>([])
+  const pump = useRef<Group>(null)
   const time = useRef(1)
   const brain = useBrain()
   const tooth = useTooth()
+  const gut = useGut()
+  const vessel = useVessel()
+  const cochlea = useCochlea()
 
   useFrame((_, dt) => {
     if (!still && !held.current) time.current += Math.min(dt, 0.1)
@@ -112,6 +169,33 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       g.visible = still || k < 0.9
     })
     if (glow.current) glow.current.scale.setScalar(still ? 1 : 1 + Math.sin(t * 0.8) * 0.05)
+    // The stomach squeezes slowly to mix the food.
+    const churn = still ? 0 : Math.sin(t * 1.6)
+    belly.current?.scale.set(1 + churn * 0.06, 1 - churn * 0.07, 1 + churn * 0.04)
+    // The arm lifts the ball: the biceps bulges as the elbow bends, the triceps when it straightens.
+    const lift = still ? 0.6 : (1 - Math.cos(t * 1.3)) / 2
+    if (forearm.current) forearm.current.rotation.z = lift * 1.75
+    biceps.current?.scale.set(0.7 * (1 - lift * 0.15), 0.2 * (1 + lift * 0.8), 0.25 * (1 + lift * 0.4))
+    triceps.current?.scale.set(0.65, 0.16 * (1.3 - lift * 0.45), 0.22)
+    // Sound rings travel into the ear; the eardrum and the tiny bones shake.
+    rings.current.forEach((m, i) => {
+      if (!m) return
+      const k = still ? i / 3 : (t * 0.45 + i / 3) % 1
+      m.position.x = -3.1 + k * 1.6
+      m.scale.setScalar(1.25 - k * 0.6)
+      ;(m.material as MeshStandardMaterial).opacity = Math.sin(k * Math.PI) * 0.9
+    })
+    const buzz = still ? 0 : Math.sin(t * 40) * 0.5
+    drum.current?.scale.set(1 + Math.abs(buzz) * 0.8, 1, 1)
+    ossicles.current?.position.set(buzz * 0.04, 0, 0)
+    // Blood cells flow round the vessel; the heart pump beats.
+    cells.current.forEach((g, i) => {
+      if (!g) return
+      const u = ((still ? 0 : t * 0.07) + i / cells.current.length) % 1
+      g.position.copy(vessel.curve.getPointAt(u))
+      g.rotation.set(t * 0.7 + i, i, t * 0.4)
+    })
+    pump.current?.scale.setScalar(1 + beat * 0.12)
   })
 
   const s = (id: string, where: V3, children: ReactNode) => (
@@ -311,6 +395,99 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
         </group>
       </>)}
 
+      {/* the stomach and gut, inside the belly: food goes down the food pipe, the stomach squeezes it */}
+      {s('stomach', [0, 0, 0], <>
+        <mesh position={[0.18, 7.05, -0.3]}><cylinderGeometry args={[0.08, 0.08, 2.7, 12]} /><meshStandardMaterial color="#E9A08A" /></mesh>
+        <group ref={belly} position={[0.55, 5.5, 0.5]} rotation-z={-0.45}>
+          <mesh scale={[0.6, 0.4, 0.38]}><sphereGeometry args={[1, 40, 28]} /><meshStandardMaterial color="#F08FA0" roughness={0.55} /></mesh>
+          <mesh position={[-0.42, -0.22, 0]} scale={[0.32, 0.22, 0.24]}><sphereGeometry args={[1, 28, 20]} /><meshStandardMaterial color="#F08FA0" roughness={0.55} /></mesh>
+          {/* folds on the stomach wall */}
+          {[-0.2, 0.05, 0.3].map((x) => <mesh key={x} position={[x, 0, 0.33]} rotation-z={1.2} scale={[1, 0.25, 0.25]}><torusGeometry args={[0.18, 0.03, 6, 16, Math.PI]} /><meshStandardMaterial color="#D9677E" /></mesh>)}
+        </group>
+        <mesh geometry={gut.large}><meshStandardMaterial color="#E7A57E" roughness={0.7} /></mesh>
+        <mesh geometry={gut.small}><meshStandardMaterial color="#F6B9A0" roughness={0.6} /></mesh>
+      </>)}
+
+      {/* a big arm model on a stand: the bone, the biceps on top, the triceps under, white tendons */}
+      {s('muscles', [4.2, 0, 3.4], <>
+        <mesh position={[-0.9, 0.06, 0]} scale={[1, 0.12, 1]}><sphereGeometry args={[0.9, 24, 12]} /><meshStandardMaterial color="#8A96A3" /></mesh>
+        <Rod p={[-0.9, 1.75, 0]} h={3.5} r={0.1} c="#8A96A3" />
+        <group position={[-1.1, 3.6, 0]} rotation-y={-0.75} scale={1.25}>
+          <mesh castShadow><sphereGeometry args={[0.42, 24, 18]} /><meshStandardMaterial color="#F2B99A" /></mesh>
+          <mesh position={[0.85, 0, 0]} rotation-z={Math.PI / 2}><cylinderGeometry args={[0.1, 0.1, 1.7, 14]} /><meshStandardMaterial color={BONE} /></mesh>
+          <mesh ref={biceps} position={[0.85, 0.22, 0.05]} scale={[0.7, 0.2, 0.25]}><sphereGeometry args={[1, 32, 20]} /><meshStandardMaterial color="#D9443F" roughness={0.6} /></mesh>
+          <mesh ref={triceps} position={[0.85, -0.2, -0.05]} scale={[0.65, 0.2, 0.22]}><sphereGeometry args={[1, 32, 20]} /><meshStandardMaterial color="#B83A3A" roughness={0.6} /></mesh>
+          {/* the tendons tie each end of the muscles to the bones */}
+          {[0.15, 1.6].map((x) => <mesh key={x} position={[x, 0.12, 0.05]} rotation-z={Math.PI / 2}><cylinderGeometry args={[0.035, 0.035, 0.32, 8]} /><meshStandardMaterial color="#FFFFFF" /></mesh>)}
+          <mesh position={[1.72, 0, 0]}><sphereGeometry args={[0.17, 18, 14]} /><meshStandardMaterial color={BONE} /></mesh>
+          <group ref={forearm} position={[1.72, 0, 0]}>
+            <mesh position={[0.75, 0, 0]} rotation-z={Math.PI / 2}><cylinderGeometry args={[0.2, 0.26, 1.5, 18]} /><meshStandardMaterial color="#E0A48A" roughness={0.7} /></mesh>
+            <mesh position={[0.75, 0, 0]} rotation-z={Math.PI / 2}><cylinderGeometry args={[0.06, 0.06, 1.5, 10]} /><meshStandardMaterial color={BONE} /></mesh>
+            <mesh position={[1.65, 0.05, 0]} scale={[1, 0.8, 0.9]}><sphereGeometry args={[0.24, 20, 14]} /><meshStandardMaterial color="#F2B99A" /></mesh>
+            <mesh position={[1.75, 0.5, 0]} castShadow><sphereGeometry args={[0.34, 28, 20]} /><meshStandardMaterial color="#FFB04A" roughness={0.5} /></mesh>
+          </group>
+        </group>
+      </>)}
+
+      {/* a big cut-open ear on a stand: the outer ear, the ear canal, the eardrum, three tiny bones and the cochlea */}
+      {s('ears', [-9.7, 0, 3.4], <>
+        <mesh position={[0, 0.06, 0]} scale={[1, 0.12, 1]}><sphereGeometry args={[0.9, 24, 12]} /><meshStandardMaterial color="#8A96A3" /></mesh>
+        <Rod p={[0, 1.2, 0]} h={2.4} r={0.1} c="#8A96A3" />
+        <group position={[0.3, 3.6, 0]} rotation-y={0.05} scale={0.95}>
+          <B s={[3.2, 2.6, 0.5]} p={[0.35, -1.3, -0.45]} c="#F6C9A8" />
+          <B s={[2.6, 1.9, 0.1]} p={[0.5, -0.95, -0.17]} c="#FBE3CF" />
+          {/* the outer ear sticks out to the side */}
+          <mesh position={[-1.55, 0, 0]} scale={[0.25, 1.05, 0.75]}><sphereGeometry args={[1, 32, 24]} /><meshStandardMaterial color="#F2B99A" roughness={0.7} /></mesh>
+          <mesh position={[-1.68, 0.05, 0]} rotation-y={Math.PI / 2} scale={[0.72, 1.02, 1]}><torusGeometry args={[0.8, 0.09, 10, 40, Math.PI * 1.6]} /><meshStandardMaterial color="#E9A889" /></mesh>
+          {/* the ear canal */}
+          <mesh position={[-0.75, 0, 0]} rotation-z={Math.PI / 2}><cylinderGeometry args={[0.2, 0.24, 1.5, 20]} /><meshStandardMaterial color="#7A3E2A" /></mesh>
+          <mesh ref={drum} position={[0.02, 0, 0]} rotation-z={Math.PI / 2}><cylinderGeometry args={[0.3, 0.3, 0.04, 28]} /><meshStandardMaterial color="#F7C8B0" /></mesh>
+          {/* hammer, anvil and stirrup */}
+          <group ref={ossicles}>
+            <mesh position={[0.15, 0.08, 0.05]} rotation-z={0.5}><capsuleGeometry args={[0.04, 0.28, 6, 12]} /><meshStandardMaterial color="#FFF7E0" /></mesh>
+            <mesh position={[0.32, 0.12, 0.05]}><sphereGeometry args={[0.09, 14, 10]} /><meshStandardMaterial color="#FFF7E0" /></mesh>
+            <mesh position={[0.48, 0.02, 0.05]} rotation-z={-Math.PI / 2}><torusGeometry args={[0.07, 0.022, 6, 16, Math.PI]} /><meshStandardMaterial color="#FFF7E0" /></mesh>
+          </group>
+          <mesh geometry={cochlea} position={[0.98, 0.02, 0]}><meshStandardMaterial color="#E58AB5" roughness={0.5} /></mesh>
+          {/* the hearing nerve to a little brain */}
+          <mesh position={[1.45, 0.45, 0]} rotation-z={-0.6}><cylinderGeometry args={[0.04, 0.04, 0.9, 8]} /><meshStandardMaterial color="#F0C36A" /></mesh>
+          <mesh position={[1.85, 0.95, 0]} scale={[0.45, 0.32, 0.35]}><sphereGeometry args={[1, 24, 16]} /><meshStandardMaterial color="#F4A6B8" /></mesh>
+          {/* sound rings coming in from a little drum */}
+          {[0, 1, 2].map((i) => (
+            <mesh key={i} ref={(m) => { rings.current[i] = m }} rotation-y={Math.PI / 2} raycast={() => null}>
+              <torusGeometry args={[0.55, 0.035, 8, 40]} /><meshStandardMaterial color="#FFFFFF" transparent opacity={0.8} depthWrite={false} />
+            </mesh>
+          ))}
+        </group>
+      </>)}
+
+      {/* a loop of blood vessel with a heart that pumps red cells, white cells and tiny platelets round */}
+      {s('blood', [11.3, 0, 2.8], <>
+        <B s={[3.6, 0.3, 1]} p={[0, 0, 0]} c="#C9A577" />
+        {[-1.3, 1.3].map((x) => <Rod key={x} p={[x, 1.1, 0]} h={1.6} r={0.08} c="#8A96A3" />)}
+        <mesh geometry={vessel.tube}><meshStandardMaterial color="#F7A8B0" transparent opacity={0.4} depthWrite={false} roughness={0.2} side={2} /></mesh>
+        <group ref={pump} position={[0, 4.3, 0.1]} rotation-z={Math.PI}>
+          {[-0.25, 0.25].map((x) => <mesh key={x} position={[x, -0.15, 0]}><sphereGeometry args={[0.36, 24, 18]} /><meshStandardMaterial color="#E23B4E" roughness={0.5} /></mesh>)}
+          <mesh position={[0, 0.27, 0]}><coneGeometry args={[0.56, 0.8, 24]} /><meshStandardMaterial color="#E23B4E" roughness={0.5} /></mesh>
+        </group>
+        {Array.from({ length: 16 }, (_, i) => {
+          const kind = i % 8 === 3 ? 'white' : i % 8 === 6 ? 'plate' : 'red'
+          return (
+            <group key={i} ref={(g) => { cells.current[i] = g }}>
+              {kind === 'red' && <>
+                <mesh scale={[1, 0.38, 1]}><sphereGeometry args={[0.2, 20, 12]} /><meshStandardMaterial color="#D7263D" roughness={0.5} /></mesh>
+                <mesh position={[0, 0.06, 0]} rotation-x={Math.PI / 2}><torusGeometry args={[0.15, 0.05, 8, 20]} /><meshStandardMaterial color="#E8384F" /></mesh>
+              </>}
+              {kind === 'white' && <>
+                <mesh><icosahedronGeometry args={[0.22, 2]} /><meshStandardMaterial color="#F4F1FF" roughness={0.8} flatShading /></mesh>
+                <mesh position={[0.05, 0.04, 0.12]}><sphereGeometry args={[0.1, 12, 10]} /><meshStandardMaterial color="#9C86D9" /></mesh>
+              </>}
+              {kind === 'plate' && <mesh scale={[1, 0.5, 0.8]}><sphereGeometry args={[0.08, 10, 8]} /><meshStandardMaterial color="#FFD23F" /></mesh>}
+            </group>
+          )
+        })}
+      </>)}
+
       <Bubbles spots={spots} live={live} pins={pins} lift={LIFT} anchor={ANCHOR} />
     </>
   )
@@ -322,7 +499,7 @@ function Fit() {
   useEffect(() => {
     const cam = camera as typeof camera & { fov: number }
     const tan = Math.tan((cam.fov * Math.PI) / 360) * (size.width / size.height)
-    const d = Math.max((size.width < size.height ? 6.5 : 13.5) / tan, 21)
+    const d = Math.max((size.width < size.height ? 6.5 : 15) / tan, 21)
     camera.position.copy(new Vector3(0, 6.2, 0).add(new Vector3(0, 0.12, 1).normalize().multiplyScalar(d)))
   }, [camera, size.width, size.height])
   return null
@@ -344,7 +521,7 @@ export default function Body3D({ ids }: { ids: string[] }) {
           onChange={(e) => {
             // Sliding stays in the room: only left and right.
             const t = (e?.target as unknown as { target: Vector3 } | undefined)?.target
-            if (t) t.set(Math.max(-9, Math.min(9, t.x)), 6.2, 0)
+            if (t) t.set(Math.max(-11, Math.min(11, t.x)), 6.2, 0)
           }}
           minPolarAngle={0.9} maxPolarAngle={1.62} minAzimuthAngle={-1.1} maxAzimuthAngle={1.1} />
       </Canvas>

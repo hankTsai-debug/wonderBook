@@ -7,6 +7,10 @@ import Tornado from './Tornado.tsx'
 import Typhoon from './Typhoon.tsx'
 import WaterCycle from './WaterCycle.tsx'
 import Aurora from './Aurora.tsx'
+import Fog from './Fog.tsx'
+import Hail from './Hail.tsx'
+import Snowflake from './Snowflake.tsx'
+import Wind from './Wind.tsx'
 
 export const SCENES: Record<string, Scene> = {
   'water-cycle': {
@@ -29,4 +33,8 @@ export const SCENES: Record<string, Scene> = {
     focus: ['magnet', 'particles', 'glow'],
     label: '太陽、有磁場的地球、南北極的光圈，和夜空裡的極光 The Sun, Earth with its magnetic field, glowing rings at the poles, and an aurora in the night sky',
   },
+  wind: { flat: Wind, focus: ['moving-air', 'pressure', 'sea-breeze'], label: '海邊的風、旗子、風向袋和風速計 Wind at the seaside, with a flag, a windsock and an anemometer' },
+  fog: { flat: Fog, focus: ['droplets', 'forms', 'safety'], label: '起霧的港口、燈塔和開著近光燈的車 A foggy harbour with a lighthouse, and a car with low beams on' },
+  hail: { flat: Hail, focus: ['updraft', 'falls', 'size'], label: '雷雨雲裡長大的冰雹，掉到車子上 Hail growing inside a thunderstorm and falling onto a car' },
+  snowflake: { flat: Snowflake, focus: ['seed', 'six-arms', 'unique'], label: '一片有六隻手臂的大雪花，和飄下來的小雪花 One big snowflake with six arms, and small snowflakes falling' },
 }

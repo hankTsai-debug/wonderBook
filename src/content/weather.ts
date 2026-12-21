@@ -19,6 +19,12 @@ const SEASONS_NOAA = 'https://www.nesdis.noaa.gov/about/k-12-education/understan
 const AURORA_MAGNET_JAXA = 'https://iss.jaxa.jp/kids/en/space/502.html'
 const AURORA_SPACEPLACE = 'https://spaceplace.nasa.gov/aurora/en/'
 const AURORA_COLORS_NASA = 'https://science.nasa.gov/sun/auroras/'
+const WIND_ORIGIN = 'https://www.noaa.gov/jetstream/synoptic/origin-of-wind'
+const SEA_BREEZE = 'https://www.noaa.gov/jetstream/ocean/sea-breeze'
+const FOG_GLOSSARY = 'https://forecast.weather.gov/glossary.php?word=fog'
+const FOG_DRIVING = 'https://www.weather.gov/safety/fog-driving'
+const HAIL_BASICS = 'https://www.nssl.noaa.gov/education/svrwx101/hail/'
+const SNOWFLAKES_NOAA = 'https://www.noaa.gov/stories/how-do-snowflakes-form-get-science-behind-snow'
 const TAM_SOLSTICE_2025 ='https://tam.gov.taipei/News_Content.aspx?n=B64052C7930D4913&sms=2CF1F5E2E0B96411&s=C881A8681CC67490'
 
 export const TOPICS: Topic[] = [
@@ -449,6 +455,250 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '南北極附近', en: 'Near the North and South Poles' },
         { zh: '赤道附近', en: 'Near the equator' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'wind',
+    category: 'weather',
+    title: { zh: '風是怎麼來的？', en: 'Where does wind come from?' },
+    scene: 'wind',
+    facts: [
+      {
+        focus: 'moving-air',
+        source: WIND_ORIGIN,
+        text: {
+          little: { zh: '風就是在動的空氣。', en: 'Wind is air on the move.' },
+          middle: {
+            zh: '風就是在動的空氣。我們看不到風，但看得到旗子和樹葉被吹動。',
+            en: 'Wind is air that is moving. We cannot see it, but we can see flags and leaves blow.',
+          },
+          big: {
+            zh: '風就是在動的空氣。風向標告訴我們風從哪裡來，風速計量出風有多快。新聞說「西風」，意思是風從西邊吹過來。',
+            en: 'Wind is air in motion. A wind vane shows where the wind comes from, and an anemometer measures its speed. A west wind is wind that blows from the west.',
+          },
+        },
+      },
+      {
+        focus: 'pressure',
+        source: WIND_ORIGIN,
+        text: {
+          little: { zh: '空氣會從擠的地方，吹向鬆的地方。', en: 'Air moves from crowded places to less crowded places.' },
+          middle: {
+            zh: '空氣會從高氣壓的地方，流向低氣壓的地方。兩邊氣壓差越多，風就越大。',
+            en: 'Air flows from high pressure to low pressure. The bigger the difference, the stronger the wind.',
+          },
+          big: {
+            zh: '天氣圖上的 H 是高氣壓，L 是低氣壓。空氣從高氣壓流向低氣壓，就變成了風。兩地的氣壓差越大，風就吹得越快。',
+            en: 'On weather maps, H marks high pressure and L marks low pressure. Air flows from high to low pressure, and that moving air is wind. The bigger the pressure difference, the faster the wind blows.',
+          },
+        },
+      },
+      {
+        focus: 'sea-breeze',
+        source: SEA_BREEZE,
+        text: {
+          little: { zh: '白天的風常從海上吹向陸地。', en: 'In the day, wind often blows in from the sea.' },
+          middle: {
+            zh: '白天陸地比海洋熱，海風就吹向陸地。晚上反過來，風從陸地吹向海。',
+            en: 'By day, the land gets warmer than the sea, so a sea breeze blows in. At night, a land breeze blows out to sea.',
+          },
+          big: {
+            zh: '白天陸地上的空氣比海上熱，熱空氣往上升，海上的涼空氣就吹過來，叫做海風。晚上陸地比海涼，風反過來從陸地吹向海，叫做陸風。海風吹到的地方，氣溫可能一下子降 8 到 11 度。',
+            en: 'By day, the land warms the air above it, the warm air rises, and cooler sea air blows in: a sea breeze. At night the land is cooler than the sea, so a land breeze blows out to sea. When a sea breeze arrives, the air can cool by 8 to 11 °C.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '晴天的白天在海邊，風常從哪裡吹來？', en: 'On a sunny day at the beach, where does the wind often come from?' },
+      answers: [
+        { zh: '從海上', en: 'From the sea' },
+        { zh: '從山上', en: 'From the mountains' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'fog',
+    category: 'weather',
+    title: { zh: '霧', en: 'Fog' },
+    scene: 'fog',
+    facts: [
+      {
+        focus: 'droplets',
+        source: FOG_GLOSSARY,
+        text: {
+          little: { zh: '霧是飄在地面附近的小水滴。', en: 'Fog is tiny water drops floating near the ground.' },
+          middle: {
+            zh: '霧是飄在地面的小水滴，就像一朵貼著地面的雲。濃霧裡，連前面的路都看不清楚。',
+            en: 'Fog is tiny water drops floating in the air, like a cloud on the ground. In thick fog, it is hard to see the road ahead.',
+          },
+          big: {
+            zh: '霧和雲一樣，都是飄在空氣裡的小水滴，只是霧貼近地面。能見度就是我們能看多遠。能見度只剩大約 400 公尺時，美國氣象局就會發布濃霧警告。',
+            en: 'Fog is made of tiny water drops floating in the air, like a cloud, but right at the ground. Visibility means how far you can see. When it drops to about 400 metres or less, the US weather service warns of dense fog.',
+          },
+        },
+      },
+      {
+        focus: 'forms',
+        source: FOG_GLOSSARY,
+        text: {
+          little: { zh: '晚上地面變冷，就可能起霧。', en: 'At night, cold ground can make fog.' },
+          middle: {
+            zh: '晚上地面很快變冷，把貼近地面的空氣也變冷。空氣裡的水氣就變成小水滴，成了霧。',
+            en: 'At night, the ground cools and chills the air just above it. Water vapour in that air turns into tiny drops: fog.',
+          },
+          big: {
+            zh: '晚上地面變冷，貼近地面的空氣也變冷，水氣凝結成小水滴，這是地面霧。溫暖的空氣吹過冰冷的海面或地面，從下面被冷卻，也會起霧。這種霧叫做平流霧。',
+            en: 'At night the ground cools, chills the air above it, and the water vapour turns into tiny drops: ground fog. Warm air flowing over a cold sea or cold ground is cooled from below and can also make fog. This kind is called advection fog.',
+          },
+        },
+      },
+      {
+        focus: 'safety',
+        source: FOG_DRIVING,
+        text: {
+          little: { zh: '起霧時，車子要開慢一點。', en: 'In fog, cars must drive slowly.' },
+          middle: {
+            zh: '起霧時，駕駛要開慢一點，打開近光燈。不要開遠光燈，會反光看不清楚。',
+            en: 'In fog, drivers should slow down and turn on low-beam headlights. High beams make glare, so it is harder to see.',
+          },
+          big: {
+            zh: '起霧時，駕駛要放慢速度，和前車保持更遠的距離。要開近光燈，這樣尾燈也會亮，後面的車才看得到你。不要開遠光燈，它會在霧裡反光，讓人更看不清楚。',
+            en: 'In fog, drivers should slow down and leave more space behind the car in front. Low-beam headlights also turn on the tail lights, so other cars can see you. Never use high beams: they reflect off the fog and make it harder to see.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '霧是什麼做成的？', en: 'What is fog made of?' },
+      answers: [
+        { zh: '很小的水滴', en: 'Tiny drops of water' },
+        { zh: '煙', en: 'Smoke' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'hail',
+    category: 'weather',
+    title: { zh: '冰雹', en: 'Hail' },
+    scene: 'hail',
+    facts: [
+      {
+        focus: 'updraft',
+        source: HAIL_BASICS,
+        text: {
+          little: { zh: '冰雹是雷雨雲裡做出來的冰球。', en: 'Hail is balls of ice made inside storm clouds.' },
+          middle: {
+            zh: '雷雨雲裡的強風，把雨滴往上吹到很冷的地方。雨滴就凍成了冰球。',
+            en: 'Strong winds inside a thunderstorm push raindrops up into very cold air. The drops freeze into balls of ice.',
+          },
+          big: {
+            zh: '雷雨雲裡有往上吹的強風，叫做上升氣流。它把雨滴帶到很冷的高空，雨滴凍成冰。冰球再撞上很冷的水滴，水滴凍上去，冰雹就越長越大。',
+            en: 'Inside a thunderstorm, strong rising winds called updrafts carry raindrops high into very cold air, where they freeze. The ice balls hit liquid water drops, which freeze onto them. So the hailstones grow bigger and bigger.',
+          },
+        },
+      },
+      {
+        focus: 'falls',
+        source: HAIL_BASICS,
+        text: {
+          little: { zh: '冰雹太重了，就會掉下來。', en: 'When hail gets too heavy, it falls.' },
+          middle: {
+            zh: '上升氣流撐不住冰雹的重量時，冰雹就掉下來。風大的時候，冰雹還會斜斜的落下。',
+            en: 'Hail falls when the updraft can no longer hold up its weight. In strong wind, hail can even fall sideways.',
+          },
+          big: {
+            zh: '冰雹太重，上升氣流撐不住時，就被重力拉下來。小冰雹每小時大約掉 15 到 40 公里，很大的冰雹可以超過 160 公里。切開冰雹，常看到透明和白色一層一層的冰。',
+            en: 'When hail grows too heavy for the updraft, gravity pulls it down. Small hail falls at about 15 to 40 km/h, and huge hail can pass 160 km/h. Cut one open and you often see layers of clear and cloudy ice.',
+          },
+        },
+      },
+      {
+        focus: 'size',
+        source: HAIL_BASICS,
+        text: {
+          little: { zh: '冰雹有的像豆子，有的像球一樣大。', en: 'Hail can be pea-sized or as big as a ball.' },
+          middle: {
+            zh: '冰雹有豌豆那麼小的，也有壘球那麼大的。大顆的冰雹會打破窗戶，打壞車子。',
+            en: 'Hail can be as small as a pea or as big as a softball. Big hail can break windows and damage cars.',
+          },
+          big: {
+            zh: '美國找到最大的冰雹，2010 年掉在南達科他州。它的直徑大約 20 公分，重大約 880 公克。氣象學家把直徑 2.5 公分以上的冰雹，算成劇烈天氣。',
+            en: 'The largest hailstone found in the USA fell in South Dakota in 2010. It was about 20 cm across and weighed about 880 grams. Hail 2.5 cm wide or bigger counts as severe weather.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '冰雹是在哪裡長大的？', en: 'Where do hailstones grow?' },
+      answers: [
+        { zh: '雷雨雲裡', en: 'Inside a thunderstorm cloud' },
+        { zh: '地面上', en: 'On the ground' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'snowflake',
+    category: 'weather',
+    title: { zh: '雪花', en: 'Snowflakes' },
+    scene: 'snowflake',
+    facts: [
+      {
+        focus: 'seed',
+        source: SNOWFLAKES_NOAA,
+        text: {
+          little: { zh: '雪花從一粒小灰塵開始長大。', en: 'A snowflake starts on a tiny speck of dust.' },
+          middle: {
+            zh: '很冷的小水滴，凍在一粒灰塵或花粉上。這就是雪花的開始。',
+            en: 'A very cold water droplet freezes onto a speck of dust or pollen. That is how a snowflake begins.',
+          },
+          big: {
+            zh: '雪花從天上很冷的小水滴開始，它凍在一粒灰塵或花粉上，變成小冰晶。冰晶往下掉的時候，空氣裡的水氣也凍上去，讓它越長越大。',
+            en: 'A snowflake starts high in the sky, when a very cold water droplet freezes onto dust or pollen and becomes an ice crystal. As it falls, water vapour in the air freezes onto it, and it grows bigger.',
+          },
+        },
+      },
+      {
+        focus: 'six-arms',
+        source: SNOWFLAKES_NOAA,
+        text: {
+          little: { zh: '雪花都有六隻手臂。', en: 'Every snowflake has six arms.' },
+          middle: {
+            zh: '水分子排隊結冰時，會排成六邊形。所以雪花都有六隻手臂。',
+            en: 'When water freezes, its tiny molecules line up in a six-sided pattern. So every snowflake has six arms.',
+          },
+          big: {
+            zh: '水結冰時，小小的水分子會排成六邊形。所以雪花不管長成什麼樣子，都有六個邊或六隻手臂。六隻手臂一起往下掉，遇到一樣的天氣，所以長得幾乎一樣。',
+            en: 'When water freezes, its tiny molecules line up in a six-sided pattern. So whatever shape a snowflake takes, it keeps six sides or six arms. The six arms fall together through the same weather, so they grow almost the same.',
+          },
+        },
+      },
+      {
+        focus: 'unique',
+        source: SNOWFLAKES_NOAA,
+        text: {
+          little: { zh: '每一片雪花都長得不一樣。', en: 'No two snowflakes look exactly alike.' },
+          middle: {
+            zh: '每片雪花從天上掉下來的路都不同。所以沒有兩片雪花長得一模一樣。',
+            en: 'Each snowflake falls down a slightly different path. So no two look exactly alike.',
+          },
+          big: {
+            zh: '溫度決定雪花的樣子。大約零下 5 度會長成細細的針，大約零下 15 度會長成扁扁的薄片。每片雪花一路上遇到的溫度和濕度都不同，所以每片都不一樣。',
+            en: 'Temperature decides a snowflake’s shape. At about minus 5 °C it grows into thin needles, and at about minus 15 °C into flat plates. Each snowflake meets different cold and damp air on its way down, so each one is different.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '一片雪花有幾隻手臂？', en: 'How many arms does a snowflake have?' },
+      answers: [
+        { zh: '六隻', en: 'Six' },
+        { zh: '四隻', en: 'Four' },
       ],
       correct: 0,
     },

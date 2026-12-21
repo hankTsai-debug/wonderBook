@@ -6,6 +6,10 @@ import Skeleton from './Skeleton.tsx'
 import Teeth from './Teeth.tsx'
 import Sleep from './Sleep.tsx'
 import Blinking from './Blinking.tsx'
+import Stomach from './Stomach.tsx'
+import Muscles from './Muscles.tsx'
+import Ears from './Ears.tsx'
+import Blood from './Blood.tsx'
 
 export const SCENES: Record<string, Scene> = {
   heart: { flat: Heart, focus: ['beat', 'chambers', 'exercise'], label: '身體裡跳動的心臟 A heart beating inside the body' },
@@ -15,4 +19,8 @@ export const SCENES: Record<string, Scene> = {
   lungs: { flat: Lungs, focus: ['oxygen', 'diaphragm', 'alveoli'], label: '胸口裡的兩個肺 Two lungs inside the chest' },
   sleep: { flat: Sleep, focus: ['hours', 'memory', 'grow'], label: '晚上在床上睡覺的小朋友 A child asleep in bed at night' },
   blinking: { flat: Blinking, focus: ['tears', 'count', 'auto'], label: '近看一張臉和會眨的眼睛 A close-up face with blinking eyes' },
+  stomach: { flat: Stomach, focus: ['chew', 'churn', 'gut'], label: '身體裡的胃和腸子 The stomach and gut inside the body' },
+  muscles: { flat: Muscles, focus: ['pull', 'tendon', 'kinds'], label: '一隻手臂舉起一顆球 An arm lifting a ball' },
+  ears: { flat: Ears, focus: ['drum', 'bones', 'cochlea'], label: '切開的耳朵，聲音傳到大腦 A cut-open ear sending sound to the brain' },
+  blood: { flat: Blood, focus: ['red', 'white', 'platelets'], label: '血管裡的血球 Blood cells inside a blood vessel' },
 }

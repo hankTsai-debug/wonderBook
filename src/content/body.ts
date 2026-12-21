@@ -12,6 +12,11 @@ const SLEEP_NEMOURS = 'https://www.nemours.org/kidshealth/parents/articles/sleep
 const BLINKING_AAO_TEARS = 'https://www.aao.org/eye-health/tips-prevention/facts-about-tears'
 const BLINKING_AAO_SCREENS = 'https://www.aao.org/eye-health/tips-prevention/computer-usage'
 const BLINKING_NEMOURS = 'https://www.nemours.org/kidshealth/parents/articles/eyes.html'
+const DIGESTION = 'https://www.nemours.org/kidshealth/parents/articles/digestive-system.html'
+const MUSCLES = BONES
+const EARS = 'https://www.nemours.org/kidshealth/parents/articles/ears.html'
+const HEARING_NIDCD = 'https://www.nidcd.nih.gov/health/how-do-we-hear'
+const BLOOD = 'https://www.nemours.org/kidshealth/parents/articles/blood.html'
 
 export const TOPICS: Topic[] = [
   {
@@ -419,6 +424,250 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '大約 15 次', en: 'About 15' },
         { zh: '大約 1 次', en: 'About 1' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'stomach',
+    category: 'body',
+    title: { zh: '胃和消化', en: 'Your stomach and digestion' },
+    scene: 'stomach',
+    facts: [
+      {
+        focus: 'chew',
+        source: DIGESTION,
+        text: {
+          little: { zh: '吃東西時，消化從嘴巴開始。', en: 'Digestion starts in your mouth.' },
+          middle: {
+            zh: '牙齒把食物切碎咬小。口水讓食物變濕，比較好吞。',
+            en: 'Your teeth chop food into small bits. Spit makes the food wet, so it is easy to swallow.',
+          },
+          big: {
+            zh: '聞到或想到好吃的東西，嘴巴就開始做口水。牙齒把食物切碎，口水讓它變濕好吞。口水裡的酵素，還會先分解一些澱粉。',
+            en: 'Just smelling or thinking about tasty food makes your mouth make spit. Your teeth chop the food, and spit wets it for swallowing. Spit also starts to break down some starches.',
+          },
+        },
+      },
+      {
+        focus: 'churn',
+        source: DIGESTION,
+        text: {
+          little: { zh: '胃會擠一擠，把食物攪碎。', en: 'Your stomach squeezes and mixes your food.' },
+          middle: {
+            zh: '胃的肌肉一直攪動，把食物和胃液混在一起。食物會變成小小的碎塊。',
+            en: 'Stomach muscles churn the food and mix it with digestive juices. This breaks it into much smaller pieces.',
+          },
+          big: {
+            zh: '食物通過食道，進到胃裡。胃的肌肉攪動食物，和含有酸的胃液混在一起。食物離開胃時，已經變成濃濃的糊狀。',
+            en: 'Food slides down a tube called the esophagus into the stomach. Stomach muscles churn it with acidic digestive juices. By the time it leaves, the food is a thick liquid.',
+          },
+        },
+      },
+      {
+        focus: 'gut',
+        source: DIGESTION,
+        text: {
+          little: { zh: '長長的腸子，把養分送進血裡。', en: 'Your long gut sends food goodness into your blood.' },
+          middle: {
+            zh: '糊狀的食物進到小腸。小腸把養分吸收到血液裡，送去全身。',
+            en: 'The mushy food moves into the small intestine. There, the body takes the nutrients into the blood.',
+          },
+          big: {
+            zh: '小腸叫「小」，是因為它很細，不是因為它短。其實小腸比大腸長很多。大人整條消化道，大約有 9 公尺長。',
+            en: 'The small intestine is called small because it is thin, not short. It is actually much longer than the large intestine. In an adult, the whole digestive tract is about 9 meters long.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '消化是從哪裡開始的？', en: 'Where does digestion start?' },
+      answers: [
+        { zh: '嘴巴', en: 'In your mouth' },
+        { zh: '腳', en: 'In your feet' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'muscles',
+    category: 'body',
+    title: { zh: '肌肉', en: 'Muscles' },
+    scene: 'muscles',
+    facts: [
+      {
+        focus: 'pull',
+        source: MUSCLES,
+        text: {
+          little: { zh: '肌肉只會拉，不會推。', en: 'Muscles can pull, but they cannot push.' },
+          middle: {
+            zh: '肌肉縮短變緊，就能拉動骨頭。可是肌肉不能把骨頭推回去。',
+            en: 'A muscle gets shorter and tighter to pull a bone. But it cannot push the bone back.',
+          },
+          big: {
+            zh: '肌肉會收縮，拉動骨頭，然後放鬆。它不能把骨頭推回原位，所以肌肉兩個兩個一起合作。彎手臂時前面的二頭肌收縮，伸直時後面的三頭肌收縮。',
+            en: 'Muscles contract to pull bones, then relax. They cannot push bones back, so muscles work in pairs. The biceps bends your elbow, and the triceps straightens it.',
+          },
+        },
+      },
+      {
+        focus: 'tendon',
+        source: MUSCLES,
+        text: {
+          little: { zh: '肌肉讓你跑、跳，還有笑。', en: 'Muscles help you run, jump, and smile.' },
+          middle: {
+            zh: '手、腳和臉上的肌肉，用肌腱連在骨頭上。你想動，它們就動。',
+            en: 'Muscles in your arms, legs, and face are tied to bones by tendons. They move when you want.',
+          },
+          big: {
+            zh: '骨骼肌用像繩子一樣的肌腱，連在骨頭上。你可以控制它們，所以叫隨意肌。它們能很快、很用力地收縮，但是比較容易累。',
+            en: 'Skeletal muscles are tied to bones by cord-like tendons. You control them, so they are called voluntary muscles. They can tighten fast and hard, but they tire easily.',
+          },
+        },
+      },
+      {
+        focus: 'kinds',
+        source: MUSCLES,
+        text: {
+          little: { zh: '心臟也是肌肉，會自己跳。', en: 'Your heart is a muscle that works by itself.' },
+          middle: {
+            zh: '人有三種肌肉。胃和心臟的肌肉，不用你想就會自己工作。',
+            en: 'People have three kinds of muscle. Muscles in your stomach and heart work without you thinking.',
+          },
+          big: {
+            zh: '人有三種肌肉：骨骼肌、平滑肌和心肌。胃、腸和血管壁上的平滑肌，會自動工作。心肌組成心臟，有節奏地用力收縮，把血推出去。',
+            en: 'People have three kinds of muscle: skeletal, smooth, and cardiac. Smooth muscle in the stomach, gut, and blood vessels works by itself. Cardiac muscle makes up the heart and squeezes blood out with each beat.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '肌肉怎麼讓骨頭動？', en: 'How do muscles move bones?' },
+      answers: [
+        { zh: '用拉的', en: 'They pull' },
+        { zh: '用推的', en: 'They push' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'ears',
+    category: 'body',
+    title: { zh: '耳朵和聽', en: 'Ears and hearing' },
+    scene: 'ears',
+    facts: [
+      {
+        focus: 'drum',
+        source: EARS,
+        text: {
+          little: { zh: '聲音進到耳朵，讓耳膜動。', en: 'Sound goes into your ear and moves your eardrum.' },
+          middle: {
+            zh: '外耳把聲音送進耳道。聲音打到耳膜，耳膜就會振動。',
+            en: 'Your outer ear sends sound down the ear canal. The sound hits the eardrum and makes it move.',
+          },
+          big: {
+            zh: '外耳的形狀，像漏斗一樣把聲音收進耳道。耳道盡頭有一片薄薄的耳膜，繃得緊緊的。聲音打到耳膜，耳膜就跟著振動。',
+            en: 'Your outer ear is shaped to send sound into the ear canal. At the end is the eardrum, a thin piece of tissue stretched tight. Sounds hit the eardrum and make it move.',
+          },
+        },
+      },
+      {
+        focus: 'bones',
+        source: EARS,
+        text: {
+          little: { zh: '耳朵裡有三塊小小的骨頭。', en: 'Your ear has three tiny bones inside.' },
+          middle: {
+            zh: '耳膜振動，會讓三塊小骨頭跟著動。最小的那塊叫鐙骨。',
+            en: 'The eardrum shakes three tiny bones. The smallest one is called the stirrup.',
+          },
+          big: {
+            zh: '中耳有三塊小骨頭：錘骨、砧骨和鐙骨。耳膜振動，三塊骨頭就一個推一個地動。鐙骨是全身最小的骨頭。',
+            en: 'The middle ear has three tiny bones: the hammer, the anvil, and the stirrup. When the eardrum moves, they shake one after another. The stirrup is the smallest bone in your body.',
+          },
+        },
+      },
+      {
+        focus: 'cochlea',
+        source: HEARING_NIDCD,
+        text: {
+          little: { zh: '像蝸牛的耳蝸，把聲音告訴大腦。', en: 'A snail-shaped part tells your brain about sounds.' },
+          middle: {
+            zh: '耳朵深處有一個像蝸牛殼的耳蝸。它把振動變成訊號，送到大腦。',
+            en: 'Deep inside is a snail-shaped part called the cochlea. It turns shakes into signals for the brain.',
+          },
+          big: {
+            zh: '耳蝸像蝸牛殼，裡面裝滿液體。振動讓液體起波浪，上面的毛細胞跟著上下動。毛細胞把動作變成電訊號，經過聽神經送到大腦。',
+            en: 'The cochlea is shaped like a snail shell and filled with fluid. Vibrations make waves in the fluid, and tiny hair cells ride them. The hair cells turn this into signals that travel to the brain.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '全身最小的骨頭在哪裡？', en: 'Where is the smallest bone in your body?' },
+      answers: [
+        { zh: '耳朵裡', en: 'Inside your ear' },
+        { zh: '腳趾裡', en: 'Inside your toe' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'blood',
+    category: 'body',
+    title: { zh: '血液', en: 'Blood' },
+    scene: 'blood',
+    facts: [
+      {
+        focus: 'red',
+        source: BLOOD,
+        text: {
+          little: { zh: '紅血球把氧氣送到全身。', en: 'Red blood cells carry oxygen all around you.' },
+          middle: {
+            zh: '紅血球在肺裡接到氧氣。然後，它們把氧氣送給身體每個地方。',
+            en: 'Red blood cells pick up oxygen in your lungs. Then they bring it to every part of your body.',
+          },
+          big: {
+            zh: '紅血球像扁扁的小圓盤，裡面有一種會抓住氧氣的蛋白質。每個紅血球大約活四個月。骨頭裡的骨髓，每天都在做新的紅血球。',
+            en: 'Red blood cells are flat disks with a protein that holds oxygen. Each one lives for about four months. Every day, the bone marrow inside your bones makes new ones.',
+          },
+        },
+      },
+      {
+        focus: 'white',
+        source: BLOOD,
+        text: {
+          little: { zh: '白血球會打敗細菌和病毒。', en: 'White blood cells fight germs.' },
+          middle: {
+            zh: '白血球是身體的守衛。它們會找到細菌和病毒，把它們打敗。',
+            en: 'White blood cells guard your body. They find germs like bacteria and viruses and fight them.',
+          },
+          big: {
+            zh: '白血球是免疫系統很重要的一部分。不同種的白血球，用不同的方法對付細菌和病毒。生病的時候，身體會做出更多白血球來幫忙。',
+            en: 'White blood cells are a key part of your immune system. Different kinds fight germs like bacteria and viruses in different ways. When you are sick, your body makes more of them.',
+          },
+        },
+      },
+      {
+        focus: 'platelets',
+        source: BLOOD,
+        text: {
+          little: { zh: '血小板幫忙把小傷口補好。', en: 'Platelets help close up a small cut.' },
+          middle: {
+            zh: '血管破了一個小洞，血小板就會聚過來。它們一起把洞補起來。',
+            en: 'When a blood vessel gets a small hole, platelets gather there. Together they seal up the leak.',
+          },
+          big: {
+            zh: '血液裡有血球，也有淡黃色的血漿。血小板是很小的細胞，血管破了，它們就聚到那裡。它們和凝血蛋白一起合作，把破洞補起來。',
+            en: 'Blood is made of cells and a yellowish liquid called plasma. Platelets are tiny cells that gather where a blood vessel breaks. They work with clotting proteins to seal the leak.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '哪一種血球會打敗細菌？', en: 'Which blood cells fight germs?' },
+      answers: [
+        { zh: '白血球', en: 'White blood cells' },
+        { zh: '紅血球', en: 'Red blood cells' },
       ],
       correct: 0,
     },
