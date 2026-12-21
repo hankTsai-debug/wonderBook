@@ -193,3 +193,45 @@ test('a topic links to related topics, and a link opens that topic', async ({ pa
   await expect(page.getByRole('heading', { name: /膚色/ })).toBeVisible()
   await expect(page.getByRole('navigation', { name: /也看看/ }).getByRole('link', { name: /皮膚/ })).toBeVisible()
 })
+
+// Records every sound the page starts, so a test can see what was read aloud.
+const recordPlays = (page: Page, refuse = false) => page.addInitScript((refuse) => {
+  const w = window as unknown as { plays: string[] }
+  w.plays = []
+  HTMLMediaElement.prototype.play = function () {
+    w.plays.push(this.src)
+    return refuse && !this.src.startsWith('data:')
+      ? Promise.reject(new DOMException('No sound before a tap', 'NotAllowedError'))
+      : Promise.resolve()
+  }
+}, refuse)
+const voicePlays = (page: Page) => page.evaluate(() => (window as unknown as { plays: string[] }).plays.filter((s) => s.includes('/voice/')))
+
+test('at 小小, a topic reads its first fact aloud as it opens', async ({ page }) => {
+  await recordPlays(page)
+  await page.goto('/')
+  await page.getByRole('button', { name: /小小 Little/ }).click()
+  await page.getByRole('link', { name: /宇宙/ }).click()
+  await page.getByRole('link', { name: /太陽和行星/ }).click()
+  await expect(page.getByText('太陽比地球大很多很多。')).toBeVisible()
+  await expect.poll(() => voicePlays(page)).not.toEqual([])
+  await expect(page.locator('.listen.nudge')).toHaveCount(0)
+})
+
+test('at 小小, when the browser refuses sound, the Listen button pulses instead', async ({ page }) => {
+  await recordPlays(page, true)
+  await page.goto('/')
+  await page.getByRole('button', { name: /小小 Little/ }).click()
+  await page.goto('/#solar-system')
+  await expect(page.locator('.listen.nudge')).toBeVisible()
+  await page.locator('.listen').click()
+  await expect(page.locator('.listen.nudge')).toHaveCount(0)
+})
+
+test('at 中 Middle, a topic does not read aloud by itself', async ({ page }) => {
+  await recordPlays(page)
+  await page.goto('/#solar-system')
+  await expect(page.getByText('130 萬個地球')).toBeVisible()
+  await page.waitForTimeout(1500)
+  expect(await voicePlays(page)).toEqual([])
+})

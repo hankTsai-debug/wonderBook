@@ -152,3 +152,8 @@ a.tile:hover { transform: translateY(-3px); }
 .related-list a { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; border-radius: 999px;
   font-weight: 900; font-size: 17px; text-decoration: none; }
 .related-list a span { font-weight: 700; font-size: 14px; opacity: 0.85; }
+
+/* The Listen button pulses when a page could not read aloud by itself (see TopicPage). */
+.listen.nudge { animation: nudge 1.4s ease-in-out infinite; }
+@keyframes nudge { 50% { box-shadow: 0 0 0 10px #ffb02066; } }
+@media (prefers-reduced-motion: reduce) { .listen.nudge { animation: none; outline: 4px solid #ffb020; outline-offset: 3px; } }

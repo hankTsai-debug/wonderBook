@@ -1,6 +1,7 @@
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { CATEGORIES, topicsIn, type Level, type Topic } from './content/index.ts'
 import LevelPicker from './LevelPicker.tsx'
+import { answerOrder } from './content/quizOrder.ts'
 import { relatedTo } from './content/related.ts'
 import { VIDEOS } from './content/videos.ts'
 import { SCENES } from './scenes/registry.ts'
@@ -41,9 +42,11 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
     if (music) stopMusic()
     else startMusic(topic.id)
   }
-  const readFact = (i: number) => {
+  // True when the browser refused to read aloud by itself: the Listen button then pulses.
+  const [nudge, setNudge] = useState(false)
+  const readFact = (i: number, onBlocked?: () => void) => {
     const words = topic.facts[i].text[level]
-    say([{ text: words.zh, lang: 'zh' }, { text: words.en, lang: 'en' }])
+    say([{ text: words.zh, lang: 'zh' }, { text: words.en, lang: 'en' }], onBlocked)
   }
   // The little level (4–6) can't read yet, so each new fact is read aloud as soon as it is tapped.
   const goTo = (i: number) => {
@@ -56,6 +59,18 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
     say([{ text: reply.zh, lang: 'zh' }, { text: reply.en, lang: 'en' }])
   }
   const canListen = canSay([{ text: t.zh, lang: 'zh' }, { text: t.en, lang: 'en' }])
+  // The little level (4–6) can't read yet, so the first fact is read aloud as the page opens, and
+  // again when a child switches to 小小. Once per topic and level, so it doesn't repeat itself.
+  // A topic with its own tune (the garbage truck's 給愛麗絲) lets the tune play instead: the voice
+  // would stop it, and the Listen button pulses for the fact.
+  const readOnce = useRef('')
+  useEffect(() => {
+    const key = `${topic.id}/${level}`
+    if (level !== 'little' || !canListen || readOnce.current === key) return
+    readOnce.current = key
+    if (hasTune && musicOn()) setNudge(true)
+    else readFact(fact, () => setNudge(true))
+  })
   const siblings = topicsIn(topic.category)
   const nextTopic = siblings[(siblings.indexOf(topic) + 1) % siblings.length]
   const related = relatedTo(topic.id)
@@ -90,7 +105,7 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
             <div className="fact-head">
               <p className="count">你知道嗎？Did you know? · {fact + 1} / {topic.facts.length}</p>
               {canListen && (
-                <button type="button" className="listen" onClick={() => readFact(fact)}>
+                <button type="button" className={nudge ? 'listen nudge' : 'listen'} onClick={() => { setNudge(false); readFact(fact) }}>
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" /><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" /></svg>
                   聽一聽 Listen
                 </button>
@@ -111,10 +126,10 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
             <p className="quiz-title">小測驗 Quick quiz</p>
             <p>{topic.quiz.question.zh}<br />{topic.quiz.question.en}</p>
             <div className="row">
-              {topic.quiz.answers.map((a, i) => (
+              {answerOrder(topic).map((i) => (
                 <button key={i} type="button" onClick={() => choose(i)}
                   className={answer === i ? (i === topic.quiz.correct ? 'answer good' : 'answer bad') : 'answer'}>
-                  {a.zh} {a.en}
+                  {topic.quiz.answers[i].zh} {topic.quiz.answers[i].en}
                 </button>
               ))}
             </div>

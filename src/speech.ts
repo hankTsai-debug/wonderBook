@@ -30,8 +30,34 @@ export const canSay = (parts: { text: string; lang: Lang }[]) =>
 const player = typeof Audio === 'undefined' ? null : new Audio()
 let turn = 0
 
-/** Reads the parts in order, Chinese first when given first. Call from a tap, so the browser allows sound. */
-export function say(parts: { text: string; lang: Lang }[]) {
+// A twentieth of a second of silence. iPhone and iPad Safari only let an audio element play if a tap
+// started it once. So the child's first tap anywhere (on a card or a bubble, to reach a topic) plays
+// this silence, and after that a page can read aloud by itself, for example the first fact at 小小.
+const SILENCE = 'data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA'
+let unlocked = false
+function unlock() {
+  if (unlocked || !player) return
+  unlocked = true
+  removeEventListener('pointerdown', unlock, true)
+  removeEventListener('keydown', unlock, true)
+  if (player.src && !player.paused) return // A clip is already playing, so the element is unlocked.
+  player.src = SILENCE
+  player.play().catch(() => {
+    // A real clip replaced the silence before it started, which is fine; or the browser refused,
+    // and then say() reports the refusal to the page.
+  })
+}
+if (player) {
+  addEventListener('pointerdown', unlock, true)
+  addEventListener('keydown', unlock, true)
+}
+
+/**
+ * Reads the parts in order, Chinese first when given first. Call it from a tap, or after the first
+ * tap on the page; when the browser still refuses sound, `onBlocked` is called, so the page can
+ * point the child to its Listen button instead.
+ */
+export function say(parts: { text: string; lang: Lang }[], onBlocked?: () => void) {
   hush()
   if (!player || !canSay(parts)) return
   const mine = turn
@@ -40,7 +66,10 @@ export function say(parts: { text: string; lang: Lang }[]) {
     if (mine !== turn || i >= queue.length) return
     player.src = BASE + queue[i]
     player.onended = () => next(i + 1)
-    player.play().catch((err: unknown) => console.warn('Voice clip did not play', err))
+    player.play().catch((err: unknown) => {
+      if (err instanceof DOMException && err.name === 'NotAllowedError' && onBlocked) onBlocked()
+      else console.warn('Voice clip did not play', err)
+    })
   }
   next(0)
 }
