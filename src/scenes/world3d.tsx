@@ -1,5 +1,5 @@
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
-import { type ReactNode, type RefObject, useEffect, useRef } from 'react'
+import { type MouseEvent as TapEvent, type ReactNode, type RefObject, useEffect, useRef } from 'react'
 import { Box3, type Group, Shape, Vector3 } from 'three'
 import { dotOf } from './worldNames.ts'
 
@@ -85,7 +85,12 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
   const sizes = useRef<Record<string, { w: number; h: number }>>({})
   // The top of the hint bar, measured again only when the world changes size.
   const floorAt = useRef({ width: 0, height: 0, floor: 0 })
+  // Where each dot was last placed: a tapped dot grows into its full bubble there.
+  const dotAt = useRef<Record<string, { x: number; y: number }>>({})
   useFrame(() => {
+    // On a phone every thing shows as a dot, so labels never flash between a bubble and a dot as
+    // things move. A tapped dot grows into its full name (see BubbleLinks).
+    const compact = size.width < 560
     const placed: { x: number; y: number; w: number; h: number }[] = []
     const order = Object.entries(spots.current)
       .filter(([id, g]) => g && live.has(id) && pins.current[id])
@@ -119,10 +124,31 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
       floorAt.current = { width: size.width, height: size.height, floor: hint ? hint.offsetTop - 6 : size.height - 44 }
     }
     const floor = floorAt.current.floor
+    const D = 44, half = D / 2
+    // A grown dot is placed first, where its dot was, so the other dots keep clear of it.
+    const grown = order.find((o) => pins.current[o.id]!.classList.contains('grown'))
+    if (grown?.back) pins.current[grown.id]!.classList.remove('grown')
+    else if (grown) {
+      const el = pins.current[grown.id]!
+      if (el.classList.contains('edge')) el.classList.remove('edge')
+      const { w, h } = sizes.current[grown.id] ??= { w: el.offsetWidth, h: el.offsetHeight }
+      const at = dotAt.current[grown.id] ?? { x: grown.x, y: grown.y - half }
+      const x = Math.min(Math.max(at.x, w / 2 + 4), size.width - w / 2 - 4)
+      const y = Math.min(Math.max(at.y + h / 2, h + 4), floor)
+      placed.push({ x, y, w, h })
+      el.style.visibility = ''
+      el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`
+    }
     for (const o of order) {
       const el = pins.current[o.id]!
+      if (o === grown) continue
       if (o.off) {
         if (!o.back) dots.push(o)
+        continue
+      }
+      // On a phone a thing on the picture gets a dot just above it.
+      if (compact) {
+        dots.push({ ...o, y: o.y - half })
         continue
       }
       // A dot turning back into a bubble is measured as a bubble, not as a dot.
@@ -157,14 +183,13 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
     // topic, like a bubble. Dots never cover a bubble or each other.
     // Things round the back of something hide: turning the world brings them into view.
     for (const o of order) if (o.back) pins.current[o.id]!.style.visibility = 'hidden'
-    const D = 44, half = D / 2
     // Room above the top dots for their ▲.
     const top = half + 18, bottom = floor - half
     for (const o of dots) {
       const el = pins.current[o.id]!
       // A dot at the left or right hugs that edge, and a full column spills into the next one,
       // further in. A dot above or below the picture tries its own place, then steps sideways.
-      let spot: { x: number; y: number } | null = null
+      let spot: { x: number; y: number } | null = null, column = 0
       const tries = o.side === 'left' || o.side === 'right' ? [0, 1, 2, 3] : [0, 1, -1, 2, -2, 3, -3, 4, -4]
       for (let k = 0; k < tries.length && !spot; k++) {
         const inset = half + 16 + tries[k] * (D + 8)
@@ -177,13 +202,17 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
           y = Math.min(Math.max(o.y, top), bottom)
           for (let q = hits(y), n = 0; q && n < 20; q = hits(y), n++) y = q.y - q.h - half - 4
         }
-        if (y >= top && y <= bottom && !hits(y)) spot = { x, y }
+        if (y >= top && y <= bottom && !hits(y)) { spot = { x, y }; column = tries[k] }
       }
       if (!el.classList.contains('edge')) el.classList.add('edge')
-      if (el.dataset.side !== o.side) el.dataset.side = o.side
+      // Only the dot nearest the edge shows its arrow: a dot further in would have its arrow
+      // covered by the dot outside it.
+      const side = (o.side === 'left' || o.side === 'right') && column > 0 ? '' : o.side
+      if (el.dataset.side !== side) el.dataset.side = side
       el.style.visibility = spot ? '' : 'hidden'
       if (!spot) continue
       el.style.transform = `translate(${spot.x}px, ${spot.y}px) translate(-50%, -50%)`
+      dotAt.current[o.id] = spot
       // A dot is placed like a bubble whose bottom is its own bottom edge.
       placed.push({ x: spot.x, y: spot.y + half, w: D, h: D })
     }
@@ -193,11 +222,32 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
 
 /** The bubbles themselves: plain links over the canvas, so they work with a keyboard too. */
 export function BubbleLinks({ live, pins, names }: { live: Set<string>; pins: Pins; names: Record<string, [string, string]> }) {
-  // data-dot is the one character an edge dot shows (see worldNames.ts).
+  const shrinkLater = useRef(0)
+  // A grown dot shrinks back on a tap anywhere else, or after 4 seconds.
+  useEffect(() => {
+    const all = pins.current
+    const shrink = (e: PointerEvent) => {
+      for (const a of Object.values(all)) if (a?.classList.contains('grown') && !a.contains(e.target as Node)) a.classList.remove('grown')
+    }
+    document.addEventListener('pointerdown', shrink, true)
+    return () => { document.removeEventListener('pointerdown', shrink, true); clearTimeout(shrinkLater.current) }
+  }, [pins])
+  // The first tap on a dot grows it into its full name; a tap on the full name opens the topic.
+  // A keyboard or screen reader "click" (detail 0) opens at once: it already reads the full name.
+  const tap = (e: TapEvent<HTMLAnchorElement>) => {
+    const a = e.currentTarget
+    if (!a.classList.contains('edge') || e.detail === 0) return
+    e.preventDefault()
+    for (const p of Object.values(pins.current)) p?.classList.remove('grown')
+    a.classList.add('grown')
+    clearTimeout(shrinkLater.current)
+    shrinkLater.current = window.setTimeout(() => a.classList.remove('grown'), 4000)
+  }
+  // data-dot is the one character a dot shows (see worldNames.ts).
   return (
     <div className="street-pins">
       {[...live].map((id) => (
-        <a key={id} ref={(a) => { pins.current[id] = a }} className="street-pin" href={`#${id}`} data-dot={dotOf(id, names[id][0])} style={{ visibility: 'hidden' }}>
+        <a key={id} ref={(a) => { pins.current[id] = a }} className="street-pin" href={`#${id}`} data-dot={dotOf(id, names[id][0])} onClick={tap} style={{ visibility: 'hidden' }}>
           {names[id][0]}<small>{names[id][1]}</small>
         </a>
       ))}

@@ -76,6 +76,22 @@ async function mouseOnWorld(page: Page) {
   await page.mouse.move(r.x + 8, r.y + 8)
 }
 
+/**
+ * Opens a topic from its label in a 3D world. A dot (every label on a phone) first grows into the
+ * full name and stays on the shelf page; the second tap opens the topic.
+ */
+async function openFromWorld(page: Page, id: string) {
+  const pin = page.locator(`.street-pin[href="#${id}"]`)
+  if (await pin.evaluate((a) => a.classList.contains('edge'))) {
+    const shelf = new URL(page.url()).hash
+    await pin.click({ timeout: 5000 })
+    await expect(pin).toHaveClass(/grown/)
+    await expect(pin).not.toHaveClass(/edge/)
+    expect(new URL(page.url()).hash).toBe(shelf)
+  }
+  await pin.click({ timeout: 5000 })
+}
+
 test('the 生活科技 shelf opens on a 3D street, and a bubble opens its topic', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
@@ -85,9 +101,8 @@ test('the 生活科技 shelf opens on a 3D street, and a bubble opens its topic'
   const ids = topicsIn('tech').map((t) => `#${t.id}`)
   await expect(page.locator('.street-pin')).toHaveCount(ids.length)
   expect(await page.locator('nav.tiles a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(ids)
-  const bubble = page.locator('.street-pin[href="#elevator"]')
-  await expect(bubble).toBeVisible()
-  await bubble.click()
+  await expect(page.locator('.street-pin[href="#elevator"]')).toBeVisible()
+  await openFromWorld(page, 'elevator')
   await expect(page.getByRole('heading', { name: /電梯怎麼上上下下/ })).toBeVisible()
   expect(errors).toEqual([])
 })
@@ -125,7 +140,7 @@ test(`the ${shelf} world stops moving under the mouse, and a bubble opens its to
   const before = await where()
   await page.waitForTimeout(800)
   expect(await where()).toEqual(before)
-  await page.locator(`.street-pin[href="#${open}"]`).click({ timeout: 5000 })
+  await openFromWorld(page, open)
   await expect(page.getByRole('heading', { name: heading })).toBeVisible()
   expect(errors).toEqual([])
 })
@@ -140,7 +155,7 @@ test('bubbles on the 3D street hold still, so a small child can tap them', async
   await page.waitForTimeout(1000)
   expect(await where()).toEqual(before)
   // Playwright clicks only an element that stays still; the truck has moving music notes.
-  await page.locator('.street-pin[href="#garbage-truck"]').click({ timeout: 5000 })
+  await openFromWorld(page, 'garbage-truck')
   await expect(page.getByRole('heading', { name: /垃圾車/ })).toBeVisible()
 })
 
@@ -241,7 +256,7 @@ test('at 中 Middle, a topic does not read aloud by itself', async ({ page }) =>
   expect(await voicePlays(page)).toEqual([])
 })
 
-test('on a phone, every thing in a 3D world has a bubble or an edge dot, and a dot opens its topic', async ({ page }) => {
+test('on a phone, every thing in a 3D world shows as a dot, and a dot grows into its name, then opens its topic', async ({ page }) => {
   // Earth is a globe: places round the back come into view as it turns, so they may hide.
   for (const shelf of ['tech', 'space', 'ocean', 'dinosaurs', 'weather', 'body', 'animals']) {
     await page.goto(`/#${shelf}`)
@@ -258,6 +273,8 @@ test('on a phone, every thing in a 3D world has a bubble or an edge dot, and a d
       const r = a.getBoundingClientRect()
       return { id: a.getAttribute('href')!, dot: a.classList.contains('edge'), l: r.left, r: r.right, t: r.top, b: r.bottom }
     }))
+    // One look for every label, so none flashes between a bubble and a dot.
+    expect(boxes.filter((b) => !b.dot).map((b) => b.id), `${shelf}: full bubbles`).toEqual([])
     for (const d of boxes.filter((b) => b.dot)) {
       expect(d.l >= world.x && d.r <= world.x + world.width && d.t >= world.y && d.b <= hintTop, `${shelf}: ${d.id} inside`).toBe(true)
       for (const o of boxes) if (o.id !== d.id) expect(d.l < o.r && o.l < d.r && d.t < o.b && o.t < d.b, `${shelf}: ${d.id} covers ${o.id}`).toBe(false)
@@ -268,8 +285,37 @@ test('on a phone, every thing in a 3D world has a bubble or an edge dot, and a d
   await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
   const dot = page.locator('.street-pin.edge[href="#giraffe"]')
   await expect(dot).toBeVisible()
+  // Tap 1 grows the dot into its full name and stays in the park.
   await dot.click()
+  const giraffe = page.locator('.street-pin[href="#giraffe"]')
+  await expect(giraffe).toHaveClass(/grown/)
+  await expect(giraffe).toContainText('長頸鹿')
+  await expect(page).toHaveURL(/#animals$/)
+  // A tap anywhere else shrinks it back.
+  const r = (await page.locator('.street3d').boundingBox())!
+  await page.mouse.click(r.x + r.width / 2, r.y + 8)
+  await expect(giraffe).not.toHaveClass(/grown/)
+  await expect(giraffe).toHaveClass(/edge/)
+  // Grown again, a second tap opens the topic.
+  await giraffe.click()
+  await expect(giraffe).toHaveClass(/grown/)
+  await giraffe.click()
   await expect(page.getByRole('heading', { name: /長頸鹿/ })).toBeVisible()
+})
+
+test('on a phone, a grown dot shrinks back after 4 seconds, and a keyboard opens a dot at once', async ({ page }) => {
+  await page.goto('/#animals')
+  await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
+  const frog = page.locator('.street-pin[href="#frog"]')
+  await expect(frog).toHaveClass(/edge/)
+  await frog.click()
+  await expect(frog).toHaveClass(/grown/)
+  await expect(frog).not.toHaveClass(/grown/, { timeout: 6000 })
+  await expect(frog).toHaveClass(/edge/)
+  // A keyboard user already hears the full name, so Enter opens the topic.
+  await frog.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('heading', { name: /青蛙/ })).toBeVisible()
 })
 
 test('a safety question the facts do not teach is called a safety tip, not a quiz', async ({ page }) => {

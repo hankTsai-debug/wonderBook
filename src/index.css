@@ -155,6 +155,10 @@ a.tile:hover { transform: translateY(-3px); }
 .street-pin.edge[data-side="right"]::before { content: "▶"; content: "▶" / ""; right: -15px; }
 .street-pin.edge[data-side="top"]::before { content: "▲"; content: "▲" / ""; top: -14px; left: 50%; margin: 0 0 0 -6px; }
 .street-pin.edge[data-side="bottom"]::before { content: "▼"; content: "▼" / ""; top: auto; bottom: -14px; left: 50%; margin: 0 0 0 -6px; }
+/* A tapped dot grows into its full name, on top of the others; a second tap opens the topic. */
+.street-pin.grown { z-index: 3; border-color: #FFD43B; }
+.street-pin.grown::after { display: none; }
+.street-pin.grown small::after { content: " · 打開 Open ›"; content: " · 打開 Open ›" / ""; }
 .street-pin:hover, .street-pin:focus-visible { background: #E6261F; outline: 3px solid #FFB400; outline-offset: 2px; }
 @media (max-width: 600px) { .street3d, .street-loading { height: auto; min-height: 0; aspect-ratio: 4 / 5; } }
 @media (max-width: 600px) { .street3d .scene-hint { font-size: 12px; } }
