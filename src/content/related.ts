@@ -1,5 +1,5 @@
 // Topics that belong together, shown as "也看看 See also" under the quiz. Each pair links both ways.
-// Hank chose these on 2026-12-21 from a list of 100; he removed 9. 指甲 got two links when it was added.
+// Hank chose these on 2026-12-21 from a list of 100; he removed 9. 指甲 got two links when it was added; 大樓, 橋 and 起重機 got six.
 import { findTopic, type Topic } from './index.ts'
 
 export const RELATED: [string, string][] = [
@@ -96,6 +96,12 @@ export const RELATED: [string, string][] = [
   ['subway-tunnel', 'railway'], // 都在軌道上跑 Both run on rails
   ['subway-tunnel', 'utility-pipes'], // 馬路下面的世界 The world under the road
   ['railway', 'high-speed-rail'], // 火車和高鐵 Trains and high-speed trains
+  ['tall-building', 'elevator'], // 高樓靠電梯上下 Tall buildings need lifts
+  ['tall-building', 'earthquake'], // 大樓要能撐過地震 Buildings must ride out earthquakes
+  ['tall-building', 'crane'], // 起重機幫忙蓋大樓 Cranes help build them
+  ['bridge', 'rivers'], // 橋跨過河 Bridges cross rivers
+  ['bridge', 'railway'], // 火車也要過橋 Trains cross bridges too
+  ['crane', 'simple-machines'], // 配重就像槓桿 The counterweight works like a lever
 ]
 
 /** The topics linked to `id`, in the order they are listed above. */

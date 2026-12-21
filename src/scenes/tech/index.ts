@@ -19,6 +19,9 @@ import GarbageCompactor from './GarbageCompactor.tsx'
 import Pump from './Pump.tsx'
 import Railway from './Railway.tsx'
 import HighSpeedRail from './HighSpeedRail.tsx'
+import TallBuilding from './TallBuilding.tsx'
+import Bridge from './Bridge.tsx'
+import Crane from './Crane.tsx'
 
 export const SCENES: Record<string, Scene> = {
   microwave: {
@@ -120,5 +123,20 @@ export const SCENES: Record<string, Scene> = {
     flat: HighSpeedRail,
     focus: ['nose', 'power', 'track'],
     label: '高架橋上的高鐵：白色車身、橘色線條和長長的車頭，車頂的集電弓碰著上面的電線，空氣順著車頭流過去，高架橋下面有道路和田；左上放大的泡泡裡，集電弓在電線下面滑動 A high-speed train on a viaduct: a white body with an orange stripe and a long nose, a pantograph on the roof touching the wire above, air flowing over the nose, and a road and fields under the viaduct; a zoom bubble at the top left shows the pantograph sliding under the wire',
+  },
+  'tall-building': {
+    flat: TallBuilding,
+    focus: ['frame', 'foundation', 'sway'],
+    label: '大樓剖面：左半邊切開，看得到鋼做的柱子和樑；地底下也切開，長長的樁穿過泥土到岩石；旁邊有一間蓋在土上的小房子；地震時大樓會彎一彎，旁邊的泡泡裡有一個會彎的迴紋針 A tall building with its left half cut away to show steel columns and beams; the ground is cut open too, with long piles going down through the soil to the rock; a small house sits on the soil beside it; in an earthquake the building bends, and a bubble shows a bending paperclip',
+  },
+  bridge: {
+    flat: Bridge,
+    focus: ['beam', 'arch', 'cables'],
+    label: '同一條河上的三種橋，小卡車開過去：樑橋架在兩個橋墩上，上面被擠、下面被拉；拱橋把重量沿著拱推到兩頭；吊橋的鋼索跨過兩座高塔、兩頭固定，路面吊在下面 Three bridges over one river, with a small truck driving across: a beam bridge on two piers, squeezed on top and stretched below; an arch bridge that carries the weight along its curve to the ends; a suspension bridge with cables over two towers, tied down at both ends, and the road hanging below',
+  },
+  crane: {
+    flat: Crane,
+    focus: ['balance', 'hook', 'cab'],
+    label: '正在蓋的大樓旁邊的塔式起重機：塔身站在水泥底座上，右邊長手臂有小車子和吊鉤，吊著一捆鋼樑，左邊短手臂掛著水泥配重，中間是駕駛室，司機從塔身裡的梯子爬上去；左下的泡泡裡有一個蹺蹺板 A tower crane beside a building going up: the mast stands on a concrete base, the long jib on the right has a trolley and a hook carrying a bundle of steel beams, the short counter-jib on the left holds concrete counterweights, and the operator climbs a ladder inside the mast to the cab; a bubble at the bottom left shows a seesaw',
   },
 }

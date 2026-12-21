@@ -181,6 +181,31 @@ const HSR_NOSE_KWJ = 'https://web-japan.org/kidsweb/hitech/shinkansen/index.html
 const HSR_POWER_CICHE = 'https://www.ciche.org.tw/wordpress/wp-content/uploads/2022/08/DB4903-P023-%E5%B0%88%E8%BC%AF-%E9%9B%86%E9%9B%BB%E5%BC%93-%E9%9B%BB%E8%BB%8A%E7%B7%9A.pdf'
 const HSR_TRACK_CICHE = 'https://www.ciche.org.tw/wordpress/wp-content/uploads/2022/08/DB4903-P014-%E5%B0%88%E8%BC%AF-%E8%BB%8C%E9%81%93%E8%B7%AF%E7%B7%9A%E7%B5%90%E6%A7%8B.pdf'
 
+// Tall building: PBS Building Big "Skyscraper Basics": the 10-story Home Insurance Building in Chicago
+// was the first tall building supported by a steel skeleton of vertical columns and horizontal beams.
+const SKYSCRAPER_PBS = 'https://www.pbs.org/wgbh/buildingbig/skyscraper/basics.html'
+// The Skyscraper Museum, "Foundations": small buildings sit on footings in ordinary soil, but the
+// concentrated loads at a skyscraper's base need better support; bedrock may be 100 feet down, and piles
+// and caissons carry the loads down to rock.
+const FOUNDATIONS_MUSEUM = 'https://old.skyscraper.org/EXHIBITIONS/DOWNTOWN_NEW_YORK/CONTENT/dny_h2.htm'
+// Virginia Tech, "Earthquake resistant structures": no house is earthquake proof; buildings are designed
+// with ductility, to bend back and forth without breaking, like a paperclip; codes aim at a 1% chance of
+// collapse in 50 years.
+const QUAKE_VT = 'https://news.vt.edu/videos/y/2026/06/PE6YuscvBrc.html'
+// Bridge: TeachEngineering "Bridge Types: Tensile & Compressive Forces": beam bridges are the simplest
+// and cheapest; a load squeezes the top of the beam and stretches the bottom; the farther apart the piers,
+// the weaker; an arch carries the load outward along its curve to the supports, in compression, and Roman
+// arches used little or no mortar; suspension cables run over two towers and are anchored at both ends,
+// the road hangs from them and the cables are in tension; cable-stayed cables go straight to the towers;
+// suspension bridges span the longest distances.
+const BRIDGE_TYPES_TE = 'https://www.teachengineering.org/activities/cub_brid_lesson01_activity1'
+// Crane: Science ABC "How Do Tower Cranes Work?": a jib carries the hook and trolley and a shorter
+// counter-jib holds counterweights, so the two balance around the mast; the trolley moves the hook toward
+// and away from the mast and cables and pulleys raise it; the slewing unit turns the crane; a massive
+// concrete base; the operator climbs ladders inside the mast to the cab; load limit switches warn the
+// operator; the crane builds itself taller by adding sections to its mast.
+const TOWER_CRANE_ABC = 'https://www.scienceabc.com/innovation/how-do-tower-cranes-work.html'
+
 export const TOPICS: Topic[] = [
   {
     id: 'reservoir',
@@ -1240,6 +1265,190 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '要', en: 'Yes' },
         { zh: '不用', en: 'No' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'tall-building',
+    category: 'tech',
+    title: { zh: '大樓為什麼站得穩', en: 'How does a tall building stand up?' },
+    scene: 'tall-building',
+    facts: [
+      {
+        focus: 'frame',
+        source: SKYSCRAPER_PBS,
+        text: {
+          little: { zh: '大樓裡面有骨架撐著。', en: 'A tall building has a strong skeleton inside.' },
+          middle: {
+            zh: '直直的柱子和橫橫的樑，組成大樓的骨架。骨架把整棟大樓撐起來。',
+            en: 'Upright columns and flat beams make the building\'s skeleton. The skeleton holds the whole building up.',
+          },
+          big: {
+            zh: '高樓用鋼做骨架：直的叫柱子，橫的叫樑。第一棟用鋼骨架撐起來的高樓，在美國芝加哥，有 10 層樓。',
+            en: 'Tall buildings have a steel skeleton of upright columns and flat beams. The first tall building held up this way was a 10-story building in Chicago.',
+          },
+        },
+      },
+      {
+        focus: 'foundation',
+        source: FOUNDATIONS_MUSEUM,
+        text: {
+          little: { zh: '大樓的腳，深深站在地底下。', en: 'A tall building has deep feet under the ground.' },
+          middle: {
+            zh: '小房子可以直接蓋在土上。大樓太重了，要把重量往下送到堅硬的岩石。',
+            en: 'A small house can sit on ordinary soil. A skyscraper is so heavy that its weight must go down to hard rock.',
+          },
+          big: {
+            zh: '摩天大樓的重量都壓在底下，普通的土撐不住。岩石很深的時候，就打下長長的樁，把重量送到岩石上。在紐約，岩石可能在地下 30 公尺深。',
+            en: 'All the weight of a skyscraper presses on its base, and ordinary soil cannot hold it. When the rock is deep, builders sink long piles to carry the weight down to it. In New York, the rock can be 30 metres down.',
+          },
+        },
+      },
+      {
+        focus: 'sway',
+        source: QUAKE_VT,
+        text: {
+          little: { zh: '地震時，大樓會彎一彎，但不會斷。', en: 'In an earthquake, a building bends but does not break.' },
+          middle: {
+            zh: '地震時，大樓會搖晃。工程師讓大樓能彎、能晃，但是不會斷。',
+            en: 'In an earthquake, a building shakes. Engineers design it to bend and sway without breaking.',
+          },
+          big: {
+            zh: '沒有房子能完全不怕地震。工程師讓大樓像迴紋針一樣，能來回彎，卻不會斷。建築規定要求大樓這樣設計，讓它在地震中很難倒下來。',
+            en: 'No building is fully earthquake-proof. Engineers make buildings bend back and forth without breaking, like a paperclip. Building codes set rules so that buildings are very unlikely to fall down in an earthquake.',
+          },
+        },
+      },
+    ],
+    // The answer comes from FOUNDATIONS_MUSEUM.
+    quiz: {
+      question: { zh: '大樓的重量，最後要送到哪裡？', en: 'Where does the weight of a tall building finally go?' },
+      answers: [
+        { zh: '地底下堅硬的岩石', en: 'Hard rock deep underground' },
+        { zh: '屋頂上的水塔', en: 'The water tank on the roof' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'bridge',
+    category: 'tech',
+    title: { zh: '橋有哪些形狀', en: 'What shapes can a bridge be?' },
+    scene: 'bridge',
+    facts: [
+      {
+        focus: 'beam',
+        source: BRIDGE_TYPES_TE,
+        text: {
+          little: { zh: '最簡單的橋，是一根平平的樑。', en: 'The simplest bridge is one flat beam.' },
+          middle: {
+            zh: '樑橋的兩頭架在橋墩上。重量壓下來，樑的上面被擠，下面被拉。',
+            en: 'A beam bridge rests on piers at each end. A load squeezes the top of the beam and stretches the bottom.',
+          },
+          big: {
+            zh: '樑橋最簡單，也最便宜。重量壓下來時，樑的上面被擠壓，下面被拉長。兩個橋墩離得越遠，樑橋就越不牢。',
+            en: 'Beam bridges are the simplest and cheapest to build. A load squeezes the top of the beam and stretches the bottom. The farther apart the piers are, the weaker a beam bridge becomes.',
+          },
+        },
+      },
+      {
+        focus: 'arch',
+        source: BRIDGE_TYPES_TE,
+        text: {
+          little: { zh: '拱橋彎彎的，像一道彩虹。', en: 'An arch bridge curves up like a rainbow.' },
+          middle: {
+            zh: '拱橋沿著彎彎的拱，把重量推到兩頭。拱裡的石頭被擠得緊緊的。',
+            en: 'An arch bridge carries the weight along its curve to each end. The stones in the arch are squeezed tight.',
+          },
+          big: {
+            zh: '拱橋不是直直往下壓，而是把重量沿著拱推向兩頭。拱裡的石頭互相擠緊，所以站得穩。古羅馬人的拱橋，有的幾乎不用水泥。',
+            en: 'An arch bridge does not push straight down. It carries the weight along the curve to the supports at each end. Some Roman arch bridges stand with little or no mortar, held by squeezing alone.',
+          },
+        },
+      },
+      {
+        focus: 'cables',
+        source: BRIDGE_TYPES_TE,
+        text: {
+          little: { zh: '吊橋的路，吊在長長的鋼索上。', en: 'A suspension bridge hangs from long cables.' },
+          middle: {
+            zh: '吊橋的鋼索掛在高塔上。路面吊在下面，把鋼索拉得緊緊的。',
+            en: 'A suspension bridge has cables over tall towers. The road hangs below and pulls the cables tight.',
+          },
+          big: {
+            zh: '吊橋的大鋼索跨過兩座高塔，兩頭固定在地上，路面吊在下面。斜張橋的鋼索，直接拉到塔上。吊橋能跨過最長的距離。',
+            en: 'On a suspension bridge, big cables run over two towers and are tied down at both ends. On a cable-stayed bridge, the cables go straight to the towers. Suspension bridges cross the longest gaps.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '哪一種橋能跨過最長的距離？', en: 'Which kind of bridge can cross the longest gap?' },
+      answers: [
+        { zh: '吊橋', en: 'A suspension bridge' },
+        { zh: '樑橋', en: 'A beam bridge' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'crane',
+    category: 'tech',
+    title: { zh: '起重機為什麼不會倒', en: 'Why doesn\'t a crane tip over?' },
+    scene: 'crane',
+    facts: [
+      {
+        focus: 'balance',
+        source: TOWER_CRANE_ABC,
+        text: {
+          little: { zh: '起重機的短手臂，掛著很重的配重。', en: 'A crane has heavy weights on its short arm.' },
+          middle: {
+            zh: '長手臂吊東西，短手臂掛著配重。兩邊平衡，起重機就不會倒。',
+            en: 'The long arm lifts loads, and the short arm holds heavy weights. The two sides balance, so the crane does not tip.',
+          },
+          big: {
+            zh: '塔式起重機有一長一短兩隻手臂。長手臂吊東西，短手臂掛著很重的配重。兩邊繞著中間的塔身互相平衡，就像蹺蹺板。',
+            en: 'A tower crane has a long arm and a short arm. The long arm lifts loads, and the short arm carries heavy counterweights. The two sides balance around the tower, like a seesaw.',
+          },
+        },
+      },
+      {
+        focus: 'hook',
+        source: TOWER_CRANE_ABC,
+        text: {
+          little: { zh: '小車子帶著吊鉤，在手臂上跑。', en: 'A little trolley carries the hook along the arm.' },
+          middle: {
+            zh: '吊鉤掛在小車子上。小車子在手臂上前後跑，鋼索把吊鉤拉上拉下。',
+            en: 'The hook hangs from a trolley that runs along the arm. Steel cables pull the hook up and down.',
+          },
+          big: {
+            zh: '吊鉤掛在一台小車子上，小車子沿著手臂往前或往後跑。鋼索和滑輪把吊鉤拉上去或放下來。塔頂有轉盤，讓整隻手臂可以轉圈。',
+            en: 'The hook hangs from a trolley that runs along the arm, toward or away from the tower. Steel cables and pulleys raise and lower the hook. A turning unit on top lets the arm swing round.',
+          },
+        },
+      },
+      {
+        focus: 'cab',
+        source: TOWER_CRANE_ABC,
+        text: {
+          little: { zh: '司機坐在高高的小房間裡。', en: 'The driver sits in a little room up high.' },
+          middle: {
+            zh: '司機爬梯子到塔頂的駕駛室。東西太重時，機器會發出警告。',
+            en: 'The operator climbs ladders up to the cab at the top. If a load is too heavy, the crane warns the operator.',
+          },
+          big: {
+            zh: '塔式起重機站在很大的水泥底座上。司機要爬塔身裡的梯子，才能到頂上的駕駛室。起重機能幫自己加高塔身，跟著大樓一起長高。',
+            en: 'A tower crane stands on a huge concrete base. The operator climbs ladders inside the tower to reach the cab at the top. The crane can make itself taller by adding sections to its tower.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '起重機短短的那隻手臂上，掛著什麼？', en: 'What hangs on the crane\'s short arm?' },
+      answers: [
+        { zh: '很重的配重', en: 'Heavy counterweights' },
+        { zh: '吊鉤', en: 'The hook' },
       ],
       correct: 0,
     },

@@ -13,6 +13,7 @@ export const NAMES = {
     'parking-tower': ['停車塔', 'Parking tower'], 'utility-pipes': ['地下管線', 'Pipes'], 'subway-tunnel': ['捷運隧道', 'Subway'],
     reservoir: ['水庫', 'Reservoir'], pump: ['抽水馬達', 'Pump'], 'p-trap': ['S形水管', 'S-bend'],
     'garbage-compactor': ['垃圾車車斗', 'Truck back'], railway: ['火車', 'Railway'], 'high-speed-rail': ['高鐵', 'High-speed rail'],
+    'tall-building': ['大樓', 'Tall building'], bridge: ['橋', 'Bridge'], crane: ['起重機', 'Crane'],
   }),
   space: names({
     'solar-system': ['太陽和行星', 'Sun and planets'], 'the-moon': ['月亮', 'Moon'], mars: ['火星', 'Mars'], stars: ['星星', 'Stars'],

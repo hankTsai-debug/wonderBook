@@ -393,4 +393,16 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     en: { id: "r5lQEjXaMCw", title: "How Your Nails Work", channel: "Nemours KidsHealth", seconds: 278 },
     zh: { id: "WT-ykAvbE8Q", title: "【身體小知識】指甲為什麼會長長？｜小行星樂樂TV", channel: "樂樂TV", seconds: 111 },
   },
+  "tall-building": {
+    en: { id: "TXRsmRRh3po", title: "How do sky scrapers work? - Lonely Planet Kids", channel: "Lonely Planet", seconds: 158 },
+    zh: { id: "JbzdRTq6oUk", title: "101有什麼防震秘密？連地震颱風都能扛住不容易晃！（下）｜自然科學實驗－阻尼器｜LIS實驗室", channel: "LIS 情境科學教材", seconds: 307 },
+  },
+  "bridge": {
+    en: { id: "oVOnRPefcno", title: "What Makes Bridges So Strong? | Engineering for Kids | STEAM | SciShow Kids", channel: "SciShow Kids", seconds: 225 },
+    zh: { id: "VxhJyxYhC0k", title: "【#未來小學堂】橋，是怎麼蓋的？有什麼厲害的地方？｜未來兒童｜未來親子TV", channel: "未來親子TV", seconds: 603 },
+  },
+  "crane": {
+    en: { id: "PAvG2GeNQo8", title: "How do Cranes work? 🏗️ Maddie's Do You Know? 👩", channel: "Maddie's Do You Know?", seconds: 187 },
+    zh: { id: "c9OVH1NZMW4", title: "蓋高樓的塔吊，是怎麼一直爬上去的？#塔吊 #起重機 #營建 #科普 #Shorts", channel: "吉娜。棒", seconds: 102 },
+  },
 }

@@ -11,10 +11,11 @@ import { B, BubbleLinks, Bubbles, Cyl, Egg, type Pins, Rod, Spot, type V3 } from
 // screen readers and devices with no 3D. Loaded only on this shelf page, so other pages stay small.
 
 // How far above the top of its thing each bubble starts.
-const LIFT: Record<string, number> = { fridge: 0.5, microwave: 2.2, 'tap-water': 1.2, toilet: 0.5, 'traffic-light': 0.8, 'garbage-truck': 1.4, elevator: -7, 'phone-call': -1.4, escalator: 0.8, easycard: 1.2, airplane: 1, 'parking-tower': 0.6, 'utility-pipes': -3, 'subway-tunnel': 0.4, reservoir: 1.6, pump: -12, 'p-trap': 0.3, 'garbage-compactor': 0.4 }
+const LIFT: Record<string, number> = { fridge: 0.5, microwave: 2.2, 'tap-water': 1.2, toilet: 0.5, 'traffic-light': 0.8, 'garbage-truck': 1.4, elevator: -7, 'phone-call': -1.4, escalator: 0.8, easycard: 1.2, airplane: 1, 'parking-tower': 0.6, 'utility-pipes': -3, 'subway-tunnel': 0.4, reservoir: 1.6, pump: -12, 'p-trap': 0.3, 'garbage-compactor': 0.4, 'tall-building': 0.6, bridge: 0.6 }
 // Things that run the whole street (tracks) carry their bubble at a fixed point above the spot's position,
 // not above the middle of the whole thing.
-const ANCHOR: Record<string, V3> = { railway: [0, 3.5, 0], 'high-speed-rail': [0, 6.5, 0] }
+// The crane's jib turns, so its bubble sits at a fixed point above the top of its mast.
+const ANCHOR: Record<string, V3> = { railway: [0, 3.5, 0], 'high-speed-rail': [27, 6.5, 0], crane: [0, 23.5, 0] }
 // The plane flies about; its bubble follows it.
 const FOLLOW = new Set(['airplane'])
 
@@ -60,6 +61,12 @@ function Wheels({ xs, y, z, r }: { xs: number[]; y: number; z: number; r: number
   )
 }
 
+/** A thin straight bar from a to b in the x-y plane (a cable, a tie or a brace). */
+function Bar({ a, b, r = 0.05, c }: { a: [number, number]; b: [number, number]; r?: number; c: string }) {
+  const dx = b[0] - a[0], dy = b[1] - a[1]
+  return <Rod p={[(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0]} h={Math.hypot(dx, dy)} r={r} c={c} rz={Math.atan2(-dx, dy)} />
+}
+
 /** A leafy tree: a trunk and three round clumps of leaves. */
 function Tree({ k = 1 }: { k?: number }) {
   return (
@@ -97,6 +104,10 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
   const pallet = useRef<Group>(null)
   const rail = useRef<Group>(null)
   const hsr = useRef<Group>(null)
+  const slew = useRef<Group>(null)
+  const trolley = useRef<Group>(null)
+  const rope = useRef<Mesh>(null)
+  const load = useRef<Group>(null)
 
   useFrame((state) => {
     const t = still ? 0 : state.clock.elapsedTime
@@ -125,6 +136,14 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
       n?.position.set(-1 + i * 0.7, 2.6 + k * 2.2, 0)
       n?.scale.setScalar(still ? 1 : Math.sin(k * Math.PI))
     })
+    // The crane: the jib swings between the yard and the new building, the trolley runs along it,
+    // and the hook goes up and down.
+    if (slew.current) slew.current.rotation.y = Math.PI + (still ? 0.3 : Math.sin(t * 0.18) * 0.8)
+    if (trolley.current) trolley.current.position.x = still ? 6 : 3.5 + (Math.sin(t * 0.4) * 0.5 + 0.5) * 6
+    const hang = still ? 3 : 2.4 + (Math.sin(t * 0.55 + 1) * 0.5 + 0.5) * 2.4
+    rope.current?.scale.set(1, hang, 1)
+    rope.current?.position.set(0, -0.3 - hang / 2, 0)
+    load.current?.position.set(0, -0.3 - hang, 0)
 
   })
 
@@ -135,19 +154,23 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
   return (
     <>
       <color attach="background" args={['#CFE6F7']} />
-      <fog attach="fog" args={['#CFE6F7', 70, 130]} />
+      <fog attach="fog" args={['#CFE6F7', 120, 220]} />
       <hemisphereLight args={['#FFFFFF', '#9BB07F', 1.6]} />
       <directionalLight position={[-16, 28, 20]} intensity={2.2} castShadow shadow-mapSize={[4096, 4096]}
         shadow-camera-left={-40} shadow-camera-right={40} shadow-camera-top={28} shadow-camera-bottom={-28} />
 
       {/* ground, road, pavement, trees */}
-      <B s={[120, 0.4, 36]} p={[0, -0.4, -10]} c="#B9DBA0" />
+      <B s={[18.4, 0.4, 36]} p={[-50.8, -0.4, -10]} c="#B9DBA0" />
+      <B s={[98.4, 0.4, 36]} p={[10.8, -0.4, -10]} c="#B9DBA0" />
+      <B s={[3.2, 0.4, 24.2]} p={[-40, -0.4, -16.1]} c="#B9DBA0" />
       {/* under the road, cut open like a cake: soil behind, the pipes and tunnels in front */}
       <B s={[120, 10, 33]} p={[0, -10.4, -11.5]} c="#A77B52" />
       <B s={[120, 0.4, 3]} p={[0, -10.8, 6.5]} c="#8C6542" />
-      <B s={[120, 0.06, 7]} p={[0, 0, 4.5]} c="#5B6470" />
-      {Array.from({ length: 21 }, (_, i) => <B key={i} s={[2.4, 0.08, 0.3]} p={[-50 + i * 5, 0, 4.5]} c="#FFFFFF" />)}
-      <B s={[120, 0.2, 2.4]} p={[0, 0, -0.2]} c="#DDD6C6" />
+      <B s={[96, 0.06, 7]} p={[-12, 0, 4.5]} c="#5B6470" />
+      {Array.from({ length: 17 }, (_, i) => <B key={i} s={[2.4, 0.08, 0.3]} p={[-50 + i * 5, 0, 4.5]} c="#FFFFFF" />)}
+      <B s={[96, 0.2, 2.4]} p={[-12, 0, -0.2]} c="#DDD6C6" />
+      {/* the road ends at a red and white barrier before the building site */}
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => <B key={i} s={[0.3, 0.9, 1]} p={[36.2, 0.06, 1.5 + i]} c={i % 2 ? '#FFFFFF' : '#E6261F'} />)}
       {[[-34, -4], [-10, -11], [15, -13], [36, -3], [-38, -12]].map(([x, z], i) => (
         <group key={x} position={[x, 0, z]} rotation-y={i * 1.7}><Tree /></group>
       ))}
@@ -162,10 +185,10 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
         </group>
       ))}
 
-      {/* pipes and cables along the whole road */}
+      {/* pipes and cables along the whole road, which ends at the building site */}
       {s('utility-pipes', [0, 0, 0], <>
         {([[0.35, -1.3, 7.2, '#3F8EFC'], [0.25, -1.1, 6.2, '#FFC531'], [0.3, -2, 6.7, '#E6261F'], [0.2, -1.8, 7.5, '#00A05A'], [0.7, -3.3, 6.6, '#8A6A4A']] as const).map(([r, y, z, c]) => (
-          <mesh key={c} position={[0, y, z]} rotation-z={Math.PI / 2}><cylinderGeometry args={[r, r, 120, 32]} /><meshStandardMaterial color={c} roughness={0.6} /></mesh>
+          <mesh key={c} position={[-12, y, z]} rotation-z={Math.PI / 2}><cylinderGeometry args={[r, r, 96, 32]} /><meshStandardMaterial color={c} roughness={0.6} /></mesh>
         ))}
       </>, false)}
       {/* a common utility tunnel with a worker, and a manhole above it */}
@@ -479,14 +502,99 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
         ))}
         <B s={[4.4, 0.12, 1.12]} p={[0, -0.05, 0]} c="#0A5CFF" />
       </group>)}
+      {/* a river runs from the reservoir's stream under the road, and a suspension bridge carries the
+          road over it: two towers, a big cable on each side tied down at both ends, thin hangers */}
+      {s('bridge', [-40, 0, 4.5], <>
+        <B s={[3.2, 0.25, 12]} p={[0, -0.4, -2.4]} c="#3F8EDB" />
+        <B s={[9, 0.2, 7.4]} p={[0, -0.14, 0]} c="#9AA5B1" />
+        {[-3.6, 3.6].map((z) => (
+          <group key={z} position={[0, 0, z]}>
+            {[-4, 4].map((x) => <B key={x} s={[0.5, 6.3, 0.5]} p={[x, 0, 0]} c="#E0603A" />)}
+            {[-4.5, -1.5, 1.5, 4.5].map((x) => <B key={`r${x}`} s={[3, 0.5, 0.08]} p={[x, 0.06, 0]} c="#B8C4D0" />)}
+            <B s={[1, 0.5, 0.8]} p={[-8, 0, 0]} c="#7A8796" />
+            <B s={[1, 0.5, 0.8]} p={[8, 0, 0]} c="#7A8796" />
+            <Bar a={[-8, 0.4]} b={[-4, 6.1]} r={0.08} c="#C9452C" />
+            <Bar a={[4, 6.1]} b={[8, 0.4]} r={0.08} c="#C9452C" />
+            {/* the sagging cable between the towers, in short straight pieces */}
+            {Array.from({ length: 8 }, (_, i) => {
+              const y = (x: number) => 2 + 0.2625 * x * x
+              const x0 = -4 + i, x1 = -3 + i
+              return <Bar key={`c${i}`} a={[x0, y(x0)]} b={[x1, y(x1)]} r={0.08} c="#C9452C" />
+            })}
+            {[-3, -2, -1, 0, 1, 2, 3].map((x) => <B key={`h${x}`} s={[0.04, 2 + 0.2625 * x * x, 0.04]} p={[x, 0.06, 0]} c="#3B4450" />)}
+          </group>
+        ))}
+        {[-4, 4].map((x) => <B key={`t${x}`} s={[0.4, 0.4, 7.7]} p={[x, 5.6, 0]} c="#C9452C" />)}
+      </>)}
+
+      {/* a building site where the road ends: an apartment building going up, cut open at the front
+          left to show its steel skeleton, with long piles under it down to the rock in the cut ground */}
+      {/* under the building site the cut ground is solid soil, right to the front */}
+      <B s={[24, 10, 3.25]} p={[48, -10.4, 6.625]} c="#A77B52" />
+      {s('tall-building', [41, 0, 5.5], <>
+        {/* piles from under the building down to the rock, shown in the cut-open ground */}
+        <B s={[7.4, 0.5, 5.2]} p={[0, -0.4, 0]} c="#B8B2A6" />
+        {[-2.6, -1.3, 0, 1.3, 2.6].map((x) => <B key={x} s={[0.45, 5.4, 0.4]} p={[x, -5.8, 2.6]} c="#E3DCCB" />)}
+        <B s={[10, 1.2, 0.1]} p={[0, -7, 2.8]} c="#8E8A86" />
+        {/* columns and floors: the skeleton */}
+        {[-3, -1, 1, 3].flatMap((x) => [-2.4, 0, 2.4].map((z) => <B key={`${x}${z}`} s={[0.3, 15.4, 0.3]} p={[x, 0, z]} c="#7D8FA6" />))}
+        {[0, 2.2, 4.4, 6.6, 8.8, 11, 13.2].map((y) => <B key={`f${y}`} s={[6.3, 0.2, 5.1]} p={[0, y, 0]} c="#D6DCE3" />)}
+        {[2.2, 4.4, 6.6, 8.8, 11, 13.2, 15.4].map((y) => <B key={`b${y}`} s={[3.2, 0.25, 0.25]} p={[-1.5, y - 0.25, 2.4]} c="#E8A33A" />)}
+        <B s={[6.3, 0.25, 0.25]} p={[0, 15.15, 2.4]} c="#E8A33A" />
+        {/* walls on the finished floors: back, both sides, and the front right half */}
+        <B s={[6.2, 11, 0.2]} p={[0, 0.2, -2.4]} c="#F2EEE6" />
+        {[-3, 3].map((x) => <B key={`w${x}`} s={[0.2, 11, 4.9]} p={[x, 0.2, 0]} c="#F2EEE6" />)}
+        <B s={[3.1, 11, 0.2]} p={[1.5, 0.2, 2.4]} c="#F2EEE6" />
+        {[1.2, 3.4, 5.6, 7.8, 10].flatMap((y) => [0.8, 2.2].map((x) => <B key={`g${x}${y}`} s={[0.9, 1, 0.06]} p={[x, y, 2.52]} c="#BCD7EE" />))}
+        {[1.2, 3.4, 5.6, 7.8, 10].flatMap((y) => [-1.2, 1.2].map((z) => <B key={`gs${z}${y}`} s={[0.06, 1, 1.2]} p={[-3.12, y, z]} c="#BCD7EE" />))}
+        {/* a few things inside the open floors */}
+        <B s={[1.4, 0.6, 0.7]} p={[-1.8, 2.4, -1.4]} c="#6A9BD1" />
+        <B s={[0.9, 0.8, 0.9]} p={[-1.2, 6.8, -1.2]} c="#E88B7A" />
+        <B s={[1.2, 0.5, 0.6]} p={[-2, 9, -1.5]} c="#7ACB8C" />
+      </>)}
+      {/* a tower crane beside it: a concrete base, a lattice mast, and on top a jib that turns, with a
+          trolley and hook, a short counter-jib with concrete counterweights, and the operator's cab */}
+      {s('crane', [48.5, 0, 2.8], <>
+        <B s={[3, 0.6, 3]} c="#B9B3A8" />
+        {[[-0.6, -0.6], [0.6, -0.6], [-0.6, 0.6], [0.6, 0.6]].map(([x, z]) => <B key={`${x}${z}`} s={[0.14, 19.4, 0.14]} p={[x, 0.6, z]} c="#F2B632" />)}
+        {Array.from({ length: 12 }, (_, i) => [-0.6, 0.6].map((z) => (
+          <group key={`${i}${z}`} position={[0, 0, z]}><Bar a={[-0.6, 0.6 + i * 1.6]} b={[0.6, 2.2 + i * 1.6]} r={0.04} c="#C98E12" /></group>
+        )))}
+        <group ref={slew} position={[0, 20, 0]}>
+          <Cyl r={0.9} h={0.4} p={[0, 0, 0]} c="#3B4450" />
+          {/* the peak and its ties to both arms */}
+          <B s={[0.4, 3, 0.4]} p={[0, 0.4, 0]} c="#F2B632" />
+          <Bar a={[0, 3.3]} b={[8, 1.3]} r={0.04} c="#6B7785" />
+          <Bar a={[0, 3.3]} b={[-4.2, 1]} r={0.04} c="#6B7785" />
+          {/* the long jib: a long triangle truss */}
+          {[-0.35, 0.35].map((z) => <B key={z} s={[11, 0.12, 0.12]} p={[5.9, 0.4, z]} c="#F2B632" />)}
+          <B s={[11, 0.12, 0.12]} p={[5.9, 1.3, 0]} c="#F2B632" />
+          {Array.from({ length: 11 }, (_, i) => <Bar key={`j${i}`} a={[0.4 + i, 0.45]} b={[0.9 + i, 1.3]} r={0.035} c="#C98E12" />)}
+          {/* the short counter-jib with its counterweights */}
+          <B s={[4.6, 0.35, 1]} p={[-2.3, 0.4, 0]} c="#F2B632" />
+          {[-2.9, -3.5, -4.1].map((x) => <B key={x} s={[0.55, 1.7, 1]} p={[x, -1.3, 0]} c="#B9B3A8" />)}
+          {/* the cab, just under the jib */}
+          <B s={[1.2, 1.2, 1.1]} p={[1.2, -0.9, 0.7]} c="#FFFFFF" />
+          <B s={[0.06, 0.6, 0.8]} p={[1.83, -0.5, 0.7]} c="#9CC8E8" />
+          {/* the trolley, the hook line, the hook and a load of steel beams */}
+          <group ref={trolley} position={[6, 0.3, 0]}>
+            <B s={[0.8, 0.3, 0.8]} p={[0, -0.2, 0]} c="#3B4450" />
+            <mesh ref={rope} position={[0, -1.8, 0]}><boxGeometry args={[0.05, 1, 0.05]} /><meshStandardMaterial color="#2B2F36" /></mesh>
+            <group ref={load} position={[0, -3.3, 0]}>
+              <mesh position={[0, -0.25, 0]}><torusGeometry args={[0.2, 0.06, 10, 24]} /><meshStandardMaterial color="#E8A33A" /></mesh>
+              {[-0.3, 0, 0.3].map((z) => <B key={z} s={[2.4, 0.22, 0.22]} p={[0, -0.9, z]} c="#7D8FA6" />)}
+            </group>
+          </group>
+        </group>
+      </>)}
       <Bubbles spots={spots} live={live} pins={pins} lift={LIFT} anchor={ANCHOR} follow={FOLLOW} />
     </>
   )
 }
 
-// The street's middle, a little left of 0, so the reservoir at the left end and the station at
-// the right end both fit on a wide screen.
-const MID = -5
+// The street's middle, so the reservoir and the bridge at the left end and the building site at the
+// right end all fit on a wide screen.
+const MID = 4
 
 /** Keeps the whole street in view: a narrow screen moves the camera back. */
 function Fit() {
@@ -495,8 +603,8 @@ function Fit() {
     const cam = camera as typeof camera & { fov: number; aspect: number }
     const tan = Math.tan((cam.fov * Math.PI) / 360) * (size.width / size.height)
     // Show the whole street on a wide screen; on a tall phone show the middle, and two fingers slide.
-    const d = (size.width < size.height ? 17 : size.width > size.height * 1.6 ? 41 : 32) / tan
-    camera.position.copy(new Vector3(MID, 1, -1).add(new Vector3(0, 0.5, 0.86).normalize().multiplyScalar(d)))
+    const d = (size.width < size.height ? 17 : size.width > size.height * 1.6 ? 62 : 62) / tan
+    camera.position.copy(new Vector3(MID, 1, -1).add(new Vector3(0, 0.62, 0.86).normalize().multiplyScalar(d)))
   }, [camera, size.width, size.height])
   return null
 }
@@ -512,11 +620,11 @@ export default function Street3D({ ids }: { ids: string[] }) {
       <Canvas shadows="soft" camera={{ position: [0, 30, 40], fov: 42 }} dpr={[1, 2]}>
         <Fit />
         <World live={live} pins={pins} still={still} />
-        <OrbitControls target={[MID, 1, -1]} enableDamping minDistance={18} maxDistance={110} screenSpacePanning={false}
+        <OrbitControls target={[MID, 1, -1]} enableDamping minDistance={18} maxDistance={140} screenSpacePanning={false}
           onChange={(e) => {
             // Sliding stays on the street: only left and right, and only as far as its ends.
             const t = (e?.target as unknown as { target: Vector3 } | undefined)?.target
-            if (t) t.set(Math.max(-30, Math.min(24, t.x)), 1, -1)
+            if (t) t.set(Math.max(-36, Math.min(40, t.x)), 1, -1)
           }}
           minPolarAngle={0.55} maxPolarAngle={1.25} minAzimuthAngle={-0.8} maxAzimuthAngle={0.8} />
       </Canvas>
