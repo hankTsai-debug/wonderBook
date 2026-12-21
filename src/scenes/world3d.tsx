@@ -97,11 +97,19 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
         }
         const p = at.clone().project(camera)
         // A bubble whose point is off the frame hides, so no half-cut bubbles sit at the edges.
-        const off = p.z > 1 || Math.abs(p.x) > 1 || Math.abs(p.y) > 1 || Boolean(behind?.(at, camera.position))
-        return { id, x: ((p.x + 1) / 2) * size.width, y: ((1 - p.y) / 2) * size.height, off }
+        const back = p.z > 1 || Boolean(behind?.(at, camera.position))
+        const out = Math.abs(p.x) > 1 || Math.abs(p.y) > 1
+        const side = p.x < -1 ? 'left' : p.x > 1 ? 'right' : p.y > 1 ? 'top' : 'bottom'
+        return { id, x: ((p.x + 1) / 2) * size.width, y: ((1 - p.y) / 2) * size.height, off: back || out, back, side }
       })
       // Lowest first; moving things' bubbles go last.
       .sort((a, b) => Number(follow.has(a.id)) - Number(follow.has(b.id)) || b.y - a.y)
+    const dots: typeof order = []
+    // Bubbles and dots stay above the hint bar at the bottom of the world; on a phone it wraps onto
+    // two or three lines, so its real top is measured.
+    const first = Object.values(pins.current).find(Boolean)
+    const hint = first?.closest('.street3d')?.querySelector<HTMLElement>('.scene-hint')
+    const floor = hint ? hint.offsetTop - 6 : size.height - 44
     for (const o of order) {
       const el = pins.current[o.id]!
       const w = el.offsetWidth, h = el.offsetHeight
@@ -117,10 +125,50 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
       }
       // A bubble pushed down into the hint bar at the bottom is hidden: the cards below the world
       // still list every topic, and sliding the world brings the bubble back.
-      const off = o.off || y > size.height - 44
-      if (!off) placed.push({ x, y, w, h })
-      el.style.visibility = off ? 'hidden' : ''
+      const off = o.off || y > floor
+      if (off) {
+        // Not on the picture (or no room for it): it becomes a dot, unless it is round the back of
+        // something, where turning the world brings it into view.
+        if (!o.back) dots.push(o)
+        continue
+      }
+      placed.push({ x, y, w, h })
+      el.classList.remove('edge')
+      el.style.visibility = ''
       el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`
+    }
+    // A thing off the picture shows as a small dot at the edge on its side, with an arrow to it, so
+    // every topic can still be found in the world (a phone shows only part of it). A dot opens its
+    // topic, like a bubble. Dots never cover a bubble or each other.
+    for (const o of order) if (o.back) pins.current[o.id]!.style.visibility = 'hidden'
+    const D = 44, half = D / 2
+    const top = half + 4, bottom = floor - half
+    for (const o of dots) {
+      const el = pins.current[o.id]!
+      // A dot at the left or right hugs that edge, and a full column spills into the next one,
+      // further in. A dot above or below the picture tries its own place, then steps sideways.
+      let spot: { x: number; y: number } | null = null
+      const tries = o.side === 'left' || o.side === 'right' ? [0, 1, 2, 3] : [0, 1, -1, 2, -2, 3, -3]
+      for (let k = 0; k < tries.length && !spot; k++) {
+        const inset = half + 16 + tries[k] * (D + 8)
+        const x = o.side === 'left' ? inset : o.side === 'right' ? size.width - inset
+          : Math.min(Math.max(o.x + tries[k] * (D + 8), half + 4), size.width - half - 4)
+        const hits = (y: number) => placed.find((q) => Math.abs(x - q.x) < (D + q.w) / 2 + 2 && y - half < q.y + 2 && y + half > q.y - q.h - 2)
+        let y = Math.min(Math.max(o.y, top), bottom)
+        for (let q = hits(y), n = 0; q && n < 20; q = hits(y), n++) y = q.y + half + 4
+        if (y > bottom || hits(y)) {
+          y = Math.min(Math.max(o.y, top), bottom)
+          for (let q = hits(y), n = 0; q && n < 20; q = hits(y), n++) y = q.y - q.h - half - 4
+        }
+        if (y >= top && y <= bottom && !hits(y)) spot = { x, y }
+      }
+      el.classList.add('edge')
+      el.dataset.side = o.side
+      el.style.visibility = spot ? '' : 'hidden'
+      if (!spot) continue
+      el.style.transform = `translate(${spot.x}px, ${spot.y}px) translate(-50%, -50%)`
+      // A dot is placed like a bubble whose bottom is its own bottom edge.
+      placed.push({ x: spot.x, y: spot.y + half, w: D, h: D })
     }
   })
   return null

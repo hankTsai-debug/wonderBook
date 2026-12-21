@@ -235,3 +235,23 @@ test('at 中 Middle, a topic does not read aloud by itself', async ({ page }) =>
   await page.waitForTimeout(1500)
   expect(await voicePlays(page)).toEqual([])
 })
+
+test('on a phone, every thing in a 3D world has a bubble or an edge dot, and a dot opens its topic', async ({ page }) => {
+  // Earth is a globe: places round the back come into view as it turns, so they may hide.
+  for (const shelf of ['tech', 'space', 'ocean', 'dinosaurs', 'weather', 'body', 'animals']) {
+    await page.goto(`/#${shelf}`)
+    await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
+    await mouseOnWorld(page)
+    await page.waitForTimeout(1500)
+    const hidden = await page.locator('.street-pin').evaluateAll((as) => as
+      .filter((a) => (a as HTMLElement).style.visibility === 'hidden').map((a) => a.getAttribute('href')))
+    expect(hidden, shelf).toEqual([])
+  }
+  // The giraffe stands far right of the park, off a phone's picture.
+  await page.goto('/#animals')
+  await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
+  const dot = page.locator('.street-pin.edge[href="#giraffe"]')
+  await expect(dot).toBeVisible()
+  await dot.click()
+  await expect(page.getByRole('heading', { name: /長頸鹿/ })).toBeVisible()
+})
