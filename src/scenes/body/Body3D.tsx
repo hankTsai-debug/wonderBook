@@ -10,12 +10,12 @@ import { B, BubbleLinks, Bubbles, Egg, type Pins, Rod, Spot, useHold, type V3 } 
 // topics: the brain, the lungs, the heart, the stomach and gut, and the bones. Beside the kid stand a
 // big tooth cut in half (teeth), a big eye that blinks (blinking), a bed under the moon (sleep), an arm
 // model that lifts a ball (muscles), a cut-open ear that hears a drum (ears) and a loop of blood vessel
-// with a pumping heart (blood), a block of skin cut open (skin), a big hair in its follicle (hair), five
+// with a pumping heart (blood), a block of skin cut open (skin), a big hair in its follicle (hair), a cut-open fingertip (nails), five
 // friends with different skin colours under a sun (skin colour) and a play corner (getting stronger). The heart beats, the lungs breathe, the stomach squeezes, the eye
 // blinks, the arm lifts, blood cells flow, a sweat drop rises, new hair cells climb and a ball bounces; while a finger or the mouse is on the picture they stop.
 
 const names = NAMES.body
-const LIFT: Record<string, number> = { brain: 0.5, teeth: 0.5, blinking: 0.5, sleep: 0.6, muscles: 0.4, ears: 0.4, blood: 0.4, skin: 0.4, hair: 0.3, 'skin-color': 0.4, stronger: 0.4 }
+const LIFT: Record<string, number> = { nails: 0.4, brain: 0.5, teeth: 0.5, blinking: 0.5, sleep: 0.6, muscles: 0.4, ears: 0.4, blood: 0.4, skin: 0.4, hair: 0.3, 'skin-color': 0.4, stronger: 0.4 }
 // Bubbles that would sit on top of each other on the chest point at their own part instead
 // (points are in each thing's own space).
 const ANCHOR: Record<string, V3> = { lungs: [-0.8, 8.05, 0.3], heart: [0.05, 0.75, 0.05], bones: [0.75, 2.4, 0.3], stomach: [0.6, 5.55, 0.9], muscles: [-1.1, 4.3, 0] }
@@ -144,6 +144,7 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
   const pump = useRef<Group>(null)
   const sweat = useRef<Mesh>(null)
   const hairCells = useRef<(Mesh | null)[]>([])
+  const nailCells = useRef<(Mesh | null)[]>([])
   const friends = useRef<(Group | null)[]>([])
   const ball = useRef<Mesh>(null)
   const time = useRef(1)
@@ -213,6 +214,13 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       const k = still ? i / 4 : (t * 0.3 + i / 4) % 1
       m.position.y = 2.1 + k * 1.2
       m.scale.setScalar(1 - k * 0.6)
+    })
+    // New nail cells leave the root under the skin fold and slide forward along the nail.
+    nailCells.current.forEach((m, i) => {
+      if (!m) return
+      const k = still ? i / 3 : (t * 0.25 + i / 3) % 1
+      m.position.x = -0.55 + k * 1.5
+      m.scale.setScalar(1 - k * 0.7)
     })
     // The five friends wave a little, one after another.
     friends.current.forEach((g, i) => { if (g) g.position.y = still ? 0 : Math.max(0, Math.sin(t * 2.4 - i * 0.6)) * 0.18 })
@@ -553,6 +561,35 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
           {Array.from({ length: 8 }, (_, i) => <B key={i} s={[0.04, 0.05, 0.2]} p={[-0.38 + i * 0.11, 0, 0.17]} c="#E2554F" />)}
         </group>
       </>)}
+
+      {/* a big fingertip on a stand, cut open: see-through skin, the fingertip bone inside, the nail on top
+          with its root under the skin fold and the pale half-moon; new nail cells slide forward; clippers lie on the foot */}
+      {s('nails', [-2.2, 0, 7.6], <group scale={1.05}>
+        <mesh position={[0, 0.06, 0]} scale={[1, 0.12, 1]}><sphereGeometry args={[0.9, 24, 12]} /><meshStandardMaterial color="#8A96A3" /></mesh>
+        <Rod p={[0, 1.1, 0]} h={2.2} r={0.1} c="#8A96A3" />
+        <group position={[0, 2.9, 0]} rotation={[0.45, -0.25, 0]}>
+          {/* the finger: a see-through capsule, round at the tip */}
+          <mesh rotation-z={Math.PI / 2}><capsuleGeometry args={[0.62, 2.2, 12, 28]} /><meshStandardMaterial color="#F2B8A0" transparent opacity={0.6} depthWrite={false} /></mesh>
+          {/* the fingertip bone inside */}
+          <mesh position={[-0.2, -0.05, 0]} rotation-z={Math.PI / 2}><capsuleGeometry args={[0.2, 1.5, 8, 20]} /><meshStandardMaterial color="#F4EBD8" /></mesh>
+          {/* the root under the skin, and the cuticle fold over it */}
+          <mesh position={[-0.55, 0.42, 0]} scale={[0.32, 0.07, 0.3]}><sphereGeometry args={[1, 24, 12]} /><meshStandardMaterial color="#F5C94A" /></mesh>
+          <mesh position={[-0.42, 0.6, 0]} rotation-x={Math.PI / 2} scale={[1, 1, 0.75]}><cylinderGeometry args={[0.11, 0.11, 0.62, 20]} /><meshStandardMaterial color="#E7A58E" /></mesh>
+          {/* the nail plate, slightly curved over the tip, and its pale half-moon */}
+          <mesh position={[0.55, 0.6, 0]} scale={[1.75, 0.14, 0.74]}><sphereGeometry args={[0.5, 32, 16]} /><meshStandardMaterial color="#FFC4CF" roughness={0.2} /></mesh>
+          <mesh position={[1.38, 0.56, 0]} scale={[0.12, 0.12, 0.6]}><sphereGeometry args={[0.5, 20, 12]} /><meshStandardMaterial color="#FFF6F0" /></mesh>
+          <mesh position={[-0.18, 0.675, 0]} rotation={[-Math.PI / 2, 0, -Math.PI / 2]}><circleGeometry args={[0.24, 24, 0, Math.PI]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
+          {[0, 1, 2].map((i) => (
+            <mesh key={i} ref={(m) => { nailCells.current[i] = m }} position={[-0.55, 0.5, 0]}><sphereGeometry args={[0.06, 12, 10]} /><meshStandardMaterial color="#FFD23F" /></mesh>
+          ))}
+        </group>
+        {/* nail clippers on the stand's foot */}
+        <group position={[0.3, 0.17, 0.5]} rotation-y={-0.4}>
+          <B s={[0.7, 0.06, 0.16]} p={[0, 0, 0]} c="#B8C2CC" />
+          <B s={[0.7, 0.06, 0.16]} p={[0, 0.08, 0]} c="#9AA5B1" />
+          <B s={[0.5, 0.04, 0.12]} p={[0.05, 0.18, 0]} c="#7C8794" />
+        </group>
+      </group>)}
 
       {/* five friends with different skin colours and hair, the same smile, under a bright sun */}
       {s('skin-color', [-15, 0, 2], <>

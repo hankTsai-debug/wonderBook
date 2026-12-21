@@ -389,4 +389,8 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     en: { id: "lSuekPtI_Kc", title: "PHYSICAL EXERCISE for Children 🏃‍♂️ Benefits of SPORTS for Children 🏋️ Physical Education", channel: "Smile and Learn - English", seconds: 335 },
     zh: { id: "iTvuMXWPpzs", title: "「我的餐盤」均衡飲食_兒童篇", channel: "衛生福利部國民健康署", seconds: 75 },
   },
+  "nails": {
+    en: { id: "r5lQEjXaMCw", title: "How Your Nails Work", channel: "Nemours KidsHealth", seconds: 278 },
+    zh: { id: "WT-ykAvbE8Q", title: "【身體小知識】指甲為什麼會長長？｜小行星樂樂TV", channel: "樂樂TV", seconds: 111 },
+  },
 }

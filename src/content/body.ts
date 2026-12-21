@@ -22,6 +22,11 @@ const HAIR_SKIN_NAILS = 'https://www.nemours.org/kidshealth/parents/articles/ski
 const SUN_SAFETY = 'https://www.nemours.org/kidshealth/parents/articles/sun-safety.html'
 const EXERCISE = 'https://www.nemours.org/kidshealth/parents/articles/exercise.html'
 const HEALTHY_EATING = 'https://www.nemours.org/kidshealth/parents/articles/habits.html'
+// InformedHealth.org (Germany's IQWiG) "Structure of the nails": the matrix under the cuticle keeps making keratin
+// that pushes the nail forward; the pale half-moon is the lunula; fingernails grow about 3 mm a month, toenails slower.
+const NAIL_GROWTH = 'https://www.informedhealth.org/structure-of-the-nails.html'
+// KidsHealth "Hand Washing": scrub "under the nails where germs like to hang out", lather for about 20 seconds.
+const HAND_WASHING = 'https://www.nemours.org/kidshealth/parents/articles/hand-washing.html'
 
 export const TOPICS: Topic[] = [
   {
@@ -795,6 +800,67 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '頭髮沒有神經', en: 'Hair has no nerves' },
         { zh: '頭髮很軟', en: 'Hair is soft' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'nails',
+    category: 'body',
+    title: { zh: '指甲', en: 'Nails' },
+    scene: 'nails',
+    facts: [
+      {
+        focus: 'plate',
+        source: HAIR_SKIN_NAILS,
+        text: {
+          little: { zh: '指甲保護手指尖。', en: 'Nails protect the tips of your fingers.' },
+          middle: {
+            zh: '指甲是很硬的角蛋白做的，跟頭髮一樣。它保護敏感的手指尖。',
+            en: 'Nails are made of a hard protein called keratin, like hair. They protect your soft fingertips.',
+          },
+          big: {
+            zh: '指甲主要是角蛋白，一層一層緊緊疊在一起，所以很硬。它保護手指尖和腳趾尖。指甲也幫我們撿起小東西。',
+            en: 'Nails are mostly keratin, packed tightly in layers, so they are tough. They protect the tips of your fingers and toes. Nails also help you pick up small things.',
+          },
+        },
+      },
+      {
+        focus: 'grow',
+        source: NAIL_GROWTH,
+        text: {
+          little: { zh: '指甲一直慢慢地長。', en: 'Your nails keep growing, slowly.' },
+          middle: {
+            zh: '指甲的根藏在皮膚下面，一直做出新的指甲。新的指甲把舊的往前推。',
+            en: 'The nail root hides under your skin and keeps making new nail. The new nail pushes the old nail forward.',
+          },
+          big: {
+            zh: '指甲根部有一塊白白的半月形，叫甲半月。根部一直做出新的角蛋白，把指甲往前推。手指甲一個月大約長 3 毫米，腳趾甲長得慢一點。',
+            en: 'The pale half-moon at the base of a nail is called the lunula. The root keeps making new keratin that pushes the nail forward. Fingernails grow about 3 mm a month, and toenails a little slower.',
+          },
+        },
+      },
+      {
+        focus: 'care',
+        source: HAND_WASHING,
+        text: {
+          little: { zh: '洗手時，也要洗指甲下面。', en: 'Wash under your nails when you wash your hands.' },
+          middle: {
+            zh: '細菌喜歡躲在指甲下面。洗手時，用肥皂刷一刷指甲縫。',
+            en: 'Germs like to hide under your nails. Scrub under them with soap when you wash.',
+          },
+          big: {
+            zh: '細菌喜歡躲在手指縫和指甲下面。用肥皂搓大約 20 秒，連指甲下面也要洗到。把手洗乾淨，比較不容易生病。',
+            en: 'Germs like to hide between your fingers and under your nails. Lather with soap for about 20 seconds, and clean under your nails too. Clean hands help keep you from getting sick.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '指甲是從哪裡長出來的？', en: 'Where does a nail grow from?' },
+      answers: [
+        { zh: '皮膚下面的指甲根', en: 'The root under the skin' },
+        { zh: '指甲的尖端', en: 'The tip of the nail' },
       ],
       correct: 0,
     },

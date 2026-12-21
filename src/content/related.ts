@@ -1,5 +1,5 @@
 // Topics that belong together, shown as "也看看 See also" under the quiz. Each pair links both ways.
-// Hank chose these on 2026-12-21 from a list of 100; he removed 9.
+// Hank chose these on 2026-12-21 from a list of 100; he removed 9. 指甲 got two links when it was added.
 import { findTopic, type Topic } from './index.ts'
 
 export const RELATED: [string, string][] = [
@@ -66,6 +66,8 @@ export const RELATED: [string, string][] = [
   ['skin', 'skin-color'], // 皮膚的顏色 The colour of skin
   ['skin', 'hair'], // 頭髮從皮膚長出來 Hair grows from skin
   ['hair', 'skin-color'], // 黑色素也決定髮色 Melanin colours hair too
+  ['nails', 'hair'], // 都是角蛋白做的 Both are made of keratin
+  ['nails', 'skin'], // 指甲從皮膚長出來 Nails grow from skin
   ['skin', 'heat'], // 流汗讓身體涼下來 Sweat cools you down
   ['sound', 'sound-on-mars'], // 聲音怎麼傳 How sound travels
   ['float-sink', 'water-pressure'], // 水會往上推 Water pushes up
