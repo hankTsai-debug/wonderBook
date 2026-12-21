@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useState } from 'react'
 import { CATEGORIES, topicsIn, type Level, type Topic } from './content/index.ts'
 import LevelPicker from './LevelPicker.tsx'
+import { relatedTo } from './content/related.ts'
 import { VIDEOS } from './content/videos.ts'
 import { SCENES } from './scenes/registry.ts'
 import { musicOn, setMusicOn, startMusic, stopMusic, TUNES } from './music.ts'
@@ -57,6 +58,7 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
   const canListen = canSay([{ text: t.zh, lang: 'zh' }, { text: t.en, lang: 'en' }])
   const siblings = topicsIn(topic.category)
   const nextTopic = siblings[(siblings.indexOf(topic) + 1) % siblings.length]
+  const related = relatedTo(topic.id)
 
   return (
     <main className="topic">
@@ -122,6 +124,17 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
               </p>
             )}
           </section>
+          {related.length > 0 && (
+            <nav className="related" aria-label="也看看 See also">
+              <p className="quiz-title">也看看 See also</p>
+              <div className="related-list">
+                {related.map((r) => {
+                  const c = CATEGORIES.find((x) => x.id === r.category)!
+                  return <a key={r.id} href={`#${r.id}`} style={{ background: c.tint, color: c.color }}>{r.title.zh} <span>{r.title.en}</span></a>
+                })}
+              </div>
+            </nav>
+          )}
           {nextTopic !== topic && (
             <a className="next-topic" href={`#${nextTopic.id}`}>下一個主題 Next topic：{nextTopic.title.zh} →</a>
           )}

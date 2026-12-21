@@ -704,12 +704,12 @@ export const TOPICS: Topic[] = [
         text: {
           little: { zh: '皮膚有三層。', en: 'Skin has three layers.' },
           middle: {
-            zh: '最外面一層一直在做新的細胞。舊的細胞會慢慢掉下來。',
-            en: 'The outer layer keeps making new cells. Old cells slowly flake off the top.',
+            zh: '最外面一層一直在做新的細胞，舊的會慢慢掉下來。這一層也有黑色素，讓皮膚有顏色。',
+            en: 'The outer layer keeps making new cells as old ones flake off. It also holds melanin, which gives skin its colour.',
           },
           big: {
-            zh: '最外層叫表皮，大約每 28 天全部換新，所以小傷口好得快。中間的真皮有血管、神經和毛囊。最下面一層存著脂肪，幫身體保暖。',
-            en: 'The outer layer, the epidermis, is replaced about every 28 days, so small cuts heal fast. The middle layer, the dermis, has blood vessels, nerves and hair roots. The bottom layer stores fat and keeps you warm.',
+            zh: '最外層叫表皮，大約每 28 天全部換新，也有讓皮膚有顏色的黑色素。中間的真皮有血管、神經和毛囊。最下面一層存著脂肪，幫身體保暖。',
+            en: 'The outer layer, the epidermis, is replaced about every 28 days and holds melanin, which gives skin its colour. The middle layer, the dermis, has blood vessels, nerves and hair roots. The bottom layer stores fat and keeps you warm.',
           },
         },
       },

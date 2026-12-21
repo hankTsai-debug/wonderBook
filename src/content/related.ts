@@ -1,0 +1,104 @@
+// Topics that belong together, shown as "也看看 See also" under the quiz. Each pair links both ways.
+// Hank chose these on 2026-12-21 from a list of 100; he removed 9.
+import { findTopic, type Topic } from './index.ts'
+
+export const RELATED: [string, string][] = [
+  ['solar-system', 'seasons'], // 地球繞太陽轉，才有四季 Earth going round the Sun gives seasons
+  ['solar-system', 'the-moon'], // 月亮繞著地球轉 The Moon goes round Earth
+  ['solar-system', 'mars'], // 火星是一顆行星 Mars is one of the planets
+  ['solar-system', 'stars'], // 太陽也是一顆星星 The Sun is a star
+  ['the-moon', 'solar-eclipse'], // 月亮擋住太陽 The Moon blocks the Sun
+  ['the-moon', 'gravity'], // 月亮被重力拉著 Gravity holds the Moon
+  ['mars', 'sound-on-mars'], // 火星上的聲音 Sound on Mars
+  ['rocket', 'space-station'], // 火箭把人送上太空站 Rockets carry people to the station
+  ['rocket', 'airplane'], // 都會飛，方法不一樣 Both fly, in different ways
+  ['space-station', 'space-food'], // 太空站上怎麼吃飯 Eating on the station
+  ['space-station', 'gravity'], // 太空人為什麼會飄 Why astronauts float
+  ['comets', 'dinosaur-extinction'], // 太空岩石撞地球 A space rock hit Earth
+  ['solar-eclipse', 'light-shadow'], // 日食是一個大影子 An eclipse is a big shadow
+  ['blue-whale', 'krill'], // 藍鯨吃磷蝦 Blue whales eat krill
+  ['coral-reef', 'sea-turtle'], // 海龜住在珊瑚礁 Turtles visit reefs
+  ['coral-reef', 'octopus'], // 章魚躲在礁石裡 Octopuses hide in reefs
+  ['shark', 'sea-turtle'], // 都在海裡游很遠 Both swim far across the sea
+  ['blue-whale', 'oceans-continents'], // 藍鯨游遍五大洋 Blue whales swim every ocean
+  ['butterfly', 'honeybee'], // 都是會採花的昆蟲 Both are insects that visit flowers
+  ['butterfly', 'frog'], // 長大會變身 Both change shape as they grow
+  ['honeybee', 'fly-eyes'], // 昆蟲的眼睛 Insect eyes
+  ['penguin', 'south-pole'], // 企鵝住在南極 Penguins live in Antarctica
+  ['penguin', 'weddell-seal'], // 在南極當鄰居 Neighbours in Antarctica
+  ['penguin', 'krill'], // 企鵝吃磷蝦 Penguins eat krill
+  ['weddell-seal', 'krill'], // 南極的海 The Antarctic sea
+  ['weddell-seal', 'south-pole'], // 住得最南邊的哺乳動物 The mammal that lives farthest south
+  ['elephant', 'giraffe'], // 大型草食動物 Big plant-eaters
+  ['black-bear', 'leopard-cat'], // 臺灣的野生動物 Taiwan's wild animals
+  ['fly-eyes', 'blinking'], // 眼睛 Eyes
+  ['water-cycle', 'clouds'], // 雲是水滴做的 Clouds are made of water drops
+  ['water-cycle', 'rivers'], // 雨水流進河裡 Rain runs into rivers
+  ['water-cycle', 'reservoir'], // 水庫把雨水存起來 A reservoir stores rain
+  ['lightning', 'electricity'], // 閃電是電 Lightning is electricity
+  ['lightning', 'hail'], // 都來自雷雨雲 Both come from thunderstorms
+  ['rainbow', 'light-shadow'], // 光 Light
+  ['clouds', 'fog'], // 霧是貼著地面的雲 Fog is a cloud on the ground
+  ['typhoon', 'tornado'], // 都是轉圈的風 Both are spinning winds
+  ['typhoon', 'air-pressure'], // 颱風中心氣壓很低 Low pressure in the middle
+  ['tornado', 'hail'], // 都來自雷雨雲 Both come from thunderstorms
+  ['wind', 'air-pressure'], // 風從高氣壓吹向低氣壓 Wind blows from high to low pressure
+  ['aurora', 'north-pole'], // 在靠近兩極的夜空 Seen near the poles
+  ['aurora', 'magnets'], // 地球像一塊大磁鐵 Earth is like a big magnet
+  ['snowflake', 'glaciers'], // 雪堆積成冰河 Snow piles up into glaciers
+  ['snowflake', 'hail'], // 都是雲裡的冰 Both are ice from clouds
+  ['t-rex', 'triceratops'], // 同一個時代 They lived at the same time
+  ['fossils', 'rocks'], // 化石藏在岩石裡 Fossils are found in rock
+  ['dinosaur-extinction', 'fossils'], // 化石告訴我們恐龍的故事 Fossils tell the dinosaurs' story
+  ['pterosaurs', 'birds-are-dinosaurs'], // 會飛的不一定是恐龍 Not every flyer was a dinosaur
+  ['heart', 'blood'], // 心臟推動血液 The heart pumps blood
+  ['heart', 'lungs'], // 心和肺一起工作 Heart and lungs work together
+  ['lungs', 'blood'], // 血液帶走氧氣 Blood carries oxygen
+  ['bones', 'muscles'], // 肌肉拉骨頭 Muscles pull bones
+  ['bones', 'teeth'], // 都很硬 Both are hard
+  ['brain', 'sleep'], // 睡覺時大腦在整理 The brain sorts things while you sleep
+  ['brain', 'ears'], // 聲音送到大腦 Sound goes to the brain
+  ['stomach', 'teeth'], // 先咬碎再消化 Chew first, then digest
+  ['stomach', 'stronger'], // 吃得好 Eating well
+  ['muscles', 'stronger'], // 動一動讓肌肉變強 Moving makes muscles strong
+  ['sleep', 'stronger'], // 睡飽才長得好 Sleep helps you grow
+  ['ears', 'sound'], // 耳朵聽聲音 Ears hear sound
+  ['skin', 'skin-color'], // 皮膚的顏色 The colour of skin
+  ['skin', 'hair'], // 頭髮從皮膚長出來 Hair grows from skin
+  ['hair', 'skin-color'], // 黑色素也決定髮色 Melanin colours hair too
+  ['skin', 'heat'], // 流汗讓身體涼下來 Sweat cools you down
+  ['sound', 'sound-on-mars'], // 聲音怎麼傳 How sound travels
+  ['float-sink', 'water-pressure'], // 水會往上推 Water pushes up
+  ['simple-machines', 'elevator'], // 電梯用滑輪 A lift uses pulleys
+  ['heat', 'fridge'], // 冰箱把熱搬走 A fridge moves heat out
+  ['heat', 'microwave'], // 微波爐讓食物變熱 A microwave heats food
+  ['air-pressure', 'airplane'], // 機翼上下的氣壓 Air pressure on the wings
+  ['water-pressure', 'pump'], // 馬達對水加壓 A pump pushes water
+  ['volcano', 'earthquake'], // 地底下的力量 Forces under the ground
+  ['volcano', 'inside-earth'], // 岩漿從地底來 Magma comes from deep inside
+  ['volcano', 'rocks'], // 岩漿冷了變岩石 Lava cools into rock
+  ['earthquake', 'inside-earth'], // 地殼的板塊 The plates of the crust
+  ['rocks', 'mountains'], // 山是岩石做的 Mountains are made of rock
+  ['mountains', 'glaciers'], // 高山上的冰河 Glaciers on high mountains
+  ['rivers', 'reservoir'], // 水庫擋住河水 A dam holds back a river
+  ['north-pole', 'south-pole'], // 地球的兩端 The two ends of Earth
+  ['green-sahara', 'seasons'], // 地球繞太陽的方式慢慢改變 Earth's path round the Sun slowly changes
+  ['reservoir', 'tap-water'], // 自來水從水庫來 Tap water comes from reservoirs
+  ['tap-water', 'pump'], // 把水送上樓 Sending water upstairs
+  ['tap-water', 'utility-pipes'], // 水管在馬路下 Water pipes under the road
+  ['p-trap', 'toilet'], // 馬桶下的水管 The pipe under the toilet
+  ['toilet', 'utility-pipes'], // 汙水管在馬路下 Sewers under the road
+  ['garbage-truck', 'garbage-compactor'], // 垃圾車 The garbage truck
+  ['parking-tower', 'elevator'], // 都把東西往上送 Both lift things up
+  ['elevator', 'escalator'], // 上下樓 Going up and down
+  ['subway-tunnel', 'railway'], // 都在軌道上跑 Both run on rails
+  ['subway-tunnel', 'utility-pipes'], // 馬路下面的世界 The world under the road
+  ['railway', 'high-speed-rail'], // 火車和高鐵 Trains and high-speed trains
+]
+
+/** The topics linked to `id`, in the order they are listed above. */
+export function relatedTo(id: string): Topic[] {
+  return RELATED.flatMap(([a, b]) => (a === id ? [b] : b === id ? [a] : []))
+    .map((x) => findTopic(x))
+    .filter((t): t is Topic => t !== undefined)
+}

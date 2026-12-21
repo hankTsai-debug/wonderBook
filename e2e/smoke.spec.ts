@@ -184,3 +184,12 @@ test('when a video ends, the player closes, so YouTube shows no next videos', as
   await expect(page.locator('.player iframe')).toHaveCount(0)
   await expect(page.locator('.poster')).toBeVisible()
 })
+
+test('a topic links to related topics, and a link opens that topic', async ({ page }) => {
+  await page.goto('/#skin')
+  const seeAlso = page.getByRole('navigation', { name: /也看看/ })
+  await expect(seeAlso).toBeVisible()
+  await seeAlso.getByRole('link', { name: /膚色/ }).click()
+  await expect(page.getByRole('heading', { name: /膚色/ })).toBeVisible()
+  await expect(page.getByRole('navigation', { name: /也看看/ }).getByRole('link', { name: /皮膚/ })).toBeVisible()
+})

@@ -146,3 +146,9 @@ a.tile:hover { transform: translateY(-3px); }
 .street-pin:hover, .street-pin:focus-visible { background: #E6261F; outline: 3px solid #FFB400; outline-offset: 2px; }
 @media (max-width: 600px) { .street3d, .street-loading { height: auto; min-height: 0; aspect-ratio: 4 / 5; } }
 @media (max-width: 600px) { .street3d .scene-hint { font-size: 12px; } }
+/* 也看看 See also: chips in each topic's shelf colour, big enough for a small finger */
+.related { display: flex; flex-direction: column; gap: 8px; }
+.related-list { display: flex; flex-wrap: wrap; gap: 10px; }
+.related-list a { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; border-radius: 999px;
+  font-weight: 900; font-size: 17px; text-decoration: none; }
+.related-list a span { font-weight: 700; font-size: 14px; opacity: 0.85; }
