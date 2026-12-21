@@ -477,7 +477,7 @@ export const TOPICS: Topic[] = [
           middle: { zh: '颱風是一個中心氣壓很低的大漩渦。它還沒變成颱風時，叫作熱帶性低氣壓。', en: 'A typhoon is a giant swirl of air with very low pressure in the middle. Before it grows into a typhoon, it is called a tropical depression.' },
           big: {
             zh: '颱風是中心氣壓很低的巨大空氣漩渦。還沒變成颱風時，它叫作熱帶性低氣壓。太平洋上的高氣壓，常會帶著颱風走。',
-            en: 'A typhoon is a giant swirl of air with very low pressure at its center. Before it becomes a typhoon, it is called a tropical depression. A big area of high pressure over the Pacific often steers where it goes.',
+            en: 'A typhoon is a giant swirl of air with very low pressure at its centre. Before it becomes a typhoon, it is called a tropical depression. A big area of high pressure over the Pacific often steers where it goes.',
           },
         },
       },

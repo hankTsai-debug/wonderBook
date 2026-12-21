@@ -28,7 +28,11 @@ export type Topic = {
   /** The key of its scene in src/scenes/registry.ts. */
   scene: string
   facts: Fact[]
-  quiz: { question: Text; answers: Text[]; correct: number }
+  /**
+   * tip: a safety question the facts don't teach (keep the fridge door shut, take the stairs in a
+   * fire). The page calls it a safety tip, not a quiz, so a child isn't tested on what wasn't taught.
+   */
+  quiz: { question: Text; answers: Text[]; correct: number; tip?: true }
 }
 
 export type CategoryId = 'space' | 'ocean' | 'animals' | 'weather' | 'dinosaurs' | 'body' | 'physics' | 'earth' | 'tech'

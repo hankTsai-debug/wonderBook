@@ -69,7 +69,7 @@ export default function Rainbow({ focus }: SceneProps) {
           ))}
         </motion.g>
       )}
-      {colors && <text x={380} y={140} textAnchor="middle" className="label">七種顏色 Seven colors</text>}
+      {colors && <text x={380} y={140} textAnchor="middle" className="label">七種顏色 Seven colours</text>}
       {drops && <text x={470} y={350} textAnchor="middle" className="label">雨滴 Raindrop</text>}
       {double && <text x={300} y={60} textAnchor="middle" className="label">第二道彩虹 Second rainbow</text>}
     </svg>

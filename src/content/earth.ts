@@ -209,10 +209,10 @@ export const TOPICS: Topic[] = [
         source: YUSHAN_TERRAIN_KIDS,
         text: {
           little: { zh: '玉山是臺灣最高的山。', en: 'Yushan is the highest mountain in Taiwan.' },
-          middle: { zh: '玉山主峰是臺灣第一高峰。它有 3,952 公尺高。', en: 'Yushan Main Peak is the highest peak in Taiwan. It is 3,952 meters tall.' },
+          middle: { zh: '玉山主峰是臺灣第一高峰。它有 3,952 公尺高。', en: 'Yushan Main Peak is the highest peak in Taiwan. It is 3,952 metres tall.' },
           big: {
             zh: '玉山主峰海拔 3,952 公尺，是臺灣第一高峰。玉山國家公園在臺灣中央，是臺灣陸地面積最大的國家公園。',
-            en: 'Yushan Main Peak is 3,952 meters above sea level, the highest in Taiwan. Yushan National Park sits in the middle of Taiwan. It is the biggest national park on land in Taiwan.',
+            en: 'Yushan Main Peak is 3,952 metres above sea level, the highest in Taiwan. Yushan National Park sits in the middle of Taiwan. It is the biggest national park on land in Taiwan.',
           },
         },
       },
@@ -224,7 +224,7 @@ export const TOPICS: Topic[] = [
           middle: { zh: '山上越高的地方，氣溫越低。玉山高處的冬天還會下雪。', en: 'The higher up a mountain you go, the colder it gets. High on Yushan, it can snow in winter.' },
           big: {
             zh: '在玉山，海拔 2,500 公尺以上，一年平均氣溫約攝氏 11 度。到了 3,500 公尺以上，只剩約攝氏 6 度。那裡從 12 月到隔年 4 月，有時會下雪。',
-            en: 'On Yushan, above 2,500 meters, the yearly average temperature is about 11 °C. Above 3,500 meters, it is only about 6 °C. Up there it sometimes snows from December to April.',
+            en: 'On Yushan, above 2,500 metres, the yearly average temperature is about 11 °C. Above 3,500 metres, it is only about 6 °C. Up there it sometimes snows from December to April.',
           },
         },
       },
@@ -304,7 +304,7 @@ export const TOPICS: Topic[] = [
           middle: { zh: '地球裡面主要分三層：地殼、地函和地核。最外層的地殼最薄。', en: 'Inside, the Earth has three main layers: crust, mantle and core. The crust on the outside is the thinnest.' },
           big: {
             zh: '地殼平均大約 17 公里厚。可是從地面到地球中心，大約有 6,371 公里。和整個地球比起來，地殼就像一層薄薄的皮。',
-            en: 'The crust is about 17 kilometers thick on average. But it is about 6,371 kilometers from the surface to the center of the Earth. Compared with the whole Earth, the crust is like a thin skin.',
+            en: 'The crust is about 17 kilometres thick on average. But it is about 6,371 kilometres from the surface to the centre of the Earth. Compared with the whole Earth, the crust is like a thin skin.',
           },
         },
       },
@@ -313,10 +313,10 @@ export const TOPICS: Topic[] = [
         source: EARTH_FACTS,
         text: {
           little: { zh: '地殼下面是很厚很熱的地函。', en: 'Under the crust is the thick, hot mantle.' },
-          middle: { zh: '地函是地球最厚的一層，大約 2,900 公里厚。它又熱又黏，像焦糖一樣。', en: 'The mantle is the thickest layer of the Earth, about 2,900 kilometers thick. It is hot and gooey, a bit like caramel.' },
+          middle: { zh: '地函是地球最厚的一層，大約 2,900 公里厚。它又熱又黏，像焦糖一樣。', en: 'The mantle is the thickest layer of the Earth, about 2,900 kilometres thick. It is hot and gooey, a bit like caramel.' },
           big: {
             zh: '地函在地殼和地核中間，是最厚的一層，大約 2,900 公里厚。它是又熱又黏稠的岩石，稠度有點像焦糖。地殼和地函最上層合起來，分成一塊塊會移動的板塊。',
-            en: 'The mantle lies between the crust and the core and is the thickest layer, about 2,900 kilometers. It is hot, thick rock that feels a bit like caramel. The crust and the top of the mantle make up the moving plates.',
+            en: 'The mantle lies between the crust and the core and is the thickest layer, about 2,900 kilometres. It is hot, thick rock that feels a bit like caramel. The crust and the top of the mantle make up the moving plates.',
           },
         },
       },
@@ -324,7 +324,7 @@ export const TOPICS: Topic[] = [
         focus: 'core',
         source: EARTH_FACTS,
         text: {
-          little: { zh: '地球的中心是很燙的地核。', en: 'The very hot core is at the center of Earth.' },
+          little: { zh: '地球的中心是很燙的地核。', en: 'The very hot core is at the centre of Earth.' },
           middle: { zh: '地核是由鐵和鎳組成的。內核大約有攝氏 5,400 度那麼熱。', en: 'The core is made of iron and nickel. The inner core can be as hot as 5,400 °C.' },
           big: {
             zh: '地核分成兩層，都是鐵和鎳。外核是液體，內核是一顆固體的球。內核的溫度，可以高到大約攝氏 5,400 度。',
@@ -356,7 +356,7 @@ export const TOPICS: Topic[] = [
           middle: { zh: '很多小溪從高的地方往下流。它們匯合在一起，變成河流。', en: 'Many small streams flow down from higher ground. They join together to make rivers.' },
           big: {
             zh: '雨水和融化的雪，會從高處流進小溪，再匯進河流。把水送進同一條河的整片土地，叫做集水區。有的集水區很小，有的大到好幾千平方公里。',
-            en: 'Rain and melted snow run from higher ground into creeks and streams, then into rivers. The land that sends its water into a river is called a watershed. Some watersheds are small, and some cover thousands of square kilometers.',
+            en: 'Rain and melted snow run from higher ground into creeks and streams, then into rivers. The land that sends its water into a river is called a watershed. Some watersheds are small, and some cover thousands of square kilometres.',
           },
         },
       },
@@ -408,7 +408,7 @@ export const TOPICS: Topic[] = [
           middle: { zh: '地球的北極在北極海的正中間。那裡的海面幾乎一直結著冰，冰下面沒有陸地。', en: 'The North Pole is in the middle of the Arctic Ocean. The sea there is almost always frozen, with no land underneath.' },
           big: {
             zh: '北極點在北極海中間，海面上浮著兩、三公尺厚的冰。冰下面的海，深度超過 4,000 公尺。因為冰一直在漂，那裡沒有陸地可以蓋房子。',
-            en: 'The North Pole sits in the middle of the Arctic Ocean, on ice about 2 to 3 meters thick. The ocean under the ice is more than 4,000 meters deep. The ice keeps drifting, and there is no land to build on.',
+            en: 'The North Pole sits in the middle of the Arctic Ocean, on ice about 2 to 3 metres thick. The ocean under the ice is more than 4,000 metres deep. The ice keeps drifting, and there is no land to build on.',
           },
         },
       },
@@ -420,7 +420,7 @@ export const TOPICS: Topic[] = [
           middle: { zh: '北極熊和北極狐住在北極地區。牠們冬天都是白色的，躲在雪地裡很難被發現。', en: 'Polar bears and Arctic foxes live in the Arctic. In winter both are white, so they are hard to spot in the snow.' },
           big: {
             zh: '北極熊、北極狐和雪鴞都住在北極地區，而且都是白色的。白色讓牠們在冰雪裡不容易被發現。北極狐到了夏天，會換成棕色或灰色的毛。',
-            en: 'Polar bears, Arctic foxes and snowy owls live in the Arctic, and all of them are white. The white color helps them hide in snow and ice. In summer, Arctic foxes grow brown or gray fur.',
+            en: 'Polar bears, Arctic foxes and snowy owls live in the Arctic, and all of them are white. The white colour helps them hide in snow and ice. In summer, Arctic foxes grow brown or grey fur.',
           },
         },
       },
@@ -460,7 +460,7 @@ export const TOPICS: Topic[] = [
           middle: { zh: '南極點在南極洲上，南極洲是七大洲之一。陸地上蓋著很厚很厚的冰。', en: 'The South Pole is on Antarctica, one of the seven continents. Its land lies under very thick ice.' },
           big: {
             zh: '南極點在南極洲上，那裡的陸地只比海面高大約 100 公尺。可是陸地上面的冰，大約有 2,700 公尺厚。這層冰每年會慢慢移動大約 10 公尺。',
-            en: 'The South Pole is on Antarctica, where the land is only about 100 meters above the sea. But the ice on top of it is about 2,700 meters thick. This ice drifts about 10 meters every year.',
+            en: 'The South Pole is on Antarctica, where the land is only about 100 metres above the sea. But the ice on top of it is about 2,700 metres thick. This ice drifts about 10 metres every year.',
           },
         },
       },

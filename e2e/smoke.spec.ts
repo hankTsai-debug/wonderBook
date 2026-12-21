@@ -271,3 +271,10 @@ test('on a phone, every thing in a 3D world has a bubble or an edge dot, and a d
   await dot.click()
   await expect(page.getByRole('heading', { name: /長頸鹿/ })).toBeVisible()
 })
+
+test('a safety question the facts do not teach is called a safety tip, not a quiz', async ({ page }) => {
+  await page.goto('/#fridge')
+  await expect(page.getByRole('region', { name: '安全小提醒 Safety tip' })).toBeVisible()
+  await page.goto('/#solar-system')
+  await expect(page.getByRole('region', { name: '小測驗 Quick quiz' })).toBeVisible()
+})

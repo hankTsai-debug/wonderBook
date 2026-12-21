@@ -210,7 +210,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'reservoir',
     category: 'tech',
-    title: { zh: '水庫是做什麼的', en: 'What does a reservoir do?' },
+    title: { zh: '水庫是做什麼的？', en: 'What does a reservoir do?' },
     scene: 'reservoir',
     facts: [
       {
@@ -263,7 +263,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'fridge',
     category: 'tech',
-    title: { zh: '冰箱為什麼會冷', en: 'Why is a fridge cold?' },
+    title: { zh: '冰箱為什麼會冷？', en: 'Why is a fridge cold?' },
     scene: 'fridge',
     facts: [
       {
@@ -305,6 +305,7 @@ export const TOPICS: Topic[] = [
     ],
     // The answer comes from FRIDGE_DOOR_MN.
     quiz: {
+      tip: true,
       question: { zh: '冰箱門可以一直開著嗎？', en: 'Should you leave the fridge door open?' },
       answers: [
         { zh: '不行，熱空氣會跑進去', en: 'No, warm air gets in' },
@@ -316,7 +317,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'microwave',
     category: 'tech',
-    title: { zh: '微波爐怎麼把飯變熱', en: 'How does a microwave heat food?' },
+    title: { zh: '微波爐怎麼把飯變熱？', en: 'How does a microwave heat food?' },
     scene: 'microwave',
     facts: [
       {
@@ -370,7 +371,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'tap-water',
     category: 'tech',
-    title: { zh: '水龍頭的水從哪裡來', en: 'Where does tap water come from?' },
+    title: { zh: '水龍頭的水從哪裡來？', en: 'Where does tap water come from?' },
     scene: 'tap-water',
     facts: [
       {
@@ -412,6 +413,7 @@ export const TOPICS: Topic[] = [
     ],
     // The answer comes from TAPWATER_SAVE_WRA.
     quiz: {
+      tip: true,
       question: { zh: '刷牙的時候，怎麼用水比較好？', en: 'What is the best way to use water when you brush your teeth?' },
       answers: [
         { zh: '用漱口杯裝水', en: 'Fill a cup with water' },
@@ -476,7 +478,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'toilet',
     category: 'tech',
-    title: { zh: '馬桶沖完去哪裡', en: 'Where does the toilet water go?' },
+    title: { zh: '馬桶沖完去哪裡？', en: 'Where does the toilet water go?' },
     scene: 'toilet',
     facts: [
       {
@@ -499,7 +501,7 @@ export const TOPICS: Topic[] = [
           middle: { zh: '家裡的小水管，接到更大的污水管。地底下的水管，把污水送到污水處理廠。', en: 'Small pipes from your home join bigger sewer pipes. Pipes under the ground carry the water to a treatment plant.' },
           big: {
             zh: '馬桶和洗手台的小水管，會接到收集鄰居污水的大污水管。污水沿著地底下的管子，流好幾公里到污水處理廠。大部分的水管靠重力，讓水自己往低處流。',
-            en: 'Small pipes from toilets and sinks join bigger sewer pipes that also collect water from your neighbors. The water travels miles through pipes under the ground to a treatment plant. Most of these pipes let gravity move the water downhill.',
+            en: 'Small pipes from toilets and sinks join bigger sewer pipes that also collect water from your neighbours. The water travels miles through pipes under the ground to a treatment plant. Most of these pipes let gravity move the water downhill.',
           },
         },
       },
@@ -529,7 +531,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'pump',
     category: 'tech',
-    title: { zh: '抽水馬達怎麼把水送上樓', en: 'How does a pump push water up?' },
+    title: { zh: '抽水馬達怎麼把水送上樓？', en: 'How does a pump push water up?' },
     scene: 'pump',
     facts: [
       {
@@ -540,7 +542,7 @@ export const TOPICS: Topic[] = [
           middle: { zh: '水從葉輪的中間流進來。葉輪快快轉，把水往外甩出去。', en: 'Water flows into the middle of the spinning wheel. The fast blades fling the water outward.' },
           big: {
             zh: '家裡用的抽水機，大多是靠葉輪轉動的離心泵。葉輪在外殼裡高速旋轉，水從中心的小洞流進來。轉動把水用力甩出去，送往壓力高的出水口。',
-            en: 'Most pumps in homes are centrifugal pumps, built around a wheel with blades called an impeller. It spins fast inside a case, and water flows in at its center. The spin flings the water out hard, toward the outlet.',
+            en: 'Most pumps in homes are centrifugal pumps, built around a wheel with blades called an impeller. It spins fast inside a case, and water flows in at its centre. The spin flings the water out hard, toward the outlet.',
           },
         },
       },
@@ -582,7 +584,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'utility-pipes',
     category: 'tech',
-    title: { zh: '馬路下面藏了什麼管子', en: 'What pipes hide under the road?' },
+    title: { zh: '馬路下面藏了什麼管子？', en: 'What pipes hide under the road?' },
     scene: 'utility-pipes',
     facts: [
       {
@@ -601,7 +603,7 @@ export const TOPICS: Topic[] = [
         focus: 'tunnel',
         source: UTILITY_PIPES_TUNNEL_TAIPEI,
         text: {
-          little: { zh: '共同管道是放管線的地下大通道。', en: 'A utility tunnel is a big hallway for pipes underground.' },
+          little: { zh: '馬路下面有一條放管子的大通道。', en: 'A big tunnel under the road holds pipes.' },
           middle: { zh: '臺北有些馬路下面，有放好幾種管線的共同管道。工人走進去檢查，不用一直挖開馬路。', en: 'Under some roads in Taipei is a common utility tunnel holding many kinds of pipes. Workers walk inside to check them, so the road is not dug up again and again.' },
           big: {
             zh: '共同管道是馬路下面的大通道，放著兩種以上的管線，還有燈和通風設備。各家管線單位的人員，會定期走進去巡查和維修。臺北的共同管道蓋好以後，上面的馬路就不再挖開。',
@@ -624,6 +626,7 @@ export const TOPICS: Topic[] = [
     ],
     // The answer comes from UTILITY_PIPES_COVER_PERMIT_TC: even pipe companies need a permit to open one.
     quiz: {
+      tip: true,
       question: { zh: '路上的人孔蓋，可以自己打開嗎？', en: 'Can you open a manhole cover on the road?' },
       answers: [
         { zh: '不行，只有拿到許可的工人可以開', en: 'No, only workers with a permit can' },
@@ -635,14 +638,14 @@ export const TOPICS: Topic[] = [
   {
     id: 'traffic-light',
     category: 'tech',
-    title: { zh: '紅綠燈怎麼知道要換燈', en: 'How does a traffic light know when to change?' },
+    title: { zh: '紅綠燈怎麼知道要換燈？', en: 'How does a traffic light know when to change?' },
     scene: 'traffic-light',
     facts: [
       {
         focus: 'timer',
         source: TRAFFIC_RULES,
         text: {
-          little: { zh: '控制器裡的計時器，會幫紅綠燈換燈。', en: 'A timer in a controller box changes the lights.' },
+          little: { zh: '盒子裡的計時器，會幫紅綠燈換燈。', en: 'A timer in a box changes the lights.' },
           middle: { zh: '號誌控制器裡面，有一個計時器。時間到了，綠燈就換黃燈，再換紅燈。', en: 'A box called a controller has a timer inside. When time is up, green changes to yellow, then red.' },
           big: {
             zh: '控制器照著排好的時間表，依序亮綠燈、黃燈、紅燈。這條路亮綠燈時，橫的那條路就亮紅燈。兩個方向的車，輪流通過路口。',
@@ -677,6 +680,7 @@ export const TOPICS: Topic[] = [
     ],
     // The answer comes from TRAFFIC_WALK_207: 綠色燈號閃光顯示時 ... 尚未進入道路者，避免跨入.
     quiz: {
+      tip: true,
       question: { zh: '小綠人開始閃了，你還沒走上斑馬線，要怎麼做？', en: 'The green walking person starts to flash before you step onto the crosswalk. What should you do?' },
       answers: [
         { zh: '在路邊等下一個綠燈', en: 'Wait for the next green' },
@@ -688,7 +692,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'garbage-truck',
     category: 'tech',
-    title: { zh: '垃圾車來了！垃圾去哪裡', en: 'The garbage truck is here! Where does trash go?' },
+    title: { zh: '垃圾車來了！垃圾去哪裡？', en: 'The garbage truck is here! Where does trash go?' },
     scene: 'garbage-truck',
     facts: [
       {
@@ -741,7 +745,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'garbage-compactor',
     category: 'tech',
-    title: { zh: '垃圾車後面的車斗有什麼祕密', en: "What's the secret in the back of a garbage truck?" },
+    title: { zh: '垃圾車後面的車斗有什麼祕密？', en: "What's the secret in the back of a garbage truck?" },
     scene: 'garbage-compactor',
     facts: [
       {
@@ -795,7 +799,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'parking-tower',
     category: 'tech',
-    title: { zh: '停車塔怎麼把車子停上去', en: 'How does a parking tower park cars?' },
+    title: { zh: '停車塔怎麼把車子停上去？', en: 'How does a parking tower park cars?' },
     scene: 'parking-tower',
     facts: [
       {
@@ -827,10 +831,10 @@ export const TOPICS: Topic[] = [
         source: PARKING_TOWER_TNU,
         text: {
           little: { zh: '車子疊起來停，小小的地方停好多車。', en: 'Stacking cars lets a small lot hold many cars.' },
-          middle: { zh: '城市裡的土地很少，像台北就很擠。把車子一層一層疊高，同一塊地就能停更多車。', en: 'Cities like Taipei have little free land. Stacking cars in layers lets the same land hold many more cars.' },
+          middle: { zh: '城市裡的土地很少，像臺北就很擠。把車子一層一層疊高，同一塊地就能停更多車。', en: 'Cities like Taipei have little free land. Stacking cars in layers lets the same land hold many more cars.' },
           big: {
-            zh: '像台北這樣的城市，空地很少，停車位很難找。一座升降機式停車塔，大約50平方公尺的地，就能停20到30台車。把車子往上疊，小小的地也能停很多車。',
-            en: 'In cities like Taipei, there is little free land and parking spots are hard to find. One lift tower can park 20 to 30 cars on about 50 square meters of land. Stacking cars upward lets a small piece of land hold many cars.',
+            zh: '像臺北這樣的城市，空地很少，停車位很難找。一座升降機式停車塔，大約50平方公尺的地，就能停20到30台車。把車子往上疊，小小的地也能停很多車。',
+            en: 'In cities like Taipei, there is little free land and parking spots are hard to find. One lift tower can park 20 to 30 cars on about 50 square metres of land. Stacking cars upward lets a small piece of land hold many cars.',
           },
         },
       },
@@ -890,6 +894,7 @@ export const TOPICS: Topic[] = [
     ],
     // The answer comes from FIRE_STAIRS_EESF.
     quiz: {
+      tip: true,
       question: { zh: '大樓失火時，要怎麼下樓？', en: 'How should you go down if there is a fire?' },
       answers: [
         { zh: '走樓梯', en: 'Take the stairs' },
@@ -901,7 +906,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'phone-call',
     category: 'tech',
-    title: { zh: '手機怎麼把聲音送到遠方', en: 'How does a phone send your voice far away?' },
+    title: { zh: '手機怎麼把聲音送到遠方？', en: 'How does a phone send your voice far away?' },
     scene: 'phone-call',
     facts: [
       {
@@ -954,7 +959,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'escalator',
     category: 'tech',
-    title: { zh: '手扶梯為什麼一直轉', en: 'Why does an escalator keep moving?' },
+    title: { zh: '手扶梯為什麼一直轉？', en: 'Why does an escalator keep moving?' },
     scene: 'escalator',
     facts: [
       {
@@ -1007,7 +1012,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'easycard',
     category: 'tech',
-    title: { zh: '悠遊卡為什麼「嗶」一下就能付錢', en: 'How does an EasyCard pay with one beep?' },
+    title: { zh: '悠遊卡為什麼「嗶」一下就能付錢？', en: 'How does an EasyCard pay with one beep?' },
     scene: 'easycard',
     facts: [
       {
@@ -1060,7 +1065,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'subway-tunnel',
     category: 'tech',
-    title: { zh: '捷運和隧道怎麼鑽到地底下', en: 'How do subways and tunnels go underground?' },
+    title: { zh: '捷運和隧道怎麼鑽到地底下？', en: 'How do subways and tunnels go underground?' },
     scene: 'subway-tunnel',
     facts: [
       {
@@ -1113,7 +1118,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'railway',
     category: 'tech',
-    title: { zh: '火車怎麼在鐵軌上跑', en: 'How does a train run on its tracks?' },
+    title: { zh: '火車怎麼在鐵軌上跑？', en: 'How does a train run on its tracks?' },
     scene: 'railway',
     facts: [
       {
@@ -1144,7 +1149,7 @@ export const TOPICS: Topic[] = [
         focus: 'switch',
         source: RAILWAY_SWITCH_WIKI,
         text: {
-          little: { zh: '轉轍器讓火車換到另一條軌道。', en: 'A switch lets a train move onto another track.' },
+          little: { zh: '會動的鐵軌，讓火車換到另一條路。', en: 'Moving rails let a train change tracks.' },
           middle: { zh: '轉轍器裡有兩條可以移動的尖尖鐵軌。它們往旁邊一移，火車就換到另一條路。', en: 'A switch has two thin rails that can slide sideways. Where they sit decides which track the train takes.' },
           big: {
             zh: '轉轍器有一對連在一起、尖尖的可動鐵軌，叫做尖軌。尖軌移到一邊，火車直直往前走；移到另一邊，火車就轉進旁邊的軌道。有些尖軌靠人扳拉桿，大多數由遠方控制的機器來推。',
@@ -1176,7 +1181,7 @@ export const TOPICS: Topic[] = [
           little: { zh: '高速列車的車頭很長，幫它跑快又安靜。', en: 'Long noses help fast trains run fast and quietly.' },
           middle: { zh: '高速列車的車頭做得又長又尖。這樣列車能跑得更快，聲音也更小。', en: 'High-speed trains have long, pointed noses. The shape helps the train go faster and make less noise.' },
           big: {
-            zh: '日本新幹線N700A列車有很長的車頭，設計來讓它跑得更快、聲音更小。它最快每小時可以跑300公里。新幹線一直在進步，變得更快、更安全、更舒服。',
+            zh: '日本新幹線N700A列車有很長的車頭，設計來讓它跑得更快、聲音更小。它最快每小時可以跑300公里。新幹線一直在進步，變得更安全、更舒服。',
             en: "The long nose of Japan's N700A bullet train is designed to help it go faster and make less noise. It can run at up to 300 km/h. Japan keeps making its bullet trains safer and more comfortable.",
           },
         },
@@ -1185,7 +1190,7 @@ export const TOPICS: Topic[] = [
         focus: 'power',
         source: HSR_POWER_CICHE,
         text: {
-          little: { zh: '車頂的集電弓碰著電線，把電送進列車。', en: 'An arm on the roof takes power from a wire.' },
+          little: { zh: '車頂的手臂碰著電線，把電拿進列車。', en: 'An arm on the roof takes power from a wire.' },
           middle: { zh: '高鐵頭上有一條電線，叫電車線。車頂的集電弓往上頂住它，把電送去讓列車跑。', en: 'A wire hangs above the high-speed rail track. A roof arm called a pantograph presses on it to get power.' },
           big: {
             zh: '變電站把電變成25000伏特，送到鐵軌上方的電車線。集電弓裡有彈簧把它往上推，一直碰著電線。電流進到車廂當動力，再從鐵軌流回變電站。',
@@ -1219,7 +1224,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'airplane',
     category: 'tech',
-    title: { zh: '飛機為什麼飛得起來', en: 'How does a plane stay up?' },
+    title: { zh: '飛機為什麼飛得起來？', en: 'How does a plane stay up?' },
     scene: 'airplane',
     facts: [
       {
@@ -1272,7 +1277,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'tall-building',
     category: 'tech',
-    title: { zh: '大樓為什麼站得穩', en: 'How does a tall building stand up?' },
+    title: { zh: '大樓為什麼站得穩？', en: 'How does a tall building stand up?' },
     scene: 'tall-building',
     facts: [
       {
@@ -1334,7 +1339,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'bridge',
     category: 'tech',
-    title: { zh: '橋有哪些形狀', en: 'What shapes can a bridge be?' },
+    title: { zh: '橋有哪些形狀？', en: 'What shapes can a bridge be?' },
     scene: 'bridge',
     facts: [
       {
@@ -1395,7 +1400,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'crane',
     category: 'tech',
-    title: { zh: '起重機為什麼不會倒', en: 'Why doesn\'t a crane tip over?' },
+    title: { zh: '起重機為什麼不會倒？', en: 'Why doesn\'t a crane tip over?' },
     scene: 'crane',
     facts: [
       {

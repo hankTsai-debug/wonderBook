@@ -76,6 +76,7 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
   const siblings = topicsIn(topic.category)
   const nextTopic = siblings[(siblings.indexOf(topic) + 1) % siblings.length]
   const related = relatedTo(topic.id)
+  const quizName = topic.quiz.tip ? '安全小提醒 Safety tip' : '小測驗 Quick quiz'
 
   return (
     <main className="topic">
@@ -124,8 +125,8 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
         </section>
 
         <div className="more">
-          <section className="quiz" aria-label="小測驗 Quick quiz">
-            <p className="quiz-title">小測驗 Quick quiz</p>
+          <section className="quiz" aria-label={quizName}>
+            <p className="quiz-title">{quizName}</p>
             <p>{topic.quiz.question.zh}<br />{topic.quiz.question.en}</p>
             <div className="row">
               {answerOrder(topic).map((i) => (

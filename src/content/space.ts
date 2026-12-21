@@ -279,7 +279,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'rocket',
     category: 'space',
-    title: { zh: '火箭是什麼', en: 'What is a rocket?' },
+    title: { zh: '火箭是什麼？', en: 'What is a rocket?' },
     scene: 'rocket',
     facts: [
       {
@@ -318,11 +318,11 @@ export const TOPICS: Topic[] = [
         text: {
           little: { zh: '火箭把衛星送上太空。', en: 'Rockets carry satellites up into space.' },
           middle: {
-            zh: '2023 年，火箭把台灣的氣象衛星「獵風者」送上太空。它是台灣自己設計、自己做的。',
+            zh: '2023 年，火箭把臺灣的氣象衛星「獵風者」送上太空。它是臺灣自己設計、自己做的。',
             en: 'In 2023, a rocket carried TRITON, a Taiwanese weather satellite, into space. Taiwan designed and built it.',
           },
           big: {
-            zh: '2023 年，火箭把「獵風者」送上太空，它是台灣第一顆自己的氣象衛星。國家太空中心自己設計、製造了它。它從太空觀測海面上的風。',
+            zh: '2023 年，火箭把「獵風者」送上太空，它是臺灣第一顆自己的氣象衛星。國家太空中心自己設計、製造了它。它從太空觀測海面上的風。',
             en: 'In 2023, a rocket carried TRITON into space, Taiwan’s first weather satellite of its own. Taiwan’s space agency designed and built it. From space, it watches the wind blowing over the sea.',
           },
         },

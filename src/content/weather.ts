@@ -31,18 +31,18 @@ export const TOPICS: Topic[] = [
   {
     id: 'water-cycle',
     category: 'weather',
-    title: { zh: '雨是怎麼來的？', en: 'How rain forms' },
+    title: { zh: '雨是怎麼來的？', en: 'How does rain form?' },
     scene: 'water-cycle',
     facts: [
       {
         focus: 'evaporation',
         source: WATER_CYCLE,
         text: {
-          little: { zh: '太陽讓海裡的水變成水氣。', en: 'Sunshine turns sea water into water vapor.' },
-          middle: { zh: '水吸收太陽的能量後，會變成空氣裡的水氣。', en: 'When water soaks up energy from the Sun, it turns into water vapor in the air.' },
+          little: { zh: '太陽讓海裡的水變成水氣。', en: 'Sunshine turns sea water into water vapour.' },
+          middle: { zh: '水吸收太陽的能量後，會變成空氣裡的水氣。', en: 'When water soaks up energy from the Sun, it turns into water vapour in the air.' },
           big: {
             zh: '海洋、水坑，連落下的雨滴都會蒸發。水吸收太陽或空氣的能量後，就變成水氣。',
-            en: 'Water in the ocean, in a puddle, and even in falling rain can evaporate. It turns into water vapor when it soaks up energy from the Sun or the air.',
+            en: 'Water in the ocean, in a puddle, and even in falling rain can evaporate. It turns into water vapour when it soaks up energy from the Sun or the air.',
           },
         },
       },
@@ -50,11 +50,11 @@ export const TOPICS: Topic[] = [
         focus: 'condensation',
         source: WATER_CYCLE,
         text: {
-          little: { zh: '水氣變成小水滴，就成了雲。', en: 'Water vapor turns into tiny drops that make clouds.' },
-          middle: { zh: '空氣裡的水氣太多時，會凝結成小水滴，變成雲。', en: 'When the air has too much water vapor, the vapor turns into tiny drops. The drops make clouds.' },
+          little: { zh: '水氣變成小水滴，就成了雲。', en: 'Water vapour turns into tiny drops that make clouds.' },
+          middle: { zh: '空氣裡的水氣太多時，會凝結成小水滴，變成雲。', en: 'When the air has too much water vapour, the vapour turns into tiny drops. The drops make clouds.' },
           big: {
             zh: '空氣能裝多少水氣，要看溫度。水氣太多時，就凝結成小水滴。很多小水滴聚在一起，就是雲。',
-            en: 'How much water vapor the air can hold depends on its temperature. When there is more vapor than the air can hold, it condenses into droplets. These droplets form clouds.',
+            en: 'How much water vapour the air can hold depends on its temperature. When there is more vapour than the air can hold, it condenses into droplets. These droplets form clouds.',
           },
         },
       },
@@ -72,7 +72,7 @@ export const TOPICS: Topic[] = [
       },
     ],
     quiz: {
-      question: { zh: '水氣變成什麼，就成了雲？', en: 'What does water vapor turn into to make clouds?' },
+      question: { zh: '水氣變成什麼，就成了雲？', en: 'What does water vapour turn into to make clouds?' },
       answers: [
         { zh: '小水滴', en: 'Tiny water drops' },
         { zh: '小石頭', en: 'Tiny stones' },
@@ -142,7 +142,7 @@ export const TOPICS: Topic[] = [
         focus: 'colors',
         source: RAINBOW_GLOSSARY,
         text: {
-          little: { zh: '彩虹有七種顏色，從紅到紫。', en: 'A rainbow has seven colors, from red to violet.' },
+          little: { zh: '彩虹有七種顏色，從紅到紫。', en: 'A rainbow has seven colours, from red to violet.' },
           middle: { zh: '彩虹有紅、橙、黃、綠、藍、靛、紫。它常在下雨時或雨剛停時出現。', en: 'A rainbow has red, orange, yellow, green, blue, indigo and violet. It shows up during or just after a rain shower.' },
           big: {
             zh: '彩虹是一道發光的彎弧，有紅橙黃綠藍靛紫七色。陽光照過雨滴或水霧時，才看得到它。彩虹總是在太陽對面的天空，所以太陽會在你背後。',
@@ -154,11 +154,11 @@ export const TOPICS: Topic[] = [
         focus: 'drops',
         source: RAINBOW_SIMULATOR,
         text: {
-          little: { zh: '陽光照進雨滴，就分成好多顏色。', en: 'Sunlight goes into raindrops and splits into colors.' },
-          middle: { zh: '陽光進入水滴時會轉彎，再從水滴後面反彈出來。光就這樣分成不同顏色。', en: 'Sunlight bends as it goes into a water drop, then bounces off the back. This splits the light into colors.' },
+          little: { zh: '陽光照進雨滴，就分成好多顏色。', en: 'Sunlight goes into raindrops and splits into colours.' },
+          middle: { zh: '陽光進入水滴時會轉彎，再從水滴後面反彈出來。光就這樣分成不同顏色。', en: 'Sunlight bends as it goes into a water drop, then bounces off the back. This splits the light into colours.' },
           big: {
             zh: '光在水裡走得比在空氣裡慢，所以進入水滴時會轉彎。光碰到水滴後面反彈，出來時又轉彎一次。這樣轉彎就像三稜鏡，把光分成不同顏色。',
-            en: 'Light travels slower in water than in air, so it bends when it enters a water drop. It bounces off the back of the drop and bends again on the way out. This bending splits the light into colors, like a prism.',
+            en: 'Light travels slower in water than in air, so it bends when it enters a water drop. It bounces off the back of the drop and bends again on the way out. This bending splits the light into colours, like a prism.',
           },
         },
       },
@@ -167,7 +167,7 @@ export const TOPICS: Topic[] = [
         source: RAINBOW_SIMULATOR,
         text: {
           little: { zh: '有時候會看到兩道彩虹！', en: 'Sometimes you can see two rainbows!' },
-          middle: { zh: '第二道彩虹在第一道上面，顏色比較淡。它的顏色順序是反過來的。', en: 'A second rainbow can appear above the main one. It is fainter, and its colors are in the opposite order.' },
+          middle: { zh: '第二道彩虹在第一道上面，顏色比較淡。它的顏色順序是反過來的。', en: 'A second rainbow can appear above the main one. It is fainter, and its colours are in the opposite order.' },
           big: {
             zh: '主虹的紅色在最上面，第二道彩虹的紅色在最下面。陽光在雨滴裡反彈兩次，就形成第二道彩虹。每反彈一次就少掉一些光，所以它比較淡。',
             en: 'The main rainbow has red on top, but the second rainbow has red on the bottom. It forms when sunlight bounces twice inside raindrops. Some light is lost with each bounce, so it looks fainter.',
@@ -195,7 +195,7 @@ export const TOPICS: Topic[] = [
         source: CLOUDS,
         text: {
           little: { zh: '雲是很多很小的水滴或冰。', en: 'Clouds are made of tiny bits of water or ice.' },
-          middle: { zh: '雲是由很多小水滴或小冰粒組成的。空氣裡的水氣凝結，就形成雲。', en: 'Clouds are made of many tiny bits of water or ice. They form when water vapor in the air condenses.' },
+          middle: { zh: '雲是由很多小水滴或小冰粒組成的。空氣裡的水氣凝結，就形成雲。', en: 'Clouds are made of many tiny bits of water or ice. They form when water vapour in the air condenses.' },
           big: {
             zh: '雲是由很多小水滴或小冰粒組成的。雲可以重達幾千萬噸，卻還是飄在空中。時速高達 240 公里的風，可以吹著雲走。',
             en: 'Clouds are made of many tiny bits of water or ice. Clouds can weigh tens of millions of tons, yet they float. Winds of up to 240 kilometres per hour can carry them along.',
@@ -207,10 +207,10 @@ export const TOPICS: Topic[] = [
         source: CLOUDS_FORM,
         text: {
           little: { zh: '每顆雲滴裡面都有灰塵或鹽。', en: 'Each cloud drop has dust or salt inside.' },
-          middle: { zh: '空氣往上升會變冷。水氣就附在灰塵或鹽粒上，變成雲滴。', en: 'Rising air gets cooler. Then water vapor sticks to bits of dust or salt and becomes cloud drops.' },
+          middle: { zh: '空氣往上升會變冷。水氣就附在灰塵或鹽粒上，變成雲滴。', en: 'Rising air gets cooler. Then water vapour sticks to bits of dust or salt and becomes cloud drops.' },
           big: {
             zh: '空氣上升時會膨脹而變冷。冷到一定程度，水氣就凝結在灰塵、泥土或鹽的小顆粒上。所以每顆雲滴的中心，都有一粒灰塵或鹽。',
-            en: 'As air rises, it expands and cools. When it is cool enough, water vapor condenses onto tiny bits of dust, dirt or salt. So every cloud droplet has a speck at its center.',
+            en: 'As air rises, it expands and cools. When it is cool enough, water vapour condenses onto tiny bits of dust, dirt or salt. So every cloud droplet has a speck at its centre.',
           },
         },
       },
@@ -442,7 +442,7 @@ export const TOPICS: Topic[] = [
         source: AURORA_COLORS_NASA,
         text: {
           little: { zh: '小粒子撞到空氣，天空就會發光。', en: 'When the bits hit the air, the sky glows.' },
-          middle: { zh: '粒子撞到高空的空氣，空氣就會發光。極光最常見的顏色是綠色。', en: 'When the particles hit air high above us, the air glows. The most common aurora color is green.' },
+          middle: { zh: '粒子撞到高空的空氣，空氣就會發光。極光最常見的顏色是綠色。', en: 'When the particles hit air high above us, the air glows. The most common aurora colour is green.' },
           big: {
             zh: '粒子撞到高空的氣體，氣體就會發出光來。氧氣在大約 100 公里高的地方發出綠光，更高的地方發出紅光。氮氣會發出藍光，極光的下緣還會有紫紅色。',
             en: 'When particles hit gases high in the air, the gases give off light. Oxygen glows green about 100 kilometres up, and red even higher. Nitrogen glows blue, and the lower edge can glow reddish-purple.',

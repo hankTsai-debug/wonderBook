@@ -50,7 +50,7 @@ export default function Rocket({ focus }: SceneProps) {
             rx={size * 4} ry={size * 2} fill="#4DB36A" />
         })}
         <circle cx={TAIWAN.x} cy={TAIWAN.y} r="8" fill="#4DB36A" stroke="#FFE08A" strokeWidth="4" />
-        <text x={TAIWAN.x + 16} y={TAIWAN.y + 26} fontSize="17" fontWeight="900" fill="#FFFFFF">台灣 Taiwan</text>
+        <text x={TAIWAN.x + 16} y={TAIWAN.y + 26} fontSize="17" fontWeight="900" fill="#FFFFFF">臺灣 Taiwan</text>
       </motion.g>
 
       {/* The launch pad and the ground. */}

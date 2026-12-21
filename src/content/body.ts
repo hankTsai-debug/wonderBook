@@ -167,7 +167,7 @@ export const TOPICS: Topic[] = [
         focus: 'enamel',
         source: TEETH,
         text: {
-          little: { zh: '牙齒外層的琺瑯質，是身體最硬的部分。', en: 'Tooth enamel is the hardest part of your body.' },
+          little: { zh: '牙齒最外面那層，是身體最硬的地方。', en: "A tooth's outside is the hardest part of you." },
           middle: {
             zh: '牙齒外層叫琺瑯質，是身體最硬的組織。它讓牙齒能用力咬東西。',
             en: 'The outer layer of a tooth is enamel, the hardest tissue in the body. It helps teeth handle strong chewing.',
@@ -485,7 +485,7 @@ export const TOPICS: Topic[] = [
           },
           big: {
             zh: '小腸叫「小」，是因為它很細，不是因為它短。其實小腸比大腸長很多。大人整條消化道，大約有 9 公尺長。',
-            en: 'The small intestine is called small because it is thin, not short. It is actually much longer than the large intestine. In an adult, the whole digestive tract is about 9 meters long.',
+            en: 'The small intestine is called small because it is thin, not short. It is actually much longer than the large intestine. In an adult, the whole digestive tract is about 9 metres long.',
           },
         },
       },
@@ -907,8 +907,8 @@ export const TOPICS: Topic[] = [
         text: {
           little: { zh: '每種膚色都要防曬。', en: 'Every skin colour needs sun protection.' },
           middle: {
-            zh: '黑色素會吸收太陽的紫外線。膚色越深，黑色素越多。',
-            en: 'Melanin soaks up the sun\'s UV rays. Darker skin has more melanin.',
+            zh: '膚色越深，黑色素越多，能吸收一些紫外線。可是每種膚色都要防曬。',
+            en: 'Darker skin has more melanin, which soaks up some UV rays. But every skin colour needs sun protection.',
           },
           big: {
             zh: '黑色素越多，能吸收的紫外線越多。可是曬黑代表皮膚已經受傷了。不管什麼膚色，出門都要擦防曬、戴帽子。',
