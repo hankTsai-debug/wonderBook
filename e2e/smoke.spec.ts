@@ -117,7 +117,8 @@ test('bubbles in the 3D worlds never cover each other', async ({ page }) => {
     await page.waitForTimeout(1500)
     const boxes = await page.locator('.street-pin').evaluateAll((as) => as
       .filter((a) => (a as HTMLElement).style.visibility !== 'hidden')
-      .map((a) => { const r = a.getBoundingClientRect(); return { id: a.getAttribute('href'), l: r.left, r: r.right, t: r.top, b: r.bottom } }))
+      // A dot's visible circle is 30 px, 7 px inside its 44 px link.
+      .map((a) => { const r = a.getBoundingClientRect(), i = a.classList.contains('edge') ? 7 : 0; return { id: a.getAttribute('href'), l: r.left + i, r: r.right - i, t: r.top + i, b: r.bottom - i } }))
     for (const a of boxes) for (const b of boxes) {
       if (a.id! >= b.id!) continue
       const overlap = a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b
@@ -270,8 +271,9 @@ test('on a phone, every thing in a 3D world shows as a dot, and a dot grows into
     const world = (await page.locator('.street3d').boundingBox())!
     const hintTop = (await page.locator('.street3d .scene-hint').boundingBox())!.y
     const boxes = await page.locator('.street-pin').evaluateAll((as) => as.map((a) => {
-      const r = a.getBoundingClientRect()
-      return { id: a.getAttribute('href')!, dot: a.classList.contains('edge'), l: r.left, r: r.right, t: r.top, b: r.bottom }
+      // A dot's visible circle is 30 px, 7 px inside its 44 px link.
+      const r = a.getBoundingClientRect(), i = a.classList.contains('edge') ? 7 : 0
+      return { id: a.getAttribute('href')!, dot: a.classList.contains('edge'), l: r.left + i, r: r.right - i, t: r.top + i, b: r.bottom - i }
     }))
     // One look for every label, so none flashes between a bubble and a dot.
     expect(boxes.filter((b) => !b.dot).map((b) => b.id), `${shelf}: full bubbles`).toEqual([])

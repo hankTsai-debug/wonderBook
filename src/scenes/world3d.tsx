@@ -81,6 +81,8 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
   const { camera, size } = useThree()
   const box = useRef(new Box3())
   const anchors = useRef<Record<string, Vector3>>({})
+  // The middle of each thing, which a dot keeps clear of.
+  const middles = useRef<Record<string, Vector3>>({})
   // Each bubble's own size, kept while it is shown as a dot (a dot measures 44 × 44).
   const sizes = useRef<Record<string, { w: number; h: number }>>({})
   // The top of the hint bar, measured again only when the world changes size.
@@ -97,10 +99,11 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
       .map(([id, g]) => {
         let at = anchors.current[id]
         if (!at || follow.has(id)) {
-          if (anchor[id]) at = g!.localToWorld(new Vector3(...anchor[id]))
+          if (anchor[id]) middles.current[id] = at = g!.localToWorld(new Vector3(...anchor[id]))
           else {
             box.current.setFromObject(g!)
-            at = box.current.getCenter(new Vector3())
+            middles.current[id] = box.current.getCenter(new Vector3())
+            at = middles.current[id].clone()
             at.y = box.current.max.y + (lift[id] ?? 1)
           }
           anchors.current[id] = at
@@ -111,7 +114,8 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
         const out = Math.abs(p.x) > 1 || Math.abs(p.y) > 1
         // Which edge the thing is past; none for a thing on the picture whose bubble had no room.
         const side = p.x < -1 ? 'left' : p.x > 1 ? 'right' : p.y > 1 ? 'top' : p.y < -1 ? 'bottom' : ''
-        return { id, x: ((p.x + 1) / 2) * size.width, y: ((1 - p.y) / 2) * size.height, off: back || out, back, side }
+        const m = middles.current[id].clone().project(camera)
+        return { id, x: ((p.x + 1) / 2) * size.width, y: ((1 - p.y) / 2) * size.height, mx: ((m.x + 1) / 2) * size.width, my: ((1 - m.y) / 2) * size.height, off: back || out, back, side }
       })
       // Lowest first; moving things' bubbles go last.
       .sort((a, b) => Number(follow.has(a.id)) - Number(follow.has(b.id)) || b.y - a.y)
@@ -124,7 +128,9 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
       floorAt.current = { width: size.width, height: size.height, floor: hint ? hint.offsetTop - 6 : size.height - 44 }
     }
     const floor = floorAt.current.floor
-    const D = 44, half = D / 2
+    // A dot shows 30 px wide; its link stays 44 px, a safe size for a small finger. D is the room
+    // one dot takes, with a small gap.
+    const D = 34, half = D / 2
     // A grown dot is placed first, where its dot was, so the other dots keep clear of it.
     const grown = order.find((o) => pins.current[o.id]!.classList.contains('grown'))
     if (grown?.back) pins.current[grown.id]!.classList.remove('grown')
@@ -184,12 +190,40 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
     // Things round the back of something hide: turning the world brings them into view.
     for (const o of order) if (o.back) pins.current[o.id]!.style.visibility = 'hidden'
     // Room above the top dots for their ▲.
-    const top = half + 18, bottom = floor - half
+    const top = half + 12, bottom = floor - half
+    const free = (x: number, y: number) => !placed.some((q) => Math.abs(x - q.x) < (D + q.w) / 2 && y - half < q.y && y + half > q.y - q.h)
+    // A dot on the picture sits next to its thing: the nearest place, in rings round the point
+    // above the thing, that is inside the picture, clear of other dots and clear of the middle of
+    // every thing, so dots do not cover the things themselves. With no such place, it may cover
+    // a thing, but never another dot.
+    const RING = [...Array(7)].flatMap((_, i) => [...Array(7)].map((_, j) => [i - 3, j - 3]))
+      .sort((a, b) => Math.hypot(a[0], a[1] * 1.2) - Math.hypot(b[0], b[1] * 1.2))
+    const beside = (o: (typeof order)[number]) => {
+      let fallback: { x: number; y: number } | null = null
+      for (const [i, j] of RING) {
+        const x = o.x + i * D, y = o.y + j * D
+        if (x < half + 4 || x > size.width - half - 4 || y < top || y > bottom || !free(x, y)) continue
+        if (order.every((t) => t.off || Math.hypot(t.mx - x, t.my - y) > half + 4)) return { x, y }
+        fallback ??= { x, y }
+      }
+      return fallback
+    }
     for (const o of dots) {
       const el = pins.current[o.id]!
       // A dot at the left or right hugs that edge, and a full column spills into the next one,
       // further in. A dot above or below the picture tries its own place, then steps sideways.
       let spot: { x: number; y: number } | null = null, column = 0
+      if (!o.side) {
+        spot = beside(o)
+        if (!el.classList.contains('edge')) el.classList.add('edge')
+        if (el.dataset.side !== '') el.dataset.side = ''
+        el.style.visibility = spot ? '' : 'hidden'
+        if (!spot) continue
+        el.style.transform = `translate(${spot.x}px, ${spot.y}px) translate(-50%, -50%)`
+        dotAt.current[o.id] = spot
+        placed.push({ x: spot.x, y: spot.y + half, w: D, h: D })
+        continue
+      }
       const tries = o.side === 'left' || o.side === 'right' ? [0, 1, 2, 3] : [0, 1, -1, 2, -2, 3, -3, 4, -4]
       for (let k = 0; k < tries.length && !spot; k++) {
         const inset = half + 16 + tries[k] * (D + 8)

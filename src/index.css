@@ -143,18 +143,21 @@ a.tile:hover { transform: translateY(-3px); }
 .street-pin { position: absolute; left: 0; top: 0; pointer-events: auto; min-height: 44px; padding: 5px 12px 6px; border: 3px solid #fff; border-radius: 16px; background: #3F5873; color: #fff; text-decoration: none; text-align: center; white-space: nowrap; font-size: 18px; font-weight: 900; line-height: 1.15; box-shadow: 0 3px 10px #0004; }
 .street-pin small { display: block; font-size: 12px; font-weight: 700; opacity: 0.9; }
 .street-pin::after { content: ""; position: absolute; left: 50%; bottom: -11px; margin-left: -8px; border: 8px solid transparent; border-top-color: #fff; }
-/* A thing off the picture: a round dot at the edge with one character of its name and an arrow
-   to the side it is on. The whole name stays in the link (font-size 0) for screen readers. */
-.street-pin.edge { width: 44px; height: 44px; padding: 0; border-radius: 50%; font-size: 0; line-height: 38px; }
+/* A dot: one character of the name, next to its thing, or at the edge with an arrow for a thing
+   off the picture (every label on a phone). The whole name stays in the link (font-size 0) for screen readers. */
+.street-pin.edge { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; box-shadow: none; font-size: 0; }
 /* The English name stays readable to screen readers, only hidden from sight. */
 .street-pin.edge small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* The "/ ''" gives the dot letter and the arrows no spoken text; browsers without it keep the line before. */
-.street-pin.edge::after { content: attr(data-dot); content: attr(data-dot) / ""; position: static; margin: 0; border: 0; font-size: 18px; }
+/* The dot you see is 30 px, in the middle of the 44 px link, so it covers less of the world.
+   The "/ ''" gives the dot letter and the arrows no spoken text; browsers without it keep the line before. */
+.street-pin.edge::after { content: attr(data-dot); content: attr(data-dot) / ""; left: 7px; top: 7px; bottom: auto; width: 30px; height: 30px; margin: 0; box-sizing: border-box; border: 2.5px solid #fff; border-radius: 50%; background: #3F5873; box-shadow: 0 2px 6px #0004; font-size: 15px; line-height: 25px; }
+.street-pin.edge:hover { background: none; outline: 0; }
+.street-pin.edge:hover::after, .street-pin.edge:focus-visible::after { background: #E6261F; }
 .street-pin.edge[data-side]::before { position: absolute; top: 50%; margin-top: -6px; font-size: 12px; line-height: 12px; color: #3F5873; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
-.street-pin.edge[data-side="left"]::before { content: "◀"; content: "◀" / ""; left: -15px; }
-.street-pin.edge[data-side="right"]::before { content: "▶"; content: "▶" / ""; right: -15px; }
-.street-pin.edge[data-side="top"]::before { content: "▲"; content: "▲" / ""; top: -14px; left: 50%; margin: 0 0 0 -6px; }
-.street-pin.edge[data-side="bottom"]::before { content: "▼"; content: "▼" / ""; top: auto; bottom: -14px; left: 50%; margin: 0 0 0 -6px; }
+.street-pin.edge[data-side="left"]::before { content: "◀"; content: "◀" / ""; left: -7px; }
+.street-pin.edge[data-side="right"]::before { content: "▶"; content: "▶" / ""; right: -7px; }
+.street-pin.edge[data-side="top"]::before { content: "▲"; content: "▲" / ""; top: -6px; left: 50%; margin: 0 0 0 -6px; }
+.street-pin.edge[data-side="bottom"]::before { content: "▼"; content: "▼" / ""; top: auto; bottom: -6px; left: 50%; margin: 0 0 0 -6px; }
 /* A tapped dot grows into its full name, on top of the others; a second tap opens the topic. */
 .street-pin.grown { z-index: 3; border-color: #FFD43B; }
 .street-pin.grown::after { display: none; }
