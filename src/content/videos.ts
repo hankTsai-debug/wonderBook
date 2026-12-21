@@ -395,7 +395,7 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
   },
   "tall-building": {
     en: { id: "TXRsmRRh3po", title: "How do sky scrapers work? - Lonely Planet Kids", channel: "Lonely Planet", seconds: 158 },
-    zh: { id: "JbzdRTq6oUk", title: "101有什麼防震秘密？連地震颱風都能扛住不容易晃！（下）｜自然科學實驗－阻尼器｜LIS實驗室", channel: "LIS 情境科學教材", seconds: 307 },
+    zh: { id: "FwhCVa9r2VY", title: "大樓為什麼不會倒？塔吊怎麼下來？蓋大樓大揭密｜生活工場 EP8", channel: "Everyday Factory", seconds: 251 },
   },
   "bridge": {
     en: { id: "oVOnRPefcno", title: "What Makes Bridges So Strong? | Engineering for Kids | STEAM | SciShow Kids", channel: "SciShow Kids", seconds: 225 },
@@ -403,6 +403,6 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
   },
   "crane": {
     en: { id: "PAvG2GeNQo8", title: "How do Cranes work? 🏗️ Maddie's Do You Know? 👩", channel: "Maddie's Do You Know?", seconds: 187 },
-    zh: { id: "c9OVH1NZMW4", title: "蓋高樓的塔吊，是怎麼一直爬上去的？#塔吊 #起重機 #營建 #科普 #Shorts", channel: "吉娜。棒", seconds: 102 },
+    zh: { id: "hEFbRMdGvpY", title: "百米高的塔吊，是怎么組裝并工作的？3D動畫帶你一次看懂", channel: "科学早班机", seconds: 209 },
   },
 }
