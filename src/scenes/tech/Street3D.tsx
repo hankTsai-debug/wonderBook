@@ -17,8 +17,8 @@ const LIFT: Record<string, number> = { fridge: 0.5, microwave: 2.2, 'tap-water':
 // The crane's jib turns, so its bubble sits at a fixed point above the top of its mast.
 const ANCHOR: Record<string, V3> = { railway: [0, 3.5, 0], 'high-speed-rail': [27, 6.5, 0], crane: [0, 23.5, 0] }
 // On a phone's tour, the camera looks at these points and not at the whole thing: the tracks and
-// the subway tunnel run the whole street. The camera rides along with the two trains.
-const FOCUS: Focus = { railway: [[0, 1.5, 0], 6, 'train'], 'high-speed-rail': [[27, 0.5, 0], 8], 'subway-tunnel': [[0, -6.5, 0], 6, 'train'] }
+// the subway tunnel run the whole street, and the reservoir's hills are wide. The camera rides along with the two trains.
+const FOCUS: Focus = { reservoir: [[0, 3.5, -3], 9], railway: [[0, 1.5, 0], 6, 'train'], 'high-speed-rail': [[27, 0.5, 0], 8], 'subway-tunnel': [[0, -6.5, 0], 6, 'train'] }
 // The plane flies about; its bubble follows it.
 const FOLLOW = new Set(['airplane'])
 
