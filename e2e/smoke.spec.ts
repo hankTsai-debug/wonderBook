@@ -95,6 +95,8 @@ async function openFromWorld(page: Page, id: string) {
 test('the 生活科技 shelf opens on a 3D street, and a bubble opens its topic', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
+  // Bubbles are for bigger screens; a phone gets the tour (tested below).
+  await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/#tech')
   await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
   // One bubble for each topic on the shelf, and the tile list stays under the street.
@@ -147,6 +149,7 @@ test(`the ${shelf} world stops moving under the mouse, and a bubble opens its to
 })
 
 test('bubbles on the 3D street hold still, so a small child can tap them', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/#tech')
   await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
   await page.waitForTimeout(1500)
@@ -259,7 +262,8 @@ test('at 中 Middle, a topic does not read aloud by itself', async ({ page }) =>
 
 test('on a phone, every thing in a 3D world shows as a dot, and a dot grows into its name, then opens its topic', async ({ page }) => {
   // Earth is a globe: places round the back come into view as it turns, so they may hide.
-  for (const shelf of ['tech', 'space', 'ocean', 'dinosaurs', 'weather', 'body', 'animals']) {
+  // The 生活科技 street is a tour on a phone, with no dots (tested below).
+  for (const shelf of ['space', 'ocean', 'dinosaurs', 'weather', 'body', 'animals']) {
     await page.goto(`/#${shelf}`)
     await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
     await mouseOnWorld(page)
@@ -330,7 +334,8 @@ test('a safety question the facts do not teach is called a safety tip, not a qui
 test('a phone turned sideways fills the screen with the 3D world; upright, a line says so', async ({ page }) => {
   const frame = page.locator('.world-frame')
   const world = async () => { const b = (await page.locator('.street3d').boundingBox())!; return [Math.round(b.width), Math.round(b.height)] }
-  await page.goto('/#tech')
+  // Space is still a free world on a phone; the 生活科技 tour has no line (tested below).
+  await page.goto('/#space')
   await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
   // Upright: the normal page, with a line that says to turn the phone, and no full-screen button.
   await expect(frame).not.toHaveClass(/big/)
@@ -354,4 +359,59 @@ test('a phone turned sideways fills the screen with the 3D world; upright, a lin
   // A computer never sees the line.
   await page.setViewportSize({ width: 1280, height: 900 })
   await expect(page.getByText('Turn your phone sideways to see the whole world')).toBeHidden()
+})
+
+test('on a phone the 生活科技 street is a tour: swipe or ‹ › to the next thing, and a big button opens it', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/#tech')
+  await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
+  const n = topicsIn('tech').length
+  const card = page.locator('.tour-card')
+  // No bubbles, no dots, no "turn your phone" line: one thing at a time, left to right, starting at the reservoir.
+  await expect(card).toContainText(`水庫Reservoir · 1 / ${n}`)
+  await expect(page.locator('.street-pin')).toHaveCount(0)
+  await expect(page.getByText('Turn your phone sideways')).toBeHidden()
+  // The buttons a finger uses are big: 52 px steps and a 56 px Open button.
+  for (const b of [page.getByRole('button', { name: /Next/ }), page.getByRole('link', { name: /打開 Open/ })]) {
+    const box = (await b.boundingBox())!
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(52)
+  }
+  // › goes on, ‹ goes back, and ‹ on the first thing goes round to the last.
+  await page.getByRole('button', { name: /Next/ }).click()
+  await expect(card).toContainText(`橋Bridge · 2 / ${n}`)
+  await page.getByRole('button', { name: /Previous/ }).click()
+  await page.getByRole('button', { name: /Previous/ }).click()
+  await expect(card).toContainText(`起重機Crane · ${n} / ${n}`)
+  // A swipe to the left is the next thing; a swipe to the right, the one before; a swipe down is neither.
+  const r = (await page.locator('.street3d').boundingBox())!
+  const swipe = async (from: number, to: number, dy = 0) => {
+    await page.mouse.move(r.x + from, r.y + 150)
+    await page.mouse.down()
+    await page.mouse.move(r.x + to, r.y + 150 + dy, { steps: 5 })
+    await page.mouse.up()
+  }
+  await swipe(300, 120)
+  await expect(card).toContainText(`水庫Reservoir · 1 / ${n}`)
+  await swipe(120, 300)
+  await expect(card).toContainText(`起重機Crane · ${n} / ${n}`)
+  await swipe(200, 210, 200)
+  await expect(card).toContainText(`起重機Crane · ${n} / ${n}`)
+  // Open opens the topic; back on the street, the tour is still at the same thing.
+  await page.getByRole('link', { name: /打開 Open/ }).click()
+  await expect(page.getByRole('heading', { name: /起重機/ })).toBeVisible()
+  await page.goBack()
+  await expect(card).toContainText(`起重機Crane · ${n} / ${n}`)
+  // Sideways the world fills the screen, with the card standing on its right.
+  await page.setViewportSize({ width: 844, height: 390 })
+  await expect(page.locator('.world-frame')).toHaveClass(/big/)
+  const w = (await page.locator('.street3d').boundingBox())!, c = (await card.boundingBox())!
+  expect(c.x).toBeGreaterThanOrEqual(w.x + w.width - 1)
+  expect(w.width).toBeGreaterThan(600)
+  await expect(page.getByRole('link', { name: /打開 Open/ })).toBeInViewport()
+  // A computer gets the free street with bubbles again.
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await expect(card).toHaveCount(0)
+  await expect(page.locator('.street-pin')).toHaveCount(n)
+  expect(errors).toEqual([])
 })

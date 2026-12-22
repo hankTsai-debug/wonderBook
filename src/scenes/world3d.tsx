@@ -1,6 +1,6 @@
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
-import { type MouseEvent as TapEvent, type ReactNode, type RefObject, useEffect, useRef } from 'react'
-import { Box3, type Group, Shape, Vector3 } from 'three'
+import { createContext, type MouseEvent as TapEvent, type PointerEvent as FingerEvent, type ReactNode, type RefObject, useContext, useEffect, useRef, useState } from 'react'
+import { Box3, type Group, type PerspectiveCamera, Shape, Sphere, Vector3 } from 'three'
 import { dotOf } from './worldNames.ts'
 
 // Parts shared by the 3D shelf worlds (the 生活科技 street, the 宇宙 solar system, ...).
@@ -34,21 +34,27 @@ export function Cyl({ r, h, p, c }: { r: number; h: number; p: V3; c: string }) 
 export function Spot({ id, live, at, spots, pin = true, children }: { id: string; live: boolean; at: V3; spots: Spots; pin?: boolean; children: ReactNode }) {
   const g = useRef<Group>(null)
   const hot = useRef(false)
+  const tour = useContext(TourCtx)
   useEffect(() => {
     if (!pin) return
     const all = spots.current
     all[id] = g.current
     return () => { all[id] = null }
   }, [id, spots, pin])
-  useFrame((_, dt) => {
+  useFrame(({ clock }, dt) => {
     if (!g.current) return
-    const s = g.current.scale.x + ((hot.current ? 1.08 : 1) - g.current.scale.x) * Math.min(1, dt * 10)
+    // On a tour, the thing the camera visits gently grows and shrinks, so a child sees which one it is.
+    const big = tour?.at === id ? 1.04 + Math.sin(clock.elapsedTime * 4) * 0.04 : hot.current ? 1.08 : 1
+    const s = g.current.scale.x + (big - g.current.scale.x) * Math.min(1, dt * 10)
     g.current.scale.setScalar(s)
   })
   const open = (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation()
     // A drag that turns the view is not a tap.
-    if (live && e.delta < 8) window.location.hash = id
+    if (!live || e.delta >= 8) return
+    // On a tour, a tap on another thing flies to it; a tap on the thing it visits opens it.
+    if (tour && tour.at !== id) tour.go(id)
+    else window.location.hash = id
   }
   const over = (on: boolean) => (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation()
@@ -373,3 +379,137 @@ export const FROND = (() => {
   return f
 })()
 
+
+// The tour: how a phone shows a 3D world. One finger swipe (or the ‹ › buttons) flies the camera
+// to the next thing, and a big button under the world opens it. There is no turning, no
+// two-finger sliding and no small dots, which a small child's finger cannot work on a phone.
+
+/** A phone, held either way: the screens that get the tour instead of the free world. */
+export const PHONE = '(max-width: 600px), (max-height: 500px)'
+
+export function usePhone() {
+  const [on, set] = useState(() => matchMedia(PHONE).matches)
+  useEffect(() => {
+    const m = matchMedia(PHONE)
+    const turn = () => set(m.matches)
+    m.addEventListener('change', turn)
+    return () => m.removeEventListener('change', turn)
+  }, [])
+  return on
+}
+
+export type Tour = { at: string; go: (id: string) => void }
+/** The tour, for the things in a world. Provide it inside the Canvas. */
+export const TourCtx = createContext<Tour | null>(null)
+
+/**
+ * The tour's state for one world: the thing the camera visits (kept for the visit, so a child who
+ * opens a topic and comes back is at the same thing) and the order of the things, left to right.
+ */
+export function useTour(world: string, ids: string[]) {
+  const key = `tour:${world}`
+  const [order, setOrder] = useState<string[]>([])
+  const [at, setAt] = useState(() => sessionStorage.getItem(key) ?? '')
+  const list = order.length ? order : ids
+  const here = list.includes(at) ? at : list[0] ?? ''
+  const go = (id: string) => { setAt(id); sessionStorage.setItem(key, id) }
+  const step = (k: number) => go(list[(list.indexOf(here) + k + list.length) % list.length])
+  return { at: here, order: list, setOrder, go, step }
+}
+
+/**
+ * A point and a radius for the camera to look at, for a thing whose whole box would be too big
+ * (long tracks). The point is in the spot's own space, or in the space of a named part to ride along with (a train).
+ */
+export type Focus = Record<string, [V3, number, string?]>
+
+const where = (g: Group, f?: [V3, number, string?]): [Vector3, number] => {
+  if (f) return [(f[2] && g.getObjectByName(f[2]) || g).localToWorld(new Vector3(...f[0])), f[1]]
+  const b = new Box3().setFromObject(g)
+  return [b.getCenter(new Vector3()), b.getBoundingSphere(new Sphere()).radius]
+}
+
+/**
+ * Flies the camera to the thing the tour visits, so it fills the picture, and follows it if it moves.
+ * Use it in place of OrbitControls. Things under the ground are seen from the front, through the cut.
+ * Once all things are in place, it gives their order, left to right.
+ */
+export function TourCamera({ spots, ids, at, focus = {}, still, onOrder }: {
+  spots: Spots; ids: string[]; at: string; focus?: Focus; still: boolean; onOrder: (ids: string[]) => void
+}) {
+  const { camera } = useThree()
+  const aim = useRef<Vector3 | null>(null)
+  const told = useRef(false)
+  const size = useRef({ id: '', r: 1 })
+  const last = useRef(new Vector3())
+  useFrame((_, dt) => {
+    const all = spots.current
+    if (!told.current && ids.every((id) => all[id])) {
+      told.current = true
+      // A thing's place in the order is where it stands, not where its train is just now.
+      const x = (id: string) => where(all[id]!, focus[id] && [focus[id][0], focus[id][1]])[0].x
+      onOrder([...ids].sort((a, b) => x(a) - x(b)))
+    }
+    const g = all[at]
+    if (!g) return
+    const [c, r] = where(g, focus[at])
+    // The radius is measured once a visit, so moving parts do not make the camera shake.
+    const same = size.current.id === at
+    if (!same) size.current = { id: at, r }
+    const cam = camera as PerspectiveCamera
+    const v = (cam.fov * Math.PI) / 180, h = 2 * Math.atan(Math.tan(v / 2) * cam.aspect)
+    const d = Math.max(7, (size.current.r * 1.15) / Math.sin(Math.min(v, h) / 2))
+    const dir = c.y < -1 ? new Vector3(0, 0.2, 1) : new Vector3(0, 0.55, 0.84)
+    const to = c.clone().add(dir.normalize().multiplyScalar(d))
+    // A train that goes round to the start of the street again is met there, not chased back.
+    const jump = same && last.current.distanceTo(c) > 30
+    last.current.copy(c)
+    const k = still || !aim.current || jump ? 1 : 1 - Math.exp(-dt * 3)
+    aim.current ??= c.clone()
+    cam.position.lerp(to, k)
+    aim.current.lerp(c, k)
+    cam.lookAt(aim.current)
+  })
+  return null
+}
+
+/**
+ * Turns a one-finger swipe across the world into the next or the previous thing. Spread the
+ * result on the world's outer element. A swipe up or down still scrolls the page.
+ */
+export function useSwipe(step: (k: number) => void) {
+  const down = useRef<{ x: number; y: number } | null>(null)
+  return {
+    onPointerDown: (e: FingerEvent) => { if (e.isPrimary) down.current = { x: e.clientX, y: e.clientY } },
+    onPointerUp: (e: FingerEvent) => {
+      const d = down.current
+      down.current = null
+      if (!d) return
+      const dx = e.clientX - d.x, dy = e.clientY - d.y
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1)
+    },
+    onPointerCancel: () => { down.current = null },
+  }
+}
+
+/** The ‹ › buttons on the sides of the world. */
+export function TourSteps({ step }: { step: (k: number) => void }) {
+  return (
+    <>
+      <button type="button" className="tour-step prev" onClick={() => step(-1)} aria-label="上一個 Previous">‹</button>
+      <button type="button" className="tour-step next" onClick={() => step(1)} aria-label="下一個 Next">›</button>
+    </>
+  )
+}
+
+/** The card under the world: the name of the thing the camera visits, and a big button that opens it. */
+export function TourCard({ at, order, names }: { at: string; order: string[]; names: Record<string, readonly [string, string]> }) {
+  const n = names[at]
+  if (!n) return null
+  return (
+    <div className="tour-card" aria-live="polite">
+      <div className="tour-name"><b>{n[0]}</b><span>{n[1]} · {order.indexOf(at) + 1} / {order.length}</span></div>
+      <a className="tour-open" href={`#${at}`}>打開 Open ›</a>
+    </div>
+  )
+}

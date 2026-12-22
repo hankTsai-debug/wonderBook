@@ -174,6 +174,22 @@ a.tile:hover { transform: translateY(-3px); }
 .world-close:focus-visible { outline: 3px solid #FFB400; outline-offset: 2px; }
 .world-frame.big .street3d, .world-frame.big .street-loading { flex: 1; height: auto; min-height: 0; aspect-ratio: auto; margin: 0; border-radius: 0; }
 html.world-big, html.world-big body { overflow: hidden; }
+/* The tour, a phone's 3D world: the world, ‹ › on its sides, and a card under it with the name
+   and a big Open button in reach of a thumb. A swipe up or down on the world still scrolls the page. */
+.street3d.tour { touch-action: pan-y; margin-bottom: 0; border-radius: 20px 20px 0 0; }
+.tour-step { position: absolute; top: 50%; width: 52px; height: 52px; margin-top: -26px; border: 3px solid #fff; border-radius: 50%; background: #3F5873E6; color: #fff; font-size: 34px; font-weight: 900; line-height: 40px; padding: 0; box-shadow: 0 3px 10px #0004; cursor: pointer; }
+.tour-step.prev { left: 8px; }
+.tour-step.next { right: 8px; }
+.tour-step:focus-visible, .tour-open:focus-visible { outline: 3px solid #FFB400; outline-offset: 2px; }
+.tour-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin: 0 0 24px; border-radius: 0 0 20px 20px; background: #fff; box-shadow: 0 4px 14px #0002; }
+.tour-name { flex: 1; min-width: 0; display: flex; flex-direction: column; color: #3F5873; }
+.tour-name b { font-size: 26px; line-height: 1.15; }
+.tour-name span { font-size: 14px; font-weight: 700; }
+.tour-open { flex: none; min-height: 56px; display: grid; place-items: center; padding: 0 20px; border-radius: 16px; background: #E8590C; color: #fff; font-size: 20px; font-weight: 900; text-decoration: none; }
+/* Sideways, the world fills the screen and the card stands on its right. */
+.world-frame.big .world-tour { flex: 1; min-height: 0; display: flex; }
+.world-frame.big .tour-card { flex: none; width: 190px; flex-direction: column; align-items: stretch; justify-content: center; margin: 0; border-radius: 0; box-shadow: none; }
+.world-frame.big .street3d.tour { border-radius: 0; }
 @media (max-width: 600px) { .street3d, .street-loading { height: auto; min-height: 0; aspect-ratio: 4 / 5; } }
 @media (max-width: 600px) { .street3d .scene-hint { font-size: 12px; } }
 /* 也看看 See also: chips in each topic's shelf colour, big enough for a small finger */

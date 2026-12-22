@@ -4,7 +4,7 @@ import { useReducedMotion } from 'motion/react'
 import { type ReactNode, useEffect, useRef } from 'react'
 import { type Group, type Mesh, type MeshStandardMaterial, Vector3 } from 'three'
 import { NAMES } from '../worldNames.ts'
-import { B, BubbleLinks, Bubbles, Cyl, Egg, type Pins, Rod, Spot, type V3 } from '../world3d.tsx'
+import { B, BubbleLinks, Bubbles, Cyl, Egg, type Focus, type Pins, Rod, Spot, type Spots, TourCamera, TourCard, TourCtx, TourSteps, usePhone, useSwipe, useTour, type V3 } from '../world3d.tsx'
 
 // 生活科技 shelf page: a toy street in 3D. Each thing on the street is a topic. A child taps the
 // thing or its bubble to open the topic. The tile list stays under the street, for keyboards,
@@ -16,6 +16,9 @@ const LIFT: Record<string, number> = { fridge: 0.5, microwave: 2.2, 'tap-water':
 // not above the middle of the whole thing.
 // The crane's jib turns, so its bubble sits at a fixed point above the top of its mast.
 const ANCHOR: Record<string, V3> = { railway: [0, 3.5, 0], 'high-speed-rail': [27, 6.5, 0], crane: [0, 23.5, 0] }
+// On a phone's tour, the camera looks at these points and not at the whole thing: the tracks and
+// the subway tunnel run the whole street. The camera rides along with the two trains.
+const FOCUS: Focus = { railway: [[0, 1.5, 0], 6, 'train'], 'high-speed-rail': [[27, 0.5, 0], 8], 'subway-tunnel': [[0, -6.5, 0], 6, 'train'] }
 // The plane flies about; its bubble follows it.
 const FOLLOW = new Set(['airplane'])
 
@@ -92,8 +95,7 @@ function Lamp() {
   )
 }
 
-function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: boolean }) {
-  const spots = useRef<Record<string, Group | null>>({})
+function World({ live, pins, still, spots, tour }: { live: Set<string>; pins: Pins; still: boolean; spots: Spots; tour: boolean }) {
   const lamps = useRef<(Mesh | null)[]>([])
   const car = useRef<Group>(null)
   const plane = useRef<Group>(null)
@@ -211,7 +213,7 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
           <cylinderGeometry args={[1.6, 1.6, 120, 48, 1, true, Math.PI / 2, Math.PI]} />
           <meshStandardMaterial color="#D6DDE6" side={2} />
         </mesh>
-        <group ref={train}>
+        <group ref={train} name="train">
           {[-4.6, 0, 4.6].map((x) => (
             <group key={x} position={[x, 0, 0]}>
               <B s={[4.4, 1.5, 1.3]} p={[0, -9.5, 0]} c="#FFFFFF" />
@@ -228,7 +230,7 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
         <B s={[120, 0.25, 3]} p={[7, 0, 0]} c="#9C978F" />
         {Array.from({ length: 60 }, (_, i) => <B key={i} s={[0.35, 0.12, 2.4]} p={[-52 + i * 2, 0.25, 0]} c="#7A5A3C" />)}
         {[-0.7, 0.7].map((z) => <B key={z} s={[120, 0.14, 0.14]} p={[7, 0.37, z]} c="#5B6470" />)}
-        <group ref={rail}>
+        <group ref={rail} name="train">
           {[-5, 0, 5].map((x) => (
             <group key={x} position={[x, 0.5, 0]}>
               <B s={[4.6, 2, 2.2]} p={[0, 0.3, 0]} c="#F2F5F8" />
@@ -587,7 +589,7 @@ function World({ live, pins, still }: { live: Set<string>; pins: Pins; still: bo
           </group>
         </group>
       </>)}
-      <Bubbles spots={spots} live={live} pins={pins} lift={LIFT} anchor={ANCHOR} follow={FOLLOW} />
+      {!tour && <Bubbles spots={spots} live={live} pins={pins} lift={LIFT} anchor={ANCHOR} follow={FOLLOW} />}
     </>
   )
 }
@@ -613,23 +615,38 @@ function Fit() {
 export default function Street3D({ ids }: { ids: string[] }) {
   const still = useReducedMotion() ?? false
   const pins = useRef<Record<string, HTMLAnchorElement | null>>({})
+  const spots = useRef<Record<string, Group | null>>({})
   const live = new Set(ids.filter((id) => id in NAMES.tech))
+  // A phone gets the tour; a bigger screen gets the free street with bubbles.
+  const phone = usePhone()
+  const tour = useTour('tech', [...live])
+  const swipe = useSwipe(tour.step)
   useEffect(() => () => { document.body.style.cursor = '' }, [])
   return (
-    <div className="street3d" role="group" aria-label="3D 街道：點東西打開主題 A 3D street: tap a thing to open its topic">
-      <Canvas shadows="soft" camera={{ position: [0, 30, 40], fov: 42 }} dpr={[1, 2]}>
-        <Fit />
-        <World live={live} pins={pins} still={still} />
-        <OrbitControls target={[MID, 1, -1]} enableDamping minDistance={18} maxDistance={140} screenSpacePanning={false}
-          onChange={(e) => {
-            // Sliding stays on the street: only left and right, and only as far as its ends.
-            const t = (e?.target as unknown as { target: Vector3 } | undefined)?.target
-            if (t) t.set(Math.max(-36, Math.min(40, t.x)), 1, -1)
-          }}
-          minPolarAngle={0.55} maxPolarAngle={1.25} minAzimuthAngle={-0.8} maxAzimuthAngle={0.8} />
-      </Canvas>
-      <BubbleLinks live={live} pins={pins} names={NAMES.tech} />
-      <p className="scene-hint">一指轉一轉，兩指滑動或縮放，點東西或泡泡 One finger turns, two fingers slide or zoom, tap a thing or a bubble</p>
+    <div className={phone ? 'world-tour' : undefined}>
+      <div className={phone ? 'street3d tour' : 'street3d'} role="group" {...(phone ? swipe : {})}
+        aria-label={phone ? '3D 街道：滑一下看下一個 A 3D street: swipe to see the next thing' : '3D 街道：點東西打開主題 A 3D street: tap a thing to open its topic'}>
+        <Canvas shadows="soft" camera={{ position: [0, 30, 40], fov: 42 }} dpr={[1, 2]}>
+          <TourCtx.Provider value={phone ? tour : null}>
+            {!phone && <Fit />}
+            <World live={live} pins={pins} still={still} spots={spots} tour={phone} />
+            {phone ? <TourCamera spots={spots} ids={[...live]} at={tour.at} focus={FOCUS} still={still} onOrder={tour.setOrder} /> : (
+              <OrbitControls target={[MID, 1, -1]} enableDamping minDistance={18} maxDistance={140} screenSpacePanning={false}
+                onChange={(e) => {
+                  // Sliding stays on the street: only left and right, and only as far as its ends.
+                  const t = (e?.target as unknown as { target: Vector3 } | undefined)?.target
+                  if (t) t.set(Math.max(-36, Math.min(40, t.x)), 1, -1)
+                }}
+                minPolarAngle={0.55} maxPolarAngle={1.25} minAzimuthAngle={-0.8} maxAzimuthAngle={0.8} />
+            )}
+          </TourCtx.Provider>
+        </Canvas>
+        {phone ? <TourSteps step={tour.step} /> : <>
+          <BubbleLinks live={live} pins={pins} names={NAMES.tech} />
+          <p className="scene-hint">一指轉一轉，兩指滑動或縮放，點東西或泡泡 One finger turns, two fingers slide or zoom, tap a thing or a bubble</p>
+        </>}
+      </div>
+      {phone && <TourCard at={tour.at} order={tour.order} names={NAMES.tech} />}
     </div>
   )
 }

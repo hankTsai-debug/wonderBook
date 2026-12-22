@@ -60,4 +60,7 @@ const DOT: Record<string, string> = {
 }
 export const dotOf = (id: string, name: string) => DOT[id] ?? [...name][0]
 
+/** The worlds a phone shows as a tour (see TourCamera in world3d.tsx); others are still free worlds. */
+export const TOURS = new Set<string>(['tech'])
+
 export const hasWorld = (id: CategoryId): id is keyof typeof NAMES => id in NAMES

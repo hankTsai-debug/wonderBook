@@ -3,7 +3,7 @@ import { CATEGORIES, findTopic, topicsIn, type Category, type Level } from './co
 import { loadLevel, saveLevel } from './level.ts'
 import LevelPicker from './LevelPicker.tsx'
 import TopicPage from './TopicPage.tsx'
-import { hasWorld, type NAMES } from './scenes/worldNames.ts'
+import { hasWorld, type NAMES, TOURS } from './scenes/worldNames.ts'
 
 // Some shelves open on a 3D world: a street for 生活科技, a solar system for 宇宙, a sea for 海洋,
 // a valley long ago for 恐龍, a globe for 地球, a town under a big sky for 天氣,
@@ -129,7 +129,7 @@ function ShelfWorld({ id, name }: { id: keyof typeof WORLDS; name: string }) {
           <span>{name}</span>
           <button type="button" className="world-close" onClick={() => setClosed(true)} aria-label="關閉全螢幕 Close full screen">✕</button>
         </div>
-      ) : (
+      ) : !TOURS.has(id) && (
         <p className="world-turn">📱↻ 手機轉橫，看整個世界 Turn your phone sideways to see the whole world</p>
       )}
       <Suspense fallback={<p className="loading street-loading">3D 世界載入中… Loading the 3D world…</p>}>
