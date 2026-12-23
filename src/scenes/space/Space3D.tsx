@@ -4,7 +4,7 @@ import { useReducedMotion } from 'motion/react'
 import { type ReactNode, type RefObject, useEffect, useMemo, useRef } from 'react'
 import { AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, type Group, type Mesh, SRGBColorSpace, Vector3 } from 'three'
 import { NAMES } from '../worldNames.ts'
-import { BubbleLinks, Bubbles, Egg, type Pins, Point, Rod, Spot, useHold, type V3 } from '../world3d.tsx'
+import { BubbleLinks, Bubbles, Egg, type Pins, Point, Rod, Spot, useHold, type V3, Glints } from '../world3d.tsx'
 
 // 宇宙 shelf page: a solar system in 3D, not to scale. Each thing is a topic: the Sun, Mars,
 // Saturn, the Moon, the space station, a rocket, a comet, a far star, the Moon's shadow (eclipse)
@@ -354,7 +354,9 @@ export default function Space3D({ ids }: { ids: string[] }) {
     <div className="street3d world-space" role="group" aria-label="3D 太陽系：點星球打開主題 A 3D solar system: tap a thing to open its topic" {...props}>
       <Canvas camera={{ position: [0, 50, 60], fov: 42, far: 600 }} dpr={[1, 2]}>
         <Fit />
-        <World live={live} pins={pins} still={still} held={held} />
+        <Glints world="space" still={still}>
+          <World live={live} pins={pins} still={still} held={held} />
+        </Glints>
         <OrbitControls target={[0, 0, 0]} enableDamping minDistance={14} maxDistance={170} screenSpacePanning={false}
           onChange={(e) => {
             // Sliding stays near the Sun.

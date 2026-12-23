@@ -110,6 +110,70 @@ test('the 生活科技 shelf opens on a 3D street, and a bubble opens its topic'
   expect(errors).toEqual([])
 })
 
+/** How gold a part of the screen looks: red and green above blue, on average over its pixels. */
+async function goldIn(page: Page, clip: { x: number; y: number; width: number; height: number }) {
+  const png = (await page.screenshot({ clip })).toString('base64')
+  return page.evaluate(async (src) => {
+    const img = new Image()
+    img.src = `data:image/png;base64,${src}`
+    await img.decode()
+    const c = document.createElement('canvas')
+    c.width = img.width
+    c.height = img.height
+    const g = c.getContext('2d')!
+    g.drawImage(img, 0, 0)
+    const d = g.getImageData(0, 0, c.width, c.height).data
+    let sum = 0
+    for (let i = 0; i < d.length; i += 4) sum += (d[i] + d[i + 1]) / 2 - d[i + 2]
+    return sum / (d.length / 4)
+  }, png)
+}
+
+/** A square of the screen just under a thing's bubble, on the thing itself. */
+async function underBubble(page: Page, id: string) {
+  const b = (await page.locator(`.street-pin[href="#${id}"]`).boundingBox())!
+  return { x: Math.round(b.x + b.width / 2 - 40), y: Math.round(b.y + b.height + 50), width: 80, height: 80 }
+}
+
+test('a mouse over a thing in a 3D world makes it glow gold', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  // The glint is over for this visit (see the test below), so only the mouse makes things glow.
+  await page.addInitScript(() => sessionStorage.setItem('glint:tech', '1'))
+  await page.goto('/#tech')
+  await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
+  await mouseOnWorld(page)
+  await page.waitForTimeout(1500)
+  const box = await underBubble(page, 'tall-building')
+  const off = await goldIn(page, box)
+  await page.mouse.move(box.x + 40, box.y + 40)
+  await expect.poll(() => page.evaluate(() => document.body.style.cursor)).toBe('pointer')
+  await page.waitForTimeout(400)
+  const on = await goldIn(page, box)
+  expect(on, `gold ${off.toFixed(1)} → ${on.toFixed(1)}`).toBeGreaterThan(off + 6)
+  // The mouse leaves, and the glow goes.
+  await mouseOnWorld(page)
+  await page.waitForTimeout(400)
+  expect(await goldIn(page, box)).toBeLessThan(off + 3)
+})
+
+test('a 3D world glints every few seconds until a child taps a thing, so a child sees what can be tapped', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  // How much the gold under the tall building changes over the first 4 seconds, with no hand on the world.
+  const swing = async () => {
+    await page.goto('/#tech')
+    await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
+    const box = await underBubble(page, 'tall-building')
+    const seen: number[] = []
+    for (let i = 0; i < 32; i++) { seen.push(await goldIn(page, box)); await page.waitForTimeout(80) }
+    return Math.max(...seen) - Math.min(...seen)
+  }
+  const glints = await swing()
+  // After a tap, this visit (sessionStorage) the world stays calm.
+  await page.evaluate(() => sessionStorage.setItem('glint:tech', '1'))
+  const calm = await swing()
+  expect(glints, `gold swing ${glints.toFixed(1)} with the glint, ${calm.toFixed(1)} after a tap`).toBeGreaterThan(calm + 6)
+})
+
 test('bubbles in the 3D worlds never cover each other', async ({ page }) => {
   // The body world has no bubbles: one name tag at a time (tested below).
   for (const shelf of ['#tech', '#space', '#ocean', '#dinosaurs', '#earth', '#weather', '#animals']) for (const size of [{ width: 1280, height: 900 }, { width: 820, height: 1180 }, { width: 390, height: 844 }]) {

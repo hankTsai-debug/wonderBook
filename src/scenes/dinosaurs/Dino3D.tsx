@@ -4,7 +4,7 @@ import { useReducedMotion } from 'motion/react'
 import { type ReactNode, type RefObject, useEffect, useRef } from 'react'
 import { AdditiveBlending, type Group, type Mesh, type MeshBasicMaterial, Shape, Vector3 } from 'three'
 import { NAMES } from '../worldNames.ts'
-import { B, BubbleLinks, Bubbles, Egg, Eye, FROND, type Pins, Point, Rod, Spot, useHold, type V3 } from '../world3d.tsx'
+import { B, BubbleLinks, Bubbles, Egg, Eye, FROND, type Pins, Point, Rod, Spot, useHold, type V3, Glints } from '../world3d.tsx'
 
 // 恐龍 shelf page: a valley long ago, with the ground cut open in front like a cake to show a fossil.
 // Each thing is a topic: a T-rex, a Triceratops, pterosaurs flying over, a small feathered dinosaur
@@ -428,7 +428,9 @@ export default function Dino3D({ ids }: { ids: string[] }) {
     <div className="street3d world-dinosaurs" role="group" aria-label="3D 恐龍山谷：點恐龍打開主題 A 3D dinosaur valley: tap a thing to open its topic" {...props}>
       <Canvas shadows="soft" camera={{ position: [0, 20, 40], fov: 42 }} dpr={[1, 2]}>
         <Fit />
-        <World live={live} pins={pins} still={still} held={held} />
+        <Glints world="dinosaurs" still={still}>
+          <World live={live} pins={pins} still={still} held={held} />
+        </Glints>
         <OrbitControls target={[1, 2.5, -2]} enableDamping minDistance={12} maxDistance={80} screenSpacePanning={false}
           onChange={(e) => {
             // Sliding stays in the valley: only left and right.

@@ -5,7 +5,7 @@ import { type ReactNode, type RefObject, useEffect, useMemo, useRef } from 'reac
 import { CanvasTexture, type Group, type Mesh, Quaternion, RepeatWrapping, SphereGeometry, SRGBColorSpace, Vector3 } from 'three'
 import land from 'world-atlas/land-110m.json'
 import { NAMES } from '../worldNames.ts'
-import { BubbleLinks, Bubbles, type Pins, Spot, useHold } from '../world3d.tsx'
+import { BubbleLinks, Bubbles, type Pins, Spot, useHold, Glints } from '../world3d.tsx'
 
 // 地球 shelf page: a globe that turns slowly, with one slice cut out over the Pacific to show the
 // layers inside. Each thing is a topic: the two poles, the oceans and continents, high mountains,
@@ -265,7 +265,9 @@ export default function Earth3D({ ids }: { ids: string[] }) {
     <div className="street3d world-earth" role="group" aria-label="3D 地球儀：點地方打開主題 A 3D globe: tap a place to open its topic" {...props}>
       <Canvas camera={{ position: [0, 8, 30], fov: 42 }} dpr={[1, 2]}>
         <Fit />
-        <World live={live} pins={pins} still={still} held={held} />
+        <Glints world="earth" still={still}>
+          <World live={live} pins={pins} still={still} held={held} />
+        </Glints>
         <OrbitControls target={[0, 0, 0]} enableDamping enablePan={false} minDistance={R * 1.6} maxDistance={R * 5} />
       </Canvas>
       <BubbleLinks live={live} pins={pins} names={names} />

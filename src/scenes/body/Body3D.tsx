@@ -1,11 +1,11 @@
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useReducedMotion } from 'motion/react'
 import { type PointerEvent as FingerEvent, type ReactNode, type RefObject, useEffect, useMemo, useRef, useState } from 'react'
-import { Box3, CatmullRomCurve3, Color, type Group, type Material, type Mesh, type MeshStandardMaterial, type PerspectiveCamera, SphereGeometry, TubeGeometry, Vector3 } from 'three'
+import { Box3, CatmullRomCurve3, type Group, type Mesh, type MeshStandardMaterial, type PerspectiveCamera, SphereGeometry, TubeGeometry, Vector3 } from 'three'
 import { findTopic } from '../../content/index.ts'
 import { loadLevel } from '../../level.ts'
 import { BODY_ZONES, NAMES } from '../worldNames.ts'
-import { B, Egg, Rod, type Spots, useHold, useSwipe, useTour, type V3 } from '../world3d.tsx'
+import { B, Egg, Glints, glow, Rod, type Spots, useGlow, useHold, useSwipe, useTour, type V3 } from '../world3d.tsx'
 import { SCENES } from './index.ts'
 
 // 人體 shelf page, as a split view. On one side stands a big, friendly, see-through kid, with every
@@ -19,7 +19,7 @@ import { SCENES } from './index.ts'
 // blink); while a finger or the mouse is on the body they stop.
 
 const names = NAMES.body
-const SKIN = '#FFC9A3', BONE = '#F6EEDC', GOLD = new Color('#FFB400')
+const SKIN = '#FFC9A3', BONE = '#F6EEDC'
 const ORDER: string[] = BODY_ZONES.flatMap((z) => [...z.ids])
 const zoneOf = (id: string) => BODY_ZONES.find((z) => (z.ids as readonly string[]).includes(id)) ?? BODY_ZONES[0]
 // How close the camera comes for each zone (1 shows the whole kid and the things at its feet), and
@@ -36,6 +36,8 @@ function Part({ id, at = [0, 0, 0], live, spots, pick, picked, children }: {
   id: string; at?: V3; live: boolean; spots: Spots; pick: (id: string) => void; picked: string; children: ReactNode
 }) {
   const g = useRef<Group>(null)
+  // The picked part glows already (see BodyCamera).
+  const shine = useGlow(g, live, picked === id)
   useEffect(() => {
     const all = spots.current
     all[id] = g.current
@@ -45,11 +47,13 @@ function Part({ id, at = [0, 0, 0], live, spots, pick, picked, children }: {
     e.stopPropagation()
     // A drag that turns the body is not a tap.
     if (!live || e.delta >= 8) return
+    shine.tapped()
     if (picked === id) window.location.hash = id
     else pick(id)
   }
   const over = (on: boolean) => (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation()
+    shine.over(on, e.pointerType)
     document.body.style.cursor = on && live ? 'pointer' : ''
   }
   return <group ref={g} position={at} onClick={tap} onPointerOver={over(true)} onPointerOut={over(false)}>{children}</group>
@@ -638,13 +642,13 @@ function BodyCamera({ spots, at, still, held, spin, tag }: {
   const aim = useRef<{ az: number; d: number; target: Vector3 } | null>(null)
   const seen = useRef<{ id: string; c: Vector3; top: Vector3; g: Group | null }>({ id: '', c: new Vector3(), top: new Vector3(), g: null })
   const drift = useRef(0)
-  useEffect(() => () => light(seen.current.g, false), [])
+  useEffect(() => () => glow(seen.current.g, 0), [])
   useFrame(({ clock }, dt) => {
     const g = spots.current[at]
     if (!g) return
     const was = seen.current
     if (was.id !== at || was.g !== g) {
-      light(was.g, false)
+      glow(was.g, 0)
       // A part is measured once a visit, so moving bits (a bouncing ball) do not shake the camera.
       const box = new Box3().setFromObject(g)
       const mid = box.getCenter(new Vector3())
@@ -654,7 +658,7 @@ function BodyCamera({ spots, at, still, held, spin, tag }: {
       spin.current = 0
     }
     const { c, top } = seen.current
-    light(g, true, still ? 0.3 : 0.28 + Math.sin(clock.elapsedTime * 4) * 0.12)
+    glow(g, still ? 0.3 : 0.28 + Math.sin(clock.elapsedTime * 4) * 0.12)
     const cam = camera as PerspectiveCamera
     const half = Math.tan((cam.fov * Math.PI) / 360)
     const zone = zoneOf(at).id
@@ -686,17 +690,6 @@ function BodyCamera({ spots, at, still, held, spin, tag }: {
     }
   })
   return null
-}
-
-/** Makes a part glow gold, or gives it back its own glow. */
-function light(g: Group | null, on: boolean, glow = 0.4) {
-  g?.traverse((o) => {
-    const m = (o as Mesh).material as (Material & { emissive?: Color; emissiveIntensity?: number; userData: { own?: [Color, number] } }) | undefined
-    if (!m?.emissive) return
-    m.userData.own ??= [m.emissive.clone(), m.emissiveIntensity ?? 0]
-    if (on) { m.emissive.copy(GOLD); m.emissiveIntensity = glow }
-    else { m.emissive.copy(m.userData.own[0]); m.emissiveIntensity = m.userData.own[1] }
-  })
 }
 
 /** The picked topic, big: its own scene, which shows each of its facts in turn, and a line from it. */
@@ -772,7 +765,9 @@ export default function Body3D({ ids }: { ids: string[] }) {
       <div className="street3d world-body body-whole" role="group" {...turn}
         aria-label="3D 人體：點身體的部分，旁邊會放大 A 3D body: tap a part to see it big beside">
         <Canvas shadows="soft" camera={{ position: [0, 8, 26], fov: 36 }} dpr={[1, 2]}>
-          <World live={live} still={still} held={held} spots={spots} pick={tour.go} picked={at} />
+          <Glints world="body" still={still}>
+            <World live={live} still={still} held={held} spots={spots} pick={tour.go} picked={at} />
+          </Glints>
           <BodyCamera spots={spots} at={at} still={still} held={held} spin={spin} tag={tag} />
         </Canvas>
         {n && <div ref={tag} className="body-tag" aria-hidden="true">{n[0]} {n[1]}</div>}

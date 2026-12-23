@@ -1,6 +1,6 @@
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
-import { createContext, type MouseEvent as TapEvent, type PointerEvent as FingerEvent, type ReactNode, type RefObject, useContext, useEffect, useRef, useState } from 'react'
-import { Box3, type Group, type PerspectiveCamera, Shape, Sphere, Vector3 } from 'three'
+import { createContext, type MouseEvent as TapEvent, type PointerEvent as FingerEvent, type ReactNode, type RefObject, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { Box3, Color, type Group, type Material, type Mesh, type Object3D, type PerspectiveCamera, Shape, Sphere, Vector3 } from 'three'
 import { dotOf } from './worldNames.ts'
 
 // Parts shared by the 3D shelf worlds (the 生活科技 street, the 宇宙 solar system, ...).
@@ -29,12 +29,159 @@ export function Cyl({ r, h, p, c }: { r: number; h: number; p: V3; c: string }) 
   )
 }
 
+// How a child sees which things can be tapped, on any screen:
+// - a glint: every few seconds a soft gold wave runs across the world, left to right, and each thing
+//   glows once. It repeats until the child taps a thing; after that it comes back only when the
+//   world has been left alone for a while. It waits while a finger is on the world.
+// - a mouse or a pen hovering over a thing makes it glow (a finger has no hover).
+
+const GOLD = new Color('#FFB400')
+/** How brightly a thing under the mouse or pen glows. A picked thing glows more (0.3 to 0.4). */
+export const HOVER_GLOW = 0.3
+/** How brightly a thing glows at the top of a glint. */
+export const GLINT_GLOW = 0.35
+
+type Glowing = Material & { emissive?: Color; emissiveIntensity?: number; userData: { own?: [Color, number] } }
+
+/** Makes a thing glow gold by amount (0 gives it back its own glow). A lamp keeps its own colour and gets brighter. */
+export function glow(g: Object3D | null, amount: number) {
+  g?.traverse((o) => {
+    const all = (o as Mesh).material as Glowing | Glowing[] | undefined
+    for (const m of Array.isArray(all) ? all : all ? [all] : []) {
+      if (!m.emissive) continue
+      if (amount > 0) {
+        // Its own glow is kept when it starts to glow, so a world that changes it (a flash) is not undone for long.
+        const [c, i] = m.userData.own ??= [m.emissive.clone(), m.emissiveIntensity ?? 0]
+        m.emissive.copy(c).lerp(GOLD, amount / (amount + i))
+        m.emissiveIntensity = i + amount
+      } else if (m.userData.own) {
+        m.emissive.copy(m.userData.own[0])
+        m.emissiveIntensity = m.userData.own[1]
+        delete m.userData.own
+      }
+    }
+  })
+}
+
+/** A glint wave lasts this long; with reduced motion, every thing glows together, slowly, instead. */
+const WAVE = 1.6, CALM = 2.4
+/** Before the first tap, a glint every EVERY seconds; after it, only once the world is left alone for IDLE seconds. */
+export const GLINT_TIMES = { first: 2, every: 8, idle: 20 }
+
+export type Glint = {
+  /** How brightly a thing glows now, from where it is on the screen (x from -1 at the left to 1 at the right). */
+  shine: (x: number) => number
+  /** A child tapped a thing. */
+  tapped: () => void
+  /** A finger (or a mouse button) is on the world, or has let go. */
+  touch: (on: boolean) => void
+}
+const GlintCtx = createContext<Glint | null>(null)
+
+/** The glint's clock, for one world. now is in seconds. */
+export function glintClock(world: string, still: boolean, now: () => number): Glint {
+  const key = `glint:${world}`
+  let tapped = sessionStorage.getItem(key) === '1'
+  const opened = now()
+  let last = opened, down = false, wave: number | null = null, waved = -Infinity
+  const length = still ? CALM : WAVE
+  const due = () => tapped
+    ? Math.max(last + GLINT_TIMES.idle, waved + GLINT_TIMES.every)
+    : Math.max(opened + GLINT_TIMES.first, waved + GLINT_TIMES.every, last + 2)
+  return {
+    shine: (x) => {
+      const t = now()
+      if (down) return 0
+      if (wave === null || t - wave > length) {
+        if (wave !== null) { waved = wave; wave = null }
+        if (t < due()) return 0
+        wave = t
+      }
+      const at = t - wave
+      if (still) return GLINT_GLOW * 0.7 * Math.sin((Math.PI * at) / CALM)
+      // Each thing glows for about half a second, when the wave passes it.
+      const u = (Math.min(Math.max(x, -1), 1) + 1) / 2
+      const k = (at - 0.25 - u * 1.1) / 0.25
+      return Math.abs(k) < 1 ? GLINT_GLOW * (Math.cos(Math.PI * k) + 1) / 2 : 0
+    },
+    tapped: () => {
+      tapped = true
+      last = now()
+      sessionStorage.setItem(key, '1')
+    },
+    touch: (on) => {
+      down = on
+      last = now()
+      if (on) { if (wave !== null) waved = wave; wave = null }
+    },
+  }
+}
+
+/** Gives the world's things their glint. Put it inside the Canvas, round the world. */
+export function Glints({ world, still, children }: { world: string; still: boolean; children: ReactNode }) {
+  const el = useThree((s) => s.gl.domElement)
+  const glint = useMemo(() => glintClock(world, still, () => performance.now() / 1000), [world, still])
+  useEffect(() => {
+    const down = () => glint.touch(true)
+    const up = () => glint.touch(false)
+    el.addEventListener('pointerdown', down)
+    el.addEventListener('pointerup', up)
+    el.addEventListener('pointercancel', up)
+    el.addEventListener('pointerleave', up)
+    return () => {
+      el.removeEventListener('pointerdown', down)
+      el.removeEventListener('pointerup', up)
+      el.removeEventListener('pointercancel', up)
+      el.removeEventListener('pointerleave', up)
+    }
+  }, [el, glint])
+  return <GlintCtx.Provider value={glint}>{children}</GlintCtx.Provider>
+}
+
+/**
+ * A thing's own glow: the glint and the hover glow, put on its group each frame. off: the thing
+ * glows another way just now (a picked part, the thing a tour visits), so it is left alone.
+ * Returns what to call when a pointer comes over it or leaves, and when it is tapped.
+ */
+export function useGlow(g: RefObject<Group | null>, live: boolean, off = false) {
+  const glint = useContext(GlintCtx)
+  const hot = useRef(false)
+  const was = useRef(0)
+  const at = useRef(new Vector3())
+  useEffect(() => {
+    const own = g.current
+    return () => glow(own, 0)
+  }, [g])
+  useFrame(({ camera }) => {
+    if (!g.current) return
+    if (off) {
+      if (was.current) glow(g.current, 0)
+      was.current = 0
+      return
+    }
+    let amount = 0
+    if (live) {
+      const x = glint ? g.current.getWorldPosition(at.current).project(camera).x : 0
+      amount = Math.max(hot.current ? HOVER_GLOW : 0, glint?.shine(x) ?? 0)
+    }
+    if (Math.abs(amount - was.current) < 0.004) return
+    glow(g.current, amount)
+    was.current = amount
+  })
+  return {
+    hot,
+    /** Only a mouse or a pen hovers; a finger's "over" comes with its tap and would stay lit. */
+    over: (on: boolean, pointer: string) => { hot.current = on && live && pointer !== 'touch' },
+    tapped: () => glint?.tapped(),
+  }
+}
+
 /** One topic's thing. Tapping it opens the topic, when the topic exists. */
 /** pin: false for a second, decorative part of a topic (the long pipes); it opens the topic but carries no bubble. */
 export function Spot({ id, live, at, spots, pin = true, children }: { id: string; live: boolean; at: V3; spots: Spots; pin?: boolean; children: ReactNode }) {
   const g = useRef<Group>(null)
-  const hot = useRef(false)
   const tour = useContext(TourCtx)
+  const shine = useGlow(g, live, tour?.at === id)
   useEffect(() => {
     if (!pin) return
     const all = spots.current
@@ -44,7 +191,7 @@ export function Spot({ id, live, at, spots, pin = true, children }: { id: string
   useFrame(({ clock }, dt) => {
     if (!g.current) return
     // On a tour, the thing the camera visits gently grows and shrinks, so a child sees which one it is.
-    const big = tour?.at === id ? 1.04 + Math.sin(clock.elapsedTime * 4) * 0.04 : hot.current ? 1.08 : 1
+    const big = tour?.at === id ? 1.04 + Math.sin(clock.elapsedTime * 4) * 0.04 : shine.hot.current ? 1.08 : 1
     const s = g.current.scale.x + (big - g.current.scale.x) * Math.min(1, dt * 10)
     g.current.scale.setScalar(s)
   })
@@ -52,14 +199,15 @@ export function Spot({ id, live, at, spots, pin = true, children }: { id: string
     e.stopPropagation()
     // A drag that turns the view is not a tap.
     if (!live || e.delta >= 8) return
+    shine.tapped()
     // On a tour, a tap on another thing flies to it; a tap on the thing it visits opens it.
     if (tour && tour.at !== id) tour.go(id)
     else window.location.hash = id
   }
   const over = (on: boolean) => (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation()
-    hot.current = on && live
-    document.body.style.cursor = hot.current ? 'pointer' : ''
+    shine.over(on, e.pointerType)
+    document.body.style.cursor = on && live ? 'pointer' : ''
   }
   return (
     <group ref={g} position={at} onClick={open} onPointerOver={over(true)} onPointerOut={over(false)}>

@@ -4,7 +4,7 @@ import { useReducedMotion } from 'motion/react'
 import { type ReactNode, type RefObject, useEffect, useLayoutEffect, useRef } from 'react'
 import { type Group, type InstancedMesh, type Mesh, Object3D, Shape, Vector3 } from 'three'
 import { NAMES } from '../worldNames.ts'
-import { B, BubbleLinks, Bubbles, Egg, FROND, type Pins, Point, Rod, Spot, useHold, type V3 } from '../world3d.tsx'
+import { B, BubbleLinks, Bubbles, Egg, FROND, type Pins, Point, Rod, Spot, useHold, type V3, Glints } from '../world3d.tsx'
 
 // 動物 shelf page: an animal park in zones side by side, like a picture book. In the meadow a
 // monarch butterfly flies round the milkweed it grew up on, bees buzz round their hive, and a fly sits
@@ -1022,7 +1022,9 @@ export default function Animals3D({ ids }: { ids: string[] }) {
     <div className="street3d world-animals" role="group" aria-label="3D 動物公園：點動物打開主題 A 3D animal park: tap an animal to open its topic" {...props}>
       <Canvas shadows="soft" camera={{ position: [0, 20, 40], fov: 42 }} dpr={[1, 2]}>
         <Fit />
-        <World live={live} pins={pins} still={still} held={held} />
+        <Glints world="animals" still={still}>
+          <World live={live} pins={pins} still={still} held={held} />
+        </Glints>
         <OrbitControls makeDefault target={[6.5, 4, 0]} enableDamping minDistance={8} maxDistance={70} screenSpacePanning={false}
           onChange={(e) => {
             // Sliding stays in the park: only left and right.

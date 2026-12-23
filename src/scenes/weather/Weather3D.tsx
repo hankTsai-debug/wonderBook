@@ -5,7 +5,7 @@ import { type ReactNode, type RefObject, useEffect, useMemo, useRef } from 'reac
 import { AdditiveBlending, BoxGeometry, BufferAttribute, CanvasTexture, type BufferGeometry, Color, ConeGeometry, CylinderGeometry, Euler, type Group, Matrix4, type Mesh, type MeshBasicMaterial, type MeshStandardMaterial, PlaneGeometry, Quaternion, SphereGeometry, type Sprite, type SpriteMaterial, TorusGeometry, Vector3 } from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { NAMES } from '../worldNames.ts'
-import { B, BubbleLinks, Bubbles, Egg, type Pins, Point, Rod, Spot, useHold, type V3 } from '../world3d.tsx'
+import { B, BubbleLinks, Bubbles, Egg, type Pins, Point, Rod, Spot, useHold, type V3, Glints } from '../world3d.tsx'
 
 // 天氣 shelf page: one day over one land. Left to right: the far sea, the harbour and coast, the town, the farmland
 // inland, and the high mountains; and early morning, noon, evening, night. Each weather is where it really happens:
@@ -946,7 +946,9 @@ export default function Weather3D({ ids }: { ids: string[] }) {
     <div className="street3d world-weather" role="group" aria-label="3D 天空：點天上的東西打開主題 A 3D sky: tap a thing to open its topic" {...props}>
       <Canvas shadows="soft" camera={{ position: [0, 18, 60], fov: 42 }} dpr={[1, 2]}>
         <Fit />
-        <World live={live} pins={pins} still={still} held={held} />
+        <Glints world="weather" still={still}>
+          <World live={live} pins={pins} still={still} held={held} />
+        </Glints>
         <OrbitControls target={[0, 8, -4]} enableDamping minDistance={14} maxDistance={100} screenSpacePanning={false}
           onChange={(e) => {
             // Sliding stays over the town: only left and right.

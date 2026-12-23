@@ -4,7 +4,7 @@ import { useReducedMotion } from 'motion/react'
 import { type ReactNode, type RefObject, useEffect, useMemo, useRef } from 'react'
 import { AdditiveBlending, BufferAttribute, Color, ExtrudeGeometry, type Group, type Mesh, PlaneGeometry, Shape, Vector3 } from 'three'
 import { NAMES } from '../worldNames.ts'
-import { BubbleLinks, Bubbles, Egg, Eye, FROND, type Pins, Point, Rod, Spot, useHold, type V3 } from '../world3d.tsx'
+import { BubbleLinks, Bubbles, Egg, Eye, FROND, type Pins, Point, Rod, Spot, useHold, type V3, Glints } from '../world3d.tsx'
 
 // 海洋 shelf page: the sea cut open like a fish tank, from a sunny reef by an island down to the dark
 // deep. Each animal is a topic: the coral reef, a sea turtle, a shark, an octopus on the seabed and a
@@ -367,7 +367,9 @@ export default function Ocean3D({ ids }: { ids: string[] }) {
     <div className="street3d world-ocean" role="group" aria-label="3D 海洋：點動物打開主題 A 3D sea: tap an animal to open its topic" {...props}>
       <Canvas camera={{ position: [0, -8, 60], fov: 42 }} dpr={[1, 2]}>
         <Fit />
-        <World live={live} pins={pins} still={still} held={held} />
+        <Glints world="ocean" still={still}>
+          <World live={live} pins={pins} still={still} held={held} />
+        </Glints>
         <OrbitControls target={[0, -11, 0]} enableDamping minDistance={14} maxDistance={110} screenSpacePanning
           onChange={(e) => {
             // Sliding stays inside the sea.

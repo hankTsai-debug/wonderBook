@@ -4,7 +4,7 @@ import { useReducedMotion } from 'motion/react'
 import { type ReactNode, useEffect, useRef } from 'react'
 import { type Group, type Mesh, type MeshStandardMaterial, Vector3 } from 'three'
 import { NAMES } from '../worldNames.ts'
-import { B, BubbleLinks, Bubbles, Cyl, Egg, type Focus, type Pins, Rod, Spot, type Spots, TourCamera, TourCard, TourCtx, TourSteps, usePhone, useSwipe, useTour, type V3 } from '../world3d.tsx'
+import { B, BubbleLinks, Bubbles, Cyl, Egg, type Focus, type Pins, Rod, Spot, type Spots, TourCamera, TourCard, TourCtx, TourSteps, usePhone, useSwipe, useTour, type V3, Glints } from '../world3d.tsx'
 
 // 生活科技 shelf page: a toy street in 3D. Each thing on the street is a topic. A child taps the
 // thing or its bubble to open the topic. The tile list stays under the street, for keyboards,
@@ -629,7 +629,9 @@ export default function Street3D({ ids }: { ids: string[] }) {
         <Canvas shadows="soft" camera={{ position: [0, 30, 40], fov: 42 }} dpr={[1, 2]}>
           <TourCtx.Provider value={phone ? tour : null}>
             {!phone && <Fit />}
-            <World live={live} pins={pins} still={still} spots={spots} tour={phone} />
+            <Glints world="tech" still={still}>
+              <World live={live} pins={pins} still={still} spots={spots} tour={phone} />
+            </Glints>
             {phone ? <TourCamera spots={spots} ids={[...live]} at={tour.at} focus={FOCUS} still={still} onOrder={tour.setOrder} /> : (
               <OrbitControls target={[MID, 1, -1]} enableDamping minDistance={18} maxDistance={140} screenSpacePanning={false}
                 onChange={(e) => {
