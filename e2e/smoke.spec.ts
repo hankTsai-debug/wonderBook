@@ -111,7 +111,8 @@ test('the 生活科技 shelf opens on a 3D street, and a bubble opens its topic'
 })
 
 test('bubbles in the 3D worlds never cover each other', async ({ page }) => {
-  for (const shelf of ['#tech', '#space', '#ocean', '#dinosaurs', '#earth', '#weather', '#body', '#animals']) for (const size of [{ width: 1280, height: 900 }, { width: 820, height: 1180 }, { width: 390, height: 844 }]) {
+  // The body world has no bubbles: one name tag at a time (tested below).
+  for (const shelf of ['#tech', '#space', '#ocean', '#dinosaurs', '#earth', '#weather', '#animals']) for (const size of [{ width: 1280, height: 900 }, { width: 820, height: 1180 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(size)
     await page.goto(`/${shelf}`)
     await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
@@ -131,7 +132,7 @@ test('bubbles in the 3D worlds never cover each other', async ({ page }) => {
 })
 
 for (const [shelf, open, heading] of [['space', 'mars', /火星/], ['ocean', 'octopus', /章魚/], ['dinosaurs', 'pterosaurs', /翼龍/], ['earth', 'volcano', /火山/],
-  ['weather', 'rainbow', /彩虹/], ['body', 'heart', /心臟/], ['animals', 'frog', /青蛙/]] as const)
+  ['weather', 'rainbow', /彩虹/], ['animals', 'frog', /青蛙/]] as const)
 test(`the ${shelf} world stops moving under the mouse, and a bubble opens its topic`, async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
@@ -419,22 +420,47 @@ test('on a phone the 生活科技 street is a tour: swipe or ‹ › to the next
   expect(errors).toEqual([])
 })
 
-test('on a phone the body room is a tour too, and its Open button opens the topic', async ({ page }) => {
+for (const size of [{ width: 1280, height: 900 }, { width: 390, height: 844 }])
+test(`the body world at ${size.width}px is a split view: the whole kid, and the picked part big beside it`, async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
+  await page.setViewportSize(size)
   await page.goto('/#body')
-  await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
+  await expect(page.locator('.body-whole canvas')).toBeVisible({ timeout: 20_000 })
   const n = topicsIn('body').length
-  const card = page.locator('.tour-card')
-  await expect(card).toContainText(`1 / ${n}`)
+  const card = page.locator('.body-card')
+  // It starts at the top of the head, with one name tag, the part's own scene and a fact.
+  await expect(card).toContainText(`頭髮Hair · 1 / ${n}`)
+  await expect(page.locator('.body-tag')).toHaveText('頭髮 Hair')
   await expect(page.locator('.street-pin')).toHaveCount(0)
-  const first = await card.locator('b').innerText()
+  await expect(page.locator('.body-detail svg.scene')).toBeVisible()
+  await expect(page.locator('.body-fact p').first()).not.toBeEmpty()
+  // Next, and a zone button, pick other parts; the tag follows.
   await page.getByRole('button', { name: /Next/ }).click()
   await expect(card).toContainText(`2 / ${n}`)
-  expect(await card.locator('b').innerText()).not.toBe(first)
-  const id = (await page.getByRole('link', { name: /打開 Open/ }).getAttribute('href'))!.slice(1)
+  await page.getByRole('button', { name: /肚子/ }).click()
+  await expect(card).toContainText('胃Stomach')
+  await expect(page.locator('.body-tag')).toHaveText('胃 Stomach')
+  await expect(page.getByRole('button', { name: /肚子/ })).toHaveAttribute('aria-pressed', 'true')
+  // A swipe across the scene goes to the next part.
+  const r = (await page.locator('.body-scene').boundingBox())!
+  await page.mouse.move(r.x + r.width * 0.8, r.y + r.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(r.x + r.width * 0.2, r.y + r.height / 2, { steps: 5 })
+  await page.mouse.up()
+  await expect(card).toContainText('腎臟Kidneys')
+  // While the mouse is on the body, it holds still, so the tag does too.
+  await mouseOnWorld(page)
+  await page.waitForTimeout(2500)
+  const where = () => page.locator('.body-tag').evaluate((el) => (el as HTMLElement).style.transform)
+  const before = await where()
+  await page.waitForTimeout(800)
+  expect(await where()).toBe(before)
+  // Open opens the topic; back on the shelf, the same part is still picked.
   await page.getByRole('link', { name: /打開 Open/ }).click()
-  await expect(page).toHaveURL(new RegExp(`#${id}$`))
+  await expect(page).toHaveURL(/#kidneys$/)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await page.goBack()
+  await expect(card).toContainText('腎臟Kidneys')
   expect(errors).toEqual([])
 })

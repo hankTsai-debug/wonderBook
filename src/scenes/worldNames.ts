@@ -47,6 +47,7 @@ export const NAMES = {
     germs: ['病菌', 'Germs'], immune: ['保衛隊', 'Fighters'], scab: ['結痂', 'Scab'], sneeze: ['噴嚏', 'Sneeze'], fart: ['放屁', 'Farts'],
     'water-body': ['身體的水', 'Water'], sweat: ['流汗', 'Sweat'], goosebumps: ['雞皮疙瘩', 'Goosebumps'], hiccups: ['打嗝', 'Hiccups'], kidneys: ['腎臟', 'Kidneys'],
     nerves: ['神經', 'Nerves'], joints: ['關節', 'Joints'], growing: ['長高', 'Growing'], fingerprints: ['指紋', 'Fingerprints'], 'belly-button': ['肚臍', 'Belly button'],
+    numb: ['手腳麻', 'Pins and needles'],
   }),
   animals: names({
     butterfly: ['蝴蝶', 'Butterfly'], honeybee: ['蜜蜂', 'Honeybee'], elephant: ['亞洲象', 'Elephant'], penguin: ['皇帝企鵝', 'Penguin'],
@@ -66,5 +67,18 @@ export const dotOf = (id: string, name: string) => DOT[id] ?? [...name][0]
 
 /** The worlds a phone shows as a tour (see TourCamera in world3d.tsx); others are still free worlds. */
 export const TOURS = new Set<string>(['tech', 'body'])
+
+/**
+ * The body world's zones, head to toe, and the topics in each: the order the split view steps
+ * through (see Body3D.tsx). Every body topic is in exactly one zone (content.test.ts checks).
+ */
+export const BODY_ZONES = [
+  { id: 'head', name: ['頭', 'Head'], ids: ['hair', 'brain', 'eyes', 'blinking', 'ears', 'nose', 'sneeze', 'sweat', 'teeth', 'tongue', 'yawn'] },
+  { id: 'chest', name: ['胸口', 'Chest'], ids: ['voice', 'lungs', 'heart', 'hiccups', 'bones'] },
+  { id: 'belly', name: ['肚子', 'Belly'], ids: ['stomach', 'kidneys', 'belly-button', 'fart'] },
+  { id: 'arms', name: ['手', 'Arms'], ids: ['muscles', 'nerves', 'blood', 'immune', 'skin', 'goosebumps', 'germs', 'nails', 'fingerprints'] },
+  { id: 'legs', name: ['腳', 'Legs'], ids: ['joints', 'scab', 'numb'] },
+  { id: 'day', name: ['每天', 'Daily'], ids: ['growing', 'sleep', 'water-body', 'stronger', 'skin-color'] },
+] as const
 
 export const hasWorld = (id: CategoryId): id is keyof typeof NAMES => id in NAMES

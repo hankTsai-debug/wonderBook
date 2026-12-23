@@ -95,6 +95,7 @@ export const RELATED: [string, string][] = [
   ['growing', 'bones'], // 骨頭的生長板 Growth plates in bones
   ['growing', 'sleep'], // 睡覺時長高 Growing while you sleep
   ['fingerprints', 'nails'], // 都在手指尖 Both are on your fingertips
+  ['numb', 'nerves'], // 腳麻是神經被壓住 A numb foot is a squashed nerve
   ['sound', 'sound-on-mars'], // 聲音怎麼傳 How sound travels
   ['float-sink', 'water-pressure'], // 水會往上推 Water pushes up
   ['simple-machines', 'elevator'], // 電梯用滑輪 A lift uses pulleys

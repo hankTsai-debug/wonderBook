@@ -179,6 +179,21 @@ const UMBILICAL_CORD = 'https://my.clevelandclinic.org/health/body/umbilical-cor
 // germs don't move in. (It does not say how common each type is, so the text doesn't either.)
 const NAVEL = 'https://my.clevelandclinic.org/health/body/navel-belly-button'
 
+// KidsHealth "Why Does Your Foot Fall Asleep?" (for parents): after sitting or lying in one position, maybe with a leg
+// tucked under the body, a foot may feel numb or heavy, or have a tingling "pins and needles" feeling. Many people think
+// the blood supply was cut off, "but the nerves are more to blame": nerves carry messages back and forth between the
+// brain and body; sitting on a foot temporarily compresses (squashes) them, so they can't send messages back to the
+// brain normally and you don't feel anything, like a phone call where the brain says "hello" but the foot can't answer.
+// When the nerves are no longer compressed the feeling soon comes back; it might feel tingly or a little painful, but
+// it lasts only a few seconds as the connection returns to normal, and it won't hurt the body.
+const FOOT_ASLEEP = 'https://www.nemours.org/kidshealth/parents/articles/foot-asleep.html'
+// Cleveland Clinic "Paresthesia": paresthesia is the technical term for tingling, numbness or "pins and needles"; it is
+// most often a harmless sign that a limb is "asleep" and you need to shift position or move around; it comes from body
+// positioning that puts pressure on a nerve or limits blood flow; once you extend your leg the feeling should return to
+// normal. Talk to a healthcare provider if it keeps happening for unknown reasons, happens often and isn't
+// posture-related, or won't go away.
+const PARESTHESIA = 'https://my.clevelandclinic.org/health/symptoms/24932-paresthesia'
+
 export const TOPICS: Topic[] = [
   {
     id: 'heart',
@@ -2354,6 +2369,68 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '氧氣和養分', en: 'Oxygen and food' },
         { zh: '玩具和音樂', en: 'Toys and music' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'numb',
+    category: 'body',
+    title: { zh: '手腳為什麼會麻？', en: 'Why do your hands and feet go numb?' },
+    scene: 'numb',
+    facts: [
+      {
+        focus: 'squeeze',
+        source: FOOT_ASLEEP,
+        text: {
+          little: { zh: '壓著腳，神經就傳不出訊息。', en: 'Sitting on your foot squashes its nerves.' },
+          middle: {
+            zh: '坐在腳上，會壓扁腳裡的神經。神經沒辦法把訊息傳給大腦，所以腳感覺不到東西。',
+            en: 'Sitting on your foot squashes the nerves inside it. They cannot send messages to your brain, so your foot feels nothing.',
+          },
+          big: {
+            zh: '坐著壓住腳時，腳裡的神經暫時被壓扁。神經就沒辦法正常把訊息送回大腦。就像電話那頭掛斷了，大腦說「喂」，腳卻沒辦法回答。',
+            en: 'When you sit on your foot, the nerves inside are squashed for a while. They cannot send messages back to your brain normally. It is like a phone call where your brain says hello, but your foot cannot answer.',
+          },
+        },
+      },
+      {
+        focus: 'tingle',
+        source: FOOT_ASLEEP,
+        text: {
+          little: { zh: '站起來以後，腳會刺刺麻麻。', en: 'When you stand up, your foot feels tingly.' },
+          middle: {
+            zh: '不再壓著腳，感覺很快就回來了。回來的時候會刺刺麻麻，像很多小針在扎。',
+            en: 'When the squeezing stops, the feeling soon comes back. It may feel tingly, like pins and needles.',
+          },
+          big: {
+            zh: '神經不再被壓住，就能重新和大腦連上線。連線恢復時會刺刺的，甚至有點痛，叫做「針刺感」。這種感覺很快就會消失，也不會傷害身體。',
+            en: 'Once the nerves are not squashed, they connect with your brain again. That can feel tingly or even a little painful, like pins and needles. It goes away quickly and will not hurt your body.',
+          },
+        },
+      },
+      {
+        focus: 'move',
+        source: PARESTHESIA,
+        text: {
+          little: { zh: '腳麻了，換個姿勢動一動。', en: 'When a foot falls asleep, shift and move around.' },
+          middle: {
+            zh: '手腳發麻通常沒關係，只是在提醒你換個姿勢。動一動、伸一伸，麻麻的感覺就會過去。',
+            en: 'A numb hand or foot is usually harmless, a sign to change position. Stretch and move, and the feeling returns to normal.',
+          },
+          big: {
+            zh: '這種刺刺麻麻的感覺，醫生叫它「感覺異常」。大多是姿勢壓到神經或血管。如果常常沒原因就發麻，或者一直不消失，要告訴大人並看醫生。',
+            en: 'Doctors call this tingly, numb feeling paresthesia. It usually comes from a position that presses on a nerve or blood vessel. If it happens often for no reason, or will not go away, tell a grown-up and see a doctor.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '坐在腳上以後，腳為什麼會麻？', en: 'Why does your foot go numb after you sit on it?' },
+      answers: [
+        { zh: '腳裡的神經被壓住了', en: 'Its nerves get squashed' },
+        { zh: '腳睡著了在做夢', en: 'Your foot is dreaming' },
+        { zh: '腳變得太冷了', en: 'Your foot gets too cold' },
       ],
       correct: 0,
     },

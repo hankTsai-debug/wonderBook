@@ -35,6 +35,7 @@ import Joints from './Joints.tsx'
 import Growing from './Growing.tsx'
 import Fingerprints from './Fingerprints.tsx'
 import BellyButton from './BellyButton.tsx'
+import Numb from './Numb.tsx'
 
 export const SCENES: Record<string, Scene> = {
   heart: { flat: Heart, focus: ['beat', 'chambers', 'exercise'], label: '身體裡跳動的心臟 A heart beating inside the body' },
@@ -73,4 +74,5 @@ export const SCENES: Record<string, Scene> = {
   growing: { flat: Growing, focus: ['plates', 'hormone', 'pace'], label: '量身高的小朋友和腿骨裡的生長板 A child measuring height, and the growth plates in a leg bone' },
   fingerprints: { flat: Fingerprints, focus: ['ridges', 'unique', 'before'], label: '放大鏡下的指紋 Fingerprints under a magnifying glass' },
   'belly-button': { flat: BellyButton, focus: ['cord', 'cut', 'shape'], label: '肚子上的肚臍 A tummy with its belly button' },
+  numb: { flat: Numb, focus: ['squeeze', 'tingle', 'move'], label: '坐在腳上的小朋友和腳裡的神經 A child sitting on one foot, with the nerve in the leg' },
 }

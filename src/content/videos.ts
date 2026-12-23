@@ -477,4 +477,7 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     en: { id: "ZaBt8AtG3do", title: "Why Do We Have Belly Buttons?", channel: "SciShow Kids", seconds: 176 },
     zh: { id: "PZEuKi0hftQ", title: "【身體小知識】為什麼有肚臍？肚臍是怎麼來的呢？｜小行星樂樂TV", channel: "樂樂TV", seconds: 151 },
   },
+  "numb": {
+    en: { id: "EMZDZHrhbxs", title: "Why Is My Leg Asleep?", channel: "SciShow Kids", seconds: 201 },
+  },
 }

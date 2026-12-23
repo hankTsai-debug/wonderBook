@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { CATEGORIES, LEVELS, TOPICS } from './content/index.ts'
 import { SCENES } from './scenes/registry.ts'
+import { BODY_ZONES } from './scenes/worldNames.ts'
 
 describe('content', () => {
   it('gives every topic a unique id that is not also a category id', () => {
@@ -10,8 +11,8 @@ describe('content', () => {
     for (const id of ids) expect(id).toMatch(/^[a-z0-9-]+$/)
   })
 
-  // Hank chose how many topics each category has (2026-12-17; 天氣 got 龍捲風 on 2026-12-20; on 2026-12-21 天氣 +4, 動物 +5, 人體 +4; 人體 +4 more later that day, then 指甲; 生活科技 +3 on 2026-12-21). Change a number only on purpose.
-  const PLANNED: Record<string, number> = { space: 10, ocean: 5, animals: 11, weather: 12, dinosaurs: 6, body: 36, physics: 11, earth: 11, tech: 23 }
+  // Hank chose how many topics each category has (2026-12-17; 天氣 got 龍捲風 on 2026-12-20; on 2026-12-21 天氣 +4, 動物 +5, 人體 +4; 人體 +4 more later that day, then 指甲; 手腳為什麼會麻 on 2026-12-23; 生活科技 +3 on 2026-12-21). Change a number only on purpose.
+  const PLANNED: Record<string, number> = { space: 10, ocean: 5, animals: 11, weather: 12, dinosaurs: 6, body: 37, physics: 11, earth: 11, tech: 23 }
   it('has the planned number of topics in every category', () => {
     expect(CATEGORIES.map((c) => c.id).sort()).toEqual(Object.keys(PLANNED).sort())
     for (const c of CATEGORIES) expect(TOPICS.filter((t) => t.category === c.id).length, c.id).toBe(PLANNED[c.id])
@@ -45,4 +46,12 @@ describe('content', () => {
       })
     })
   }
+
+  it('puts every body topic in exactly one zone of the body world, and no other id', () => {
+    const zoned: string[] = BODY_ZONES.flatMap((z) => [...z.ids])
+    expect(new Set(zoned).size).toBe(zoned.length)
+    const body = TOPICS.filter((t) => t.category === 'body').map((t) => t.id)
+    for (const id of body) expect(zoned, id).toContain(id)
+    for (const id of zoned) expect(body, id).toContain(id)
+  })
 })
