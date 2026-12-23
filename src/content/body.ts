@@ -324,7 +324,7 @@ export const TOPICS: Topic[] = [
             en: 'The outer layer of a tooth is enamel, the hardest tissue in the body. It helps teeth handle strong chewing.',
           },
           big: {
-            zh: '琺瑯質是身體最硬的組織，包在牙齒最外層。它讓牙齒承受咀嚼的力量，也擋住細菌和冷熱的變化。',
+            zh: '琺瑯質是身體最硬的組織，包在牙齒最外層。它讓牙齒承受咀嚼的力量，也擋住病菌和冷熱的變化。',
             en: 'Enamel, the hardest tissue in the body, covers the outside of each tooth. It lets teeth stand the pressure of chewing and protects them from germs and from hot and cold foods.',
           },
         },
@@ -797,7 +797,7 @@ export const TOPICS: Topic[] = [
         focus: 'white',
         source: BLOOD,
         text: {
-          little: { zh: '白血球會打敗細菌和病毒。', en: 'White blood cells fight germs.' },
+          little: { zh: '白血球會打敗病菌。', en: 'White blood cells fight germs.' },
           middle: {
             zh: '白血球是身體的守衛。它們會找到細菌和病毒，把它們打敗。',
             en: 'White blood cells guard your body. They find germs like bacteria and viruses and fight them.',
@@ -825,7 +825,7 @@ export const TOPICS: Topic[] = [
       },
     ],
     quiz: {
-      question: { zh: '哪一種血球會打敗細菌？', en: 'Which blood cells fight germs?' },
+      question: { zh: '哪一種血球會打敗病菌？', en: 'Which blood cells fight germs?' },
       answers: [
         { zh: '白血球', en: 'White blood cells' },
         { zh: '紅血球', en: 'Red blood cells' },
@@ -845,11 +845,11 @@ export const TOPICS: Topic[] = [
         text: {
           little: { zh: '皮膚是身體最大的器官。', en: 'Skin is your body\'s biggest organ.' },
           middle: {
-            zh: '皮膚包住整個身體。它像一面盾牌，把細菌擋在外面。',
+            zh: '皮膚包住整個身體。它像一面盾牌，把病菌擋在外面。',
             en: 'Skin covers your whole body. It works like a shield and keeps germs out.',
           },
           big: {
-            zh: '皮膚是身體最大的器官，保護身體裡面的一切。它擋住細菌和有害的東西。它也把水留在身體裡，洗澡時也不會像海綿一樣吸水。',
+            zh: '皮膚是身體最大的器官，保護身體裡面的一切。它擋住病菌和有害的東西。它也把水留在身體裡，洗澡時也不會像海綿一樣吸水。',
             en: 'Skin is your body\'s biggest organ, and it protects everything inside. It keeps germs and harmful things out. It also keeps water in, so you don\'t soak up bath water like a sponge.',
           },
         },
@@ -888,7 +888,7 @@ export const TOPICS: Topic[] = [
     quiz: {
       question: { zh: '皮膚會幫身體做什麼？', en: 'What does your skin do?' },
       answers: [
-        { zh: '把細菌擋在外面', en: 'Keeps germs out' },
+        { zh: '把病菌擋在外面', en: 'Keeps germs out' },
         { zh: '幫你消化食物', en: 'Digests your food' },
       ],
       correct: 0,
@@ -997,11 +997,11 @@ export const TOPICS: Topic[] = [
         text: {
           little: { zh: '洗手時，也要洗指甲下面。', en: 'Wash under your nails when you wash your hands.' },
           middle: {
-            zh: '細菌喜歡躲在指甲下面。洗手時，用肥皂刷一刷指甲縫。',
+            zh: '病菌喜歡躲在指甲下面。洗手時，用肥皂刷一刷指甲縫。',
             en: 'Germs like to hide under your nails. Scrub under them with soap when you wash.',
           },
           big: {
-            zh: '細菌喜歡躲在手指縫和指甲下面。用肥皂搓大約 20 秒，連指甲下面也要洗到。把手洗乾淨，比較不容易生病。',
+            zh: '病菌喜歡躲在手指縫和指甲下面。用肥皂搓大約 20 秒，連指甲下面也要洗到。把手洗乾淨，比較不容易生病。',
             en: 'Germs like to hide between your fingers and under your nails. Lather with soap for about 20 seconds, and clean under your nails too. Clean hands help keep you from getting sick.',
           },
         },
@@ -1446,16 +1446,16 @@ export const TOPICS: Topic[] = [
   {
     id: 'germs',
     category: 'body',
-    title: { zh: '細菌和洗手', en: 'Germs and washing hands' },
+    title: { zh: '病菌和洗手', en: 'Germs and washing hands' },
     scene: 'germs',
     facts: [
       {
         focus: 'tiny',
         source: GERMS_WHAT,
         text: {
-          little: { zh: '細菌小到眼睛看不見。', en: 'Germs are too small to see.' },
+          little: { zh: '病菌小到眼睛看不見。', en: 'Germs are too small to see.' },
           middle: {
-            zh: '細菌非常小，只用眼睛看不到。有些細菌會讓人生病。',
+            zh: '病菌非常小，只用眼睛看不到。有些病菌會讓人生病。',
             en: "Germs are so tiny that you can't see them with just your eyes. Some germs can make you ill.",
           },
           big: {
@@ -1468,13 +1468,13 @@ export const TOPICS: Topic[] = [
         focus: 'spread',
         source: GERMS_SPREAD,
         text: {
-          little: { zh: '細菌會跟著手到處跑。', en: 'Germs ride around on your hands.' },
+          little: { zh: '病菌會跟著手到處跑。', en: 'Germs ride around on your hands.' },
           middle: {
-            zh: '摸過的東西上，可能有細菌。用髒手摸眼睛、鼻子和嘴巴，細菌就會跑進身體。',
+            zh: '摸過的東西上，可能有病菌。用髒手摸眼睛、鼻子和嘴巴，病菌就會跑進身體。',
             en: 'Things you touch can have germs on them. If you touch your eyes, nose or mouth with dirty hands, germs can get inside you.',
           },
           big: {
-            zh: '用手擋噴嚏，再去摸門把或別人的手，細菌就傳出去了。用沒洗的手拿東西吃，細菌也會跟著進到嘴巴。',
+            zh: '用手擋噴嚏，再去摸門把或別人的手，病菌就傳出去了。用沒洗的手拿東西吃，病菌也會跟著進到嘴巴。',
             en: "If you sneeze into your hands and then touch a door handle or a friend's hand, you pass germs on. Eating with unwashed hands lets germs into your mouth too.",
           },
         },
@@ -1483,7 +1483,7 @@ export const TOPICS: Topic[] = [
         focus: 'wash',
         source: HAND_WASHING,
         text: {
-          little: { zh: '用肥皂洗手，把細菌洗掉。', en: 'Wash with soap to get germs off.' },
+          little: { zh: '用肥皂洗手，把病菌洗掉。', en: 'Wash with soap to get germs off.' },
           middle: {
             zh: '先把手弄濕，抹上肥皂。搓大約 20 秒，再沖乾淨、擦乾。',
             en: 'Wet your hands and add soap. Scrub for about 20 seconds, then rinse and dry.',
@@ -1592,7 +1592,7 @@ export const TOPICS: Topic[] = [
         text: {
           little: { zh: '痂下面，新的皮膚在長。', en: 'New skin grows under a scab.' },
           middle: {
-            zh: '痂像一面小盾牌，把細菌擋在外面。不要摳它，摳了會把下面的新皮膚一起拉掉。',
+            zh: '痂像一面小盾牌，把病菌擋在外面。不要摳它，摳了會把下面的新皮膚一起拉掉。',
             en: "A scab is like a little shield that keeps germs out. Don't pick it, because that pulls off the new skin underneath.",
           },
           big: {
@@ -1636,9 +1636,9 @@ export const TOPICS: Topic[] = [
         focus: 'mucus',
         source: NOSE,
         text: {
-          little: { zh: '鼻涕會黏住灰塵和細菌。', en: 'Snot traps dust and germs.' },
+          little: { zh: '鼻涕會黏住灰塵和病菌。', en: 'Snot traps dust and germs.' },
           middle: {
-            zh: '鼻子裡面會做出黏黏的鼻涕。鼻涕黏住灰塵和細菌，不讓它們跑進肺。',
+            zh: '鼻子裡面會做出黏黏的鼻涕。鼻涕黏住灰塵和病菌，不讓它們跑進肺。',
             en: "The inside of your nose makes sticky snot. Snot traps dust and germs, so they don't get into your lungs.",
           },
           big: {
@@ -1672,7 +1672,7 @@ export const TOPICS: Topic[] = [
             en: 'When you sneeze, cover your mouth and nose with a tissue, then throw it away. With no tissue, use your elbow, not your hands.',
           },
           big: {
-            zh: '很多細菌是跟著噴嚏和咳嗽，飛到空氣裡傳開的。用衛生紙或手肘擋住噴嚏，手上就不會沾滿細菌，也比較不會傳給別人。',
+            zh: '很多病菌是跟著噴嚏和咳嗽，飛到空氣裡傳開的。用衛生紙或手肘擋住噴嚏，手上就不會沾滿病菌，也比較不會傳給別人。',
             en: 'Most germs spread through the air in sneezes and coughs. Catching a sneeze in a tissue or your elbow keeps germs off your hands, so you are less likely to pass them on.',
           },
         },
@@ -2343,7 +2343,7 @@ export const TOPICS: Topic[] = [
             en: 'Your belly button is a scar left by the umbilical cord. Some people have an "innie" and some have an "outie".',
           },
           big: {
-            zh: '肚臍是臍帶留下的疤，有凹的，也有凸的。洗澡時，用肥皂和水輕輕洗肚臍，再沖乾淨、擦乾，細菌就不容易住進去。',
+            zh: '肚臍是臍帶留下的疤，有凹的，也有凸的。洗澡時，用肥皂和水輕輕洗肚臍，再沖乾淨、擦乾，病菌就不容易住進去。',
             en: 'Your belly button, or navel, is a scar left by the umbilical cord, and it can be an "innie" or an "outie". At bath time, wash it gently with soap and water, then rinse and dry it well to keep germs out.',
           },
         },

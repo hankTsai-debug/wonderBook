@@ -73,7 +73,7 @@ export default function Skin({ focus }: SceneProps) {
           <text x="426" y="345" className="label">脂肪 Fat</text>
         </>
       )}
-      {shield && <text x="220" y="408" textAnchor="middle" className="label">皮膚擋住細菌 Skin keeps germs out</text>}
+      {shield && <text x="220" y="408" textAnchor="middle" className="label">皮膚擋住病菌 Skin keeps germs out</text>}
       {sweat && (
         <>
           <text x="426" y="270" className="label">汗腺 Sweat gland</text>

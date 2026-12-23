@@ -60,7 +60,7 @@ export default function Voice({ focus }: SceneProps) {
             <motion.path key={i} d={`M${306 + i * 14} 220 l8 8 -8 8 8 8 -8 8`} stroke="#FFD23F" strokeWidth="4" fill="none" initial={{ opacity: 1 }}
               animate={still ? { opacity: 1 } : { opacity: [0.2, 1, 0.2] }} transition={loop(0.5, i * 0.15)} />
           ))}
-          <motion.text x="70" y="210" className="label" initial={{ opacity: 1 }} animate={still ? { opacity: 1 } : { opacity: [0, 1, 0], x: [100, 60, 30] }}
+          <motion.text x="30" y="318" className="label" initial={{ opacity: 1 }} animate={still ? { opacity: 1 } : { opacity: [0, 1, 0], x: [40, 22, 6] }}
             transition={loop(2)}>嗯～ Hmm</motion.text>
           <text x="380" y="300" className="label">摸喉嚨哼一哼 Hum and feel</text>
         </>

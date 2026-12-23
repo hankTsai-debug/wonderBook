@@ -85,7 +85,7 @@ export default function Nails({ focus }: SceneProps) {
       )}
       {care && (
         <>
-          <text x="350" y="112" className="label">細菌 Germs</text>
+          <text x="350" y="112" className="label">病菌 Germs</text>
           <text x="40" y="380" className="label">用肥皂刷指甲縫 Scrub under nails</text>
         </>
       )}

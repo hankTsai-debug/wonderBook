@@ -37,7 +37,7 @@ export default function Germs({ focus }: SceneProps) {
   const wash = focus === 'wash'
   const loop = (duration: number, delay = 0) => (still ? { duration: 0 } : { duration, repeat: Infinity, delay, ease: 'easeInOut' as const })
   return (
-    <svg viewBox="0 0 640 420" className="scene" role="img" aria-label="一雙沾了細菌的手和洗手台 A pair of hands with germs, and a sink">
+    <svg viewBox="0 0 640 420" className="scene" role="img" aria-label="一雙沾了病菌的手和洗手台 A pair of hands with germs, and a sink">
       <rect width="640" height="420" fill="#2E4A6B" />
       {/* the door and its handle */}
       <rect x="470" y="20" width="150" height="200" rx="8" fill="#C98B4F" stroke="#8E5A2B" strokeWidth="4" />
@@ -91,8 +91,8 @@ export default function Germs({ focus }: SceneProps) {
         </g>
       )}
 
-      {tiny && <text x="30" y="395" className="label">細菌小到看不見 Germs are too small to see</text>}
-      {spread && <text x="30" y="395" className="label">細菌跟著手跑 Germs ride on hands</text>}
+      {tiny && <text x="30" y="395" className="label">病菌小到看不見 Germs are too small to see</text>}
+      {spread && <text x="30" y="395" className="label">病菌跟著手跑 Germs ride on hands</text>}
       {wash && <text x="30" y="395" className="label">肥皂搓 20 秒 Scrub with soap for 20 s</text>}
     </svg>
   )

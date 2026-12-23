@@ -80,9 +80,10 @@ export default function WaterBody({ focus }: SceneProps) {
       )}
       {body && (
         <>
-          <text x="420" y="230" className="label">一半以上是水</text>
-          <text x="420" y="258" className="label">More than half is water</text>
-          <path d="M414 236 L394 236" stroke="#FFFFFF" strokeWidth="3" />
+          {/* on the left of the body, where the long English line fits */}
+          <text x="232" y="230" textAnchor="end" className="label">一半以上是水</text>
+          <text x="232" y="258" textAnchor="end" className="label">More than half is water</text>
+          <path d="M238 236 L254 236" stroke="#FFFFFF" strokeWidth="3" />
         </>
       )}
     </svg>

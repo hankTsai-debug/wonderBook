@@ -44,7 +44,7 @@ export const NAMES = {
     stomach: ['胃', 'Stomach'], muscles: ['肌肉', 'Muscles'], ears: ['耳朵', 'Ears'], blood: ['血液', 'Blood'],
     skin: ['皮膚', 'Skin'], hair: ['頭髮', 'Hair'], 'skin-color': ['膚色', 'Skin colour'], stronger: ['變強壯', 'Get stronger'], nails: ['指甲', 'Nails'],
     eyes: ['眼睛', 'Eyes'], nose: ['鼻子', 'Nose'], tongue: ['舌頭', 'Tongue'], voice: ['聲音', 'Voice'], yawn: ['哈欠', 'Yawn'],
-    germs: ['細菌', 'Germs'], immune: ['保衛隊', 'Fighters'], scab: ['結痂', 'Scab'], sneeze: ['噴嚏', 'Sneeze'], fart: ['放屁', 'Farts'],
+    germs: ['病菌', 'Germs'], immune: ['保衛隊', 'Fighters'], scab: ['結痂', 'Scab'], sneeze: ['噴嚏', 'Sneeze'], fart: ['放屁', 'Farts'],
     'water-body': ['身體的水', 'Water'], sweat: ['流汗', 'Sweat'], goosebumps: ['雞皮疙瘩', 'Goosebumps'], hiccups: ['打嗝', 'Hiccups'], kidneys: ['腎臟', 'Kidneys'],
     nerves: ['神經', 'Nerves'], joints: ['關節', 'Joints'], growing: ['長高', 'Growing'], fingerprints: ['指紋', 'Fingerprints'], 'belly-button': ['肚臍', 'Belly button'],
   }),

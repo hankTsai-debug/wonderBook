@@ -423,7 +423,6 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
   },
   "yawn": {
     en: { id: "3jmp5yF5rYM", title: "Why Do We Yawn?", channel: "SciShow Kids", seconds: 199 },
-    zh: { id: "SixShFG3n-w", title: "阿U学科学 第05集 打哈欠会传染吗", channel: "科普中国官方频道", seconds: 154 },
   },
   "germs": {
     en: { id: "XntinCBEC9U", title: "How Do Soap and Water Make Us Clean? | Chemistry for Kids", channel: "SciShow Kids", seconds: 207 },
@@ -450,7 +449,6 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
   },
   "sweat": {
     en: { id: "c2_aN98p0RM", title: "Why Do We Sweat? | Sports Science | SciShow Kids", channel: "SciShow Kids", seconds: 244 },
-    zh: { id: "mcAwIlIWNug", title: "我们为什么会流汗？ - John Murnan", channel: "永葆探索热情 — TED-Ed", seconds: 287 },
   },
   "goosebumps": {
     en: { id: "KD78ZlViWt4", title: "Why Do We Get Goosebumps? | SciShow Kids", channel: "SciShow Kids", seconds: 186 },
@@ -458,7 +456,6 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
   },
   "hiccups": {
     en: { id: "9e5lcQycf2M", title: "Why Do We Get Hiccups? | Body Science for Kids | SciShow Kids", channel: "SciShow Kids", seconds: 181 },
-    zh: { id: "wBqR6duVU5I", title: "為什麼會打嗝呢？ | 好奇心兒歌 知識百科 | 臺灣配音 注音字幕 | 多奇 鯊魚寶寶 Baby Shark l Kids Song Nursery Rhymes | 碰碰狐 Pinkfong", channel: "碰碰狐 鯊魚寶寶 (兒童兒歌・故事)", seconds: 84 },
   },
   "kidneys": {
     en: { id: "2_7Q1xQ-NWU", title: "How the Urinary System Works", channel: "Nemours KidsHealth", seconds: 314 },

@@ -45,6 +45,10 @@ export default function Sneeze({ focus }: SceneProps) {
       <circle cx="475" cy="165" r="6" fill="#2E2050" />
       <circle cx="515" cy="165" r="6" fill="#2E2050" />
       <ellipse cx="495" cy="185" rx="10" ry="8" fill="#E39A82" />
+      {/* a magnifier ring on the child's nose, joined to the big cut-open nose on the left */}
+      <circle cx="495" cy="185" r="24" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeDasharray="7 6" />
+      <path d="M472 176 L344 92 M474 196 L344 158" stroke="#FFFFFF" strokeWidth="2.5" strokeDasharray="7 6" opacity="0.7" />
+      <text x="140" y="62" className="label">鼻子裡面 Inside the nose</text>
       {!elbow && <rect x="428" y="250" width="34" height="110" rx="17" fill="#3F78C4" />}
       {elbow && (
         <motion.path d="M452 262 L505 210 L455 145" stroke="#3F78C4" strokeWidth="32" fill="none" strokeLinecap="round" strokeLinejoin="round"

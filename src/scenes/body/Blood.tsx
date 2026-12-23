@@ -67,7 +67,7 @@ export default function Blood({ focus }: SceneProps) {
       {white && (
         <>
           <text x="200" y="90" textAnchor="middle" className="label">白血球 White cell</text>
-          <text x="470" y="90" textAnchor="middle" className="label">細菌 Germ</text>
+          <text x="470" y="90" textAnchor="middle" className="label">病菌 Germ</text>
         </>
       )}
       {plate && <text x="320" y="345" textAnchor="middle" className="label">血小板 Platelets</text>}
