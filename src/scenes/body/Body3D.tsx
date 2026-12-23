@@ -4,7 +4,7 @@ import { useReducedMotion } from 'motion/react'
 import { type ReactNode, type RefObject, useEffect, useMemo, useRef } from 'react'
 import { CatmullRomCurve3, type Group, LatheGeometry, type Mesh, type MeshStandardMaterial, SphereGeometry, TubeGeometry, Vector2, Vector3 } from 'three'
 import { NAMES } from '../worldNames.ts'
-import { B, BubbleLinks, Bubbles, Egg, type Pins, Rod, Spot, useHold, type V3 } from '../world3d.tsx'
+import { B, BubbleLinks, Bubbles, Egg, type Pins, Rod, Spot, type Spots, TourCamera, TourCard, TourCtx, TourSteps, useHold, usePhone, useSwipe, useTour, type V3 } from '../world3d.tsx'
 
 // 人體 shelf page: a friendly see-through kid in a bedroom, like a museum model. Inside the kid are
 // topics: the brain, the lungs, the heart, the stomach and gut, and the bones. Beside the kid stand a
@@ -126,8 +126,7 @@ function useCochlea() {
   }, [])
 }
 
-function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; still: boolean; held: RefObject<boolean> }) {
-  const spots = useRef<Record<string, Group | null>>({})
+function World({ live, pins, still, held, spots, tour }: { live: Set<string>; pins: Pins; still: boolean; held: RefObject<boolean>; spots: Spots; tour: boolean }) {
   const heart = useRef<Group>(null)
   const lungs = useRef<(Group | null)[]>([])
   const lid = useRef<Group>(null)
@@ -147,6 +146,19 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
   const nailCells = useRef<(Mesh | null)[]>([])
   const friends = useRef<(Group | null)[]>([])
   const ball = useRef<Mesh>(null)
+  const mark = useRef<Mesh>(null)
+  const foam = useRef<(Mesh | null)[]>([])
+  const puff = useRef<Group>(null)
+  const dome = useRef<Group>(null)
+  const jaw = useRef<Group>(null)
+  const spark = useRef<Mesh>(null)
+  const knee = useRef<Group>(null)
+  const ripple = useRef<Mesh>(null)
+  const hairs = useRef<(Mesh | null)[]>([])
+  const drip = useRef<Mesh>(null)
+  const sneeze = useRef<Group>(null)
+  const guard = useRef<Group>(null)
+  const voiceRings = useRef<(Mesh | null)[]>([])
   const time = useRef(1)
   const brain = useBrain()
   const tooth = useTooth()
@@ -226,6 +238,41 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
     friends.current.forEach((g, i) => { if (g) g.position.y = still ? 0 : Math.max(0, Math.sin(t * 2.4 - i * 0.6)) * 0.18 })
     // The ball bounces on the mat.
     if (ball.current) ball.current.position.y = 0.4 + (still ? 0 : Math.abs(Math.sin(t * 2.6)) * 1.1)
+    // The pencil mark on the height chart creeps up, slowly, and starts again.
+    if (mark.current) mark.current.position.y = 8.6 + (still ? 0.5 : ((t * 0.08) % 1) * 1.2)
+    // Soap bubbles rise from the sink and pop.
+    foam.current.forEach((m, i) => {
+      if (!m) return
+      const k = still ? i / 5 : (t * 0.4 + i / 5) % 1
+      m.position.set(-0.5 + (i % 3) * 0.5, 1.6 + k * 2, 0.2 + (i % 2) * 0.3)
+      m.scale.setScalar(k < 0.9 ? 0.6 + k * 0.6 : 0.01)
+    })
+    // A little cloud puffs out, grows and fades; a sneeze cloud bursts from the tissue box.
+    if (puff.current) { const k = still ? 0.5 : (t * 0.3) % 1; puff.current.scale.setScalar(0.4 + k * 0.8); puff.current.position.y = 1.2 + k * 0.6 }
+    if (sneeze.current) { const k = still ? 0.6 : (t * 0.45) % 1; sneeze.current.scale.setScalar(k < 0.15 ? k * 6 : 0.9 + (k - 0.15) * 0.5); sneeze.current.visible = still || k < 0.85 }
+    // Hic! The dome under the lungs jumps down every two seconds.
+    const hic = t % 2.2
+    if (dome.current) dome.current.position.y = !still && hic < 0.25 ? -0.35 * Math.sin((hic / 0.25) * Math.PI) : 0
+    // The yawning face opens its mouth wide, slowly, and shuts it.
+    if (jaw.current) jaw.current.scale.y = still ? 1 : 0.3 + Math.max(0, Math.sin(t * 0.7)) * 1.2
+    // A message runs up the nerve from the hand by the hot cup.
+    if (spark.current) { const k = still ? 0.5 : (t * 0.5) % 1; spark.current.position.set(-k * 1, 0.9 + k * 2, 0.25) }
+    // The big leg bends at the knee and straightens.
+    if (knee.current) knee.current.rotation.z = still ? 0.5 : (1 - Math.cos(t * 1.2)) * 0.45
+    if (ripple.current) ripple.current.scale.setScalar(still ? 1 : 1 + Math.sin(t * 2) * 0.08)
+    // The little hairs on the big arm stand up and lie down: goosebumps in the cold.
+    const cold = still ? 1 : (Math.sin(t * 0.9) + 1) / 2
+    hairs.current.forEach((m) => { if (m) m.rotation.z = 1.3 * (1 - cold) })
+    if (drip.current) { const k = still ? 0.4 : (t * 0.4) % 1; drip.current.position.y = 3.2 - k * 2.6; drip.current.visible = still || k < 0.95 }
+    if (guard.current) guard.current.position.y = still ? 0 : Math.abs(Math.sin(t * 1.8)) * 0.25
+    // The voice box hums: rings leave the mouth.
+    voiceRings.current.forEach((m, i) => {
+      if (!m) return
+      const k = still ? i / 3 : (t * 0.6 + i / 3) % 1
+      m.position.y = 3.7 + k * 1.2
+      m.scale.setScalar(0.5 + k)
+      ;(m.material as MeshStandardMaterial).opacity = Math.sin(k * Math.PI) * 0.8
+    })
   })
 
   const s = (id: string, where: V3, children: ReactNode) => (
@@ -237,18 +284,21 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       <color attach="background" args={['#DDEFF0']} />
       <hemisphereLight args={['#FFFFFF', '#C9A77E', 1.6]} />
       <directionalLight position={[-8, 18, 14]} intensity={1.8} castShadow shadow-mapSize={[4096, 4096]}
-        shadow-camera-left={-20} shadow-camera-right={20} shadow-camera-top={16} shadow-camera-bottom={-4} />
+        shadow-camera-left={-29} shadow-camera-right={29} shadow-camera-top={16} shadow-camera-bottom={-4} />
 
       {/* the room: a wooden floor, a round rug, a pale wall with a height chart */}
-      <mesh rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[40, 18]} /><meshStandardMaterial color="#E6C79C" roughness={0.9} /></mesh>
-      {Array.from({ length: 14 }, (_, i) => <mesh key={i} rotation-x={-Math.PI / 2} position={[-19.5 + i * 3, 0.005, 0]}><planeGeometry args={[0.04, 18]} /><meshBasicMaterial color="#C9A577" /></mesh>)}
+      <mesh rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[58, 18]} /><meshStandardMaterial color="#E6C79C" roughness={0.9} /></mesh>
+      {Array.from({ length: 20 }, (_, i) => <mesh key={i} rotation-x={-Math.PI / 2} position={[-28.5 + i * 3, 0.005, 0]}><planeGeometry args={[0.04, 18]} /><meshBasicMaterial color="#C9A577" /></mesh>)}
       <mesh rotation-x={-Math.PI / 2} position={[0, 0.02, 0.5]} receiveShadow><circleGeometry args={[4.2, 64]} /><meshStandardMaterial color="#7FC8C0" /></mesh>
       <mesh rotation-x={-Math.PI / 2} position={[0, 0.03, 0.5]}><ringGeometry args={[3.4, 3.7, 64]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
-      <B s={[40, 15, 0.4]} p={[0, 0, -7.2]} c="#F3EAD8" />
-      <B s={[40, 0.6, 0.3]} p={[0, 0, -6.9]} c="#C9A577" />
-      {/* the height chart on the wall, behind the kid */}
-      <B s={[1.2, 13, 0.1]} p={[-3, 0.6, -6.95]} c="#FFFFFF" />
-      {Array.from({ length: 13 }, (_, i) => <B key={i} s={[i % 2 ? 0.5 : 0.9, 0.08, 0.1]} p={[-3.15, 1 + i, -6.88]} c={['#E6261F', '#FFB400', '#4CB84C', '#2F8FDB'][i % 4]} />)}
+      <B s={[58, 15, 0.4]} p={[0, 0, -7.2]} c="#F3EAD8" />
+      <B s={[58, 0.6, 0.3]} p={[0, 0, -6.9]} c="#C9A577" />
+      {/* the height chart on the wall, behind the kid, with a pencil mark that creeps up (growing) */}
+      {s('growing', [-3, 0, -6.95], <>
+        <B s={[1.2, 13, 0.1]} p={[0, 0.6, 0]} c="#FFFFFF" />
+        {Array.from({ length: 13 }, (_, i) => <B key={i} s={[i % 2 ? 0.5 : 0.9, 0.08, 0.1]} p={[-0.15, 1 + i, 0.07]} c={['#E6261F', '#FFB400', '#4CB84C', '#2F8FDB'][i % 4]} />)}
+        <mesh ref={mark} position={[0.2, 9, 0.12]}><boxGeometry args={[1.1, 0.14, 0.06]} /><meshStandardMaterial color="#8E4FC0" /></mesh>
+      </>)}
       {/* a shelf with books */}
       <B s={[4, 0.2, 1]} p={[-10, 7, -6.5]} c="#B07A4A" />
       {['#E6261F', '#2F8FDB', '#FFB400', '#4CB84C', '#8E4FC0'].map((c, i) => <B key={c} s={[0.35, 1.1 + (i % 2) * 0.25, 0.8]} p={[-11.4 + i * 0.5, 7.2, -6.5]} c={c} />)}
@@ -633,7 +683,159 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
         </group>
       </>)}
 
-      <Bubbles spots={spots} live={live} pins={pins} lift={LIFT} anchor={ANCHOR} />
+      {/* a front row of models on stands: two kidneys and the bladder, a throat with its voice box that
+          hums, a big leg that bends at the knee (joints), a hand by a hot cup with a nerve message
+          running up the arm (nerves), and a big tummy with its belly button; an eye chart on the wall */}
+      {s('eyes', [4.6, 6.2, -6.95], <>
+        <B s={[2, 3.4, 0.1]} p={[0, 0, 0]} c="#FFFFFF" />
+        {[[0, 2.8, 0.7], [-0.3, 2.15, 0.45], [0.3, 2.15, 0.45], [-0.45, 1.6, 0.3], [0, 1.6, 0.3], [0.45, 1.6, 0.3], [-0.5, 1.1, 0.2], [-0.17, 1.1, 0.2], [0.17, 1.1, 0.2], [0.5, 1.1, 0.2]].map(([x, y, w], i) => (
+          <B key={i} s={[w, w, 0.06]} p={[x, y - w / 2, 0.06]} c={i ? '#2B2238' : '#E6261F'} />
+        ))}
+        <B s={[1.6, 0.06, 0.06]} p={[0, 0.5, 0.06]} c="#2F8FDB" />
+      </>)}
+      {s('kidneys', [-12.6, 0, 7.1], <>
+        <Rod p={[0, 1, 0]} h={2} r={0.1} c="#B07A4A" />
+        {[1, -1].map((side) => <mesh key={side} position={[side * 0.75, 3, 0]} rotation-z={side * 0.3} scale={[0.42, 0.65, 0.35]} castShadow><sphereGeometry args={[1, 28, 20]} /><meshStandardMaterial color="#B5443B" /></mesh>)}
+        {[1, -1].map((side) => <Rod key={side} p={[side * 0.4, 2.2, 0.1]} h={1.2} r={0.06} c="#E8C25A" rz={side * -0.5} />)}
+        <mesh position={[0, 1.55, 0.15]} scale={[0.5, 0.42, 0.42]}><sphereGeometry args={[1, 24, 18]} /><meshStandardMaterial color="#E8C25A" /></mesh>
+      </>)}
+      {s('voice', [-6.8, 0, 7.2], <>
+        <Rod p={[0, 1, 0]} h={2} r={0.1} c="#B07A4A" />
+        <Rod p={[0, 2.8, 0]} h={1.6} r={0.32} c="#F2C6C0" />
+        <mesh position={[0, 2.8, 0.2]} scale={[0.38, 0.3, 0.3]}><sphereGeometry args={[1, 24, 18]} /><meshStandardMaterial color="#FF9F1A" /></mesh>
+        {[1, -1].map((side) => <mesh key={side} position={[side * 0.1, 2.8, 0.45]} rotation-z={side * 0.25}><boxGeometry args={[0.05, 0.4, 0.05]} /><meshStandardMaterial color="#FFFFFF" /></mesh>)}
+        {[0, 1, 2].map((i) => (
+          <mesh key={i} ref={(m) => { voiceRings.current[i] = m }} position={[0, 3.9, 0]} rotation-x={Math.PI / 2}><torusGeometry args={[0.35, 0.04, 8, 28]} /><meshStandardMaterial color="#FF9F1A" transparent opacity={0.6} /></mesh>
+        ))}
+      </>)}
+      {s('joints', [3.6, 0, 7.3], <>
+        <B s={[1.4, 0.3, 1]} p={[0, 0, 0]} c="#B07A4A" />
+        <Rod p={[0, 1.3, 0]} h={1.8} r={0.22} c={BONE} />
+        <mesh position={[0, 2.45, 0]}><sphereGeometry args={[0.38, 24, 18]} /><meshStandardMaterial color="#9AD0F5" /></mesh>
+        <group ref={knee} position={[0, 2.45, 0]}><Rod p={[0, 1.1, 0]} h={1.8} r={0.22} c={BONE} /></group>
+      </>)}
+      {s('nerves', [9.4, 0, 7.3], <>
+        <B s={[1.8, 0.9, 1.2]} p={[0, 0, 0]} c="#C9A577" />
+        <Rod p={[-0.4, 1.4, 0]} h={2.4} r={0.2} c="#F2B8A0" rz={0.5} />
+        <Rod p={[-0.4, 1.4, 0.21]} h={2.4} r={0.04} c="#F2C230" rz={0.5} />
+        <mesh position={[0.25, 0.85, 0]} scale={[0.3, 0.2, 0.25]}><sphereGeometry args={[1, 16, 12]} /><meshStandardMaterial color="#F2B8A0" /></mesh>
+        <mesh position={[0.6, 1.15, 0]}><cylinderGeometry args={[0.25, 0.2, 0.5, 20]} /><meshStandardMaterial color="#E6261F" /></mesh>
+        {[0, 1].map((i) => <mesh key={i} position={[0.55 + i * 0.12, 1.6 + i * 0.25, 0]}><sphereGeometry args={[0.07, 10, 8]} /><meshStandardMaterial color="#FFFFFF" transparent opacity={0.6} /></mesh>)}
+        <mesh ref={spark} position={[0, 0.9, 0.25]}><sphereGeometry args={[0.13, 14, 10]} /><meshBasicMaterial color="#FFF27A" /></mesh>
+      </>)}
+      {s('belly-button', [15, 0, 7.1], <>
+        <Rod p={[0, 0.9, 0]} h={1.8} r={0.1} c="#B07A4A" />
+        <mesh position={[0, 2.6, 0]} scale={[1, 1, 0.75]} castShadow><sphereGeometry args={[1, 32, 24]} /><meshStandardMaterial color="#FFC9A3" /></mesh>
+        <mesh position={[0, 2.5, 0.74]} rotation-x={Math.PI / 2}><torusGeometry args={[0.13, 0.05, 8, 20]} /><meshStandardMaterial color="#C77B5E" /></mesh>
+        <mesh position={[0, 2.5, 0.72]} scale={[0.1, 0.1, 0.05]}><sphereGeometry args={[1, 12, 10]} /><meshStandardMaterial color="#8C4A36" /></mesh>
+      </>)}
+
+      {/* on the wall a framed fingerprint, and by the wall a sleepy face that yawns */}
+      {s('fingerprints', [-15.5, 8.2, -6.95], <>
+        <B s={[2.2, 2.6, 0.1]} p={[0, -1.3, 0]} c="#B07A4A" />
+        <B s={[1.9, 2.3, 0.1]} p={[0, -1.15, 0.05]} c="#FFFFFF" />
+        {[0.2, 0.35, 0.5, 0.65, 0.8].map((r) => <mesh key={r} position={[0, 0, 0.12]} scale={[1, 1.25, 1]}><torusGeometry args={[r, 0.035, 6, 40, Math.PI * 1.6]} /><meshStandardMaterial color="#5B6B85" /></mesh>)}
+      </>)}
+      {s('yawn', [-7, 0, -5.4], <>
+        <Rod p={[0, 1.1, 0]} h={2.2} r={0.12} c="#B07A4A" />
+        <mesh position={[0, 3.4, 0]} scale={[1.2, 1.2, 0.6]}><sphereGeometry args={[1, 32, 24]} /><meshStandardMaterial color="#FFD9A8" /></mesh>
+        {[1, -1].map((side) => <mesh key={side} position={[side * 0.42, 3.75, 0.68]} rotation-z={Math.PI / 2}><capsuleGeometry args={[0.04, 0.25, 4, 8]} /><meshStandardMaterial color="#3B2A20" /></mesh>)}
+        <group ref={jaw} position={[0, 3, 0.62]}><mesh scale={[0.35, 0.3, 0.1]}><sphereGeometry args={[1, 20, 16]} /><meshStandardMaterial color="#7A2E2E" /></mesh></group>
+      </>)}
+
+      {/* the left end of the room: a sink with soap (germs), a nose sniffing a flower, a tongue with an
+          ice lolly, a big glass of water, and a tissue box with a sneeze cloud */}
+      {s('germs', [-24, 0, -4.6], <>
+        <B s={[3, 2.2, 1.6]} p={[0, 0, 0]} c="#FFFFFF" />
+        <mesh position={[0, 2.25, 0.1]}><cylinderGeometry args={[1, 0.8, 0.12, 32]} /><meshStandardMaterial color="#BFE3F5" /></mesh>
+        <Rod p={[0, 2.9, -0.65]} h={1.1} r={0.1} c="#AEB8C4" />
+        <Rod p={[0, 3.4, -0.3]} h={0.7} r={0.08} c="#AEB8C4" rz={Math.PI / 2 - 0.1} ry={Math.PI / 2} />
+        <B s={[0.6, 0.35, 0.4]} p={[1.1, 2.2, 0.4]} c="#FF8FB8" />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <mesh key={i} ref={(m) => { foam.current[i] = m }} position={[0, 2, 0]}><sphereGeometry args={[0.22, 16, 12]} /><meshStandardMaterial color="#E8F6FF" transparent opacity={0.7} /></mesh>
+        ))}
+        {[-0.9, -0.55].map((x, i) => <mesh key={x} position={[x, 2.55, 0.5]} scale={0.14}><dodecahedronGeometry args={[1]} /><meshStandardMaterial color={i ? '#7BC043' : '#9B6BD6'} /></mesh>)}
+      </>)}
+      {s('nose', [-25.5, 0, 4.8], <>
+        <Rod p={[0, 1, 0]} h={2} r={0.1} c="#B07A4A" />
+        <mesh position={[0, 2.6, 0]} rotation-x={-0.3} scale={[0.8, 1.1, 0.9]}><coneGeometry args={[0.9, 1.6, 32]} /><meshStandardMaterial color="#F7A98B" /></mesh>
+        {[1, -1].map((side) => <mesh key={side} position={[side * 0.35, 1.95, 0.35]} scale={[0.16, 0.1, 0.1]}><sphereGeometry args={[1, 12, 10]} /><meshStandardMaterial color="#8C4A36" /></mesh>)}
+        <Rod p={[1.4, 1.1, 0.6]} h={2.2} r={0.05} c="#4CB84C" />
+        {[0, 1, 2, 3, 4].map((i) => <mesh key={i} position={[1.4 + Math.cos(i * 1.26) * 0.28, 2.3 + Math.sin(i * 1.26) * 0.28, 0.6]}><sphereGeometry args={[0.18, 12, 10]} /><meshStandardMaterial color="#FF7FB0" /></mesh>)}
+        <mesh position={[1.4, 2.3, 0.62]}><sphereGeometry args={[0.15, 12, 10]} /><meshStandardMaterial color="#FFD23F" /></mesh>
+      </>)}
+      {s('tongue', [-20.8, 0, 1.4], <>
+        <B s={[1.6, 1.6, 1.6]} p={[0, 0, 0]} c="#FFB4C2" />
+        <mesh position={[0, 1.85, 0.1]} rotation-x={-1.3} scale={[0.85, 1.3, 0.25]}><sphereGeometry args={[1, 32, 20]} /><meshStandardMaterial color="#F0708A" /></mesh>
+        <mesh position={[0, 1.95, 0.3]} rotation-x={-1.3}><boxGeometry args={[0.03, 1.6, 0.02]} /><meshStandardMaterial color="#C94A64" /></mesh>
+        {Array.from({ length: 10 }, (_, i) => <mesh key={i} position={[-0.5 + (i % 5) * 0.25, 2.12, -0.4 + Math.floor(i / 5) * 0.6]}><sphereGeometry args={[0.06, 8, 6]} /><meshStandardMaterial color="#FFC2CF" /></mesh>)}
+        <group position={[0.4, 3.2, -0.6]} rotation-z={0.4}>
+          <B s={[0.5, 0.9, 0.25]} p={[0, 0, 0]} c="#FF9F1A" />
+          <Rod p={[0, -0.35, 0]} h={0.6} r={0.04} c="#E8C99B" />
+        </group>
+      </>)}
+      {s('water-body', [-24.5, 0, 1], <>
+        <mesh position={[0, 1.6, 0]}><cylinderGeometry args={[0.95, 0.8, 3.2, 36, 1, true]} /><meshStandardMaterial color="#FFFFFF" transparent opacity={0.35} side={2} depthWrite={false} /></mesh>
+        <mesh position={[0, 1.15, 0]}><cylinderGeometry args={[0.88, 0.8, 2.3, 36]} /><meshStandardMaterial color="#5FB4FF" transparent opacity={0.75} /></mesh>
+        <mesh ref={ripple} position={[0, 2.32, 0]} rotation-x={-Math.PI / 2}><ringGeometry args={[0.3, 0.4, 32]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
+        <mesh position={[0, 0.03, 0]}><cylinderGeometry args={[0.82, 0.82, 0.06, 36]} /><meshStandardMaterial color="#DDEFF8" /></mesh>
+      </>)}
+      {s('sneeze', [-21, 0, 5.4], <>
+        <B s={[1.8, 1, 1.1]} p={[0, 0, 0]} c="#7FC8C0" />
+        <mesh position={[0, 1.25, 0]} scale={[0.5, 0.45, 0.35]}><sphereGeometry args={[1, 16, 12]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
+        <group ref={sneeze} position={[0.6, 2.2, 0.3]}>
+          {[[0, 0], [0.45, 0.2], [-0.4, 0.25], [0.15, 0.5], [0.6, -0.2]].map(([x, y], i) => <mesh key={i} position={[x, y, 0]}><sphereGeometry args={[0.3, 14, 10]} /><meshStandardMaterial color="#DCEFFA" transparent opacity={0.85} /></mesh>)}
+        </group>
+      </>)}
+
+      {/* the right end: a white blood cell guard with a shield (the body's fighters), a big knee with a
+          plaster (cuts and scabs), the dome under the lungs that jumps (hiccups), a big arm with goosebumps,
+          a runner's sweat drop, and a little cloud by a bowl of beans (farts) */}
+      {s('immune', [21, 0, -4.4], <group ref={guard}>
+        <mesh position={[0, 1.6, 0]} scale={[1.2, 1.4, 1]}><sphereGeometry args={[1, 32, 24]} /><meshStandardMaterial color="#F4F6FB" roughness={0.5} /></mesh>
+        <mesh position={[0, 1.5, 0.35]} scale={[0.45, 0.4, 0.45]}><sphereGeometry args={[1, 20, 16]} /><meshStandardMaterial color="#B9A8E6" /></mesh>
+        {[1, -1].map((side) => <mesh key={side} position={[side * 0.4, 2.3, 0.88]}><sphereGeometry args={[0.13, 12, 10]} /><meshStandardMaterial color="#1B1B1B" /></mesh>)}
+        <mesh position={[1.25, 1.5, 0.45]} rotation-y={-0.5} scale={[1, 1.2, 1]}><cylinderGeometry args={[0.6, 0.6, 0.12, 6]} /><meshStandardMaterial color="#3B7FD0" /></mesh>
+      </group>)}
+      {s('scab', [24.8, 0, -3.6], <>
+        <Rod p={[0, 1.6, 0]} h={1.8} r={0.55} c="#F2B8A0" rz={0.5} />
+        <Rod p={[0.95, 0.75, 0]} h={1.5} r={0.5} c="#F2B8A0" rz={-0.3} />
+        <mesh position={[0.4, 2.15, 0]} scale={[0.75, 0.6, 0.62]}><sphereGeometry args={[1, 24, 18]} /><meshStandardMaterial color="#F2B8A0" /></mesh>
+        <B s={[0.9, 0.5, 0.06]} p={[0.45, 1.9, 0.6]} c="#E8B27A" />
+        <mesh position={[0.45, 2.15, 0.64]} scale={[0.18, 0.13, 0.04]}><sphereGeometry args={[1, 12, 10]} /><meshStandardMaterial color="#8C4A36" /></mesh>
+      </>)}
+      {s('hiccups', [13.6, 0, -4.8], <>
+        <Rod p={[0, 1.3, 0]} h={2.6} r={0.12} c="#B07A4A" />
+        {[1, -1].map((side) => <mesh key={side} position={[side * 0.65, 3.6, 0]} scale={[0.55, 0.85, 0.5]}><sphereGeometry args={[1, 24, 18]} /><meshStandardMaterial color="#F48FA0" /></mesh>)}
+        <group ref={dome}><mesh position={[0, 2.75, 0]} rotation-x={Math.PI} scale={[1.4, 0.45, 0.9]}><sphereGeometry args={[1, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#E2554F" side={2} /></mesh></group>
+      </>)}
+      {s('goosebumps', [24.8, 0, 4.6], <>
+        <B s={[1.6, 0.4, 1.2]} p={[0, 0, 0]} c="#B07A4A" />
+        <Rod p={[0, 1.9, 0]} h={2.8} r={0.5} c="#F2B8A0" />
+        {Array.from({ length: 9 }, (_, i) => (
+          <group key={i} position={[Math.cos(i * 2.1) * 0.48, 1.1 + i * 0.3, 0.2 + Math.sin(i * 2.1) * 0.25]}>
+            <mesh scale={0.09}><sphereGeometry args={[1, 8, 6]} /><meshStandardMaterial color="#E9A088" /></mesh>
+            <mesh ref={(m) => { hairs.current[i] = m }} position={[0, 0.02, 0]}><boxGeometry args={[0.025, 0.35, 0.025]} /><meshStandardMaterial color="#5B3A28" /></mesh>
+          </group>
+        ))}
+        <mesh position={[0.9, 3.8, 0.3]} scale={0.3}><octahedronGeometry args={[1]} /><meshStandardMaterial color="#BFE3F5" /></mesh>
+      </>)}
+      {s('sweat', [21.2, 0, 1.4], <>
+        <mesh position={[0, 3.6, 0]} scale={[0.9, 0.9, 0.8]}><sphereGeometry args={[1, 28, 20]} /><meshStandardMaterial color="#FFD9A8" /></mesh>
+        <mesh position={[0, 4.15, 0]} rotation-x={Math.PI / 2} scale={[1, 0.85, 1]}><torusGeometry args={[0.85, 0.12, 10, 32]} /><meshStandardMaterial color="#E6261F" /></mesh>
+        <Rod p={[0, 1.4, 0]} h={2.6} r={0.12} c="#B07A4A" />
+        <mesh ref={drip} position={[0.75, 3.2, 0.4]} scale={[0.18, 0.26, 0.18]}><sphereGeometry args={[1, 16, 12]} /><meshStandardMaterial color="#5FB4FF" transparent opacity={0.85} /></mesh>
+      </>)}
+      {s('fart', [20.4, 0, 5.6], <>
+        <mesh position={[0, 0.35, 0]}><cylinderGeometry args={[0.8, 0.55, 0.7, 28]} /><meshStandardMaterial color="#F4F6FB" /></mesh>
+        {Array.from({ length: 8 }, (_, i) => <mesh key={i} position={[Math.cos(i) * 0.4, 0.72, Math.sin(i) * 0.4]} scale={[0.16, 0.1, 0.1]}><sphereGeometry args={[1, 10, 8]} /><meshStandardMaterial color="#A0522D" /></mesh>)}
+        <group ref={puff} position={[0, 1.2, 0]}>
+          {[[0, 0], [0.4, 0.15], [-0.35, 0.2], [0.1, 0.4]].map(([x, y], i) => <mesh key={i} position={[x, y, 0]}><sphereGeometry args={[0.3, 14, 10]} /><meshStandardMaterial color="#B8E07A" transparent opacity={0.75} /></mesh>)}
+        </group>
+      </>)}
+
+
+      {!tour && <Bubbles spots={spots} live={live} pins={pins} lift={LIFT} anchor={ANCHOR} />}
     </>
   )
 }
@@ -644,34 +846,48 @@ function Fit() {
   useEffect(() => {
     const cam = camera as typeof camera & { fov: number }
     const tan = Math.tan((cam.fov * Math.PI) / 360) * (size.width / size.height)
-    const d = Math.max((size.width < size.height ? 6.5 : 19.5) / tan, 21)
+    const d = Math.max((size.width < size.height ? 6.5 : 30.5) / tan, 21)
     camera.position.copy(new Vector3(0, 6.2, 0).add(new Vector3(0, 0.12, 1).normalize().multiplyScalar(d)))
   }, [camera, size.width, size.height])
   return null
 }
 
-/** ids: the shelf's topics that exist. */
+/** ids: the shelf's topics that exist. A phone gets the tour (see TourCamera); a bigger screen the free room with bubbles. */
 export default function Body3D({ ids }: { ids: string[] }) {
   const still = useReducedMotion() ?? false
   const pins = useRef<Record<string, HTMLAnchorElement | null>>({})
+  const spots = useRef<Record<string, Group | null>>({})
   const { held, props } = useHold()
   const live = new Set(ids.filter((id) => id in names))
+  const phone = usePhone()
+  const tour = useTour('body', [...live])
+  const swipe = useSwipe(tour.step)
   useEffect(() => () => { document.body.style.cursor = '' }, [])
   return (
-    <div className="street3d world-body" role="group" aria-label="3D 人體：點身體的部分打開主題 A 3D body: tap a part to open its topic" {...props}>
-      <Canvas shadows="soft" camera={{ position: [0, 9, 30], fov: 42 }} dpr={[1, 2]}>
-        <Fit />
-        <World live={live} pins={pins} still={still} held={held} />
-        <OrbitControls target={[0, 6.2, 0]} enableDamping minDistance={8} maxDistance={50} screenSpacePanning={false}
-          onChange={(e) => {
-            // Sliding stays in the room: only left and right.
-            const t = (e?.target as unknown as { target: Vector3 } | undefined)?.target
-            if (t) t.set(Math.max(-13.5, Math.min(13.5, t.x)), 6.2, 0)
-          }}
-          minPolarAngle={0.9} maxPolarAngle={1.62} minAzimuthAngle={-1.1} maxAzimuthAngle={1.1} />
-      </Canvas>
-      <BubbleLinks live={live} pins={pins} names={names} />
-      <p className="scene-hint">一指轉，兩指滑或縮放，點身體或泡泡；手放上去，會動的東西會停 One finger turns, two slide or zoom. Touch it and moving things stop</p>
+    <div className={phone ? 'world-tour' : undefined}>
+      <div className={phone ? 'street3d world-body tour' : 'street3d world-body'} role="group" {...(phone ? swipe : props)}
+        aria-label={phone ? '3D 人體：滑一下看下一個 A 3D body: swipe to see the next thing' : '3D 人體：點身體的部分打開主題 A 3D body: tap a part to open its topic'}>
+        <Canvas shadows="soft" camera={{ position: [0, 9, 30], fov: 42 }} dpr={[1, 2]}>
+          <TourCtx.Provider value={phone ? tour : null}>
+            {!phone && <Fit />}
+            <World live={live} pins={pins} still={still} held={held} spots={spots} tour={phone} />
+            {phone ? <TourCamera spots={spots} ids={[...live]} at={tour.at} still={still} onOrder={tour.setOrder} /> : (
+              <OrbitControls target={[0, 6.2, 0]} enableDamping minDistance={8} maxDistance={50} screenSpacePanning={false}
+                onChange={(e) => {
+                  // Sliding stays in the room: only left and right.
+                  const t = (e?.target as unknown as { target: Vector3 } | undefined)?.target
+                  if (t) t.set(Math.max(-22, Math.min(22, t.x)), 6.2, 0)
+                }}
+                minPolarAngle={0.9} maxPolarAngle={1.62} minAzimuthAngle={-1.1} maxAzimuthAngle={1.1} />
+            )}
+          </TourCtx.Provider>
+        </Canvas>
+        {phone ? <TourSteps step={tour.step} /> : <>
+          <BubbleLinks live={live} pins={pins} names={names} />
+          <p className="scene-hint">一指轉，兩指滑或縮放，點身體或泡泡；手放上去，會動的東西會停 One finger turns, two slide or zoom. Touch it and moving things stop</p>
+        </>}
+      </div>
+      {phone && <TourCard at={tour.at} order={tour.order} names={names} />}
     </div>
   )
 }

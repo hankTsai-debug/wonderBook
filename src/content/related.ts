@@ -1,5 +1,5 @@
 // Topics that belong together, shown as "也看看 See also" under the quiz. Each pair links both ways.
-// Hank chose these on 2026-12-21 from a list of 100; he removed 9. 指甲 got two links when it was added; 大樓, 橋 and 起重機 got six.
+// Hank chose these on 2026-12-21 from a list of 100; he removed 9. 指甲 got two links when it was added; 大樓, 橋 and 起重機 got six. The 20 body topics of 2026-12-23 got 27, for Hank to check in the review page.
 import { findTopic, type Topic } from './index.ts'
 
 export const RELATED: [string, string][] = [
@@ -69,6 +69,33 @@ export const RELATED: [string, string][] = [
   ['nails', 'hair'], // 都是角蛋白做的 Both are made of keratin
   ['nails', 'skin'], // 指甲從皮膚長出來 Nails grow from skin
   ['skin', 'heat'], // 流汗讓身體涼下來 Sweat cools you down
+  ['eyes', 'blinking'], // 眨眼保護眼睛 Blinking keeps eyes safe
+  ['eyes', 'brain'], // 眼睛把看到的送到大腦 Eyes send what they see to the brain
+  ['nose', 'tongue'], // 聞和嘗一起合作 Smell and taste work together
+  ['nose', 'sneeze'], // 鼻涕和噴嚏 Snot and sneezes
+  ['tongue', 'teeth'], // 舌頭和牙齒一起吃東西 Tongue and teeth eat together
+  ['voice', 'lungs'], // 肺送出空氣，聲帶才會抖 Air from the lungs makes the folds buzz
+  ['voice', 'sound'], // 聲音是震動 Sound is a buzz in the air
+  ['yawn', 'sleep'], // 想睡就打哈欠 Sleepy yawns
+  ['germs', 'nails'], // 細菌躲在指甲下 Germs hide under nails
+  ['germs', 'immune'], // 身體怎麼打細菌 How the body fights germs
+  ['germs', 'sneeze'], // 噴嚏會散播細菌 Sneezes spread germs
+  ['immune', 'blood'], // 白血球在血液裡 White cells live in blood
+  ['scab', 'blood'], // 血小板做成痂 Platelets make the scab
+  ['fart', 'stomach'], // 消化時做出氣體 Digestion makes gas
+  ['water-body', 'sweat'], // 流汗會失去水 Sweat uses up water
+  ['water-body', 'kidneys'], // 腎臟管身體的水 Kidneys look after the body's water
+  ['sweat', 'skin'], // 汗從皮膚出來 Sweat comes out of skin
+  ['goosebumps', 'hair'], // 小肌肉把毛拉起來 Tiny muscles pull hairs up
+  ['hiccups', 'lungs'], // 肺下面的橫膈膜 The diaphragm under the lungs
+  ['kidneys', 'blood'], // 腎臟清潔血液 Kidneys clean the blood
+  ['nerves', 'brain'], // 神經把訊息送到大腦 Nerves carry messages to the brain
+  ['joints', 'bones'], // 骨頭在關節相接 Bones meet at joints
+  ['joints', 'muscles'], // 肌肉拉動關節 Muscles move joints
+  ['growing', 'bones'], // 骨頭的生長板 Growth plates in bones
+  ['growing', 'sleep'], // 睡覺時長高 Growing while you sleep
+  ['fingerprints', 'nails'], // 都在手指尖 Both are on your fingertips
+  ['belly-button', 'stomach'], // 出生前從臍帶得到養分 Food came through the cord before birth
   ['sound', 'sound-on-mars'], // 聲音怎麼傳 How sound travels
   ['float-sink', 'water-pressure'], // 水會往上推 Water pushes up
   ['simple-machines', 'elevator'], // 電梯用滑輪 A lift uses pulleys

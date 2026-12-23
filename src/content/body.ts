@@ -27,6 +27,157 @@ const HEALTHY_EATING = 'https://www.nemours.org/kidshealth/parents/articles/habi
 const NAIL_GROWTH = 'https://www.informedhealth.org/structure-of-the-nails.html'
 // KidsHealth "Hand Washing": scrub "under the nails where germs like to hang out", lather for about 20 seconds.
 const HAND_WASHING = 'https://www.nemours.org/kidshealth/parents/articles/hand-washing.html'
+// KidsHealth "Your Child's Eyes": light enters through the pupil, the lens focuses it on the retina at the back
+// of the eye, the retina turns it into nerve signals, and the optic nerve carries them to the brain. The retina
+// has three types of cones, for red, green and blue, which together let us see millions of colours.
+const EYES_NEMOURS = 'https://www.nemours.org/kidshealth/parents/articles/eyes.html'
+// American Academy of Ophthalmology "Depth Perception": our two eyes see an object from slightly different
+// angles, and the brain compares the two views to form one image; depth perception is the ability to see in
+// three dimensions and judge how far away an object is.
+const DEPTH_AAO = 'https://www.aao.org/eye-health/tips-prevention/depth-perception'
+// AAO "The Sun, UV Light and Your Eyes": "Never look directly at the sun", at any time, including during an
+// eclipse, because it can damage the retina; clouds don't block UV light; children need hats and sunglasses;
+// broad-brimmed hats are best; choose sunglasses that block UV.
+const SUN_AAO = 'https://www.aao.org/eye-health/tips-prevention/sun'
+// KidsHealth "Your Child's Nose": you breathe air in through the nostrils; receptors on the roof of the nasal
+// cavity sense odour molecules that travel through the air; there are about 10 million of them; signals go to
+// the olfactory bulb under the front of the brain, then to other parts of the brain; the brain can recognise
+// about 10,000 smells; smell warns you about rotten food and smoke.
+const NOSE_NEMOURS = 'https://www.nemours.org/kidshealth/parents/articles/nose.html'
+// NIDCD "Smell Disorders": smells reach the smell cells two ways, through the nostrils and through a channel
+// from the roof of the throat to the nose; chewing food releases aromas that take the second way; when a cold
+// stuffs up the nose, odours can't reach the cells, you lose much of a food's flavour and food tastes bland.
+const SMELL_NIDCD = 'https://www.nidcd.nih.gov/health/smell-disorders'
+// NIDCD "Taste Disorders": taste cells sit in taste buds; many of the small bumps on the tongue contain taste
+// buds; you have about 10,000 at birth; food releases tiny molecules that stimulate them, and they send messages
+// through taste nerves to the brain. The five basic tastes are sweet, sour, bitter, salty and umami (savoury,
+// as in chicken broth, meat extracts and some cheeses). Separate taste regions on the tongue are "a common
+// misconception": the different types of taste cells are scattered throughout the tongue.
+const TASTE_NIDCD = 'https://www.nidcd.nih.gov/health/taste-disorders'
+// KidsHealth "Your Child's Mouth and Teeth": the tongue is a bundle of muscles from the floor of the mouth; it
+// pushes food to the teeth; soft food is pushed to the back of the mouth to be swallowed; lips, tongue and teeth
+// form words, and the tongue strikes the teeth or the roof of the mouth for some sounds.
+const MOUTH_NEMOURS = 'https://www.nemours.org/kidshealth/parents/articles/mouth-teeth.html'
+// Cleveland Clinic "Vocal Cords": the vocal cords (vocal folds) are two bands of muscle inside the voice box
+// (larynx); they open when you breathe so air flows freely; when you speak they close in the middle of the air
+// you breathe out and vibrate, which makes the sound of your voice; they may vibrate hundreds of times a second;
+// thicker vocal cords make a lower pitch.
+const VOCAL_FOLDS_CC = 'https://my.clevelandclinic.org/health/body/24456-vocal-cords'
+// Alberta Health Services "How your voice works": put your fingers on your neck under your chin and swallow to
+// feel the larynx move up and down; then hum to feel it vibrate against your fingers; air from your lungs makes
+// the vocal folds vibrate and come together in a wave motion.
+const VOICE_AHS = 'https://myhealth.alberta.ca/speech-language-hearing/voice-and-resonance/how-your-voice-works'
+// Cleveland Clinic "Yawning": a yawn is a long breath in, a strong stretch of the muscles around the mouth and
+// throat, then a quick breath out; it usually lasts four to seven seconds. Seeing or hearing others yawn can set
+// one off ("contagious yawning"), it is hard to stop, it happens more with loved ones, and researchers think it
+// is related to empathy. Tiredness is the most common trigger, with boredom and waking up. Scientists have
+// several theories but none are certain: staying alert, brain cooling, and communication; the old "more oxygen"
+// theory was discarded because a lack of oxygen doesn't cause more yawning.
+const YAWN_CC = 'https://my.clevelandclinic.org/health/symptoms/yawning'
+// KidsHealth "Fighting Germs": germs are microscopic bacteria, viruses, fungi and protozoa that can cause
+// disease; they can lead to sniffles, sneezing, coughing and fever.
+const GERMS_WHAT = 'https://www.nemours.org/kidshealth/parents/articles/fighting-germs.html'
+// CDC "About Handwashing": germs spread when you touch your eyes, nose and mouth with unwashed hands, eat with
+// unwashed hands, touch objects with germs on them, or sneeze into your hands and then touch people or objects.
+const GERMS_SPREAD = 'https://www.cdc.gov/clean-hands/about/index.html'
+// KidsHealth "Immune System": the immune system is the body's defence against infections; phagocytes chew up
+// invaders; lymphocytes help the body remember and destroy them; B cells find targets like military
+// intelligence and T cells destroy invaders like soldiers; B cells make antibodies that lock onto antigens
+// and usually stay in the body; immunizations let the body make antibodies without making someone sick.
+const IMMUNE = 'https://www.nemours.org/kidshealth/parents/articles/immune-system.html'
+// KidsHealth "Fever": a fever is 100.4°F (38°C) or higher; most fevers come from infections and help the
+// body's immune system kick into action and fight off germs.
+const FEVER = 'https://www.nemours.org/kidshealth/parents/articles/fever.html'
+// Cleveland Clinic "Scab": a scab is a dried blood clot that stops bleeding and protects the wound from germs
+// like a mini shield; it is made of platelets, red and white blood cells, fibrin (a sticky string-like protein
+// that forms a mesh) and plasma; it stays until new skin grows underneath, usually at least a week, then falls
+// off; peeling it early removes new skin, slows healing and makes scar tissue more likely.
+const SCAB = 'https://my.clevelandclinic.org/health/body/scab'
+// KidsHealth "What to Do About Cuts": most cuts are small and can be cared for at home; wash your hands, rinse
+// the cut with water, wash around it with mild soap, cover with a clean bandage changed each day; call the
+// doctor if it is red, swollen, tender, warm or draining pus.
+const CUTS = 'https://www.nemours.org/kidshealth/parents/articles/cuts-sheet.html'
+// KidsHealth "Your Child's Nose": the moist mucous membrane makes mucus ("snot") that captures dust, germs and
+// small particles that could irritate the lungs; nose hairs trap larger particles like dirt or pollen; tiny
+// cilia move the mucus along; when something gets trapped you sneeze, which can send particles out at 100 mph.
+const NOSE = 'https://www.nemours.org/kidshealth/parents/articles/nose.html'
+// KidsHealth "Fighting Germs": most germs spread through the air in sneezes or coughs; cover your mouth and
+// nose with a tissue and throw it out, or sneeze into your elbow, not your hands.
+const GERMS = 'https://www.nemours.org/kidshealth/parents/articles/fighting-germs.html'
+// NIDDK "Symptoms & Causes of Gas in the Digestive Tract": everyone swallows a little air when eating and
+// drinking; swallowed air that is not burped up moves into the intestines and passes through the anus; you
+// swallow more air when you chew gum, drink fizzy drinks or eat too fast. Some gas is normal; people pass gas
+// on average 8 to 14 times a day, and experts consider up to 25 times a day normal.
+const GAS_CAUSES = 'https://www.niddk.nih.gov/health-information/digestive-diseases/gas-digestive-tract/symptoms-causes'
+// NIDDK "Eating, Diet, & Nutrition for Gas": carbohydrates the stomach and small intestine don't fully digest
+// reach the large intestine, where bacteria break them down and make gas; examples include beans, peas,
+// lentils, broccoli, cauliflower, apples, and milk.
+const GAS_FOOD = 'https://www.niddk.nih.gov/health-information/digestive-diseases/gas-digestive-tract/eating-diet-nutrition'
+// MSD Manual Consumer Version "About Body Water": water is one-half to two-thirds of an average person's weight,
+// higher (70%) at birth and in early childhood; it sits inside cells, around cells and in the blood. The body loses
+// water mostly as urine; a little less than a litre a day evaporates from the skin and is breathed out by the lungs;
+// heavy sweating (exercise, hot weather) loses much more.
+const BODY_WATER = 'https://www.msdmanuals.com/home/hormonal-and-metabolic-disorders/water-balance/about-body-water'
+// MedlinePlus "Water in diet": drink fluids when thirsty and with meals to get enough; there is no set amount to drink;
+// choose water over sweetened drinks (too many calories); some water comes from food and drinks like soup and milk.
+const WATER_DIET = 'https://medlineplus.gov/ency/article/002471.htm'
+// Cleveland Clinic "What Is Sweat & Why Do We Sweat?": sweat glands are small structures in the skin; each has a coil that
+// makes sweat and a tube (duct) that carries it to the surface; most are eccrine glands, spread all over the body; their
+// sweat is about 99% water, and sodium and chloride (table salt) make up most of the rest. When sweat reaches the skin it
+// evaporates (liquid to gas), which cools the skin and the tissues underneath, keeping the body near 37 °C.
+const SWEAT = 'https://my.clevelandclinic.org/health/body/sweat'
+// KidsHealth "Dehydration": kids can get dehydrated in hot weather or when very active; kids should drink often in hot
+// weather; active kids drink extra beforehand and take drink breaks about every 20 minutes.
+const DEHYDRATION = 'https://www.nemours.org/kidshealth/parents/articles/dehydration.html'
+// Harvard Health "Wondering about goosebumps? Of course you are": tiny muscles in the skin (arrectores pilorum) flex and
+// make hairs stand up; it is involuntary, run by the fight-or-flight nerves; you see goosebumps most when cold, and also
+// with fear, excitement, pride, awe and moving music or art; raised hairs trap a layer of warm air, which matters more
+// for furry animals than for humans; a threatened animal puffs out its fur to look bigger (the porcupine raises its
+// quills); in humans goosebumps may be a leftover from our ancestors.
+const GOOSEBUMPS = 'https://www.health.harvard.edu/blog/wondering-about-goosebumps-of-course-you-are-2020080320688'
+// KidsHealth "Hiccups": the diaphragm, the dome-shaped muscle at the bottom of the chest, gets irritated and has a spasm
+// (a sudden muscle squeeze you don't control); it pulls down in a jerky way, so air rushes into the throat; the air hits
+// the voice box, the vocal cords close suddenly, and you hiccup. Triggers: eating too quickly or too much, stomach or
+// throat irritation, feeling nervous or excited; slow down and chew well. Almost all hiccups last only a few minutes.
+const HICCUPS = 'https://www.nemours.org/kidshealth/parents/articles/hiccup.html'
+// KidsHealth "Urinary System & Kidneys": two bean-shaped kidneys under the ribcage in the back filter waste from the
+// blood and make urine; each has about one million tiny filters (nephrons); water and useful things go back into the
+// blood while waste and extra water become pee. Two thin tubes (ureters) carry pee to the bladder, a stretchy sac; when
+// it is full, nerves in its wall tell the brain. Urochrome makes pee yellow; drinking a lot makes more, paler pee.
+// To keep kidneys healthy: exercise, eat a nutritious diet, stay hydrated.
+const URINARY = 'https://www.nemours.org/kidshealth/parents/articles/urinary-system.html'
+// Cleveland Clinic "Reflexes": a reflex is a quick, automatic movement; on a hot surface, a sensory neuron carries a
+// message to the spinal cord, where it connects to a motor neuron; the brain gets the message only after the response.
+// The knee-jerk test (tap a tendon just below the kneecap, the leg kicks out) helps show how well the nervous system
+// works. Blinking (to prevent eye harm) and gagging (to prevent choking) are reflexes.
+const REFLEXES = 'https://my.clevelandclinic.org/health/body/reflexes'
+// KidsHealth "Growth Plate Fractures": growth plates are areas of active, new bone growth near the ends of bones, made
+// of cartilage, a rubbery, flexible material; when kids are done growing they harden into solid bone, in girls around
+// ages 13–15 and in boys around ages 15–17.
+const GROWTH_PLATES = 'https://www.nemours.org/kidshealth/parents/articles/growth-plate-injuries.html'
+// Cleveland Clinic "Human Growth Hormone (HGH)": the pituitary gland, "a small, pea-sized" gland at the base of the
+// brain, releases HGH in pulses "throughout the day and night, with peaks that occur mostly during the night"; sleep
+// stimulates its release; HGH increases vertical growth in children, but once growth plates fuse it cannot make you taller.
+const GROWTH_HORMONE = 'https://my.clevelandclinic.org/health/articles/23309-human-growth-hormone-hgh'
+// KidsHealth "Growth Charts": "Kids grow at their own pace"; genetics, gender, nutrition, physical activity, health
+// problems, environment and hormones all play a role; girls and boys use different charts; one set is for ages 2–20.
+const GROWTH_CHARTS = 'https://www.nemours.org/kidshealth/parents/articles/growth-charts.html'
+// MedlinePlus Genetics "Are fingerprints determined by genetics?": fingerprints are patterns of skin ridges
+// (dermatoglyphs) on the finger pads, also on the palms and soles; basic whorl, arch and loop patterns; the ridges'
+// function "is not entirely clear, but they likely increase sensitivity to touch"; fingerprints are unique and have
+// long been used to identify people; "Even identical twins, who have the same DNA, have different fingerprints";
+// ridges begin to develop in the third month of fetal development, are fully formed by the sixth month, and stay the
+// same throughout life. It does NOT say the ridges help grip, so the text says they help you feel.
+const FINGERPRINTS = 'https://medlineplus.gov/genetics/understanding/traits/fingerprints/'
+// Cleveland Clinic "Umbilical Cord": a flexible, tube-like lifeline that "allows oxygen and nutrients to flow to the
+// fetus and carries away waste products"; it attaches at the spot that later becomes the belly button; cutting it
+// "is simple, routine and doesn't hurt your baby", because "the umbilical cord doesn't have nerves"; the stump
+// "typically dries up and falls off one to three weeks after birth", revealing the belly button.
+const UMBILICAL_CORD = 'https://my.clevelandclinic.org/health/body/umbilical-cord'
+// Cleveland Clinic "Navel (Belly Button)": the navel is a scar left over from the umbilical cord; the basic types are
+// informally the "innie" and the "outie"; soap, water and a fingertip keep it clean, then rinse and dry it well, so
+// germs don't move in. (It does not say how common each type is, so the text doesn't either.)
+const NAVEL = 'https://my.clevelandclinic.org/health/body/navel-belly-button'
 
 export const TOPICS: Topic[] = [
   {
@@ -983,6 +1134,1226 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '跑跑跳跳', en: 'Running and jumping' },
         { zh: '一直坐著看電視', en: 'Sitting and watching TV' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'eyes',
+    category: 'body',
+    title: { zh: '眼睛和看', en: 'Eyes and seeing' },
+    scene: 'eyes',
+    facts: [
+      {
+        focus: 'light',
+        source: EYES_NEMOURS,
+        text: {
+          little: { zh: '光進到眼睛，我們就看得見。', en: 'Light goes into your eyes, so you can see.' },
+          middle: {
+            zh: '光從黑黑的瞳孔進到眼睛裡。眼睛把光變成訊息，送到大腦。',
+            en: 'Light goes into your eye through the dark pupil. Your eye turns the light into messages for your brain.',
+          },
+          big: {
+            zh: '光穿過瞳孔和水晶體，照到眼睛後面的視網膜。視網膜上有三種視錐細胞，分別感覺紅、綠、藍光，讓我們看見好幾百萬種顏色。視神經再把訊息送到大腦。',
+            en: 'Light passes through the pupil and the lens onto the retina at the back of the eye. The retina has three kinds of cone cells, for red, green and blue light, so we can see millions of colours. The optic nerve carries the messages to the brain.',
+          },
+        },
+      },
+      {
+        focus: 'two',
+        source: DEPTH_AAO,
+        text: {
+          little: { zh: '兩隻眼睛幫你知道東西多遠。', en: 'Two eyes help you tell how far away things are.' },
+          middle: {
+            zh: '兩隻眼睛看同一個東西，角度有一點不一樣。大腦把兩個畫面合起來，就知道它有多遠。',
+            en: 'Your two eyes see a thing from slightly different angles. Your brain puts the two pictures together to tell how far away it is.',
+          },
+          big: {
+            zh: '兩隻眼睛從稍微不同的角度看東西。大腦比較這兩個畫面，合成一個立體的影像。判斷東西有多遠的能力，叫做深度知覺。',
+            en: 'Your two eyes see an object from slightly different angles. Your brain compares the two views and makes one picture with depth. The ability to judge how far away things are is called depth perception.',
+          },
+        },
+      },
+      {
+        focus: 'protect',
+        source: SUN_AAO,
+        text: {
+          little: { zh: '千萬不要直接看太陽。', en: 'Never look straight at the sun.' },
+          middle: {
+            zh: '直接看太陽，會傷到眼睛。到外面玩時，可以戴帽子和太陽眼鏡。',
+            en: 'Looking straight at the sun can hurt your eyes. When you play outside, wear a hat and sunglasses.',
+          },
+          big: {
+            zh: '不要直接看太陽，日食時也不行，不然會傷到眼睛後面的視網膜。紫外線是看不見的陽光，陰天也會穿過雲層。所以出門時，戴上能擋紫外線的太陽眼鏡和寬邊帽子。',
+            en: 'Never look straight at the sun, even during an eclipse, or it can hurt the retina at the back of your eye. UV is sunlight you cannot see, and it passes through clouds. So outside, wear sunglasses that block UV and a wide hat.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '兩隻眼睛一起看，可以幫我們知道什麼？', en: 'What do your two eyes together help you tell?' },
+      answers: [
+        { zh: '東西有多遠', en: 'How far away things are' },
+        { zh: '東西有多重', en: 'How heavy things are' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'nose',
+    category: 'body',
+    title: { zh: '鼻子和聞', en: 'Nose and smell' },
+    scene: 'nose',
+    facts: [
+      {
+        focus: 'air',
+        source: NOSE_NEMOURS,
+        text: {
+          little: { zh: '氣味跟著空氣飄進鼻子。', en: 'Smells float on the air into your nose.' },
+          middle: {
+            zh: '氣味是很小很小的分子，在空氣裡飄。你吸氣時，它們就跟著空氣進到鼻子。',
+            en: 'Smells are made of tiny bits called odour molecules that float in the air. When you breathe in, they go into your nose.',
+          },
+          big: {
+            zh: '氣味分子很小，在空氣中飄來飄去。吸氣時，它們跟著空氣進到鼻孔，往上到鼻子後面空間的頂端。聞到煙味或壞掉的食物，鼻子會提醒你要小心。',
+            en: 'Odour molecules are tiny and travel through the air. When you breathe in, they ride the air into your nostrils and up to the roof of the space behind your nose. Smelling smoke or rotten food warns you to be careful.',
+          },
+        },
+      },
+      {
+        focus: 'brain',
+        source: NOSE_NEMOURS,
+        text: {
+          little: { zh: '鼻子把氣味告訴大腦。', en: 'Your nose tells your brain about smells.' },
+          middle: {
+            zh: '鼻子深處有很多聞氣味的小感應器。它們把訊息送到大腦，大腦就知道那是什麼味道。',
+            en: 'Deep in your nose are lots of tiny smell sensors. They send messages to your brain, and your brain works out what the smell is.',
+          },
+          big: {
+            zh: '鼻子深處大約有 1000 萬個嗅覺受器，也就是感覺氣味的小感應器。它們把訊號送到大腦前方下面的嗅球，再送到大腦其他地方。大腦認得出大約 1 萬種氣味。',
+            en: 'Deep in your nose are about 10 million smell receptors, tiny sensors for odours. They send signals to the olfactory bulb under the front of the brain, then on to other parts of the brain. Your brain can recognise about 10,000 different smells.',
+          },
+        },
+      },
+      {
+        focus: 'taste',
+        source: SMELL_NIDCD,
+        text: {
+          little: { zh: '鼻子塞住，食物就沒什麼味道。', en: 'With a blocked nose, food tastes flat.' },
+          middle: {
+            zh: '嚼東西時，食物的香味從喉嚨後面跑到鼻子。感冒鼻塞時，香味過不去，食物吃起來就淡淡的。',
+            en: 'When you chew, food smells go from the back of your throat up to your nose. With a stuffy nose from a cold, they cannot get through, so food tastes bland.',
+          },
+          big: {
+            zh: '氣味有兩條路到鼻子：一條從鼻孔，一條從喉嚨頂端通到鼻子的通道。嚼東西時放出的香味，走第二條路。感冒鼻塞擋住這條路，食物的風味就少了很多。',
+            en: 'Smells reach your nose two ways: through your nostrils, and through a channel from the roof of your throat. Smells from chewed food take the second way. When a cold blocks it, food loses much of its flavour.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '鼻子塞住時，食物吃起來會怎樣？', en: 'When your nose is blocked, how does food taste?' },
+      answers: [
+        { zh: '淡淡的，沒什麼味道', en: 'Bland, with little flavour' },
+        { zh: '比平常更香', en: 'Tastier than usual' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'tongue',
+    category: 'body',
+    title: { zh: '舌頭和味道', en: 'Tongue and taste' },
+    scene: 'tongue',
+    facts: [
+      {
+        focus: 'buds',
+        source: TASTE_NIDCD,
+        text: {
+          little: { zh: '舌頭上的小點點會嘗味道。', en: 'Tiny bumps on your tongue help you taste.' },
+          middle: {
+            zh: '舌頭上有很多小突起，裡面藏著味蕾。味蕾嘗到味道，就送訊息給大腦。',
+            en: 'Your tongue has lots of small bumps, and many hold taste buds. Taste buds send messages to your brain about what you taste.',
+          },
+          big: {
+            zh: '舌頭上很多小突起裡，藏著一群群的味覺細胞，叫做味蕾。剛出生時，我們大約有 1 萬個味蕾。食物在嘴裡放出很小的分子，味蕾感覺到，就經過神經告訴大腦。',
+            en: 'Many small bumps on your tongue hold groups of taste cells called taste buds. A newborn baby has about 10,000 taste buds. Food gives off tiny molecules in your mouth, and taste buds send messages through nerves to your brain.',
+          },
+        },
+      },
+      {
+        focus: 'five',
+        source: TASTE_NIDCD,
+        text: {
+          little: { zh: '舌頭嘗得出甜、酸、鹹、苦。', en: 'Your tongue can taste sweet, sour, salty and bitter.' },
+          middle: {
+            zh: '基本味道有五種：甜、酸、鹹、苦和鮮味。整個舌頭都嘗得到這五種味道。',
+            en: 'There are five basic tastes: sweet, sour, salty, bitter and umami. Your whole tongue can taste all five.',
+          },
+          big: {
+            zh: '五種基本味道是甜、酸、鹹、苦和鮮味。鮮味是雞湯和肉裡濃濃的好味道。舌頭不同地方嘗不同味道，這是錯的，每種味覺細胞都散布在整個舌頭上。',
+            en: 'The five basic tastes are sweet, sour, salty, bitter and umami. Umami is the savoury taste in chicken broth and meat. It is a myth that parts of the tongue taste different things, because each kind of taste cell is spread all over the tongue.',
+          },
+        },
+      },
+      {
+        focus: 'muscle',
+        source: MOUTH_NEMOURS,
+        text: {
+          little: { zh: '舌頭幫你說話，也幫你吃東西。', en: 'Your tongue helps you talk and eat.' },
+          middle: {
+            zh: '舌頭是一束肌肉，會把食物推到牙齒那邊。說話時，舌頭也幫忙發出很多聲音。',
+            en: 'Your tongue is a bundle of muscles that pushes food to your teeth. When you talk, it helps make many sounds.',
+          },
+          big: {
+            zh: '舌頭是從嘴巴底部長出來的一束肌肉。吃東西時，它把食物推到牙齒那邊；食物變軟了，就被推到嘴巴後面吞下去。說某些音時，舌頭會碰到牙齒或上顎，也就是嘴巴的頂部。',
+            en: 'Your tongue is a bundle of muscles that rises from the floor of your mouth. When you eat, it pushes food to your teeth, and soft food is pushed to the back of your mouth to swallow. For some sounds, your tongue touches your teeth or the roof of your mouth.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '舌頭上不同的地方，會嘗不同的味道嗎？', en: 'Does each part of your tongue taste something different?' },
+      answers: [
+        { zh: '不會，整個舌頭都嘗得到每種味道', en: 'No, your whole tongue tastes every kind' },
+        { zh: '會，只有舌尖嘗得到甜', en: 'Yes, only the tip tastes sweet' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'voice',
+    category: 'body',
+    title: { zh: '我們怎麼發出聲音？', en: 'How do we make sounds?' },
+    scene: 'voice',
+    facts: [
+      {
+        focus: 'folds',
+        source: VOCAL_FOLDS_CC,
+        text: {
+          little: { zh: '喉嚨裡有兩條小帶子，會抖出聲音。', en: 'Two little bands in your throat shake to make sounds.' },
+          middle: {
+            zh: '喉嚨的喉頭裡，有兩條肌肉做的聲帶。說話時，從肺出來的空氣讓聲帶抖動，就發出了聲音。',
+            en: 'Your voice box holds two bands of muscle called vocal folds. When you talk, air from your lungs makes them shake, and that makes sound.',
+          },
+          big: {
+            zh: '呼吸時，兩條聲帶打開，讓空氣自由進出。說話時，聲帶在中間靠攏，吐出的空氣讓它們振動，每秒可以振動好幾百次。聲帶比較厚，聲音就比較低。',
+            en: 'When you breathe, your two vocal folds open so air can flow freely. When you speak, they close together, and the air you breathe out makes them vibrate, up to hundreds of times a second. Thicker vocal folds make a deeper voice.',
+          },
+        },
+      },
+      {
+        focus: 'buzz',
+        source: VOICE_AHS,
+        text: {
+          little: { zh: '摸著喉嚨哼歌，會覺得抖抖的。', en: 'Hum with fingers on your neck to feel a buzz.' },
+          middle: {
+            zh: '把手指輕輕放在下巴下面的脖子上。哼一哼，就會感覺喉頭在抖。',
+            en: 'Put your fingers gently on your neck, under your chin. Hum, and you can feel your voice box buzz.',
+          },
+          big: {
+            zh: '把手指放在下巴下面的脖子上，吞一口口水，會摸到喉頭上下動。接著哼一哼，喉頭就在手指下面抖動。這是因為肺吐出的空氣，讓聲帶像波浪一樣振動。',
+            en: 'Put your fingers on your neck under your chin and swallow: you can feel your voice box move up and down. Now hum, and it buzzes under your fingers. Air from your lungs makes your vocal folds vibrate in a wave.',
+          },
+        },
+      },
+      {
+        focus: 'shape',
+        source: MOUTH_NEMOURS,
+        text: {
+          little: { zh: '嘴唇和舌頭，把聲音變成字。', en: 'Your lips and tongue turn sounds into words.' },
+          middle: {
+            zh: '說話時，嘴唇、舌頭和牙齒一起合作。它們控制空氣怎麼離開嘴巴，做出一個個的字。',
+            en: 'When you talk, your lips, tongue and teeth work together. They control how air leaves your mouth to shape words.',
+          },
+          big: {
+            zh: '嘴唇、舌頭和牙齒控制空氣怎麼離開嘴巴，把聲音變成一個個的字。說某些音時，舌頭會碰到牙齒或上顎，也就是嘴巴的頂部。',
+            en: 'Your lips, tongue and teeth control how air leaves your mouth, and this shapes sounds into words. For some sounds, your tongue taps your teeth or the roof of your mouth.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '說話時，是什麼在抖動發出聲音？', en: 'What shakes to make the sound of your voice?' },
+      answers: [
+        { zh: '喉嚨裡的聲帶', en: 'The vocal folds in your throat' },
+        { zh: '肚子裡的胃', en: 'The stomach in your belly' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'yawn',
+    category: 'body',
+    title: { zh: '我們為什麼打哈欠？', en: 'Why do we yawn?' },
+    scene: 'yawn',
+    facts: [
+      {
+        focus: 'stretch',
+        source: YAWN_CC,
+        text: {
+          little: { zh: '打哈欠時，嘴巴張大吸一口氣。', en: 'When you yawn, you open wide and breathe in.' },
+          middle: {
+            zh: '打哈欠時，你張大嘴巴，深深吸一口長長的氣。臉和喉嚨的肌肉伸展一下，再很快把氣吐出來。',
+            en: 'When you yawn, you open your mouth wide and take a long, deep breath. Muscles in your face and throat stretch, then you breathe out quickly.',
+          },
+          big: {
+            zh: '一個哈欠通常持續 4 到 7 秒。先長長吸一口氣，嘴巴和喉嚨周圍的肌肉用力伸展。最後肌肉放鬆，很快把氣吐出來。',
+            en: 'A yawn usually lasts four to seven seconds. You take a long breath in, and the muscles around your mouth and throat stretch hard. Then the muscles relax and you breathe out fast.',
+          },
+        },
+      },
+      {
+        focus: 'catch',
+        source: YAWN_CC,
+        text: {
+          little: { zh: '看到別人打哈欠，你也會想打。', en: 'When you see someone yawn, you may yawn too.' },
+          middle: {
+            zh: '看到或聽到別人打哈欠，你常常也會跟著打。哈欠會傳染，而且很難忍住。',
+            en: 'Seeing or hearing someone yawn often makes you yawn too. Yawns are catching, and they are hard to stop.',
+          },
+          big: {
+            zh: '看到或聽到別人打哈欠，就容易跟著打，這叫做傳染性哈欠。打哈欠的如果是很親近的家人，就更容易被傳染。科學家認為，這可能跟同理心有關，也就是能感受別人感覺的能力。',
+            en: 'Seeing or hearing someone yawn can set off your own yawn. This is called contagious yawning, and it happens more with people you are close to. Scientists think it may be linked to empathy, our ability to share how others feel.',
+          },
+        },
+      },
+      {
+        focus: 'why',
+        source: YAWN_CC,
+        text: {
+          little: { zh: '累了或無聊時，常常會打哈欠。', en: 'You often yawn when you are tired or bored.' },
+          middle: {
+            zh: '累了、無聊或剛睡醒時，我們常常打哈欠。為什麼呢，科學家還在研究。',
+            en: 'We often yawn when we are tired, bored or just awake. Scientists are still finding out why.',
+          },
+          big: {
+            zh: '科學家還不確定我們為什麼打哈欠，但有幾個想法。一個想法是打哈欠幫我們保持清醒，另一個想法是它可能讓大腦涼一點。以前很多人以為打哈欠是為了吸更多氧氣，但研究發現不是這樣。',
+            en: 'Scientists are not sure why we yawn, but they have some ideas. One idea is that yawning helps us stay awake, and another is that it may cool the brain a little. People once thought yawns were for getting more oxygen, but studies found that is not the reason.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '看到別人打哈欠，常常會怎樣？', en: 'What often happens when you see someone yawn?' },
+      answers: [
+        { zh: '你也會想打哈欠', en: 'You yawn too' },
+        { zh: '你會打噴嚏', en: 'You sneeze' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'germs',
+    category: 'body',
+    title: { zh: '細菌和洗手', en: 'Germs and washing hands' },
+    scene: 'germs',
+    facts: [
+      {
+        focus: 'tiny',
+        source: GERMS_WHAT,
+        text: {
+          little: { zh: '細菌小到眼睛看不見。', en: 'Germs are too small to see.' },
+          middle: {
+            zh: '細菌非常小，只用眼睛看不到。有些細菌會讓人生病。',
+            en: "Germs are so tiny that you can't see them with just your eyes. Some germs can make you ill.",
+          },
+          big: {
+            zh: '會讓人生病的小東西，有細菌，也有病毒。它們小到要用顯微鏡才看得到。它們跑進身體，可能讓人咳嗽、打噴嚏或發燒。',
+            en: 'Germs include bacteria and viruses. They are so small that you need a microscope to see them. Inside the body, germs can cause coughs, sneezes or a fever.',
+          },
+        },
+      },
+      {
+        focus: 'spread',
+        source: GERMS_SPREAD,
+        text: {
+          little: { zh: '細菌會跟著手到處跑。', en: 'Germs ride around on your hands.' },
+          middle: {
+            zh: '摸過的東西上，可能有細菌。用髒手摸眼睛、鼻子和嘴巴，細菌就會跑進身體。',
+            en: 'Things you touch can have germs on them. If you touch your eyes, nose or mouth with dirty hands, germs can get inside you.',
+          },
+          big: {
+            zh: '用手擋噴嚏，再去摸門把或別人的手，細菌就傳出去了。用沒洗的手拿東西吃，細菌也會跟著進到嘴巴。',
+            en: "If you sneeze into your hands and then touch a door handle or a friend's hand, you pass germs on. Eating with unwashed hands lets germs into your mouth too.",
+          },
+        },
+      },
+      {
+        focus: 'wash',
+        source: HAND_WASHING,
+        text: {
+          little: { zh: '用肥皂洗手，把細菌洗掉。', en: 'Wash with soap to get germs off.' },
+          middle: {
+            zh: '先把手弄濕，抹上肥皂。搓大約 20 秒，再沖乾淨、擦乾。',
+            en: 'Wet your hands and add soap. Scrub for about 20 seconds, then rinse and dry.',
+          },
+          big: {
+            zh: '用肥皂搓大約 20 秒，剛好唱兩次〈生日快樂歌〉。手指縫、手背、指甲下面和手腕都要搓到。吃東西前和上完廁所後，都要洗手。',
+            en: 'Lather with soap for about 20 seconds, the time it takes to sing "Happy Birthday" twice. Scrub between your fingers, the backs of your hands, under your nails and your wrists. Wash before you eat and after you use the toilet.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '用肥皂洗手，要搓大約多久？', en: 'How long should you scrub with soap?' },
+      answers: [
+        { zh: '大約 20 秒', en: 'About 20 seconds' },
+        { zh: '大約 2 秒', en: 'About 2 seconds' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'immune',
+    category: 'body',
+    title: { zh: '身體的保衛隊', en: "Your body's fighters" },
+    scene: 'immune',
+    facts: [
+      {
+        focus: 'white-cells',
+        source: IMMUNE,
+        text: {
+          little: { zh: '有些白血球會把病菌吃掉。', en: 'Some white blood cells gobble up germs.' },
+          middle: {
+            zh: '免疫系統是身體的保衛隊。有些白血球會吞掉病菌，有些會記住病菌的樣子。',
+            en: "Your immune system is your body's defence team. Some white blood cells swallow germs, and others remember what the germs look like.",
+          },
+          big: {
+            zh: '會吞掉病菌的白血球，叫吞噬細胞。另一種叫淋巴球，B 細胞負責找到目標。T 細胞像士兵，負責消滅入侵者。',
+            en: 'White blood cells that eat germs are called phagocytes. Others, called lymphocytes, work as a team. B cells find the targets, and T cells, like soldiers, destroy the invaders.',
+          },
+        },
+      },
+      {
+        focus: 'fever',
+        source: FEVER,
+        text: {
+          little: { zh: '發燒是身體在努力打病菌。', en: 'A fever helps your body fight germs.' },
+          middle: {
+            zh: '生病時，身體可能會發燒，幫免疫系統對抗病菌。覺得很熱、不舒服，要告訴大人。',
+            en: 'When you are ill, a fever may help your immune system fight germs. If you feel hot and unwell, tell a grown-up.',
+          },
+          big: {
+            zh: '體溫到攝氏 38 度或更高，就叫發燒。大部分的發燒，是因為細菌或病毒跑進身體，也就是感染。發燒讓免疫系統開始工作，對抗這些病菌。',
+            en: 'A fever means your body temperature is 38 °C or higher. Most fevers come from an infection, which means germs have got into the body. A fever helps the immune system kick into action against them.',
+          },
+        },
+      },
+      {
+        focus: 'vaccine',
+        source: IMMUNE,
+        text: {
+          little: { zh: '疫苗讓身體先學會打病菌。', en: 'Vaccines teach your body to fight germs.' },
+          middle: {
+            zh: '疫苗讓身體先認識一種病菌，但不會讓你生病。以後真的遇到它，身體就知道怎麼打敗它。',
+            en: "A vaccine shows your body a germ in a way that doesn't make you ill. Later, if that germ comes, your body already knows how to fight it.",
+          },
+          big: {
+            zh: 'B 細胞會做出抗體，抗體是一種會牢牢抓住特定病菌的蛋白質。抗體通常會留在身體裡，所以疫苗能讓身體先做好準備。',
+            en: 'B cells make antibodies, proteins that lock onto one particular germ. Antibodies usually stay in the body afterwards, so a vaccine lets the body get ready before the real germ arrives.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '發燒對身體有什麼幫助？', en: 'How does a fever help your body?' },
+      answers: [
+        { zh: '幫身體對抗病菌', en: 'It helps the body fight germs' },
+        { zh: '讓頭髮長得更快', en: 'It makes your hair grow faster' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'scab',
+    category: 'body',
+    title: { zh: '傷口和結痂', en: 'Cuts and scabs' },
+    scene: 'scab',
+    facts: [
+      {
+        focus: 'clot',
+        source: SCAB,
+        text: {
+          little: { zh: '血小板會把小傷口堵起來。', en: 'Platelets plug up a small cut.' },
+          middle: {
+            zh: '皮膚破了，血小板會幫忙做出血塊，止住流血。血塊乾了以後，就變成痂。',
+            en: 'When your skin breaks, platelets help make a clot that stops the bleeding. When the clot dries, it becomes a scab.',
+          },
+          big: {
+            zh: '痂是乾掉的血塊，裡面有血小板、紅血球、白血球和纖維蛋白。纖維蛋白是黏黏的長絲，會織成一張網，擋住血不再流出來。',
+            en: 'A scab is a dried blood clot made of platelets, red and white blood cells and fibrin. Fibrin is a sticky blood protein shaped like long strings, and it forms a net that stops the bleeding.',
+          },
+        },
+      },
+      {
+        focus: 'heal',
+        source: SCAB,
+        text: {
+          little: { zh: '痂下面，新的皮膚在長。', en: 'New skin grows under a scab.' },
+          middle: {
+            zh: '痂像一面小盾牌，把細菌擋在外面。不要摳它，摳了會把下面的新皮膚一起拉掉。',
+            en: "A scab is like a little shield that keeps germs out. Don't pick it, because that pulls off the new skin underneath.",
+          },
+          big: {
+            zh: '痂會一直留著，等下面長好新的皮膚，通常至少要一個星期，然後自己掉下來。太早把它撕掉，傷口會好得比較慢，也比較容易留疤。',
+            en: 'A scab stays until new skin has grown underneath, usually at least a week, and then it falls off by itself. Peeling it off too soon slows healing and makes a scar more likely.',
+          },
+        },
+      },
+      {
+        focus: 'care',
+        source: CUTS,
+        text: {
+          little: { zh: '受傷了，要告訴大人。', en: 'Tell a grown-up when you get a cut.' },
+          middle: {
+            zh: '大人會先洗手，再用清水沖傷口。然後，貼上一片乾淨的 OK 繃。',
+            en: 'A grown-up washes their hands, then rinses the cut with water. Then they cover it with a clean plaster.',
+          },
+          big: {
+            zh: '小傷口用清水沖乾淨，旁邊的皮膚用溫和的肥皂洗。再貼上乾淨的 OK 繃，每天換一次。傷口變紅、腫起來或很痛，就要去看醫生。',
+            en: 'Rinse a small cut with water and wash the skin around it with mild soap. Cover it with a clean plaster, and change it each day. If it gets red, swollen or sore, see a doctor.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '痂的下面，正在做什麼？', en: 'What is happening under a scab?' },
+      answers: [
+        { zh: '長出新的皮膚', en: 'New skin is growing' },
+        { zh: '長出新的指甲', en: 'A new nail is growing' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'sneeze',
+    category: 'body',
+    title: { zh: '打噴嚏和鼻涕', en: 'Sneezes and snot' },
+    scene: 'sneeze',
+    facts: [
+      {
+        focus: 'mucus',
+        source: NOSE,
+        text: {
+          little: { zh: '鼻涕會黏住灰塵和細菌。', en: 'Snot traps dust and germs.' },
+          middle: {
+            zh: '鼻子裡面會做出黏黏的鼻涕。鼻涕黏住灰塵和細菌，不讓它們跑進肺。',
+            en: "The inside of your nose makes sticky snot. Snot traps dust and germs, so they don't get into your lungs.",
+          },
+          big: {
+            zh: '鼻子裡有一層濕濕的黏膜，會做出黏液，也就是鼻涕。鼻毛擋住比較大的灰塵和花粉；更裡面還有很小的纖毛，會把黏液送走。',
+            en: 'The inside of your nose has a moist lining called a mucous membrane, which makes mucus, or snot. Nose hairs catch bigger bits like dirt and pollen, and tiny hairs called cilia move the mucus along.',
+          },
+        },
+      },
+      {
+        focus: 'sneeze',
+        source: NOSE,
+        text: {
+          little: { zh: '打噴嚏把灰塵噴出鼻子。', en: 'A sneeze blows dust out of your nose.' },
+          middle: {
+            zh: '有東西卡在鼻子裡，你就會打噴嚏。噴嚏很快，把東西噴出鼻子。',
+            en: 'When something gets stuck in your nose, you sneeze. A sneeze shoots it out of your nose very fast.',
+          },
+          big: {
+            zh: '鼻子裡卡住東西時，身體會打噴嚏，把它趕出去。噴嚏又快又有力，把這些小顆粒衝出鼻子。',
+            en: 'When something gets trapped in your nose, your body sneezes to push it out. A sneeze is fast and strong, and it blasts those bits out of your nose.',
+          },
+        },
+      },
+      {
+        focus: 'elbow',
+        source: GERMS,
+        text: {
+          little: { zh: '打噴嚏時，用手肘擋住。', en: 'Sneeze into your elbow.' },
+          middle: {
+            zh: '打噴嚏時，用衛生紙蓋住嘴巴和鼻子，再丟掉。沒有衛生紙，就用手肘擋，不要用手。',
+            en: 'When you sneeze, cover your mouth and nose with a tissue, then throw it away. With no tissue, use your elbow, not your hands.',
+          },
+          big: {
+            zh: '很多細菌是跟著噴嚏和咳嗽，飛到空氣裡傳開的。用衛生紙或手肘擋住噴嚏，手上就不會沾滿細菌，也比較不會傳給別人。',
+            en: 'Most germs spread through the air in sneezes and coughs. Catching a sneeze in a tissue or your elbow keeps germs off your hands, so you are less likely to pass them on.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '沒有衛生紙時，打噴嚏要用哪裡擋？', en: "If you don't have a tissue, what should you sneeze into?" },
+      answers: [
+        { zh: '手肘', en: 'Your elbow' },
+        { zh: '手掌', en: 'Your hands' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'fart',
+    category: 'body',
+    title: { zh: '放屁', en: 'Farts' },
+    scene: 'fart',
+    facts: [
+      {
+        focus: 'air',
+        source: GAS_CAUSES,
+        text: {
+          little: { zh: '吃東西時，會吞下一點空氣。', en: 'You swallow a little air when you eat.' },
+          middle: {
+            zh: '吃東西和喝水時，每個人都會吞下一點空氣。有些空氣會跑到腸子，最後變成屁排出來。',
+            en: 'Everyone swallows a little air when they eat and drink. Some of that air moves into the gut and comes out as a fart.',
+          },
+          big: {
+            zh: '嚼口香糖、喝汽水、吃得太快，都會吞下更多空氣。沒有從嘴巴打飽嗝出來的空氣，會跑進腸子，最後從屁股排出去。',
+            en: "Chewing gum, drinking fizzy drinks and eating too fast all make you swallow more air. Air that you don't burp up moves into your intestines and comes out of your bottom.",
+          },
+        },
+      },
+      {
+        focus: 'bacteria',
+        source: GAS_FOOD,
+        text: {
+          little: { zh: '腸子裡的細菌也會做出氣體。', en: 'Tiny bacteria in your gut make gas too.' },
+          middle: {
+            zh: '有些食物沒有完全消化，會跑到大腸。大腸裡的細菌分解它們，同時做出氣體。',
+            en: "Some food isn't fully digested and reaches the large intestine. Bacteria there break it down and make gas.",
+          },
+          big: {
+            zh: '有些食物胃和小腸消化不完，就送到大腸，讓細菌分解，同時做出氣體。豆子、青花菜、蘋果和牛奶，都可能讓人放比較多屁。',
+            en: "Your stomach and small intestine can't fully digest some foods, so bacteria in the large intestine break them down and make gas. Beans, broccoli, apples and milk can all make people fart more.",
+          },
+        },
+      },
+      {
+        focus: 'normal',
+        source: GAS_CAUSES,
+        text: {
+          little: { zh: '放屁很正常，大家都會。', en: 'Farting is normal, and everybody does it.' },
+          middle: {
+            zh: '屁就是腸子裡的氣體，從屁股跑出來。放一些屁是很正常的事。',
+            en: 'A fart is gas from your gut coming out of your bottom. Passing some gas is a normal thing for bodies to do.',
+          },
+          big: {
+            zh: '研究發現，人平均一天放屁大約 8 到 14 次。專家說，一天放到 25 次，也還算正常。',
+            en: 'Studies suggest that people pass gas about 8 to 14 times a day on average. Experts say up to 25 times a day is still normal.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '放屁的氣體，有一部分是從哪裡來的？', en: 'Where does some of the gas in a fart come from?' },
+      answers: [
+        { zh: '吃東西時吞下的空氣', en: 'Air you swallow when you eat' },
+        { zh: '耳朵吸進去的空氣', en: 'Air that goes in through your ears' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'water-body',
+    category: 'body',
+    title: { zh: '身體裡的水', en: 'Water in your body' },
+    scene: 'water-body',
+    facts: [
+      {
+        focus: 'body',
+        source: BODY_WATER,
+        text: {
+          little: { zh: '身體裡一半以上是水。', en: 'More than half of your body is water.' },
+          middle: {
+            zh: '你的身體一半以上是水。細胞裡、細胞旁邊和血液裡，都有水。',
+            en: 'More than half of your body is water. There is water inside your cells, around them and in your blood.',
+          },
+          big: {
+            zh: '大人的體重，大約一半到三分之二是水。剛出生的寶寶和小小孩更多，大約是 70%。大部分的水，都在細胞裡面。',
+            en: 'About half to two-thirds of a grown-up\'s weight is water. Babies and young children have even more, about 70%. Most of that water is inside the cells.',
+          },
+        },
+      },
+      {
+        focus: 'lose',
+        source: BODY_WATER,
+        text: {
+          little: { zh: '尿尿、流汗和呼氣都會用掉水。', en: 'You lose water when you pee, sweat and breathe out.' },
+          middle: {
+            zh: '身體每天都會失去水。大部分變成尿，有些從皮膚跑掉，有些在呼氣時跑出去。',
+            en: 'Your body loses water every day. Most leaves as pee, and some through your skin and breath.',
+          },
+          big: {
+            zh: '身體失去的水，大部分變成尿。大人每天還有將近 1 公升的水，從皮膚蒸發或從肺呼出去。運動或天氣熱時流很多汗，失去的水會多很多。',
+            en: 'Most of the water your body loses leaves as pee. A grown-up also loses almost 1 litre a day from the skin and from the lungs. Lots of sweat, from exercise or hot weather, loses much more.',
+          },
+        },
+      },
+      {
+        focus: 'drink',
+        source: WATER_DIET,
+        text: {
+          little: { zh: '覺得口渴的時候，就喝水。', en: 'When you feel thirsty, drink water.' },
+          middle: {
+            zh: '口渴的時候就喝水，吃飯時也喝一點。這樣通常就有足夠的水。',
+            en: 'Drink when you feel thirsty, and have a drink with meals. That usually gives you enough water.',
+          },
+          big: {
+            zh: '沒有一定要喝多少水的規定，口渴就喝，吃飯時也喝。選水，不要選含糖飲料，因為含糖飲料熱量太多。湯和牛奶裡也有水。',
+            en: 'There is no set amount to drink, so drink when thirsty and with meals. Choose water over sugary drinks, which have too many calories. Soup and milk give you water too.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '身體一天裡的水，大部分是怎麼離開的？', en: 'How does most of the water leave your body?' },
+      answers: [
+        { zh: '變成尿尿', en: 'As pee' },
+        { zh: '從頭髮跑掉', en: 'Through your hair' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'sweat',
+    category: 'body',
+    title: { zh: '我們為什麼流汗？', en: 'Why do we sweat?' },
+    scene: 'sweat',
+    facts: [
+      {
+        focus: 'glands',
+        source: SWEAT,
+        text: {
+          little: { zh: '汗水從皮膚的小洞跑出來。', en: 'Sweat comes out of tiny holes in your skin.' },
+          middle: {
+            zh: '汗腺藏在皮膚裡面，像一條捲起來的小管子。汗水沿著管子，跑到皮膚表面。',
+            en: 'Sweat glands sit inside your skin, like tiny coiled tubes. Sweat travels up the tube to the top of your skin.',
+          },
+          big: {
+            zh: '大部分的汗腺遍布全身。它們做的汗大約 99% 是水，剩下的大多是鹽。所以舔到汗水，會覺得鹹鹹的。',
+            en: 'Most sweat glands are spread all over your body. Their sweat is about 99% water, and most of the rest is salt. That is why sweat tastes salty.',
+          },
+        },
+      },
+      {
+        focus: 'cool',
+        source: SWEAT,
+        text: {
+          little: { zh: '汗水乾掉時，身體就涼了。', en: 'When sweat dries, your body cools down.' },
+          middle: {
+            zh: '汗水到了皮膚上，會慢慢變乾。汗水變乾的時候，皮膚就變涼了。',
+            en: 'Sweat sits on your skin and slowly dries up. As it dries, your skin cools down.',
+          },
+          big: {
+            zh: '汗水在皮膚上蒸發，也就是從液體變成氣體。蒸發會讓皮膚和下面的身體變涼。流汗幫身體保持在大約 37°C，不太熱也不太冷。',
+            en: 'Sweat evaporates on your skin, which means it turns from a liquid into a gas. This cools your skin and the body underneath. Sweating keeps you near 37 °C, not too hot and not too cold.',
+          },
+        },
+      },
+      {
+        focus: 'drink',
+        source: DEHYDRATION,
+        text: {
+          little: { zh: '天氣熱或運動時，要多喝水。', en: 'Drink more water when it is hot or you run.' },
+          middle: {
+            zh: '天氣熱或一直跑跑跳跳，身體很容易缺水。所以要常常喝水。',
+            en: 'In hot weather or when you are very active, your body can run low on water. So drink often.',
+          },
+          big: {
+            zh: '天氣熱的時候，要常常喝水。運動前先喝水，運動時大約每 20 分鐘休息一下，喝點水。',
+            en: 'Drink often in hot weather. Before sport, have a drink. During sport, take a drink break about every 20 minutes.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '汗水怎麼讓身體涼下來？', en: 'How does sweat cool you down?' },
+      answers: [
+        { zh: '汗水在皮膚上變乾', en: 'It dries up on your skin' },
+        { zh: '汗水把皮膚變黏', en: 'It makes your skin sticky' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'goosebumps',
+    category: 'body',
+    title: { zh: '雞皮疙瘩', en: 'Goosebumps' },
+    scene: 'goosebumps',
+    facts: [
+      {
+        focus: 'muscle',
+        source: GOOSEBUMPS,
+        text: {
+          little: { zh: '小小的肌肉把汗毛拉起來。', en: 'Tiny muscles pull your little hairs up.' },
+          middle: {
+            zh: '皮膚裡有很小的肌肉。肌肉一縮，汗毛就站起來，皮膚上冒出小疙瘩。',
+            en: 'Your skin has very tiny muscles. When they squeeze, your hairs stand up and little bumps pop up.',
+          },
+          big: {
+            zh: '這些小肌肉叫豎毛肌。你不能叫它們動或停，因為它們由管「戰鬥或逃跑」反應的神經控制。',
+            en: 'These tiny muscles are called arrector pili muscles. You cannot make them move or stop, because nerves for the "fight or flight" reaction control them.',
+          },
+        },
+      },
+      {
+        focus: 'cold',
+        source: GOOSEBUMPS,
+        text: {
+          little: { zh: '覺得冷，就會起雞皮疙瘩。', en: 'You get goosebumps when you feel cold.' },
+          middle: {
+            zh: '冷的時候最常起雞皮疙瘩。害怕或很興奮的時候，也會起。',
+            en: 'You get goosebumps most often when you are cold. You can also get them when you are scared or excited.',
+          },
+          big: {
+            zh: '聽到很感動的音樂、看到很棒的畫，或覺得很驕傲，也可能起雞皮疙瘩。因為這些神經，也和大腦管心情的地方連在一起。',
+            en: 'Moving music, amazing art or feeling proud can give you goosebumps too. That is because these nerves link to the parts of the brain that handle feelings.',
+          },
+        },
+      },
+      {
+        focus: 'fur',
+        source: GOOSEBUMPS,
+        text: {
+          little: { zh: '動物的毛豎起來，可以保暖。', en: 'Fluffed-up fur helps animals stay warm.' },
+          middle: {
+            zh: '豎起來的毛會留住一層暖暖的空氣。這對毛很多的動物比較有用，對人的幫助比較小。',
+            en: 'Hairs that stand up trap a layer of warm air. This helps furry animals more than it helps people.',
+          },
+          big: {
+            zh: '動物害怕時，毛會蓬起來，看起來更大、更兇，像豪豬會豎起刺。對人來說，雞皮疙瘩可能是祖先留下來的，現在沒那麼重要了。',
+            en: 'A scared animal puffs out its fur to look bigger, like a porcupine raising its quills. In people, goosebumps may be a leftover from our ancestors that no longer matters much.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '起雞皮疙瘩時，是什麼把汗毛拉起來？', en: 'What pulls your hairs up when you get goosebumps?' },
+      answers: [
+        { zh: '皮膚裡的小肌肉', en: 'Tiny muscles in your skin' },
+        { zh: '吹來的風', en: 'The wind' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'hiccups',
+    category: 'body',
+    title: { zh: '我們為什麼打嗝？', en: 'Why do we hiccup?' },
+    scene: 'hiccups',
+    facts: [
+      {
+        focus: 'diaphragm',
+        source: HICCUPS,
+        text: {
+          little: { zh: '肺下面的肌肉突然抽一下。', en: 'A muscle under your lungs suddenly jumps.' },
+          middle: {
+            zh: '肺下面的肌肉叫橫膈膜。它被刺激時，會突然用力往下拉，空氣就一下子衝進喉嚨。',
+            en: 'The muscle under your lungs is the diaphragm. When it gets bothered, it suddenly pulls down, and air rushes into your throat.',
+          },
+          big: {
+            zh: '平常吸氣時，圓頂形的橫膈膜會平順地往下拉。被刺激時，它會突然抽一下，叫做痙攣，空氣就被猛吸進喉嚨。',
+            en: 'Each time you breathe in, the dome-shaped diaphragm pulls down smoothly. When it is bothered, it has a spasm, a sudden squeeze, and air is sucked into your throat.',
+          },
+        },
+      },
+      {
+        focus: 'hic',
+        source: HICCUPS,
+        text: {
+          little: { zh: '喉嚨一關，就發出「嗝」！', en: 'Your throat snaps shut and goes "hic"!' },
+          middle: {
+            zh: '空氣衝到喉嚨裡的聲帶。聲帶突然關起來，就發出「嗝」的一聲。',
+            en: 'The air rushes up to the vocal cords in your throat. They snap shut, and out comes a "hic".',
+          },
+          big: {
+            zh: '聲帶長在喉嚨裡的喉頭。空氣猛衝進來撞到喉頭，聲帶突然關上，就發出「嗝、嗝」的聲音。',
+            en: 'Your vocal cords sit in the voice box in your throat. When the rushing air hits the voice box, the vocal cords close suddenly, and you go "hic, hic".',
+          },
+        },
+      },
+      {
+        focus: 'fast',
+        source: HICCUPS,
+        text: {
+          little: { zh: '吃太快，可能會打嗝。', en: 'Eating too fast can give you hiccups.' },
+          middle: {
+            zh: '吃太快或吃太多，都可能打嗝。慢慢吃、好好咬，吃飽就停。',
+            en: 'Eating too fast or too much can give you hiccups. Eat slowly, chew well and stop when you are full.',
+          },
+          big: {
+            zh: '吃太快、吃太多，或是很緊張、很興奮，都可能刺激橫膈膜。幾乎所有的打嗝，幾分鐘就會自己停。',
+            en: 'Eating too fast or too much, or feeling nervous or excited, can bother the diaphragm. Almost all hiccups stop by themselves in a few minutes.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '打嗝的時候，是哪一塊肌肉突然抽一下？', en: 'Which muscle suddenly jumps when you hiccup?' },
+      answers: [
+        { zh: '肺下面的橫膈膜', en: 'The diaphragm under your lungs' },
+        { zh: '手臂上的肌肉', en: 'A muscle in your arm' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'kidneys',
+    category: 'body',
+    title: { zh: '腎臟和尿尿', en: 'Kidneys and pee' },
+    scene: 'kidneys',
+    facts: [
+      {
+        focus: 'filter',
+        source: URINARY,
+        text: {
+          little: { zh: '兩個腎臟幫忙把血洗乾淨。', en: 'Your two kidneys clean your blood.' },
+          middle: {
+            zh: '腎臟長得像兩顆豆子，在背後、肋骨的下面。它們把血裡的廢物濾出來，做成尿。',
+            en: 'Your two kidneys are shaped like beans and sit in your back, under your ribs. They filter waste out of your blood and make pee.',
+          },
+          big: {
+            zh: '每個腎臟裡，大約有一百萬個很小的過濾器，叫腎元。有用的東西回到血裡，廢物和多的水留下來，就變成尿。',
+            en: 'Each kidney has about one million tiny filters called nephrons. Useful things go back into the blood. Waste and extra water are left behind, and they become pee.',
+          },
+        },
+      },
+      {
+        focus: 'bladder',
+        source: URINARY,
+        text: {
+          little: { zh: '尿尿先裝在膀胱裡。', en: 'Pee waits in your bladder.' },
+          middle: {
+            zh: '尿從腎臟沿著兩條細細的管子，流到膀胱。膀胱像一個會撐大的袋子。',
+            en: 'Pee flows from your kidneys down two thin tubes to your bladder. The bladder is like a bag that stretches.',
+          },
+          big: {
+            zh: '尿經過兩條輸尿管，流進膀胱。膀胱裝滿時，膀胱壁上的神經會傳訊息給大腦，你就知道該去上廁所了。',
+            en: 'Pee travels down two tubes called ureters into the bladder. When the bladder is full, nerves in its wall send a message to your brain. Then you know it is time for the toilet.',
+          },
+        },
+      },
+      {
+        focus: 'water',
+        source: URINARY,
+        text: {
+          little: { zh: '多喝水，尿的顏色會變淡。', en: 'Drink lots of water and your pee gets paler.' },
+          middle: {
+            zh: '喝很多水，就會尿比較多，顏色也比較淡。這是身體在把多的水排出去。',
+            en: 'When you drink a lot, you pee more and it looks paler. Your body is getting rid of extra water.',
+          },
+          big: {
+            zh: '尿裡有一種叫尿色素的色素，所以尿是黃色的。多喝水、多運動，吃得營養，都能幫腎臟保持健康。',
+            en: 'Pee is yellow because of a pigment called urochrome. Drinking enough water, being active and eating healthy food all help keep your kidneys healthy.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '腎臟把血裡的廢物變成什麼？', en: 'What do your kidneys turn waste from your blood into?' },
+      answers: [
+        { zh: '尿', en: 'Pee' },
+        { zh: '口水', en: 'Spit' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'nerves',
+    category: 'body',
+    title: { zh: '神經和反射', en: 'Nerves and reflexes' },
+    scene: 'nerves',
+    facts: [
+      {
+        focus: 'messages',
+        source: BRAIN,
+        text: {
+          little: { zh: '神經在大腦和身體間傳訊息。', en: 'Nerves carry messages to and from your brain.' },
+          middle: {
+            zh: '神經像細細的電線，通到全身。它們把眼睛、耳朵和皮膚的訊息送到大腦，再送回命令。',
+            en: 'Nerves are like thin wires that reach all over your body. They carry messages from your eyes, ears and skin to your brain, and orders back.',
+          },
+          big: {
+            zh: '感覺神經元把眼睛、耳朵、鼻子、舌頭和皮膚的訊息送到大腦。運動神經元把大腦的命令送到身體。很多訊息經過沿著背往下走的脊髓，大人的脊髓大約 45 公分長。',
+            en: 'Sensory neurons carry news from your eyes, ears, nose, tongue and skin to the brain. Motor neurons carry orders from the brain out to the body. Many messages travel through the spinal cord, which runs down your back and is about 45 centimetres long in a grown-up.',
+          },
+        },
+      },
+      {
+        focus: 'reflex',
+        source: REFLEXES,
+        text: {
+          little: { zh: '摸到燙的東西，手會馬上縮回。', en: 'If you touch something hot, your hand jumps back fast.' },
+          middle: {
+            zh: '這叫做反射，你不用想就會做。訊息先跑到脊髓，脊髓馬上叫手縮回來。',
+            en: 'This is called a reflex, and you do it without thinking. The message goes to your spinal cord, which tells your hand to move away.',
+          },
+          big: {
+            zh: '反射是又快又自動的動作。感覺神經元把「好燙」的訊息送到脊髓，在那裡接上運動神經元，叫肌肉把手拉開。訊息不用先等大腦想，手動了以後大腦才知道，所以反射很快。',
+            en: 'A reflex is a quick, automatic movement. A sensory neuron carries a "hot!" message to the spinal cord, where a motor neuron makes your muscles pull your hand away. The message does not wait for your brain to think, so your brain finds out after your hand has moved.',
+          },
+        },
+      },
+      {
+        focus: 'knee',
+        source: REFLEXES,
+        text: {
+          little: { zh: '醫生輕敲膝蓋，腳就會踢起來。', en: 'When a doctor taps your knee, your leg kicks.' },
+          middle: {
+            zh: '醫生會輕輕敲你膝蓋下面，你的腳馬上往前踢。這個小檢查幫醫生看神經工作得好不好。',
+            en: 'A doctor may gently tap just below your knee, and your leg kicks out at once. This quick check helps show how well your nerves are working.',
+          },
+          big: {
+            zh: '在膝反射檢查裡，醫生輕敲膝蓋骨下面的肌腱，腳就會立刻踢出去。眨眼保護眼睛，作嘔防止噎到，它們也都是反射。',
+            en: 'In the knee-jerk test, a doctor gently taps a tendon just below the kneecap, and the leg kicks out straight away. Blinking to protect your eyes and gagging to stop choking are reflexes too.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '摸到燙的東西時，訊息先跑到哪裡？', en: 'When you touch something hot, where does the message go first?' },
+      answers: [
+        { zh: '脊髓', en: 'The spinal cord' },
+        { zh: '胃', en: 'The stomach' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'joints',
+    category: 'body',
+    title: { zh: '關節', en: 'Joints' },
+    scene: 'joints',
+    facts: [
+      {
+        focus: 'meet',
+        source: BONES,
+        text: {
+          little: { zh: '兩塊骨頭相接的地方是關節。', en: 'A joint is where two bones meet.' },
+          middle: {
+            zh: '關節是兩塊骨頭相接的地方。有了關節，身體才能彎和動。',
+            en: 'Joints are where two bones meet. They let your body bend and move.',
+          },
+          big: {
+            zh: '關節讓骨架可以活動，沒有關節，我們就不能動。頭骨的關節不會動。髖部、膝蓋和手腕的關節裡有滑液，像潤滑油一樣，讓關節動得很順。',
+            en: 'Joints make your skeleton flexible, and without them you could not move. The joints in your skull don\'t move at all. Joints such as hips, knees and wrists are filled with a slippery liquid called synovial fluid, which helps them move easily.',
+          },
+        },
+      },
+      {
+        focus: 'kinds',
+        source: BONES,
+        text: {
+          little: { zh: '膝蓋像門一樣，可以彎起來。', en: 'Your knee bends like a door opening.' },
+          middle: {
+            zh: '膝蓋和手肘像門一樣，只能往一個方向彎。肩膀和髖部可以往很多方向轉。',
+            en: 'Knees and elbows bend one way, like a door. Shoulders and hips can move in many directions.',
+          },
+          big: {
+            zh: '膝蓋和手肘是樞紐關節，只能往一個方向動。肩膀和髖部是球窩關節，一根長骨圓圓的頭，剛好放進另一塊骨頭的凹洞裡。所以它們能往前、往後、往旁邊動，也能轉圈。',
+            en: 'Knees and elbows are hinge joints, which move in one direction. Shoulders and hips are ball-and-socket joints, where the round end of a long bone fits into a hollow in another bone. That lets them move forwards, backwards, sideways and round.',
+          },
+        },
+      },
+      {
+        focus: 'cushion',
+        source: BONES,
+        text: {
+          little: { zh: '關節裡有軟墊，保護骨頭。', en: 'Soft pads in your joints protect your bones.' },
+          middle: {
+            zh: '骨頭互相碰到的地方有軟骨，它軟軟的，有彈性。韌帶像堅固的帶子，把骨頭綁在一起。',
+            en: 'Bendy cartilage protects your bones where they rub together. Strong straps called ligaments hold one bone to another.',
+          },
+          big: {
+            zh: '軟骨有彈性，像橡皮一樣，在骨頭互相摩擦的地方保護骨頭。韌帶是又長又強韌的帶子，把骨頭連在另一塊骨頭上。肌肉拉動關節，你就能動了。',
+            en: 'Cartilage is a flexible, rubbery material that protects bones where they rub against each other. Ligaments are long, tough straps that fasten one bone to another. Muscles pull on joints so that you can move.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '哪個關節像門一樣，只往一個方向彎？', en: 'Which joint bends one way, like a door?' },
+      answers: [
+        { zh: '膝蓋', en: 'Your knee' },
+        { zh: '肩膀', en: 'Your shoulder' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'growing',
+    category: 'body',
+    title: { zh: '我們怎麼長高？', en: 'How do we grow taller?' },
+    scene: 'growing',
+    facts: [
+      {
+        focus: 'plates',
+        source: GROWTH_PLATES,
+        text: {
+          little: { zh: '骨頭從靠近兩頭的地方變長。', en: 'Your bones grow near their ends.' },
+          middle: {
+            zh: '骨頭兩頭附近有生長板，它是軟軟的軟骨。新的骨頭從這裡長出來，你就慢慢長高了。',
+            en: 'Near the ends of your bones are growth plates, made of soft, bendy cartilage. New bone grows there, so you slowly get taller.',
+          },
+          big: {
+            zh: '生長板是骨頭兩頭附近一直在長新骨頭的地方，由有彈性的軟骨組成。長大以後，生長板會變成硬硬的骨頭。女生大約在 13 到 15 歲，男生大約在 15 到 17 歲。',
+            en: 'Growth plates are areas near the ends of bones where new bone keeps growing. They are made of cartilage, a rubbery, flexible material. When kids finish growing, the plates harden into solid bone, at about 13 to 15 in girls and 15 to 17 in boys.',
+          },
+        },
+      },
+      {
+        focus: 'hormone',
+        source: GROWTH_HORMONE,
+        text: {
+          little: { zh: '晚上好好睡，幫身體長高。', en: 'A good night\'s sleep helps you grow tall.' },
+          middle: {
+            zh: '大腦下面有一個小腺體，會放出生長激素，幫小朋友長高。睡覺會讓它放出更多，最多的時候大多在晚上。',
+            en: 'A tiny gland under your brain makes growth hormone, which helps children grow taller. Sleep helps it send out more, and the biggest bursts come mostly at night.',
+          },
+          big: {
+            zh: '腦下垂體在大腦下方，只有豌豆那麼大。它一陣一陣放出生長激素，最多的時候大多在晚上。生長板變成硬骨頭以後，生長激素就不能再讓人長高了。',
+            en: 'The pituitary gland, a pea-sized gland at the base of the brain, releases growth hormone in bursts, with the biggest bursts mostly at night. Once the growth plates have turned into solid bone, growth hormone can no longer make you taller.',
+          },
+        },
+      },
+      {
+        focus: 'pace',
+        source: GROWTH_CHARTS,
+        text: {
+          little: { zh: '每個人長高的速度都不一樣。', en: 'Everyone grows at their own speed.' },
+          middle: {
+            zh: '每個小朋友都用自己的速度長大，高矮都可以很健康。家人的基因、吃的食物和多常運動，都會影響你怎麼長大。',
+            en: 'Kids grow at their own pace, and tall and short can both be healthy. Your family\'s genes, your food and how much you move all play a part.',
+          },
+          big: {
+            zh: '醫生在健康檢查時，用生長曲線圖看小朋友一年一年怎麼長大。女生和男生用不同的圖，因為他們長大的方式和速度不一樣。2 到 20 歲的小朋友和青少年用同一套圖。',
+            en: 'At checkups, doctors use growth charts to see how a child grows over time. Girls and boys have different charts, because they grow in different patterns and at different rates. One set of charts covers children and teens aged 2 to 20.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '每個小朋友長高的速度都一樣嗎？', en: 'Do all kids grow at the same speed?' },
+      answers: [
+        { zh: '不一樣，每個人都有自己的速度', en: 'No, everyone grows at their own speed' },
+        { zh: '一樣，大家都一樣快', en: 'Yes, everyone grows just as fast' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'fingerprints',
+    category: 'body',
+    title: { zh: '指紋', en: 'Fingerprints' },
+    scene: 'fingerprints',
+    facts: [
+      {
+        focus: 'ridges',
+        source: FINGERPRINTS,
+        text: {
+          little: { zh: '手指尖有細細彎彎的線條。', en: 'Your fingertips have tiny curvy lines.' },
+          middle: {
+            zh: '指紋是手指尖上一條條凸起的紋路。它們可能讓手指更能感覺到東西。',
+            en: 'Fingerprints are patterns of raised lines, called ridges, on your fingertips. They probably help your fingers feel things.',
+          },
+          big: {
+            zh: '指紋有三種主要的樣子：箕形紋、斗形紋和弧形紋。手掌和腳底也有這種紋路。科學家還不確定它們的用處，但它們可能讓皮膚對觸摸更敏感。',
+            en: 'Fingerprint ridges make three main patterns: loops, whorls and arches. Your palms and the soles of your feet have ridges too. Scientists are not sure what they are for, but they probably make skin more sensitive to touch.',
+          },
+        },
+      },
+      {
+        focus: 'unique',
+        source: FINGERPRINTS,
+        text: {
+          little: { zh: '每個人的指紋都不一樣。', en: 'Everyone has different fingerprints.' },
+          middle: {
+            zh: '世界上每個人的指紋都和別人不一樣。連長得一模一樣的雙胞胎，指紋也不一樣。',
+            en: 'Your fingerprints are different from everyone else\'s. Even twins who look exactly alike have different fingerprints.',
+          },
+          big: {
+            zh: '同卵雙胞胎有一樣的 DNA，就是細胞裡的說明書，可是指紋還是不一樣。因為每個人的指紋都獨一無二，很久以來，人們就用指紋來認人。',
+            en: 'Identical twins have the same DNA, the instructions inside their cells, but they still have different fingerprints. Because each person\'s prints are unique, people have long used them to tell who is who.',
+          },
+        },
+      },
+      {
+        focus: 'before',
+        source: FINGERPRINTS,
+        text: {
+          little: { zh: '你出生前就有指紋了。', en: 'You had fingerprints before you were born.' },
+          middle: {
+            zh: '寶寶出生前，指紋就長好了。你的指紋一輩子都不會變。',
+            en: 'Fingerprints form before a baby is born. Yours will stay the same your whole life.',
+          },
+          big: {
+            zh: '寶寶在媽媽肚子裡第三個月，指紋就開始長，到第六個月就長好了。之後，指紋的樣子一輩子都不會變。',
+            en: 'Fingerprint ridges start to form in the third month before a baby is born, and they are finished by the sixth month. After that, the pattern stays the same for life.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '雙胞胎的指紋一樣嗎？', en: 'Do twins have the same fingerprints?' },
+      answers: [
+        { zh: '不一樣', en: 'No, they are different' },
+        { zh: '一模一樣', en: 'Yes, exactly the same' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'belly-button',
+    category: 'body',
+    title: { zh: '肚臍', en: 'Belly button' },
+    scene: 'belly-button',
+    facts: [
+      {
+        focus: 'cord',
+        source: UMBILICAL_CORD,
+        text: {
+          little: { zh: '出生前，有條管子送食物給你。', en: 'Before you were born, a cord brought you food.' },
+          middle: {
+            zh: '你出生前，肚子上連著一條管子，叫做臍帶。它把氧氣和養分送給你。',
+            en: 'Before you were born, a tube called the umbilical cord was joined to your tummy. It brought you oxygen and food.',
+          },
+          big: {
+            zh: '出生前，臍帶是一條軟軟的管子，像寶寶的生命線。它把氧氣和養分送給寶寶，也把廢物帶走。臍帶連著的地方，就是以後的肚臍。',
+            en: 'Before birth, the umbilical cord is a bendy, tube-like lifeline. It lets oxygen and nutrients flow to the baby and carries waste away. The spot where it joins the baby later becomes the belly button.',
+          },
+        },
+      },
+      {
+        focus: 'cut',
+        source: UMBILICAL_CORD,
+        text: {
+          little: { zh: '剪臍帶一點也不痛。', en: 'Cutting the cord does not hurt.' },
+          middle: {
+            zh: '寶寶出生後，臍帶會被剪掉。臍帶裡沒有神經，所以不會痛。',
+            en: 'After a baby is born, the cord is cut. The cord has no nerves, so it does not hurt.',
+          },
+          big: {
+            zh: '剪掉臍帶以後，會留下一小段。它會慢慢變乾，通常在出生後一到三週自己掉下來。留下來的，就是你的肚臍。',
+            en: 'After the cord is cut, a small stump is left. It dries up and usually falls off by itself one to three weeks after birth. What is left is your belly button.',
+          },
+        },
+      },
+      {
+        focus: 'shape',
+        source: NAVEL,
+        text: {
+          little: { zh: '有的肚臍凹進去，有的凸出來。', en: 'Some belly buttons go in, and some poke out.' },
+          middle: {
+            zh: '肚臍是臍帶留下的疤。有的人的肚臍凹進去，有的人的凸出來。',
+            en: 'Your belly button is a scar left by the umbilical cord. Some people have an "innie" and some have an "outie".',
+          },
+          big: {
+            zh: '肚臍是臍帶留下的疤，有凹的，也有凸的。洗澡時，用肥皂和水輕輕洗肚臍，再沖乾淨、擦乾，細菌就不容易住進去。',
+            en: 'Your belly button, or navel, is a scar left by the umbilical cord, and it can be an "innie" or an "outie". At bath time, wash it gently with soap and water, then rinse and dry it well to keep germs out.',
+          },
+        },
+      },
+    ],
+    quiz: {
+      question: { zh: '出生前，臍帶送什麼給寶寶？', en: 'What did the umbilical cord bring a baby before birth?' },
+      answers: [
+        { zh: '氧氣和養分', en: 'Oxygen and food' },
+        { zh: '玩具和音樂', en: 'Toys and music' },
       ],
       correct: 0,
     },

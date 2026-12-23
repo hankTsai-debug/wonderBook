@@ -43,6 +43,10 @@ export const NAMES = {
     sleep: ['睡覺', 'Sleep'], blinking: ['眨眼', 'Blinking'],
     stomach: ['胃', 'Stomach'], muscles: ['肌肉', 'Muscles'], ears: ['耳朵', 'Ears'], blood: ['血液', 'Blood'],
     skin: ['皮膚', 'Skin'], hair: ['頭髮', 'Hair'], 'skin-color': ['膚色', 'Skin colour'], stronger: ['變強壯', 'Get stronger'], nails: ['指甲', 'Nails'],
+    eyes: ['眼睛', 'Eyes'], nose: ['鼻子', 'Nose'], tongue: ['舌頭', 'Tongue'], voice: ['聲音', 'Voice'], yawn: ['哈欠', 'Yawn'],
+    germs: ['細菌', 'Germs'], immune: ['保衛隊', 'Fighters'], scab: ['結痂', 'Scab'], sneeze: ['噴嚏', 'Sneeze'], fart: ['放屁', 'Farts'],
+    'water-body': ['身體的水', 'Water'], sweat: ['流汗', 'Sweat'], goosebumps: ['雞皮疙瘩', 'Goosebumps'], hiccups: ['打嗝', 'Hiccups'], kidneys: ['腎臟', 'Kidneys'],
+    nerves: ['神經', 'Nerves'], joints: ['關節', 'Joints'], growing: ['長高', 'Growing'], fingerprints: ['指紋', 'Fingerprints'], 'belly-button': ['肚臍', 'Belly button'],
   }),
   animals: names({
     butterfly: ['蝴蝶', 'Butterfly'], honeybee: ['蜜蜂', 'Honeybee'], elephant: ['亞洲象', 'Elephant'], penguin: ['皇帝企鵝', 'Penguin'],
@@ -56,11 +60,11 @@ export const NAMES = {
 // The one character on a thing's edge dot (a thing off a phone's picture). It is the name's first
 // character, except where that would repeat another thing's in the same world.
 const DOT: Record<string, string> = {
-  'garbage-compactor': '斗', escalator: '梯', 'space-station': '站', 'space-food': '食', rocket: '箭', 'inside-earth': '核',
+  'garbage-compactor': '斗', fingerprints: '紋', escalator: '梯', 'space-station': '站', 'space-food': '食', rocket: '箭', 'inside-earth': '核',
 }
 export const dotOf = (id: string, name: string) => DOT[id] ?? [...name][0]
 
 /** The worlds a phone shows as a tour (see TourCamera in world3d.tsx); others are still free worlds. */
-export const TOURS = new Set<string>(['tech'])
+export const TOURS = new Set<string>(['tech', 'body'])
 
 export const hasWorld = (id: CategoryId): id is keyof typeof NAMES => id in NAMES

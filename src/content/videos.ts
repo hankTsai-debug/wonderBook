@@ -405,4 +405,79 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     en: { id: "PAvG2GeNQo8", title: "How do Cranes work? 🏗️ Maddie's Do You Know? 👩", channel: "Maddie's Do You Know?", seconds: 187 },
     zh: { id: "hEFbRMdGvpY", title: "百米高的塔吊，是怎么組裝并工作的？3D動畫帶你一次看懂", channel: "科学早班机", seconds: 209 },
   },
+  "eyes": {
+    en: { id: "syaQgmxb5i0", title: "How Your Eyes Work", channel: "Nemours KidsHealth", seconds: 309 },
+    zh: { id: "nIkSEqRaf9c", title: "關燈後，你的瞳孔偷偷變大了！所以過一陣子就看得到｜星可跟卡勒", channel: "星可與卡勒的三個為什麼", seconds: 291 },
+  },
+  "nose": {
+    en: { id: "hzOSzX_HXE4", title: "How Your Nose Works", channel: "Nemours KidsHealth", seconds: 262 },
+    zh: { id: "ux9YAHuNeK4", title: "吉娃斯科學小教室｜#28 : 味覺與嗅覺｜味覺、嗅覺、味蕾、嗅覺細胞｜兒童科普動畫（繁體中文版）", channel: "EngineTV 原金動畫", seconds: 113 },
+  },
+  "tongue": {
+    en: { id: "C4rdqXXzPGU", title: "Your Tongue: The Taste-Maker!", channel: "SciShow Kids", seconds: 232 },
+    zh: { id: "ux9YAHuNeK4", title: "吉娃斯科學小教室｜#28 : 味覺與嗅覺", channel: "EngineTV 原金動畫", seconds: 114 },
+  },
+  "voice": {
+    en: { id: "JF8rlKuSoFM", title: "How Does the Human Body Produce Voice and Speech?", channel: "National Institutes of Health (NIH)", seconds: 257 },
+    zh: { id: "4qauQYEZzvY", title: "EP025 聲音是怎麼來的？東西抖一抖，抖到耳朵，就聽到聲音｜科普・注音字幕｜雞塊雞塊告訴我 第25集", channel: "跟著晃", seconds: 85 },
+  },
+  "yawn": {
+    en: { id: "3jmp5yF5rYM", title: "Why Do We Yawn?", channel: "SciShow Kids", seconds: 199 },
+    zh: { id: "SixShFG3n-w", title: "阿U学科学 第05集 打哈欠会传染吗", channel: "科普中国官方频道", seconds: 154 },
+  },
+  "germs": {
+    en: { id: "XntinCBEC9U", title: "How Do Soap and Water Make Us Clean? | Chemistry for Kids", channel: "SciShow Kids", seconds: 207 },
+    zh: { id: "BXZrW1aGdOQ", title: "【洗手歌故事版】正確洗手5步驟、7口訣，趕走壞細菌｜小行星樂樂TV", channel: "樂樂TV", seconds: 147 },
+  },
+  "immune": {
+    en: { id: "24IYt5Z3eC4", title: "How Your Immune System Works", channel: "Nemours KidsHealth", seconds: 445 },
+    zh: { id: "xfMd7Sqj24Y", title: "細菌 VS 白血球  ⚔️ 認識身體 👶 碰碰狐 身體兒歌 | 台灣配音 中文兒歌 童謠 | 鯊魚寶寶 Baby Shark Pinkfong!", channel: "碰碰狐 鯊魚寶寶 (兒童兒歌・故事)", seconds: 88 },
+  },
+  "scab": {
+    en: { id: "cLEdznnTT8s", title: "How Do Cuts Heal?", channel: "SciShow Kids", seconds: 187 },
+  },
+  "sneeze": {
+    en: { id: "zVmzQuxlfw8", title: "All About Sneezes!", channel: "SciShow Kids", seconds: 215 },
+    zh: { id: "ycTxthAZe9o", title: "2024年11月號幼幼版【我最有禮貌】我會擦鼻涕遮口鼻", channel: "巧虎TV（台灣巧連智官方頻道）", seconds: 100 },
+  },
+  "fart": {
+    en: { id: "GTvnjaUU6Xk", title: "Why do we pass gas? - Purna Kashyap", channel: "TED-Ed", seconds: 297 },
+    zh: { id: "7E696PJFagc", title: "巧連智【生活中的為什麼】為什麼會放屁？", channel: "巧虎TV（台灣巧連智官方頻道）", seconds: 255 },
+  },
+  "water-body": {
+    en: { id: "31F0laJjyy8", title: "Why Do We Drink Water? | Importance Of Water | Stay Hydrated | The Dr Binocs Show | Peekaboo Kidz", channel: "Peekaboo Kidz", seconds: 369 },
+    zh: { id: "6jiz-0zIEbg", title: "巧連智【生活中的為什麼】為什麼要喝水？", channel: "巧虎TV（台灣巧連智官方頻道）", seconds: 376 },
+  },
+  "sweat": {
+    en: { id: "c2_aN98p0RM", title: "Why Do We Sweat? | Sports Science | SciShow Kids", channel: "SciShow Kids", seconds: 244 },
+    zh: { id: "mcAwIlIWNug", title: "我们为什么会流汗？ - John Murnan", channel: "永葆探索热情 — TED-Ed", seconds: 287 },
+  },
+  "goosebumps": {
+    en: { id: "KD78ZlViWt4", title: "Why Do We Get Goosebumps? | SciShow Kids", channel: "SciShow Kids", seconds: 186 },
+    zh: { id: "jEj7a6gMAAM", title: "巧連智【生活中的為什麼】為什麼會起雞皮疙瘩？  #育兒 #卡通 #親子 #動畫", channel: "巧虎TV（台灣巧連智官方頻道）", seconds: 186 },
+  },
+  "hiccups": {
+    en: { id: "9e5lcQycf2M", title: "Why Do We Get Hiccups? | Body Science for Kids | SciShow Kids", channel: "SciShow Kids", seconds: 181 },
+    zh: { id: "wBqR6duVU5I", title: "為什麼會打嗝呢？ | 好奇心兒歌 知識百科 | 臺灣配音 注音字幕 | 多奇 鯊魚寶寶 Baby Shark l Kids Song Nursery Rhymes | 碰碰狐 Pinkfong", channel: "碰碰狐 鯊魚寶寶 (兒童兒歌・故事)", seconds: 84 },
+  },
+  "kidneys": {
+    en: { id: "2_7Q1xQ-NWU", title: "How the Urinary System Works", channel: "Nemours KidsHealth", seconds: 314 },
+    zh: { id: "N2ei-311L2E", title: "為什麼會尿尿?｜兒童節目｜小行星樂樂TV【身體小知識】", channel: "樂樂TV", seconds: 183 },
+  },
+  "nerves": {
+    en: { id: "uua0H1EMF6k", title: "What's Your Funny Bone?", channel: "SciShow Kids", seconds: 240 },
+  },
+  "joints": {
+    en: { id: "j918PoWWaB0", title: "How Do Our Bodies Move?", channel: "SciShow Kids", seconds: 215 },
+  },
+  "growing": {
+    en: { id: "GXF8EkmnrJo", title: "Why Do We Stop Growing? The Dr. Binocs Show", channel: "Peekaboo Kidz", seconds: 333 },
+  },
+  "fingerprints": {
+    en: { id: "cZKGpg_fttw", title: "See Your Own Fingerprints!", channel: "SciShow Kids", seconds: 222 },
+  },
+  "belly-button": {
+    en: { id: "ZaBt8AtG3do", title: "Why Do We Have Belly Buttons?", channel: "SciShow Kids", seconds: 176 },
+    zh: { id: "PZEuKi0hftQ", title: "【身體小知識】為什麼有肚臍？肚臍是怎麼來的呢？｜小行星樂樂TV", channel: "樂樂TV", seconds: 151 },
+  },
 }

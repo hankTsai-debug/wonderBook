@@ -1,5 +1,6 @@
 import { expect, type Page, test } from '@playwright/test'
 import { type CategoryId, topicsIn } from '../src/content/index.ts'
+import { TOURS } from '../src/scenes/worldNames.ts'
 
 test('a child opens Space, steps through facts, switches to 3D and answers the quiz', async ({ page }) => {
   const errors: string[] = []
@@ -134,6 +135,8 @@ for (const [shelf, open, heading] of [['space', 'mars', /火星/], ['ocean', 'oc
 test(`the ${shelf} world stops moving under the mouse, and a bubble opens its topic`, async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
+  // A world with a phone tour shows bubbles on bigger screens only.
+  if (TOURS.has(shelf)) await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(`/#${shelf}`)
   await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
   await expect(page.locator('.street-pin')).toHaveCount(topicsIn(shelf).length)
@@ -262,8 +265,8 @@ test('at 中 Middle, a topic does not read aloud by itself', async ({ page }) =>
 
 test('on a phone, every thing in a 3D world shows as a dot, and a dot grows into its name, then opens its topic', async ({ page }) => {
   // Earth is a globe: places round the back come into view as it turns, so they may hide.
-  // The 生活科技 street is a tour on a phone, with no dots (tested below).
-  for (const shelf of ['space', 'ocean', 'dinosaurs', 'weather', 'body', 'animals']) {
+  // The 生活科技 street and the body room are tours on a phone, with no dots (tested below).
+  for (const shelf of ['space', 'ocean', 'dinosaurs', 'weather', 'animals']) {
     await page.goto(`/#${shelf}`)
     await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
     await mouseOnWorld(page)
@@ -413,5 +416,25 @@ test('on a phone the 生活科技 street is a tour: swipe or ‹ › to the next
   await page.setViewportSize({ width: 1280, height: 900 })
   await expect(card).toHaveCount(0)
   await expect(page.locator('.street-pin')).toHaveCount(n)
+  expect(errors).toEqual([])
+})
+
+test('on a phone the body room is a tour too, and its Open button opens the topic', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/#body')
+  await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
+  const n = topicsIn('body').length
+  const card = page.locator('.tour-card')
+  await expect(card).toContainText(`1 / ${n}`)
+  await expect(page.locator('.street-pin')).toHaveCount(0)
+  const first = await card.locator('b').innerText()
+  await page.getByRole('button', { name: /Next/ }).click()
+  await expect(card).toContainText(`2 / ${n}`)
+  expect(await card.locator('b').innerText()).not.toBe(first)
+  const id = (await page.getByRole('link', { name: /打開 Open/ }).getAttribute('href'))!.slice(1)
+  await page.getByRole('link', { name: /打開 Open/ }).click()
+  await expect(page).toHaveURL(new RegExp(`#${id}$`))
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   expect(errors).toEqual([])
 })

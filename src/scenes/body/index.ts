@@ -15,6 +15,26 @@ import Hair from './Hair.tsx'
 import SkinColor from './SkinColor.tsx'
 import Stronger from './Stronger.tsx'
 import Nails from './Nails.tsx'
+import Eyes from './Eyes.tsx'
+import Nose from './Nose.tsx'
+import Tongue from './Tongue.tsx'
+import Voice from './Voice.tsx'
+import Yawn from './Yawn.tsx'
+import Germs from './Germs.tsx'
+import Immune from './Immune.tsx'
+import Scab from './Scab.tsx'
+import Sneeze from './Sneeze.tsx'
+import Fart from './Fart.tsx'
+import WaterBody from './WaterBody.tsx'
+import Sweat from './Sweat.tsx'
+import Goosebumps from './Goosebumps.tsx'
+import Hiccups from './Hiccups.tsx'
+import Kidneys from './Kidneys.tsx'
+import Nerves from './Nerves.tsx'
+import Joints from './Joints.tsx'
+import Growing from './Growing.tsx'
+import Fingerprints from './Fingerprints.tsx'
+import BellyButton from './BellyButton.tsx'
 
 export const SCENES: Record<string, Scene> = {
   heart: { flat: Heart, focus: ['beat', 'chambers', 'exercise'], label: '身體裡跳動的心臟 A heart beating inside the body' },
@@ -33,4 +53,24 @@ export const SCENES: Record<string, Scene> = {
   nails: { flat: Nails, focus: ['plate', 'grow', 'care'], label: '切開的手指尖和指甲 A fingertip cut open to show the nail' },
   'skin-color': { flat: SkinColor, focus: ['melanin', 'same', 'sun'], label: '五個膚色不同的好朋友 Five friends with different skin colours' },
   stronger: { flat: Stronger, focus: ['play', 'food', 'rest'], label: '玩耍、吃東西和睡覺 Playing, eating and sleeping' },
+  eyes: { flat: Eyes, focus: ['light', 'two', 'protect'], label: '一張臉和切開的眼睛 A face, and an eye cut open to show how we see' },
+  nose: { flat: Nose, focus: ['air', 'brain', 'taste'], label: '切開的頭，看得到鼻子裡面 A head cut open to show the inside of the nose' },
+  tongue: { flat: Tongue, focus: ['buds', 'five', 'muscle'], label: '張大的嘴巴和舌頭 A wide-open mouth with a big tongue' },
+  voice: { flat: Voice, focus: ['folds', 'buzz', 'shape'], label: '切開的身體，看得到肺、聲帶和嘴巴 A body cut open to show the lungs, vocal folds and mouth' },
+  yawn: { flat: Yawn, focus: ['stretch', 'catch', 'why'], label: '一個想睡的小朋友和朋友在打哈欠 A sleepy child and a friend yawning' },
+  germs: { flat: Germs, focus: ['tiny', 'spread', 'wash'], label: '一雙沾了細菌的手和洗手台 A pair of hands with germs, and a sink' },
+  immune: { flat: Immune, focus: ['white-cells', 'fever', 'vaccine'], label: '白血球保衛隊和病菌 White blood cell fighters and germs' },
+  scab: { flat: Scab, focus: ['clot', 'heal', 'care'], label: '膝蓋上的小傷口和痂 A small cut and a scab on a knee' },
+  sneeze: { flat: Sneeze, focus: ['mucus', 'sneeze', 'elbow'], label: '打噴嚏的小朋友和鼻子裡面 A child sneezing, and the inside of a nose' },
+  fart: { flat: Fart, focus: ['air', 'bacteria', 'normal'], label: '肚子裡的腸子和氣泡 The gut inside a tummy, with gas bubbles' },
+  'water-body': { flat: WaterBody, focus: ['body', 'lose', 'drink'], label: '身體裡的水 A body filled with water' },
+  sweat: { flat: Sweat, focus: ['glands', 'cool', 'drink'], label: '流汗的小朋友和皮膚裡的汗腺 A sweaty child and the sweat glands in skin' },
+  goosebumps: { flat: Goosebumps, focus: ['muscle', 'cold', 'fur'], label: '起雞皮疙瘩的皮膚和一隻蓬蓬的小鳥 Skin with goosebumps and a fluffy bird' },
+  hiccups: { flat: Hiccups, focus: ['diaphragm', 'hic', 'fast'], label: '打嗝的小朋友，胸口裡的橫膈膜 A child with hiccups and the diaphragm in the chest' },
+  kidneys: { flat: Kidneys, focus: ['filter', 'bladder', 'water'], label: '身體裡的腎臟和膀胱 The kidneys and bladder inside the body' },
+  nerves: { flat: Nerves, focus: ['messages', 'reflex', 'knee'], label: '全身的神經和脊髓 Nerves and the spinal cord all through the body' },
+  joints: { flat: Joints, focus: ['meet', 'kinds', 'cushion'], label: '一條腿和一隻手臂的關節 The joints of a leg and an arm' },
+  growing: { flat: Growing, focus: ['plates', 'hormone', 'pace'], label: '量身高的小朋友和腿骨裡的生長板 A child measuring height, and the growth plates in a leg bone' },
+  fingerprints: { flat: Fingerprints, focus: ['ridges', 'unique', 'before'], label: '放大鏡下的指紋 Fingerprints under a magnifying glass' },
+  'belly-button': { flat: BellyButton, focus: ['cord', 'cut', 'shape'], label: '肚子上的肚臍 A tummy with its belly button' },
 }
