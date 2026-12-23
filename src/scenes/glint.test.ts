@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { GLINT_GLOW, GLINT_TIMES, glintClock } from './world3d.tsx'
+import { Group, Mesh, MeshStandardMaterial, SphereGeometry } from 'three'
+import { GLINT_GLOW, GLINT_TIMES, glintClock, glow, glowChanged } from './world3d.tsx'
 
 // The glint: a soft gold wave that shows a child which things in a 3D world can be tapped.
 
@@ -75,5 +76,36 @@ describe('glint', () => {
     // Less than a third of the full glow change in a tenth of a second: no flash.
     clock.t += 0.1
     expect(Math.abs(g.shine(0) - left)).toBeLessThan(GLINT_GLOW / 3)
+  })
+})
+
+describe('glow', () => {
+  it('gives a lamp back its own colour and brightness exactly, after any glow', () => {
+    // A traffic light's red lamp, off: red glow at strength 0. The street only changes its strength.
+    const lamp = new MeshStandardMaterial({ emissive: '#E6261F', emissiveIntensity: 0 })
+    const g = new Group()
+    g.add(new Mesh(new SphereGeometry(), lamp))
+    for (const a of [0.1, GLINT_GLOW, 0.2, 0.003]) glow(g, a)
+    expect(lamp.emissive.getHexString()).not.toBe('e6261f')
+    glow(g, 0)
+    expect(lamp.emissive.getHexString()).toBe('e6261f')
+    expect(lamp.emissiveIntensity).toBe(0)
+    expect(lamp.userData.own).toBeUndefined()
+  })
+
+  it('always ends a glow, even when the last step of a wave is tiny', () => {
+    expect(glowChanged(0.003, 0)).toBe(true)
+    expect(glowChanged(0, 0)).toBe(false)
+    // Tiny steps in the middle of a glow are skipped, to save work.
+    expect(glowChanged(0.2, 0.202)).toBe(false)
+    expect(glowChanged(0, 0.003)).toBe(false)
+    // A whole wave, frame by frame, ends with the glow written back to 0.
+    const c = { t: 0 }, gl = glintClock('test-end', false, () => c.t)
+    let was = 0
+    for (c.t = 0; c.t < GLINT_TIMES.first + 4; c.t += 1 / 60) {
+      const a = gl.shine(0.3)
+      if (glowChanged(was, a)) was = a
+    }
+    expect(was).toBe(0)
   })
 })

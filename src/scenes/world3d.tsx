@@ -139,6 +139,14 @@ export function Glints({ world, still, children }: { world: string; still: boole
 }
 
 /**
+ * Whether a thing's glow must be written again. Small changes are skipped, but the end of a glow never
+ * is: a thing must get its own colour back exactly (a red lamp that kept a little gold lights up amber).
+ */
+export function glowChanged(was: number, amount: number) {
+  return amount === 0 ? was !== 0 : Math.abs(amount - was) >= 0.004
+}
+
+/**
  * A thing's own glow: the glint and the hover glow, put on its group each frame. off: the thing
  * glows another way just now (a picked part, the thing a tour visits), so it is left alone.
  * Returns what to call when a pointer comes over it or leaves, and when it is tapped.
@@ -164,7 +172,7 @@ export function useGlow(g: RefObject<Group | null>, live: boolean, off = false) 
       const x = glint ? g.current.getWorldPosition(at.current).project(camera).x : 0
       amount = Math.max(hot.current ? HOVER_GLOW : 0, glint?.shine(x) ?? 0)
     }
-    if (Math.abs(amount - was.current) < 0.004) return
+    if (!glowChanged(was.current, amount)) return
     glow(g.current, amount)
     was.current = amount
   })

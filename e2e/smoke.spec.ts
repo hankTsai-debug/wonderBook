@@ -158,18 +158,20 @@ test('a mouse over a thing in a 3D world makes it glow gold', async ({ page }) =
 
 test('a 3D world glints every few seconds until a child taps a thing, so a child sees what can be tapped', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
-  // How much the gold under the tall building changes over the first 4 seconds, with no hand on the world.
+  // How much the gold under the tall building changes over the first 11 seconds, with no hand on the
+  // world: long enough for two glints (at 2 s and 10 s), so a slow start cannot miss both.
   const swing = async () => {
-    await page.goto('/#tech')
     await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
     const box = await underBubble(page, 'tall-building')
     const seen: number[] = []
-    for (let i = 0; i < 32; i++) { seen.push(await goldIn(page, box)); await page.waitForTimeout(80) }
+    for (const end = Date.now() + 11_000; Date.now() < end;) { seen.push(await goldIn(page, box)); await page.waitForTimeout(60) }
     return Math.max(...seen) - Math.min(...seen)
   }
+  await page.goto('/#tech')
   const glints = await swing()
-  // After a tap, this visit (sessionStorage) the world stays calm.
+  // After a tap, the world stays calm for this visit (sessionStorage), also when the page loads again.
   await page.evaluate(() => sessionStorage.setItem('glint:tech', '1'))
+  await page.reload()
   const calm = await swing()
   expect(glints, `gold swing ${glints.toFixed(1)} with the glint, ${calm.toFixed(1)} after a tap`).toBeGreaterThan(calm + 6)
 })
