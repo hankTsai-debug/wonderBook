@@ -222,6 +222,9 @@ html.world-big, html.world-big body { overflow: hidden; }
 .body-fact { position: relative; padding: 10px 16px 12px; border-radius: 16px; background: #fff; color: #3F5873; box-shadow: 0 2px 8px #0001; }
 .body-fact p { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.45; }
 .body-fact p.en { margin-top: 2px; font-size: 16px; font-weight: 700; }
+.body-texts { display: grid; }
+.body-texts > div { grid-area: 1 / 1; }
+.body-texts > .off { visibility: hidden; }
 .body-dots { display: flex; gap: 2px; margin: -4px 0 2px -10px; }
 .body-dots button { width: 32px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
 .body-dots button::before { content: ''; display: block; width: 12px; height: 12px; margin: auto; border-radius: 50%; background: #C9D3E0; }
@@ -230,10 +233,11 @@ html.world-big, html.world-big body { overflow: hidden; }
 .body-step { flex: none; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: #3F5873; color: #fff; font-size: 34px; font-weight: 900; line-height: 1; cursor: pointer; }
 @media (max-width: 600px) {
   .body-split { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .body-split .street3d.body-whole { min-height: 0; height: 42vh; max-height: 380px; min-height: 260px; aspect-ratio: auto; }
+  .body-split .street3d.body-whole { min-height: 0; height: 36vh; max-height: 330px; min-height: 240px; aspect-ratio: auto; }
   .body-fact p { font-size: 17px; }
   .body-fact p.en { font-size: 14px; }
-  .body-card { order: -1; gap: 6px; padding: 8px; }
+  .body-card { order: -2; gap: 6px; padding: 8px; }
+  .body-fact { order: -1; }
   .body-hint { display: none; }
   .body-card .tour-name b { font-size: 22px; }
   .body-step { width: 46px; height: 46px; }

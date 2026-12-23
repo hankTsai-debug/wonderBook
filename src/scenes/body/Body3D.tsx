@@ -25,6 +25,10 @@ const zoneOf = (id: string) => BODY_ZONES.find((z) => (z.ids as readonly string[
 // How close the camera comes for each zone (1 shows the whole kid and the things at its feet), and
 // which way it looks: parts at the back (kidneys, a fart) are seen from behind.
 const ZOOM: Record<string, number> = { head: 0.62, chest: 0.85, belly: 0.85, arms: 0.9, legs: 0.85, day: 1 }
+// Where the tag points, for a part whose middle is somewhere else (the ears' middle is in the brain).
+const ANCHOR: Record<string, V3> = { ears: [2.25, 10.3, 0], nerves: [-2.52, 5.2, 0.15], bones: [0.72, 3.3, 0.1], blood: [2.3, 6.1, 0.3] }
+// Small parts: the camera comes close, so they are more than a few dots on a phone.
+const SMALL = new Set(['nails', 'fingerprints', 'germs', 'goosebumps', 'numb', 'belly-button', 'sweat', 'teeth', 'tongue', 'scab', 'immune', 'voice', 'skin', 'nose', 'sneeze', 'joints'])
 const TURN: Record<string, number> = { kidneys: 2.5, fart: 2.7, ears: 0.9, hair: 0.3, sweat: 0.35, sneeze: -0.45, voice: 0.35, 'belly-button': 0.2 }
 
 /** One topic's part of the body. A tap picks it; a tap on the picked part opens its topic. */
@@ -330,8 +334,8 @@ function World({ live, still, held, spots, pick, picked }: {
       {/* the face's cheeks, the eyebrows, the shoes */}
       {[1, -1].map((side) => (
         <group key={side}>
-          <mesh position={[side * 1.3, 9.75, 1.72]} scale={[1, 0.6, 0.3]}><sphereGeometry args={[0.3, 20, 12]} /><meshStandardMaterial color="#FF8FA3" transparent opacity={0.8} /></mesh>
-          <mesh position={[side * 0.75, 10.95, 2.0]} rotation-z={side * 0.12} scale={[1, 0.3, 0.3]}><sphereGeometry args={[0.3, 16, 10]} /><meshStandardMaterial color="#6B4428" /></mesh>
+          <mesh position={[side * 1.3, 9.75, 1.5]} scale={[1, 0.6, 0.3]}><sphereGeometry args={[0.3, 20, 12]} /><meshStandardMaterial color="#FF8FA3" transparent opacity={0.8} /></mesh>
+          <mesh position={[side * 0.75, 10.95, 1.86]} rotation-z={side * 0.12} scale={[1, 0.3, 0.3]}><sphereGeometry args={[0.3, 16, 10]} /><meshStandardMaterial color="#6B4428" /></mesh>
           <Egg s={[0.55, 0.35, 0.85]} p={[side * 0.75, 0.32, 0.25]} c="#E6503A" />
           <B s={[0.9, 0.08, 0.2]} p={[side * 0.75, 0.55, 0.65]} c="#FFFFFF" />
         </group>
@@ -410,7 +414,7 @@ function World({ live, still, held, spots, pick, picked }: {
       {/* the eyes, and the eyelids that blink to clean and wet them */}
       {s('eyes', [0, 0, 0], <>
         {[1, -1].map((side) => (
-          <group key={side} position={[side * 0.75, 10.35, 2.05]}>
+          <group key={side} position={[side * 0.75, 10.35, 1.64]}>
             <mesh><sphereGeometry args={[0.32, 24, 18]} /><meshStandardMaterial color="#FFFFFF" roughness={0.25} /></mesh>
             <mesh position={[0, 0, 0.22]} scale={[1, 1, 0.5]}><sphereGeometry args={[0.17, 20, 14]} /><meshStandardMaterial color="#3F8FD0" /></mesh>
             <mesh position={[0, 0, 0.29]}><sphereGeometry args={[0.08, 14, 10]} /><meshStandardMaterial color="#14182A" /></mesh>
@@ -420,7 +424,7 @@ function World({ live, still, held, spots, pick, picked }: {
       </>)}
       {s('blinking', [0, 0, 0], <>
         {[1, -1].map((side, i) => (
-          <group key={side} position={[side * 0.75, 10.35, 2.05]}>
+          <group key={side} position={[side * 0.75, 10.35, 1.64]}>
             <group ref={(g) => { lids.current[i] = g }} rotation-x={-0.55}>
               <mesh><sphereGeometry args={[0.35, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#F7B48E" side={2} /></mesh>
               {[-0.2, -0.07, 0.07, 0.2].map((x) => <Rod key={x} p={[x, 0.02, 0.36]} h={0.12} r={0.015} c="#2B2238" rz={-x * 2} />)}
@@ -433,32 +437,32 @@ function World({ live, still, held, spots, pick, picked }: {
         {/* the cochlea, the snail shell deep inside the ear */}
         <mesh geometry={cochlea} position={[1.72, 10.05, 0.25]} scale={0.6}><meshStandardMaterial color="#F28FA0" /></mesh>
       </>)}
-      {s('nose', [0, 9.85, 2.12], <>
+      {s('nose', [0, 9.85, 1.95], <>
         <Egg s={[0.26, 0.32, 0.3]} c="#F7B48E" />
         {[1, -1].map((side) => <mesh key={side} position={[side * 0.1, -0.2, 0.18]}><sphereGeometry args={[0.05, 10, 8]} /><meshStandardMaterial color="#B5654A" /></mesh>)}
       </>)}
       {/* a sneeze cloud from the nose */}
-      {s('sneeze', [-0.2, 9.75, 2.5], <>
+      {s('sneeze', [-0.2, 9.75, 2.35], <>
         <group ref={sneeze}>
           {[[0, 0, 0, 0.22], [0.2, 0.12, 0.05, 0.16], [-0.18, 0.1, 0.08, 0.17], [0.02, -0.14, 0.1, 0.15]].map(([x, y, z, r]) => <mesh key={`${x}${y}`} position={[x, y, z]}><sphereGeometry args={[r, 16, 12]} /><meshStandardMaterial color="#FFFFFF" transparent opacity={0.85} /></mesh>)}
         </group>
         <Hit p={[-0.3, 0, 0.5]} r={0.45} />
       </>)}
-      {s('sweat', [1.15, 0, 1.78], <>
+      {s('sweat', [1.15, 0, 1.55], <>
         <mesh ref={drop} position={[0, 11.45, 0]}><sphereGeometry args={[0.11, 16, 12]} /><meshStandardMaterial color="#8FD3FF" roughness={0.1} transparent opacity={0.9} /></mesh>
         <Hit p={[0, 11.1, 0.1]} r={0.4} />
       </>)}
       {/* the mouth: the lips open in a yawn; teeth on top and the tongue below */}
-      {s('yawn', [0, 9.34, 1.82], <>
+      {s('yawn', [0, 9.34, 1.79], <>
         <group ref={mouth}>
           <mesh scale={[0.46, 0.22, 0.1]}><sphereGeometry args={[1, 24, 16]} /><meshStandardMaterial color="#7A2335" /></mesh>
           <mesh scale={[0.5, 0.26, 0.1]} position={[0, 0, -0.02]}><torusGeometry args={[0.92, 0.12, 10, 32]} /><meshStandardMaterial color="#D9566B" /></mesh>
         </group>
       </>)}
-      {s('teeth', [0, 9.46, 1.9], <>
+      {s('teeth', [0, 9.46, 1.85], <>
         {[-0.21, -0.07, 0.07, 0.21].map((x) => <B key={x} s={[0.12, 0.1, 0.06]} p={[x, -0.06, 0]} c="#FFFFFF" />)}
       </>)}
-      {s('tongue', [0, 9.24, 1.9], <>
+      {s('tongue', [0, 9.24, 1.84], <>
         <mesh scale={[0.26, 0.09, 0.08]}><sphereGeometry args={[1, 20, 12]} /><meshStandardMaterial color="#F07E93" /></mesh>
       </>)}
 
@@ -552,7 +556,7 @@ function World({ live, still, held, spots, pick, picked }: {
         <Hit p={arm(-1, 0.75, 0.2)} r={0.3} />
       </>)}
       {s('nails', [0, 0, 0], <>
-        {[-0.24, -0.08, 0.08, 0.24].map((x) => <mesh key={x} position={[-2.72 + x, 3.82 - Math.abs(x) * 0.25, 0.13]} scale={[1, 1.2, 0.35]}><sphereGeometry args={[0.065, 12, 8]} /><meshStandardMaterial color="#FFE3E8" roughness={0.2} /></mesh>)}
+        {[-0.24, -0.08, 0.08, 0.24].map((x) => <mesh key={x} position={[-2.72 + x, 3.82 - Math.abs(x) * 0.25, 0.13]} scale={[1.25, 1.5, 0.4]}><sphereGeometry args={[0.065, 12, 8]} /><meshStandardMaterial color="#FFC2D1" roughness={0.2} /></mesh>)}
         <Hit p={[-2.72, 3.85, 0.15]} r={0.32} />
       </>)}
       {s('fingerprints', [-2.32, 4.45, 0.4], <>
@@ -643,9 +647,10 @@ function BodyCamera({ spots, at, still, held, spin, tag }: {
       light(was.g, false)
       // A part is measured once a visit, so moving bits (a bouncing ball) do not shake the camera.
       const box = new Box3().setFromObject(g)
-      const c = box.getCenter(new Vector3())
+      const mid = box.getCenter(new Vector3())
+      const c = ANCHOR[at] ? new Vector3(...ANCHOR[at]) : mid
       // The tag points a little above the middle of the part, not at the top of a long one (the food pipe).
-      seen.current = { id: at, c, top: new Vector3(c.x, Math.min(box.max.y, c.y + 0.7), c.z), g }
+      seen.current = { id: at, c, top: new Vector3(c.x, ANCHOR[at] || SMALL.has(at) ? c.y : Math.min(box.max.y, c.y + 0.7), c.z), g }
       spin.current = 0
     }
     const { c, top } = seen.current
@@ -654,8 +659,8 @@ function BodyCamera({ spots, at, still, held, spin, tag }: {
     const half = Math.tan((cam.fov * Math.PI) / 360)
     const zone = zoneOf(at).id
     // A narrow picture (a phone) is filled by the kid alone; the whole mat shows only for the everyday things.
-    const d = Math.max(7.6 / half, (zone === 'day' ? 6.6 : 4.4) / (half * cam.aspect)) * ZOOM[zone]
-    const target = BODY.clone().lerp(c, zone === 'day' ? 0.3 : 0.7)
+    const d = Math.max(7.6 / half, (zone === 'day' ? 6.6 : 4.4) / (half * cam.aspect)) * (SMALL.has(at) ? 0.42 : ZOOM[zone])
+    const target = BODY.clone().lerp(c, SMALL.has(at) ? 0.95 : zone === 'day' ? 0.3 : 0.7)
     if (!still && !held.current) drift.current += Math.min(dt, 0.1)
     const side = zone === 'arms' ? Math.sign(c.x) * 0.45 : 0
     const az = (TURN[at] ?? side) + spin.current + (still ? 0 : Math.sin(drift.current * 0.35) * 0.1)
@@ -675,7 +680,7 @@ function BodyCamera({ spots, at, still, held, spin, tag }: {
     if (el) {
       const p = top.clone().project(cam)
       const x = Math.round(Math.min(Math.max((p.x + 1) / 2 * size.width, 70), size.width - 70))
-      const y = Math.round(Math.min(Math.max((1 - p.y) / 2 * size.height - 10, 104), size.height - 30))
+      const y = Math.round(Math.min(Math.max((1 - p.y) / 2 * size.height - (SMALL.has(at) || ANCHOR[at] ? 34 : 10), 104), size.height - 30))
       el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`
       el.style.visibility = p.z < 1 ? 'visible' : 'hidden'
     }
@@ -707,7 +712,7 @@ function Detail({ id, still }: { id: string; still: boolean }) {
   }, [still])
   if (!topic || !scene) return null
   const fact = topic.facts[k % topic.facts.length]
-  const text = fact.text[loadLevel()]
+  const level = loadLevel()
   const Scene = scene.flat
   return (
     <>
@@ -718,8 +723,16 @@ function Detail({ id, still }: { id: string; still: boolean }) {
             <button key={f.focus} type="button" aria-pressed={i === k % topic.facts.length} onClick={() => setK(i)} aria-label={`第 ${i + 1} 個小知識 Fact ${i + 1}`} />
           ))}
         </div>
-        <p lang="zh-Hant">{text.zh}</p>
-        <p lang="en" className="en">{text.en}</p>
+        {/* All three facts stand in the same spot and only the current one shows, so the box keeps the
+            height of the longest and the card under it does not jump when the fact changes. */}
+        <div className="body-texts">
+          {topic.facts.map((f, i) => (
+            <div key={f.focus} className={i === k % topic.facts.length ? undefined : 'off'} aria-hidden={i !== k % topic.facts.length}>
+              <p lang="zh-Hant">{f.text[level].zh}</p>
+              <p lang="en" className="en">{f.text[level].en}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </>
   )

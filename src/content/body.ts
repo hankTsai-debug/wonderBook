@@ -2413,14 +2413,14 @@ export const TOPICS: Topic[] = [
         focus: 'move',
         source: PARESTHESIA,
         text: {
-          little: { zh: '腳麻了，換個姿勢動一動。', en: 'When a foot falls asleep, shift and move around.' },
+          little: { zh: '手腳麻了，就換個姿勢動一動。', en: 'When a hand or foot falls asleep, move around.' },
           middle: {
             zh: '手腳發麻通常沒關係，只是在提醒你換個姿勢。動一動、伸一伸，麻麻的感覺就會過去。',
             en: 'A numb hand or foot is usually harmless, a sign to change position. Stretch and move, and the feeling returns to normal.',
           },
           big: {
-            zh: '這種刺刺麻麻的感覺，醫生叫它「感覺異常」。大多是姿勢壓到神經或血管。如果常常沒原因就發麻，或者一直不消失，要告訴大人並看醫生。',
-            en: 'Doctors call this tingly, numb feeling paresthesia. It usually comes from a position that presses on a nerve or blood vessel. If it happens often for no reason, or will not go away, tell a grown-up and see a doctor.',
+            zh: '這種刺刺麻麻的感覺，醫生叫它「感覺異常」。大多是姿勢壓到神經或血管，例如坐著壓住腳，或壓著手睡覺。如果常常沒原因就發麻，或者一直不消失，要告訴大人並看醫生。',
+            en: 'Doctors call this tingly, numb feeling paresthesia. It usually comes from a position that presses on a nerve or blood vessel, like sitting on your leg or sleeping on your hand. If it happens often for no reason, or will not go away, tell a grown-up and see a doctor.',
           },
         },
       },

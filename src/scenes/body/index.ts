@@ -59,7 +59,7 @@ export const SCENES: Record<string, Scene> = {
   tongue: { flat: Tongue, focus: ['buds', 'five', 'muscle'], label: '張大的嘴巴和舌頭 A wide-open mouth with a big tongue' },
   voice: { flat: Voice, focus: ['folds', 'buzz', 'shape'], label: '切開的身體，看得到肺、聲帶和嘴巴 A body cut open to show the lungs, vocal folds and mouth' },
   yawn: { flat: Yawn, focus: ['stretch', 'catch', 'why'], label: '一個想睡的小朋友和朋友在打哈欠 A sleepy child and a friend yawning' },
-  germs: { flat: Germs, focus: ['tiny', 'spread', 'wash'], label: '一雙沾了細菌的手和洗手台 A pair of hands with germs, and a sink' },
+  germs: { flat: Germs, focus: ['tiny', 'spread', 'wash'], label: '一雙沾了病菌的手和洗手台 A pair of hands with germs, and a sink' },
   immune: { flat: Immune, focus: ['white-cells', 'fever', 'vaccine'], label: '白血球保衛隊和病菌 White blood cell fighters and germs' },
   scab: { flat: Scab, focus: ['clot', 'heal', 'care'], label: '膝蓋上的小傷口和痂 A small cut and a scab on a knee' },
   sneeze: { flat: Sneeze, focus: ['mucus', 'sneeze', 'elbow'], label: '打噴嚏的小朋友和鼻子裡面 A child sneezing, and the inside of a nose' },
