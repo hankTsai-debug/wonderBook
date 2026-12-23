@@ -697,7 +697,8 @@ function light(g: Group | null, on: boolean, glow = 0.4) {
 /** The picked topic, big: its own scene, which shows each of its facts in turn, and a line from it. */
 function Detail({ id, still }: { id: string; still: boolean }) {
   const topic = findTopic(id)
-  const scene = SCENES[id]
+  // A topic's scene id is usually its own id, but not always (bones uses the skeleton scene).
+  const scene = topic && SCENES[topic.scene]
   const [k, setK] = useState(0)
   useEffect(() => {
     if (still) return

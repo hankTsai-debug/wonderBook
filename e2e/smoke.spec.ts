@@ -441,6 +441,15 @@ test(`the body world at ${size.width}px is a split view: the whole kid, and the 
   await page.getByRole('button', { name: /肚子/ }).click()
   await expect(card).toContainText('胃Stomach')
   await expect(page.locator('.body-tag')).toHaveText('胃 Stomach')
+  // Every part shows its own scene and a fact.
+  if (size.width > 600) {
+    for (let i = 0; i < n; i++) {
+      await expect(page.locator('.body-detail svg.scene'), await card.locator('b').innerText()).toBeVisible()
+      await expect(page.locator('.body-fact p').first()).not.toBeEmpty()
+      await page.getByRole('button', { name: /Next/ }).click()
+    }
+    await expect(card).toContainText('胃Stomach')
+  }
   await expect(page.getByRole('button', { name: /肚子/ })).toHaveAttribute('aria-pressed', 'true')
   // A swipe across the scene goes to the next part.
   const r = (await page.locator('.body-scene').boundingBox())!
