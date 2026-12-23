@@ -36,10 +36,10 @@ export function Cyl({ r, h, p, c }: { r: number; h: number; p: V3; c: string }) 
 // - a mouse or a pen hovering over a thing makes it glow (a finger has no hover).
 
 const GOLD = new Color('#FFB400')
-/** How brightly a thing under the mouse or pen glows. A picked thing glows more (0.3 to 0.4). */
-export const HOVER_GLOW = 0.3
+/** How brightly a thing under the mouse or pen glows. */
+export const HOVER_GLOW = 0.55
 /** How brightly a thing glows at the top of a glint. */
-export const GLINT_GLOW = 0.35
+export const GLINT_GLOW = 0.7
 
 type Glowing = Material & { emissive?: Color; emissiveIntensity?: number; userData: { own?: [Color, number] } }
 
@@ -64,7 +64,7 @@ export function glow(g: Object3D | null, amount: number) {
 }
 
 /** A glint wave lasts this long; with reduced motion, every thing glows together, slowly, instead. */
-const WAVE = 1.6, CALM = 2.4
+const WAVE = 2.4, CALM = 2.4
 /** Before the first tap, a glint every EVERY seconds; after it, only once the world is left alone for IDLE seconds. */
 export const GLINT_TIMES = { first: 2, every: 8, idle: 20 }
 
@@ -99,9 +99,9 @@ export function glintClock(world: string, still: boolean, now: () => number): Gl
       }
       const at = t - wave
       if (still) return GLINT_GLOW * 0.7 * Math.sin((Math.PI * at) / CALM)
-      // Each thing glows for about half a second, when the wave passes it.
+      // Each thing glows for about a second, when the wave passes it.
       const u = (Math.min(Math.max(x, -1), 1) + 1) / 2
-      const k = (at - 0.25 - u * 1.1) / 0.25
+      const k = (at - 0.3 - u * 1.4) / 0.45
       return Math.abs(k) < 1 ? GLINT_GLOW * (Math.cos(Math.PI * k) + 1) / 2 : 0
     },
     tapped: () => {
