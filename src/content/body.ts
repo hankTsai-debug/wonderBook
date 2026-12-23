@@ -2420,7 +2420,7 @@ export const TOPICS: Topic[] = [
           },
           big: {
             zh: '這種刺刺麻麻的感覺，醫生叫它「感覺異常」。大多是姿勢壓到神經或血管，例如坐著壓住腳，或壓著手睡覺。如果常常沒原因就發麻，或者一直不消失，要告訴大人並看醫生。',
-            en: 'Doctors call this tingly, numb feeling paresthesia. It usually comes from a position that presses on a nerve or blood vessel, like sitting on your leg or sleeping on your hand. If it happens often for no reason, or will not go away, tell a grown-up and see a doctor.',
+            en: 'Doctors call this tingly, numb feeling paresthesia. It usually comes from a position that presses on a nerve or blood vessel, like sitting on your foot or sleeping on your hand. If it happens often for no reason, or will not go away, tell a grown-up and see a doctor.',
           },
         },
       },

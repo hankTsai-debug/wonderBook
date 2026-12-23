@@ -26,7 +26,7 @@ const zoneOf = (id: string) => BODY_ZONES.find((z) => (z.ids as readonly string[
 // which way it looks: parts at the back (kidneys, a fart) are seen from behind.
 const ZOOM: Record<string, number> = { head: 0.62, chest: 0.85, belly: 0.85, arms: 0.9, legs: 0.85, day: 1 }
 // Where the tag points, for a part whose middle is somewhere else (the ears' middle is in the brain).
-const ANCHOR: Record<string, V3> = { ears: [2.25, 10.3, 0], nerves: [-2.52, 5.2, 0.15], bones: [0.72, 3.3, 0.1], blood: [2.3, 6.1, 0.3] }
+const ANCHOR: Record<string, V3> = { ears: [2.25, 10.3, 0], nerves: [-2.52, 5.2, 0.15], bones: [1.2, 7.95, 0.35], blood: [2.3, 6.1, 0.3] }
 // Small parts: the camera comes close, so they are more than a few dots on a phone.
 const SMALL = new Set(['nails', 'fingerprints', 'germs', 'goosebumps', 'numb', 'belly-button', 'sweat', 'teeth', 'tongue', 'scab', 'immune', 'voice', 'skin', 'nose', 'sneeze', 'joints'])
 const TURN: Record<string, number> = { kidneys: 2.5, fart: 2.7, ears: 0.9, hair: 0.3, sweat: 0.35, sneeze: -0.45, voice: 0.35, 'belly-button': 0.2 }
