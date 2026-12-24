@@ -1,5 +1,7 @@
 // One YouTube video per language for each topic, chosen 2026-12-17 from trusted children's channels.
 // Each was checked with YouTube's public data (exists, family-safe, embeddable). Hank approved all of them.
+// 2026-12-24 (Hank's V-B): 11 videos made for teens or adults were swapped for children's ones, 流汗 sweat got
+// its first zh video, and the 23-minute zh elevator episode and the 10-minute zh aurora talk were dropped.
 // Thumbnails are copied into public/video/<id>.jpg, so nothing loads from YouTube until a child taps Play.
 import type { Lang } from '../voice/key.ts'
 
@@ -51,7 +53,7 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
   },
   "honeybee": {
     en: { id: "9ePic3dtykk", title: "How Do Honeybees Get Their Jobs? | National Geographic", channel: "National Geographic", seconds: 202 },
-    zh: { id: "dhdgCPTaXb0", title: "蜜蜂採蜜追追追 【下課花路米 1106】", channel: "小公視", seconds: 1395 },
+    zh: { id: "wOp4zZ0XIIU", title: "小知識：蜜蜂消失會發生什麼事?｜兒童頻道｜樂樂TV", channel: "樂樂TV", seconds: 173 },
   },
   "elephant": {
     en: { id: "lLAyDRLHKXY", title: "Elephants 🐘 (From Trunk to Tail!) | Whoa Factor | Nat Geo Kids", channel: "Nat Geo Kids", seconds: 335 },
@@ -100,7 +102,7 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
   },
   "birds-are-dinosaurs": {
     en: { id: "syAwnjoLNV8", title: "It's a Bird! It's a Plane! It's a DINOSAUR!", channel: "SciShow Kids", seconds: 249 },
-    zh: { id: "UK2fPMZe8vo", title: "鴿子、企鵝是恐龍演化而來 科學家從始祖鳥化石找到證據｜20240507 公視晚間新聞", channel: "公視新聞網", seconds: 127 },
+    zh: { id: "gMPLilH1QBI", title: "EP030 恐龍去哪裡了？很久以前有些小恐龍變成了鳥，現在的小鳥是恐龍的後代｜科普・注音字幕｜雞塊雞塊告訴我 第30集", channel: "跟著晃", seconds: 103 },
   },
   "dinosaur-extinction": {
     en: { id: "4ygKsG59tqY", title: "What Happened to the Dinosaurs? | CBC Kids", channel: "CBC Kids", seconds: 147 },
@@ -163,8 +165,8 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     en: { id: "AArne-wh_Uc", title: "What Causes Earthquakes?", channel: "SciShow Kids", seconds: 226 },
   },
   "rocks": {
-    zh: { id: "TfmjuhcYSgI", title: "三大岩類", channel: "均一教育平台 Junyi Academy", seconds: 598 },
     en: { id: "CeuYx-AbZdo", title: "Types Of Rocks | The Dr. Binocs Show | Learn Videos For Kids", channel: "Peekaboo Kidz", seconds: 231 },
+    zh: { id: "-0vI1loyqIU", title: "岩石歌 (沉積岩、火成岩、變質岩)", channel: "小萬柚子CCC科學教學頻道", seconds: 135 },
   },
   "mountains": {
     zh: { id: "XuKtzgJleXI", title: "線上玉山國家公園 │玉山國家公園│Yushan National Park", channel: "玉山國家公園管理處", seconds: 100 },
@@ -174,15 +176,15 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     en: { id: "x7k7CeWDtWs", title: "Know Your Globe", channel: "SciShow Kids", seconds: 248 },
   },
   "inside-earth": {
-    zh: { id: "-VBGOilikC4", title: "【觀念】地球的構造A", channel: "均一教育平台 Junyi Academy", seconds: 254 },
     en: { id: "eXiVGEEPQ6c", title: "Structure Of The Earth | The Dr. Binocs Show | Educational Videos For Kids", channel: "Peekaboo Kidz", seconds: 193 },
+    zh: { id: "UbhFnmdHLQo", title: "101科學教室：地球《國家地理》雜誌", channel: "國家地理雜誌 National Geographic Magazine", seconds: 207 },
   },
   "rivers": {
     en: { id: "y8ZefORto7k", title: "Rivers: Life of a River | Science Trek", channel: "Science Trek", seconds: 260 },
   },
   "north-pole": {
     en: { id: "WXtAGvcLxC4", title: "Winter at the North Pole! | Winter Science | SciShow Kids", channel: "SciShow Kids", seconds: 266 },
-    zh: { id: "ThKgcXXnzKo", title: "北極與南極", channel: "均一教育平台 Junyi Academy", seconds: 498 },
+    zh: { id: "DNrbowKS-FE", title: "【國家小學堂】#3 北極文化 //北極冷還是南極冷呢？", channel: "HESS ABC", seconds: 241 },
   },
   "south-pole": {
     en: { id: "mzyIUsqd02s", title: "Antarctica: The Coldest Place on Earth! | SciShow Kids", channel: "SciShow Kids", seconds: 361 },
@@ -193,7 +195,7 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     zh: { id: "hZ23poUGgXk", title: "101氣候教室：冰河《國家地理》雜誌", channel: "國家地理雜誌 National Geographic Magazine", seconds: 244 },
   },
   "air-pressure": {
-    en: { id: "VDf00z8sMFw", title: "How heavy is air? - Dan Quinn", channel: "TED-Ed", seconds: 199 },
+    en: { id: "1jZpKR3gpsw", title: "Air Pressure Marshmallow Experiment | Try This!", channel: "Nat Geo Kids", seconds: 100 },
     zh: { id: "a66h8ag4ydA", title: "水瓶倒立不漏水？│《科科學會了》把課本的「大氣壓力」變有趣！│LIS情境科學教材", channel: "LIS 情境科學教材", seconds: 134 },
   },
   "water-pressure": {
@@ -206,7 +208,6 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
   },
   "elevator": {
     en: { id: "E_7DirZ3ZvA", title: "How does a Lift work? 🛗 Maddie's Do You Know 👩", channel: "Maddie's Do You Know?", seconds: 316 },
-    zh: { id: "ObyCxwPQeJ8", title: "電梯超人 【下課花路米 1242】", channel: "小公視", seconds: 1400 },
   },
   "rocket": {
     en: { id: "o2FFtPPM3iY", title: "How Do We Launch Things into Space?", channel: "NASA Space Place", seconds: 164 },
@@ -226,7 +227,7 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
   },
   "airplane": {
     en: { id: "zKSNudPl9UI", title: "The Four Forces of Flight (How Things Fly Demonstration)", channel: "Smithsonian National Air and Space Museum", seconds: 303 },
-    zh: { id: "eP8efr-8rpg", title: "飛機那麼重，為什麼飛得起來？升力的真相與「等時間」迷思", channel: "小小知識+", seconds: 238 },
+    zh: { id: "DoAE7ShIuts", title: "為什麼飛機能在天上飛|飞机科普|科普故事|科普卡通|貓小帥", channel: "貓小帥 - 兒童故事 - 卡通動畫 - 睡前故事", seconds: 121 },
   },
   "fridge": {
     en: { id: "se1XZ8D_fCM", title: "Refrigerator - How Does It Work?", channel: "CuriosityShow", seconds: 365 },
@@ -251,7 +252,7 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     en: { id: "1jfNIBtfWDY", title: "How does an Escalator work?", channel: "Jared Owen", seconds: 299 },
   },
   "utility-pipes": {
-    en: { id: "zJJtnHe82D0", title: "What's Under the Street in NYC?", channel: "Public Opinion", seconds: 500 },
+    en: { id: "6HYpM4sC-C4", title: "PUBLIC UTILITIES | Educational Videos for Kids", channel: "Happy Learning English", seconds: 268 },
     zh: { id: "uAZxOiYhVPI", title: "3D地下管線透視動畫", channel: "台南視野", seconds: 136 },
   },
   "subway-tunnel": {
@@ -285,7 +286,6 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
   },
   "aurora": {
     en: { id: "PgIKsuZ3RZU", title: "What Is an Aurora?", channel: "NASA Space Place", seconds: 179 },
-    zh: { id: "1Ked4XM06Zw", title: "我要去看極光，要怎麼看？天文館老師帶你深入解析極光！！！　「遇見歐若菈－追極光科學指南」特展4/2開幕", channel: "臺北天文館YT", seconds: 615 },
   },
   "pterosaurs": {
     en: { id: "muWYY9qMM1A", title: "Why Isn't Pterodactyl a Dinosaur?", channel: "American Museum of Natural History", seconds: 155 },
@@ -340,7 +340,7 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     zh: { id: "L91__KB3eSY", title: "下雪為什麼要低溫？下雪和雨的關係是什麼？臺灣哪裡看得到雪景？｜小行星樂樂TV【天氣小知識】", channel: "樂樂TV", seconds: 181 },
   },
   "black-bear": {
-    en: { id: "G2e_8WO1uzc", title: "Bears in Crisis: The Past and The Present of Formosan Black Bear｜Beeru On the Island｜TaiwanPlus", channel: "TaiwanPlus", seconds: 289 },
+    en: { id: "7qp2PCF0yeE", title: "Facts About Moon Bears: Celebrate International Moon Bear Day!", channel: "Wildlife SOS", seconds: 109 },
     zh: { id: "eWUD_skWb98", title: "臺灣黑熊研究與保育之路－保育成果 《國家地理》雜誌", channel: "國家地理雜誌 National Geographic Magazine", seconds: 156 },
   },
   "leopard-cat": {
@@ -418,7 +418,7 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     zh: { id: "ux9YAHuNeK4", title: "吉娃斯科學小教室｜#28 : 味覺與嗅覺", channel: "EngineTV 原金動畫", seconds: 114 },
   },
   "voice": {
-    en: { id: "JF8rlKuSoFM", title: "How Does the Human Body Produce Voice and Speech?", channel: "National Institutes of Health (NIH)", seconds: 257 },
+    en: { id: "ibJ2xmSJuHQ", title: "How Do We Sing?", channel: "SciShow Kids", seconds: 266 },
     zh: { id: "4qauQYEZzvY", title: "EP025 聲音是怎麼來的？東西抖一抖，抖到耳朵，就聽到聲音｜科普・注音字幕｜雞塊雞塊告訴我 第25集", channel: "跟著晃", seconds: 85 },
   },
   "yawn": {
@@ -440,7 +440,7 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     zh: { id: "ycTxthAZe9o", title: "2024年11月號幼幼版【我最有禮貌】我會擦鼻涕遮口鼻", channel: "巧虎TV（台灣巧連智官方頻道）", seconds: 100 },
   },
   "fart": {
-    en: { id: "GTvnjaUU6Xk", title: "Why do we pass gas? - Purna Kashyap", channel: "TED-Ed", seconds: 297 },
+    en: { id: "gt5I7Igzm8A", title: "Why do we fart? - Operation Ouch! on CBBC", channel: "CBBC Epic Facts", seconds: 88 },
     zh: { id: "7E696PJFagc", title: "巧連智【生活中的為什麼】為什麼會放屁？", channel: "巧虎TV（台灣巧連智官方頻道）", seconds: 255 },
   },
   "water-body": {
@@ -449,6 +449,7 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
   },
   "sweat": {
     en: { id: "c2_aN98p0RM", title: "Why Do We Sweat? | Sports Science | SciShow Kids", channel: "SciShow Kids", seconds: 244 },
+    zh: { id: "ExS0pYIB1DE", title: "魔鏡魔鏡 甜甜仙子 EP30【為什麼會流汗？｜幫助代謝身體廢物，維持正常體溫】歡樂谷S11｜學習正確觀念｜學齡幼兒【親子台｜官方HD】momokids", channel: "momokids親子台", seconds: 205 },
   },
   "goosebumps": {
     en: { id: "KD78ZlViWt4", title: "Why Do We Get Goosebumps? | SciShow Kids", channel: "SciShow Kids", seconds: 186 },
