@@ -172,14 +172,15 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
     const e = planets.current[EARTH]?.position
     if (e && earth.current) earth.current.position.copy(e)
     // The Moon goes round the Earth; its shadow points away from the Sun. When the shadow
-    // falls on the Earth, people there see a solar eclipse.
-    moon.current?.position.set(...at(4.6, 0.8 + t * 0.9))
+    // falls on the Earth, people there see a solar eclipse. The Moon and the space station go
+    // round slowly (one turn in about 21 s and 10 s), so a small child can catch them with a finger.
+    moon.current?.position.set(...at(4.6, 0.8 + t * 0.3))
     if (moon.current && shadow.current) {
       const dir = moon.current.getWorldPosition(v.current).normalize()
       shadow.current.position.copy(moon.current.position).addScaledVector(dir, 2.6)
       shadow.current.quaternion.setFromUnitVectors(up.current, dir)
     }
-    station.current?.position.set(...at(2.7, t * 2.2))
+    station.current?.position.set(...at(2.7, t * 0.62))
     // A rocket lifts off from the top of the Earth, flies up and away, then starts again.
     if (rocket.current) {
       const k = still ? 0.45 : (t * 0.18) % 1
