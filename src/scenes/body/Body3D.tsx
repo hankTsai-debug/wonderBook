@@ -31,9 +31,12 @@ const ANCHOR: Record<string, V3> = { ears: [2.25, 10.3, 0], nerves: [-2.52, 5.2,
 const SMALL = new Set(['nails', 'fingerprints', 'germs', 'goosebumps', 'numb', 'belly-button', 'sweat', 'teeth', 'tongue', 'scab', 'immune', 'voice', 'skin', 'nose', 'sneeze', 'joints'])
 const TURN: Record<string, number> = { kidneys: 2.5, fart: 2.7, ears: 0.9, hair: 0.3, sweat: 0.35, sneeze: -0.45, voice: 0.35, 'belly-button': 0.2 }
 
+/** The part under the mouse or pen, and since when (performance.now()); id '' for none. */
+type Hover = RefObject<{ id: string; since: number }>
+
 /** One topic's part of the body. A tap picks it; a tap on the picked part opens its topic. */
-function Part({ id, at = [0, 0, 0], live, spots, pick, picked, children }: {
-  id: string; at?: V3; live: boolean; spots: Spots; pick: (id: string) => void; picked: string; children: ReactNode
+function Part({ id, at = [0, 0, 0], live, spots, pick, picked, hover, children }: {
+  id: string; at?: V3; live: boolean; spots: Spots; pick: (id: string) => void; picked: string; hover: Hover; children: ReactNode
 }) {
   const g = useRef<Group>(null)
   // The picked part glows already (see BodyCamera).
@@ -54,6 +57,9 @@ function Part({ id, at = [0, 0, 0], live, spots, pick, picked, children }: {
   const over = (on: boolean) => (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation()
     shine.over(on, e.pointerType)
+    // A mouse or pen on a part names it (see BodyCamera); a finger names a part by picking it.
+    if (on && live && e.pointerType !== 'touch') hover.current = { id, since: performance.now() }
+    else if (hover.current.id === id) hover.current = { id: '', since: performance.now() }
     document.body.style.cursor = on && live ? 'pointer' : ''
   }
   return <group ref={g} position={at} onClick={tap} onPointerOver={over(true)} onPointerOut={over(false)}>{children}</group>
@@ -173,8 +179,8 @@ const GERM = (() => {
 const arm = (side: number, u: number, z = 0): V3 => [side * (1.84 + 0.82 * u), 7.85 - 3.2 * u, z]
 const FRIENDS = ['#F6D7C3', '#E8B894', '#C68863', '#8D5A3B', '#5C3A24']
 
-function World({ live, still, held, spots, pick, picked }: {
-  live: Set<string>; still: boolean; held: RefObject<boolean>; spots: Spots; pick: (id: string) => void; picked: string
+function World({ live, still, held, spots, pick, picked, hover }: {
+  live: Set<string>; still: boolean; held: RefObject<boolean>; spots: Spots; pick: (id: string) => void; picked: string; hover: Hover
 }) {
   const heart = useRef<Group>(null)
   const lungs = useRef<(Group | null)[]>([])
@@ -303,7 +309,7 @@ function World({ live, still, held, spots, pick, picked }: {
   })
 
   const s = (id: string, where: V3, children: ReactNode) => (
-    <Part id={id} at={where} live={live.has(id)} spots={spots} pick={pick} picked={picked}>{children}</Part>
+    <Part id={id} at={where} live={live.has(id)} spots={spots} pick={pick} picked={picked} hover={hover}>{children}</Part>
   )
 
   return (
@@ -635,10 +641,14 @@ const BODY = new Vector3(0, 6.6, 0)
  * the zone (the head, the legs …) and looks from behind for parts at the back. Dragging turns it more.
  * It also lights up the picked part and puts the one name tag over it.
  */
-function BodyCamera({ spots, at, still, held, spin, tag }: {
+function BodyCamera({ spots, at, still, held, spin, tag, hover, tip }: {
   spots: Spots; at: string; still: boolean; held: RefObject<boolean>; spin: RefObject<number>; tag: RefObject<HTMLDivElement | null>
+  hover: Hover; tip: RefObject<HTMLDivElement | null>
 }) {
   const { camera, size } = useThree()
+  // The pointed-at part, measured once each time the pointer comes to it, and where the camera was a frame ago.
+  const pointed = useRef<{ id: string; top: Vector3 }>({ id: '', top: new Vector3() })
+  const last = useRef(new Vector3())
   const aim = useRef<{ az: number; d: number; target: Vector3 } | null>(null)
   const seen = useRef<{ id: string; c: Vector3; top: Vector3; g: Group | null }>({ id: '', c: new Vector3(), top: new Vector3(), g: null })
   const drift = useRef(0)
@@ -679,17 +689,44 @@ function BodyCamera({ spots, at, still, held, spin, tag }: {
     else now.target.lerp(target, k)
     cam.position.copy(now.target).add(new Vector3(Math.sin(now.az) * Math.cos(0.12), Math.sin(0.12), Math.cos(now.az) * Math.cos(0.12)).multiplyScalar(now.d))
     cam.lookAt(now.target)
-    // The name tag sits just above the part, inside the picture.
+    // The name tag sits just above the part, inside the picture. A pointer on the picked part adds
+    // "打開 Open" to it: a click there opens the topic.
     const el = tag.current
+    const h = hover.current
     if (el) {
-      const p = top.clone().project(cam)
-      const x = Math.round(Math.min(Math.max((p.x + 1) / 2 * size.width, 70), size.width - 70))
-      const y = Math.round(Math.min(Math.max((1 - p.y) / 2 * size.height - (SMALL.has(at) || ANCHOR[at] ? 34 : 10), 104), size.height - 30))
-      el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`
-      el.style.visibility = p.z < 1 ? 'visible' : 'hidden'
+      place(el, top, at, cam, size)
+      el.classList.toggle('hot', h.id === at)
     }
+    // A pointer that rests on another part gets that part's name in a small white bubble. It waits a
+    // moment (so a pointer passing over the face does not flash names) and hides while the camera moves.
+    const moving = cam.position.distanceTo(last.current) > now.d * 0.0005
+    last.current.copy(cam.position)
+    const b = tip.current
+    if (!b) return
+    const part = h.id && h.id !== at ? spots.current[h.id] : null
+    if (!part || moving || performance.now() - h.since < 120) {
+      if (b.style.visibility !== 'hidden') b.style.visibility = 'hidden'
+      return
+    }
+    if (pointed.current.id !== h.id) {
+      const box = new Box3().setFromObject(part)
+      const m = ANCHOR[h.id] ? new Vector3(...ANCHOR[h.id]) : box.getCenter(new Vector3())
+      pointed.current = { id: h.id, top: new Vector3(m.x, ANCHOR[h.id] || SMALL.has(h.id) ? m.y : Math.min(box.max.y, m.y + 0.7), m.z) }
+      const n = names[h.id as keyof typeof names] as readonly [string, string]
+      b.textContent = `${n[0]} ${n[1]}`
+    }
+    place(b, pointed.current.top, h.id, cam, size)
   })
   return null
+}
+
+/** Puts a name tag just above a point of a part, inside the picture. */
+function place(el: HTMLElement, top: Vector3, id: string, cam: PerspectiveCamera, size: { width: number; height: number }) {
+  const p = top.clone().project(cam)
+  const x = Math.round(Math.min(Math.max((p.x + 1) / 2 * size.width, 70), size.width - 70))
+  const y = Math.round(Math.min(Math.max((1 - p.y) / 2 * size.height - (SMALL.has(id) || ANCHOR[id] ? 34 : 10), 104), size.height - 30))
+  el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`
+  el.style.visibility = p.z < 1 ? 'visible' : 'hidden'
 }
 
 /** The picked topic, big: its own scene, which shows each of its facts in turn, and a line from it. */
@@ -743,6 +780,8 @@ export default function Body3D({ ids }: { ids: string[] }) {
   const spin = useRef(0)
   const tag = useRef<HTMLDivElement>(null)
   const drag = useRef<number | null>(null)
+  const hover = useRef({ id: '', since: 0 })
+  const tip = useRef<HTMLDivElement>(null)
   useEffect(() => () => { document.body.style.cursor = '' }, [])
   const at = tour.at
   const n = names[at as keyof typeof names] as readonly [string, string] | undefined
@@ -766,11 +805,12 @@ export default function Body3D({ ids }: { ids: string[] }) {
         aria-label="3D 人體：點身體的部分，旁邊會放大 A 3D body: tap a part to see it big beside">
         <Canvas shadows="soft" camera={{ position: [0, 8, 26], fov: 36 }} dpr={[1, 2]}>
           <Glints world="body" still={still}>
-            <World live={live} still={still} held={held} spots={spots} pick={tour.go} picked={at} />
+            <World live={live} still={still} held={held} spots={spots} pick={tour.go} picked={at} hover={hover} />
           </Glints>
-          <BodyCamera spots={spots} at={at} still={still} held={held} spin={spin} tag={tag} />
+          <BodyCamera spots={spots} at={at} still={still} held={held} spin={spin} tag={tag} hover={hover} tip={tip} />
         </Canvas>
-        {n && <div ref={tag} className="body-tag" aria-hidden="true">{n[0]} {n[1]}</div>}
+        {n && <div ref={tag} className="body-tag" aria-hidden="true">{n[0]} {n[1]}<span className="body-tag-open"> · 打開 Open ›</span></div>}
+        <div ref={tip} className="body-tip" aria-hidden="true" style={{ visibility: 'hidden' }} />
         <p className="body-hint">點身體，拖一拖轉身體 Tap the body; drag to turn it</p>
         <div className="body-zones" role="group" aria-label="身體的區域 Parts of the body">
           {BODY_ZONES.map((z) => {

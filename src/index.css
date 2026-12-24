@@ -163,6 +163,10 @@ a.tile:hover { transform: translateY(-3px); }
 .street-pin.grown::after { display: none; }
 .street-pin.grown small::after { content: " · 打開 Open ›"; content: " · 打開 Open ›" / ""; }
 .street-pin:hover, .street-pin:focus-visible { background: #E6261F; outline: 3px solid #FFB400; outline-offset: 2px; }
+/* A mouse on a thing in the world lights its bubble the same way, a little bigger and in front. */
+.street-pin.hot { z-index: 3; scale: 1.08; background: #E6261F; outline: 3px solid #FFB400; outline-offset: 2px; }
+.street-pin.edge.hot { background: none; outline: 0; }
+.street-pin.edge.hot::after { background: #E6261F; }
 /* Full screen: a phone turned sideways. The bar on top holds the ✕, so it never covers a dot in
    the world. Held upright, a line says to turn the phone; computers and tablets don't need it. */
 .world-turn { display: none; margin: 0 0 8px; color: #3F5873; font-size: 14px; font-weight: 800; }
@@ -213,6 +217,12 @@ html.world-big, html.world-big body { overflow: hidden; }
 .body-fact { order: 2; }
 .body-tag { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; white-space: nowrap; padding: 4px 12px; border-radius: 12px; background: #E8590C; color: #fff; font-weight: 900; font-size: 17px; box-shadow: 0 3px 10px #0003; }
 .body-tag::after { content: ''; position: absolute; left: 50%; bottom: -7px; margin-left: -7px; border: 7px solid transparent; border-bottom: 0; border-top-color: #E8590C; }
+/* The picked part's tag says a click opens it, while a mouse is on that part. */
+.body-tag-open { display: none; }
+.body-tag.hot .body-tag-open { display: inline; }
+/* The part under a mouse or pen: its name in a small white bubble with a gold ring (orange = picked). */
+.body-tip { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; white-space: nowrap; padding: 3px 10px; border: 3px solid #FFB400; border-radius: 12px; background: #fff; color: #3F5873; font-weight: 900; font-size: 15px; box-shadow: 0 3px 10px #0003; }
+.body-tip::after { content: ''; position: absolute; left: 50%; bottom: -9px; margin-left: -7px; border: 7px solid transparent; border-bottom: 0; border-top-color: #FFB400; }
 .body-hint { position: absolute; bottom: 8px; left: 10px; right: 10px; margin: 0; text-align: center; color: #3F5873; font-size: 13px; font-weight: 700; pointer-events: none; }
 .body-zones { position: absolute; left: 6px; right: 6px; top: 8px; display: flex; justify-content: center; gap: 5px; }
 .body-zones button { flex: 0 1 76px; min-width: 0; min-height: 52px; padding: 2px 4px; border: 0; border-radius: 12px; background: #3F5873E6; color: #fff; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }

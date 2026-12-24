@@ -154,6 +154,8 @@ export function glowChanged(was: number, amount: number) {
 export function useGlow(g: RefObject<Group | null>, live: boolean, off = false) {
   const glint = useContext(GlintCtx)
   const hot = useRef(false)
+  // The mouse is on the thing's bubble (set by the thing, see Spot): the thing lights up as if pointed at.
+  const pinHot = useRef(false)
   const was = useRef(0)
   const at = useRef(new Vector3())
   useEffect(() => {
@@ -170,7 +172,7 @@ export function useGlow(g: RefObject<Group | null>, live: boolean, off = false) 
     let amount = 0
     if (live) {
       const x = glint ? g.current.getWorldPosition(at.current).project(camera).x : 0
-      amount = Math.max(hot.current ? HOVER_GLOW : 0, glint?.shine(x) ?? 0)
+      amount = Math.max(hot.current || pinHot.current ? HOVER_GLOW : 0, glint?.shine(x) ?? 0)
     }
     if (!glowChanged(was.current, amount)) return
     glow(g.current, amount)
@@ -178,6 +180,7 @@ export function useGlow(g: RefObject<Group | null>, live: boolean, off = false) 
   })
   return {
     hot,
+    pinHot,
     /** Only a mouse or a pen hovers; a finger's "over" comes with its tap and would stay lit. */
     over: (on: boolean, pointer: string) => { hot.current = on && live && pointer !== 'touch' },
     tapped: () => glint?.tapped(),
@@ -190,6 +193,10 @@ export function Spot({ id, live, at, spots, pin = true, children }: { id: string
   const g = useRef<Group>(null)
   const tour = useContext(TourCtx)
   const shine = useGlow(g, live, tour?.at === id)
+  // The thing's bubble: pointing at the thing lights the bubble, and pointing at the bubble lights the thing.
+  const bubble = useRef<HTMLElement | null>(null)
+  const pinOf = () => (bubble.current ??= document.querySelector<HTMLElement>(`.street-pin[href="#${id}"]`))
+  useEffect(() => () => bubble.current?.classList.remove('hot'), [])
   useEffect(() => {
     if (!pin) return
     const all = spots.current
@@ -198,8 +205,10 @@ export function Spot({ id, live, at, spots, pin = true, children }: { id: string
   }, [id, spots, pin])
   useFrame(({ clock }, dt) => {
     if (!g.current) return
+    // The bubbles are drawn after the world, so the bubble is looked up until it exists.
+    shine.pinHot.current = live && pinOf()?.dataset.hover === '1'
     // On a tour, the thing the camera visits gently grows and shrinks, so a child sees which one it is.
-    const big = tour?.at === id ? 1.04 + Math.sin(clock.elapsedTime * 4) * 0.04 : shine.hot.current ? 1.08 : 1
+    const big = tour?.at === id ? 1.04 + Math.sin(clock.elapsedTime * 4) * 0.04 : shine.hot.current || shine.pinHot.current ? 1.08 : 1
     const s = g.current.scale.x + (big - g.current.scale.x) * Math.min(1, dt * 10)
     g.current.scale.setScalar(s)
   })
@@ -215,6 +224,7 @@ export function Spot({ id, live, at, spots, pin = true, children }: { id: string
   const over = (on: boolean) => (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation()
     shine.over(on, e.pointerType)
+    pinOf()?.classList.toggle('hot', shine.hot.current)
     document.body.style.cursor = on && live ? 'pointer' : ''
   }
   return (
@@ -440,11 +450,17 @@ export function BubbleLinks({ live, pins, names }: { live: Set<string>; pins: Pi
     clearTimeout(shrinkLater.current)
     shrinkLater.current = window.setTimeout(() => a.classList.remove('grown'), 4000)
   }
+  // A mouse or pen on a bubble lights its thing (see Spot). A finger has no hover.
+  const point = (on: boolean) => (e: FingerEvent<HTMLAnchorElement>) => {
+    if (on && e.pointerType !== 'touch') e.currentTarget.dataset.hover = '1'
+    else delete e.currentTarget.dataset.hover
+  }
   // data-dot is the one character a dot shows (see worldNames.ts).
   return (
     <div className="street-pins">
       {[...live].map((id) => (
-        <a key={id} ref={(a) => { pins.current[id] = a }} className="street-pin" href={`#${id}`} data-dot={dotOf(id, names[id][0])} onClick={tap} style={{ visibility: 'hidden' }}>
+        <a key={id} ref={(a) => { pins.current[id] = a }} className="street-pin" href={`#${id}`} data-dot={dotOf(id, names[id][0])} onClick={tap} style={{ visibility: 'hidden' }}
+          onPointerEnter={point(true)} onPointerLeave={point(false)}>
           {names[id][0]}<small>{names[id][1]}</small>
         </a>
       ))}

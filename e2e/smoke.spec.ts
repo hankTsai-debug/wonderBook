@@ -150,10 +150,46 @@ test('a mouse over a thing in a 3D world makes it glow gold', async ({ page }) =
   await page.waitForTimeout(400)
   const on = await goldIn(page, box)
   expect(on, `gold ${off.toFixed(1)} → ${on.toFixed(1)}`).toBeGreaterThan(off + 6)
+  // Its bubble lights up too, and only its bubble.
+  expect(await page.locator('.street-pin.hot').evaluateAll((as) => as.map((x) => x.getAttribute('href')))).toEqual(['#tall-building'])
   // The mouse leaves, and the glow goes.
   await mouseOnWorld(page)
   await page.waitForTimeout(400)
   expect(await goldIn(page, box)).toBeLessThan(off + 3)
+  await expect(page.locator('.street-pin.hot')).toHaveCount(0)
+  // The other way round: the mouse on the bubble lights the thing.
+  await page.locator('.street-pin[href="#tall-building"]').hover()
+  await page.waitForTimeout(400)
+  const viaBubble = await goldIn(page, box)
+  expect(viaBubble, `gold ${off.toFixed(1)} → ${viaBubble.toFixed(1)} with the mouse on the bubble`).toBeGreaterThan(off + 6)
+})
+
+test('in the body world, a mouse on a part shows its name; on the picked part, the tag says a click opens it', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.addInitScript(() => sessionStorage.setItem('glint:body', '1'))
+  await page.goto('/#body')
+  await expect(page.locator('.body-whole canvas')).toBeVisible({ timeout: 20_000 })
+  await page.waitForTimeout(2500)
+  const tip = page.locator('.body-tip'), tag = page.locator('.body-tag')
+  await expect(tag).toHaveText('頭髮 Hair', { useInnerText: true })
+  await expect(tip).toBeHidden()
+  // Feel across the head until the pointer rests on a part that is not the hair.
+  const r = (await page.locator('.body-whole').boundingBox())!
+  let named = ''
+  for (let y = r.y + 220; y < r.y + 520 && !named; y += 30) for (let x = r.x + 100; x < r.x + r.width - 100 && !named; x += 30) {
+    await page.mouse.move(x, y)
+    await page.waitForTimeout(200)
+    if (await tip.isVisible()) named = (await tip.textContent()) ?? ''
+  }
+  expect(named).toMatch(/^\S+ \S/)
+  expect(named).not.toContain('Hair')
+  // The orange tag stays on the picked part.
+  await expect(tag).toHaveText('頭髮 Hair', { useInnerText: true })
+  // On the hair itself: no white bubble, and the tag says a click opens it.
+  const t = (await tag.boundingBox())!
+  await page.mouse.move(t.x + t.width / 2, t.y + t.height + 40)
+  await expect(tag).toHaveText('頭髮 Hair · 打開 Open ›', { useInnerText: true })
+  await expect(tip).toBeHidden()
 })
 
 test('a 3D world glints every few seconds until a child taps a thing, so a child sees what can be tapped', async ({ page }) => {
@@ -162,6 +198,9 @@ test('a 3D world glints every few seconds until a child taps a thing, so a child
   // world: long enough for two glints (at 2 s and 10 s), so a slow start cannot miss both.
   const swing = async () => {
     await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
+    // The bubble is placed a frame or more after the picture shows; measure where it really is.
+    await expect(page.locator('.street-pin[href="#tall-building"]')).toBeVisible()
+    await page.waitForTimeout(300)
     const box = await underBubble(page, 'tall-building')
     const seen: number[] = []
     for (const end = Date.now() + 11_000; Date.now() < end;) { seen.push(await goldIn(page, box)); await page.waitForTimeout(60) }
@@ -497,7 +536,7 @@ test(`the body world at ${size.width}px is a split view: the whole kid, and the 
   const card = page.locator('.body-card')
   // It starts at the top of the head, with one name tag, the part's own scene and a fact.
   await expect(card).toContainText(`頭髮Hair · 1 / ${n}`)
-  await expect(page.locator('.body-tag')).toHaveText('頭髮 Hair')
+  await expect(page.locator('.body-tag')).toHaveText('頭髮 Hair', { useInnerText: true })
   await expect(page.locator('.street-pin')).toHaveCount(0)
   await expect(page.locator('.body-detail svg.scene')).toBeVisible()
   await expect(page.locator('.body-fact p').first()).not.toBeEmpty()
@@ -506,7 +545,7 @@ test(`the body world at ${size.width}px is a split view: the whole kid, and the 
   await expect(card).toContainText(`2 / ${n}`)
   await page.getByRole('button', { name: /肚子/ }).click()
   await expect(card).toContainText('胃Stomach')
-  await expect(page.locator('.body-tag')).toHaveText('胃 Stomach')
+  await expect(page.locator('.body-tag')).toHaveText('胃 Stomach', { useInnerText: true })
   // Every part shows its own scene and a fact.
   if (size.width > 600) {
     for (let i = 0; i < n; i++) {
