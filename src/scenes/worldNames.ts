@@ -69,6 +69,18 @@ export const dotOf = (id: string, name: string) => DOT[id] ?? [...name][0]
 export const TOURS = new Set<string>(['tech', 'body'])
 
 /**
+ * The street's zones (生活科技, on a computer or a tablet): a zone button shows the names of only the
+ * things in that zone, so the street is not covered with 23 names. Every tech topic is in exactly one
+ * zone (content.test.ts checks).
+ */
+export const TECH_ZONES = [
+  { id: 'home', name: ['家裡', 'Home'], ids: ['fridge', 'microwave', 'tap-water', 'p-trap', 'toilet'] },
+  { id: 'street', name: ['街上', 'Street'], ids: ['traffic-light', 'garbage-truck', 'garbage-compactor', 'phone-call', 'easycard', 'escalator', 'elevator', 'pump'] },
+  { id: 'under', name: ['地下與水', 'Underground'], ids: ['utility-pipes', 'subway-tunnel', 'reservoir'] },
+  { id: 'move', name: ['交通與建築', 'Transport'], ids: ['railway', 'high-speed-rail', 'airplane', 'bridge', 'parking-tower', 'tall-building', 'crane'] },
+] as const
+
+/**
  * The body world's zones, head to toe, and the topics in each: the order the split view steps
  * through (see Body3D.tsx). Every body topic is in exactly one zone (content.test.ts checks).
  */

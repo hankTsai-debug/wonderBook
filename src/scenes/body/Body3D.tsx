@@ -40,7 +40,7 @@ function Part({ id, at = [0, 0, 0], live, spots, pick, picked, hover, children }
 }) {
   const g = useRef<Group>(null)
   // The picked part glows already (see BodyCamera).
-  const shine = useGlow(g, live, picked === id)
+  const shine = useGlow(id, g, live, picked === id)
   useEffect(() => {
     const all = spots.current
     all[id] = g.current

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { CATEGORIES, LEVELS, TOPICS } from './content/index.ts'
 import { SCENES } from './scenes/registry.ts'
-import { BODY_ZONES } from './scenes/worldNames.ts'
+import { BODY_ZONES, TECH_ZONES } from './scenes/worldNames.ts'
 
 describe('content', () => {
   it('gives every topic a unique id that is not also a category id', () => {
@@ -53,5 +53,13 @@ describe('content', () => {
     const body = TOPICS.filter((t) => t.category === 'body').map((t) => t.id)
     for (const id of body) expect(zoned, id).toContain(id)
     for (const id of zoned) expect(body, id).toContain(id)
+  })
+
+  it('puts every tech topic in exactly one zone of the street, and no other id', () => {
+    const zoned: string[] = TECH_ZONES.flatMap((z) => [...z.ids])
+    expect(new Set(zoned).size).toBe(zoned.length)
+    const tech = TOPICS.filter((t) => t.category === 'tech').map((t) => t.id)
+    for (const id of tech) expect(zoned, id).toContain(id)
+    for (const id of zoned) expect(tech, id).toContain(id)
   })
 })

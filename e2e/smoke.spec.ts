@@ -297,27 +297,107 @@ test('a finger has no hover: a tap shows no white name bubble and lights no bubb
   await context.close()
 })
 
-test('a 3D world glints every few seconds until a child taps a thing, so a child sees what can be tapped', async ({ page }) => {
+test('a 3D world glints every few seconds until a child taps a thing, three things in turn, so a child sees what can be tapped', async ({ page }) => {
+  test.setTimeout(120_000)
   await page.setViewportSize({ width: 1280, height: 900 })
-  // How much the gold under the tall building changes over the first 11 seconds, with no hand on the
-  // world: long enough for two glints (at 2 s and 10 s), so a slow start cannot miss both.
-  const swing = async () => {
-    await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
-    // The bubble is placed a frame or more after the picture shows; measure where it really is.
-    await expect(page.locator('.street-pin[href="#tall-building"]')).toBeVisible()
-    await page.waitForTimeout(300)
-    const box = await underBubble(page, 'tall-building')
-    const seen: number[] = []
-    for (const end = Date.now() + 11_000; Date.now() < end;) { seen.push(await goldIn(page, box)); await page.waitForTimeout(60) }
-    return Math.max(...seen) - Math.min(...seen)
+  const canvas = page.locator('.street3d canvas')
+  // The zone 交通與建築 shows the names of its things, so we can find each thing under its name.
+  const open = async () => {
+    await expect(canvas).toBeVisible({ timeout: 20_000 })
+    await page.getByRole('button', { name: /交通與建築/ }).click()
+    await page.waitForTimeout(2500)
   }
+  // Things that move would change the gold under their name by themselves.
+  const moving = new Set(['airplane', 'railway', 'high-speed-rail', 'crane'])
   await page.goto('/#tech')
-  const glints = await swing()
+  await open()
+  // Wait for a glint whose last thing stands still. It lights a second or more after the glint starts,
+  // after the others, so its gold is measured before, while and after it glows. (Seven things in three
+  // runs: a glint lights three things, or two.)
+  let lit: string[] = []
+  for (const end = Date.now() + 40_000; Date.now() < end;) {
+    lit = ((await canvas.getAttribute('data-glint')) ?? '').split(' ').filter(Boolean)
+    if (lit.length >= 2 && !moving.has(lit.at(-1)!)) break
+    if (lit.length) await expect(canvas).toHaveAttribute('data-glint', '', { timeout: 6000 })
+    await page.waitForTimeout(50)
+  }
+  expect(lit.length, `a glint lights two or three things: ${lit}`).toBeGreaterThanOrEqual(2)
+  expect(lit.length).toBeLessThanOrEqual(3)
+  const last = lit.at(-1)!
+  // Only the zone's things glint.
+  for (const id of lit) expect(['railway', 'high-speed-rail', 'airplane', 'bridge', 'parking-tower', 'tall-building', 'crane']).toContain(id)
+  const box = await underBubble(page, last)
+  const seen: number[] = []
+  for (const end = Date.now() + 4000; Date.now() < end;) { seen.push(await goldIn(page, box)); await page.waitForTimeout(60) }
+  const glints = Math.max(...seen) - Math.min(...seen)
   // After a tap, the world stays calm for this visit (sessionStorage), also when the page loads again.
   await page.evaluate(() => sessionStorage.setItem('glint:tech', '1'))
   await page.reload()
-  const calm = await swing()
-  expect(glints, `gold swing ${glints.toFixed(1)} with the glint, ${calm.toFixed(1)} after a tap`).toBeGreaterThan(calm + 6)
+  await open()
+  const calm: number[] = []
+  for (const end = Date.now() + 11_000; Date.now() < end;) {
+    expect(await canvas.getAttribute('data-glint') ?? '').toBe('')
+    calm.push(await goldIn(page, box))
+    await page.waitForTimeout(60)
+  }
+  const still = Math.max(...calm) - Math.min(...calm)
+  expect(glints, `gold swing ${glints.toFixed(1)} under ${last} with the glint, ${still.toFixed(1)} after a tap`).toBeGreaterThan(still + 6)
+})
+
+test('on a computer the 生活科技 street shows dots, and a zone button shows the names of only that zone', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/#tech')
+  await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
+  await page.waitForTimeout(1500)
+  const shown = () => page.locator('.street-pin').evaluateAll((as) => as
+    .filter((a) => (a as HTMLElement).style.visibility !== 'hidden' && !a.classList.contains('edge')).map((a) => a.getAttribute('href')).sort())
+  // The whole street: 23 things, every one a dot.
+  await expect(page.getByRole('button', { name: /全部/ })).toHaveAttribute('aria-pressed', 'true')
+  expect(await shown()).toEqual([])
+  await page.getByRole('button', { name: /家裡/ }).click()
+  await expect(page.getByRole('button', { name: /家裡/ })).toHaveAttribute('aria-pressed', 'true')
+  await expect.poll(shown).toEqual(['#fridge', '#microwave', '#p-trap', '#tap-water', '#toilet'])
+  // A name opens its topic at once.
+  await page.locator('.street-pin[href="#fridge"]').click()
+  await expect(page.getByRole('heading', { name: /冰箱/ })).toBeVisible()
+  await page.goBack()
+  await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
+  await page.getByRole('button', { name: /地下與水/ }).click()
+  await expect.poll(shown).toEqual(['#reservoir', '#subway-tunnel', '#utility-pipes'])
+  await page.getByRole('button', { name: /全部/ }).click()
+  await expect.poll(shown).toEqual([])
+})
+
+test('in space, the names round the Earth hold their places and never cover the Moon or the station', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/#space')
+  await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
+  await page.waitForTimeout(2000)
+  // The planets keep going round (no mouse on the picture). Each name, and the point of each thin line at its thing.
+  const read = () => page.evaluate(() => {
+    const ids = ['the-moon', 'space-station', 'space-food', 'rocket', 'solar-eclipse']
+    return ids.map((id) => {
+      const r = document.querySelector(`.street-pin[href="#${id}"]`)!.getBoundingClientRect()
+      const dot = document.querySelector(`.street-lines g[data-id="${id}"] circle`)!.getBoundingClientRect()
+      return { id, x: r.x + r.width / 2, y: r.y, box: { l: r.left, r: r.right, t: r.top, b: r.bottom }, at: { x: dot.x + dot.width / 2, y: dot.y + dot.height / 2 } }
+    })
+  })
+  let was = await read()
+  for (let i = 0; i < 40; i++) {
+    await page.waitForTimeout(100)
+    const now = await read()
+    for (const n of now) {
+      const o = was.find((w) => w.id === n.id)!
+      // A name glides with the Earth, a little at a time; it never jumps.
+      expect(Math.hypot(n.x - o.x, n.y - o.y), `${n.id} moved`).toBeLessThan(30)
+      // No name covers the Moon or the station.
+      for (const thing of now.filter((t) => t.id === 'the-moon' || t.id === 'space-station')) {
+        const inside = thing.at.x > n.box.l && thing.at.x < n.box.r && thing.at.y > n.box.t && thing.at.y < n.box.b
+        expect(inside, `${n.id} covers ${thing.id}`).toBe(false)
+      }
+    }
+    was = now
+  }
 })
 
 test('bubbles in the 3D worlds never cover each other', async ({ page }) => {

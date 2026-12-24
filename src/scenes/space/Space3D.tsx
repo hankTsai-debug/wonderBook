@@ -22,7 +22,15 @@ const EARTH = 2, MARS = 3, SATURN = 5
 const SPEED = 0.1
 // Bubbles of things that go round follow them; the Sun and the far star stand still.
 const FOLLOW = new Set(['mars', 'saturn-rings', 'the-moon', 'space-station', 'space-food', 'rocket', 'comets', 'solar-eclipse'])
-const LIFT: Record<string, number> = { 'solar-system': 1.2, 'the-moon': 0.4, 'space-station': 0.3, 'space-food': 0.3, rocket: 0.3, 'solar-eclipse': 0.2, stars: 1 }
+const LIFT: Record<string, number> = { 'solar-system': 1.2, stars: 1 }
+// Five small things go round the small Earth. Their bubbles sit in a fixed ring round the Earth (px
+// from its middle, to each bubble's arrow), and a thin line joins each bubble to its thing, so the
+// bubbles do not jump about as the Moon and the station go round, and do not cover them.
+const FAN: Record<string, [number, number]> = {
+  rocket: [0, -78], 'the-moon': [-122, -28], 'space-station': [122, -28], 'solar-eclipse': [-112, 92], 'space-food': [112, 92],
+}
+// Their spots sit at the Earth's middle, so this is the Earth's middle.
+const ANCHOR = Object.fromEntries(Object.keys(FAN).map((id) => [id, [0, 0, 0] as V3]))
 
 const at = (r: number, a: number): V3 => [Math.cos(a) * r, 0, -Math.sin(a) * r]
 
@@ -304,7 +312,7 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
         </mesh>
       ))}
 
-      <Bubbles spots={spots} live={live} pins={pins} lift={LIFT} follow={FOLLOW} />
+      <Bubbles spots={spots} live={live} pins={pins} lift={LIFT} anchor={ANCHOR} follow={FOLLOW} fan={FAN} small={FOLLOW} />
     </>
   )
 }

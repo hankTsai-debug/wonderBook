@@ -1,9 +1,9 @@
 import { OrbitControls } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useReducedMotion } from 'motion/react'
-import { type ReactNode, useEffect, useRef } from 'react'
-import { type Group, type Mesh, type MeshStandardMaterial, Vector3 } from 'three'
-import { NAMES } from '../worldNames.ts'
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
+import { Box3, type Group, type Mesh, type MeshStandardMaterial, Vector3 } from 'three'
+import { NAMES, TECH_ZONES } from '../worldNames.ts'
 import { B, BubbleLinks, Bubbles, Cyl, Egg, type Focus, type Pins, Rod, Spot, type Spots, TourCamera, TourCard, TourCtx, TourSteps, usePhone, useSwipe, useTour, type V3, Glints } from '../world3d.tsx'
 
 // 生活科技 shelf page: a toy street in 3D. Each thing on the street is a topic. A child taps the
@@ -95,7 +95,7 @@ function Lamp() {
   )
 }
 
-function World({ live, pins, still, spots, tour }: { live: Set<string>; pins: Pins; still: boolean; spots: Spots; tour: boolean }) {
+function World({ live, pins, still, spots, tour, named }: { live: Set<string>; pins: Pins; still: boolean; spots: Spots; tour: boolean; named: Set<string> }) {
   const lamps = useRef<(Mesh | null)[]>([])
   const car = useRef<Group>(null)
   const plane = useRef<Group>(null)
@@ -589,7 +589,7 @@ function World({ live, pins, still, spots, tour }: { live: Set<string>; pins: Pi
           </group>
         </group>
       </>)}
-      {!tour && <Bubbles spots={spots} live={live} pins={pins} lift={LIFT} anchor={ANCHOR} follow={FOLLOW} />}
+      {!tour && <Bubbles spots={spots} live={live} pins={pins} lift={LIFT} anchor={ANCHOR} follow={FOLLOW} named={named} ceiling={60} />}
     </>
   )
 }
@@ -598,6 +598,9 @@ function World({ live, pins, still, spots, tour }: { live: Set<string>; pins: Pi
 // right end all fit on a wide screen.
 const MID = 4
 
+// The way the camera looks at the street, from the front and above.
+const VIEW = new Vector3(0, 0.62, 0.86).normalize()
+
 /** Keeps the whole street in view: a narrow screen moves the camera back. */
 function Fit() {
   const { camera, size } = useThree()
@@ -605,9 +608,61 @@ function Fit() {
     const cam = camera as typeof camera & { fov: number; aspect: number }
     const tan = Math.tan((cam.fov * Math.PI) / 360) * (size.width / size.height)
     // Show the whole street on a wide screen; on a tall phone show the middle, and two fingers slide.
-    const d = (size.width < size.height ? 17 : size.width > size.height * 1.6 ? 62 : 62) / tan
-    camera.position.copy(new Vector3(MID, 1, -1).add(new Vector3(0, 0.62, 0.86).normalize().multiplyScalar(d)))
+    const d = (size.width < size.height ? 17 : 62) / tan
+    camera.position.copy(new Vector3(MID, 1, -1).addScaledVector(VIEW, d))
   }, [camera, size.width, size.height])
+  return null
+}
+
+type Controls = { target: Vector3; update: () => void }
+
+/**
+ * Flies the camera to the zone a child picked (家裡, 街上 …) so its things fill the picture, or back
+ * to the whole street. With reduced motion it goes there at once. After that, a finger turns the view as before.
+ */
+function ZoneCamera({ zone, spots, still }: { zone: string | null; spots: Spots; still: boolean }) {
+  const { camera, size } = useThree()
+  const controls = useThree((st) => st.controls) as unknown as Controls | null
+  const goal = useRef<{ target: Vector3; at: Vector3 } | null>(null)
+  const first = useRef(true)
+  useEffect(() => {
+    // The first view is Fit's.
+    if (first.current) { first.current = false; return }
+    const cam = camera as typeof camera & { fov: number }
+    const tan = Math.tan((cam.fov * Math.PI) / 360)
+    const aspect = size.width / size.height
+    const ids: readonly string[] = TECH_ZONES.find((z) => z.id === zone)?.ids ?? []
+    const box = new Box3()
+    for (const id of ids) {
+      const g = spots.current[id]
+      if (!g) continue
+      // Long things (the tracks, the tunnel, the hills round the reservoir) count only round the point the tour looks at.
+      if (FOCUS[id] || ANCHOR[id]) {
+        const p = g.localToWorld(new Vector3(...(FOCUS[id]?.[0] ?? ANCHOR[id])))
+        box.expandByPoint(p.clone().addScalar(-3)).expandByPoint(p.clone().addScalar(3))
+      } else box.union(new Box3().setFromObject(g))
+    }
+    // The whole street, as Fit shows it.
+    const all = (size.width < size.height ? 17 : 62) / (tan * aspect)
+    if (box.isEmpty()) {
+      goal.current = { target: new Vector3(MID, 1, -1), at: new Vector3(MID, 1, -1).addScaledVector(VIEW, all) }
+    } else {
+      const c = box.getCenter(new Vector3()), s = box.getSize(new Vector3())
+      // Far enough back for the zone's width and height, with room round it for the names; never so
+      // close that a child loses sight of where the zone is on the street, nor further back than the whole street.
+      const d = Math.min(all, Math.max(34, Math.max(s.x / (2 * tan * aspect), s.y / (2 * tan)) * 1.35 + s.z / 2))
+      goal.current = { target: c, at: c.clone().addScaledVector(VIEW, d) }
+    }
+  }, [zone, camera, size.width, size.height, spots])
+  useFrame((_, dt) => {
+    const g = goal.current
+    if (!g || !controls) return
+    const k = still ? 1 : Math.min(1, dt * 3)
+    camera.position.lerp(g.at, k)
+    controls.target.lerp(g.target, k)
+    controls.update()
+    if (camera.position.distanceTo(g.at) < 0.05) goal.current = null
+  })
   return null
 }
 
@@ -621,6 +676,9 @@ export default function Street3D({ ids }: { ids: string[] }) {
   const phone = usePhone()
   const tour = useTour('tech', [...live])
   const swipe = useSwipe(tour.step)
+  // The zone shown (家裡, 街上 …); null shows the whole street, every thing as a dot.
+  const [zone, setZone] = useState<string | null>(null)
+  const named = useMemo(() => new Set<string>(TECH_ZONES.find((z) => z.id === zone)?.ids ?? []), [zone])
   useEffect(() => () => { document.body.style.cursor = '' }, [])
   return (
     <div className={phone ? 'world-tour' : undefined}>
@@ -629,21 +687,27 @@ export default function Street3D({ ids }: { ids: string[] }) {
         <Canvas shadows="soft" camera={{ position: [0, 30, 40], fov: 42 }} dpr={[1, 2]}>
           <TourCtx.Provider value={phone ? tour : null}>
             {!phone && <Fit />}
-            <Glints world="tech" still={still}>
-              <World live={live} pins={pins} still={still} spots={spots} tour={phone} />
+            <Glints world="tech" still={still} among={named.size ? named : null}>
+              <World live={live} pins={pins} still={still} spots={spots} tour={phone} named={named} />
             </Glints>
             {phone ? <TourCamera spots={spots} ids={[...live]} at={tour.at} focus={FOCUS} still={still} onOrder={tour.setOrder} /> : (
-              <OrbitControls target={[MID, 1, -1]} enableDamping minDistance={18} maxDistance={140} screenSpacePanning={false}
+              <OrbitControls makeDefault target={[MID, 1, -1]} enableDamping minDistance={18} maxDistance={140} screenSpacePanning={false}
                 onChange={(e) => {
-                  // Sliding stays on the street: only left and right, and only as far as its ends.
+                  // Sliding stays on the street, and only as far as its ends; a zone may look a little up or down.
                   const t = (e?.target as unknown as { target: Vector3 } | undefined)?.target
-                  if (t) t.set(Math.max(-36, Math.min(40, t.x)), 1, -1)
+                  if (t) t.set(Math.max(-36, Math.min(40, t.x)), Math.max(-8, Math.min(8, t.y)), Math.max(-8, Math.min(4, t.z)))
                 }}
                 minPolarAngle={0.55} maxPolarAngle={1.25} minAzimuthAngle={-0.8} maxAzimuthAngle={0.8} />
             )}
+            {!phone && <ZoneCamera zone={zone} spots={spots} still={still} />}
           </TourCtx.Provider>
         </Canvas>
         {phone ? <TourSteps step={tour.step} /> : <>
+          <div className="body-zones world-zones" role="group" aria-label="街道的區域 Parts of the street">
+            {[{ id: null, name: ['全部', 'All'] }, ...TECH_ZONES].map((z) => (
+              <button key={z.id ?? 'all'} type="button" aria-pressed={z.id === zone} onClick={() => setZone(z.id)}><b>{z.name[0]}</b><span>{z.name[1]}</span></button>
+            ))}
+          </div>
           <BubbleLinks live={live} pins={pins} names={NAMES.tech} />
           <p className="scene-hint">一指轉一轉，兩指滑動或縮放，點東西或泡泡 One finger turns, two fingers slide or zoom, tap a thing or a bubble</p>
         </>}

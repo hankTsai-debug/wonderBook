@@ -142,6 +142,14 @@ a.tile:hover { transform: translateY(-3px); }
 .street-pins { position: absolute; inset: 0; pointer-events: none; }
 .street-pin { position: absolute; left: 0; top: 0; pointer-events: auto; min-height: 44px; padding: 5px 12px 6px; border: 3px solid #fff; border-radius: 16px; background: #3F5873; color: #fff; text-decoration: none; text-align: center; white-space: nowrap; font-size: 18px; font-weight: 900; line-height: 1.15; box-shadow: 0 3px 10px #0004; }
 .street-pin small { display: block; font-size: 12px; font-weight: 700; opacity: 0.9; }
+/* Smaller names, for small things that move (the Moon, the space station). The link stays 44 px high, a safe size for a finger. */
+.street-pin.small { padding: 4px 9px 5px; border-width: 2.5px; border-radius: 13px; font-size: 15px; }
+.street-pin.small small { font-size: 10px; }
+/* Thin lines from a bubble to its thing, under the bubbles (see fan in Bubbles). */
+.street-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.street-lines line { stroke: #FFFFFFB3; stroke-width: 1.5; }
+.street-lines circle { fill: #fff; }
+.street-pin.under:not(.edge)::after { display: none; }
 .street-pin::after { content: ""; position: absolute; left: 50%; bottom: -11px; margin-left: -8px; border: 8px solid transparent; border-top-color: #fff; }
 /* A dot: one character of the name, next to its thing, or at the edge with an arrow for a thing
    off the picture (every label on a phone). The whole name stays in the link (font-size 0) for screen readers. */
@@ -230,6 +238,8 @@ html.world-big, html.world-big body { overflow: hidden; }
 .body-zones b { font-size: 18px; font-weight: 900; }
 .body-zones span { font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .body-zones button[aria-pressed='true'] { background: #E8590C; }
+/* The street's zones have longer names (交通與建築), so their buttons are a little wider. */
+.world-zones button { flex-basis: 112px; }
 .body-zones button:focus-visible, .body-step:focus-visible, .body-dots button:focus-visible { outline: 3px solid #FFB400; outline-offset: 2px; }
 .body-detail { display: flex; flex-direction: column; gap: 10px; min-width: 0; touch-action: pan-y; }
 .body-scene { border-radius: 20px; overflow: hidden; background: #2E4A6B; }

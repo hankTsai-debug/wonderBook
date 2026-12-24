@@ -30,9 +30,10 @@ export function Cyl({ r, h, p, c }: { r: number; h: number; p: V3; c: string }) 
 }
 
 // How a child sees which things can be tapped, on any screen:
-// - a glint: every few seconds a soft gold wave runs across the world, left to right, and each thing
-//   glows once. It repeats until the child taps a thing; after that it comes back only when the
-//   world has been left alone for a while. It waits while a finger is on the world.
+// - a glint: every few seconds a spotlight lights three things, one after another, left to right.
+//   The next glint lights three other things, so in time every thing gets a turn. It repeats until the
+//   child taps a thing; after that it comes back only when the world has been left alone for a while.
+//   It waits while a finger is on the world.
 // - a mouse or a pen hovering over a thing makes it glow (a finger has no hover).
 
 const GOLD = new Color('#FFB400')
@@ -63,14 +64,17 @@ export function glow(g: Object3D | null, amount: number) {
   })
 }
 
-/** A glint wave lasts this long; with reduced motion, every thing glows together, slowly, instead. */
-const WAVE = 2.4, CALM = 2.4
+/** In a glint each of its things glows this long, one after another; with reduced motion they glow together, slowly, for CALM. */
+export const SLOT = 1.2
+const CALM = 2.4, PICK = 3, START = 0.2
 /** Before the first tap, a glint every EVERY seconds; after it, only once the world is left alone for IDLE seconds. */
 export const GLINT_TIMES = { first: 2, every: 8, idle: 20 }
 
 export type Glint = {
-  /** How brightly a thing glows now, from where it is on the screen (x from -1 at the left to 1 at the right). */
-  shine: (x: number) => number
+  /** How brightly thing id glows now. x: where it is on the screen, from -1 at the left to 1 at the right; NaN when it is off the screen. */
+  shine: (id: string, x: number) => number
+  /** The things the glint lights in this glint, in order (shown on the canvas as data-glint, for tests). */
+  lit: () => string[]
   /** A child tapped a thing. */
   tapped: () => void
   /** A finger (or a mouse button) is on the world, or has let go. */
@@ -79,31 +83,50 @@ export type Glint = {
 const GlintCtx = createContext<Glint | null>(null)
 
 /** The glint's clock, for one world. now is in seconds. */
-export function glintClock(world: string, still: boolean, now: () => number): Glint {
+export function glintClock(world: string, still: boolean, now: () => number, among: () => Set<string> | null = () => null): Glint {
   const key = `glint:${world}`
   let tapped = sessionStorage.getItem(key) === '1'
   const opened = now()
-  let last = opened, down = false, wave: number | null = null, waved = -Infinity
-  const length = still ? CALM : WAVE
+  let last = opened, down = false, wave: number | null = null, waved = -Infinity, turn = 0
+  // Where each thing was on the screen when it last asked, and the things this glint lights, in order.
+  const where = new Map<string, number>()
+  let picks: string[] = []
+  const length = () => (still ? CALM : START + picks.length * SLOT)
   const due = () => tapped
     ? Math.max(last + GLINT_TIMES.idle, waved + GLINT_TIMES.every)
     : Math.max(opened + GLINT_TIMES.first, waved + GLINT_TIMES.every, last + 2)
+  // Three things spread over the screen: the things on the screen, from left to right, are cut into
+  // three runs, and the glint takes one thing from each run. The next glint takes the next one in each
+  // run, so every thing has a turn before any thing has a second one.
+  const pick = () => {
+    const only = among()
+    const seen = [...where].filter(([id, x]) => Math.abs(x) <= 1 && (!only || only.has(id))).sort((p, q) => p[1] - q[1]).map(([id]) => id)
+    const run = Math.ceil(seen.length / PICK)
+    // With ten things the runs are 4, 4 and 2 long, so a glint now and then lights only two.
+    picks = run ? [...Array(PICK)].map((_, j) => seen[j * run + (turn % run)]).filter((id): id is string => Boolean(id)) : []
+    turn++
+  }
+  const end = () => { if (wave !== null) waved = wave; wave = null; picks = [] }
   return {
-    shine: (x) => {
+    shine: (id, x) => {
+      where.set(id, x)
       const t = now()
       if (down) return 0
-      if (wave === null || t - wave > length) {
-        if (wave !== null) { waved = wave; wave = null }
+      if (wave === null || t - wave > length()) {
+        end()
         if (t < due()) return 0
         wave = t
+        pick()
       }
+      const i = picks.indexOf(id)
+      if (i < 0) return 0
       const at = t - wave
-      if (still) return GLINT_GLOW * 0.7 * Math.sin((Math.PI * at) / CALM)
-      // Each thing glows for about a second, when the wave passes it.
-      const u = (Math.min(Math.max(x, -1), 1) + 1) / 2
-      const k = (at - 0.3 - u * 1.4) / 0.45
-      return Math.abs(k) < 1 ? GLINT_GLOW * (Math.cos(Math.PI * k) + 1) / 2 : 0
+      if (still) return GLINT_GLOW * 0.7 * Math.sin((Math.PI * Math.min(at, CALM)) / CALM)
+      // Each thing glows for SLOT seconds, in turn: softly up, then down.
+      const k = (at - START - i * SLOT) / SLOT
+      return k > 0 && k < 1 ? GLINT_GLOW * Math.sin(Math.PI * k) : 0
     },
+    lit: () => picks,
     tapped: () => {
       tapped = true
       last = now()
@@ -112,15 +135,18 @@ export function glintClock(world: string, still: boolean, now: () => number): Gl
     touch: (on) => {
       down = on
       last = now()
-      if (on) { if (wave !== null) waved = wave; wave = null }
+      if (on) end()
     },
   }
 }
 
-/** Gives the world's things their glint. Put it inside the Canvas, round the world. */
-export function Glints({ world, still, children }: { world: string; still: boolean; children: ReactNode }) {
+/** Gives the world's things their glint. Put it inside the Canvas, round the world.
+ * among: when given, only these things glint (the zone of the street a child picked). */
+export function Glints({ world, still, among = null, children }: { world: string; still: boolean; among?: Set<string> | null; children: ReactNode }) {
   const el = useThree((s) => s.gl.domElement)
-  const glint = useMemo(() => glintClock(world, still, () => performance.now() / 1000), [world, still])
+  const amongNow = useRef(among)
+  useEffect(() => { amongNow.current = among }, [among])
+  const glint = useMemo(() => glintClock(world, still, () => performance.now() / 1000, () => amongNow.current), [world, still])
   useEffect(() => {
     const down = () => glint.touch(true)
     const up = () => glint.touch(false)
@@ -135,6 +161,11 @@ export function Glints({ world, still, children }: { world: string; still: boole
       el.removeEventListener('pointerleave', up)
     }
   }, [el, glint])
+  // The things the glint lights just now, on the canvas as data-glint, written only when they change.
+  useFrame(() => {
+    const lit = glint.lit().join(' ')
+    if ((el.dataset.glint ?? '') !== lit) el.dataset.glint = lit
+  })
   return <GlintCtx.Provider value={glint}>{children}</GlintCtx.Provider>
 }
 
@@ -151,7 +182,7 @@ export function glowChanged(was: number, amount: number) {
  * glows another way just now (a picked part, the thing a tour visits), so it is left alone.
  * Returns what to call when a pointer comes over it or leaves, and when it is tapped.
  */
-export function useGlow(g: RefObject<Group | null>, live: boolean, off = false) {
+export function useGlow(id: string, g: RefObject<Group | null>, live: boolean, off = false) {
   const glint = useContext(GlintCtx)
   const hot = useRef(false)
   // The mouse is on the thing's bubble (set by the thing, see Spot): the thing lights up as if pointed at.
@@ -171,8 +202,10 @@ export function useGlow(g: RefObject<Group | null>, live: boolean, off = false) 
     }
     let amount = 0
     if (live) {
-      const x = glint ? g.current.getWorldPosition(at.current).project(camera).x : 0
-      amount = Math.max(hot.current || pinHot.current ? HOVER_GLOW : 0, glint?.shine(x) ?? 0)
+      // A thing behind the camera is off the screen.
+      const p = glint ? g.current.getWorldPosition(at.current).project(camera) : null
+      const x = p && p.z < 1 ? p.x : NaN
+      amount = Math.max(hot.current || pinHot.current ? HOVER_GLOW : 0, glint?.shine(id, x) ?? 0)
     }
     if (!glowChanged(was.current, amount)) return
     glow(g.current, amount)
@@ -192,7 +225,7 @@ export function useGlow(g: RefObject<Group | null>, live: boolean, off = false) 
 export function Spot({ id, live, at, spots, pin = true, children }: { id: string; live: boolean; at: V3; spots: Spots; pin?: boolean; children: ReactNode }) {
   const g = useRef<Group>(null)
   const tour = useContext(TourCtx)
-  const shine = useGlow(g, live, tour?.at === id)
+  const shine = useGlow(id, g, live, tour?.at === id)
   // The thing's bubble: pointing at the thing lights the bubble, and pointing at the bubble lights the thing.
   const bubble = useRef<HTMLElement | null>(null)
   // A world with no bubbles (the phone tour) is looked at once a second at most, not on every frame.
@@ -251,12 +284,47 @@ export function Spot({ id, live, at, spots, pin = true, children }: { id: string
  * (music notes, a hovered thing growing) do not shake them and make them hard to tap.
  * behind: says when a bubble's point is round the back of something (the far side of a globe),
  * from the point and the camera's position; such a bubble hides.
+ * fan: bubbles of small things crowded round one point (the Moon and the space station round the
+ * Earth) sit at a fixed place on the screen, this many px from their anchor point (x right, y down,
+ * to the bubble's arrow), and a thin line joins each bubble to its thing. Only the line follows the
+ * thing as it goes round, so the bubble does not jump about and does not cover the thing.
+ * named: when given, only these things show their names; the others show as dots (a zone of the street).
+ * ceiling: room kept free at the top of the world, for buttons there.
+ * small: bubbles with smaller names.
+ * A bubble pushed to another place by its neighbours glides there, so it never jumps.
  */
-export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = new Set<string>(), behind }: {
+export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = new Set<string>(), behind, fan = {}, named, ceiling = 0, small }: {
   spots: Spots; live: Set<string>; pins: Pins; lift?: Record<string, number>; anchor?: Record<string, V3>; follow?: Set<string>
   behind?: (at: Vector3, eye: Vector3) => boolean
+  fan?: Record<string, [number, number]>; named?: Set<string> | null; ceiling?: number; small?: Set<string>
 }) {
-  const { camera, size } = useThree()
+  const { camera, size, gl } = useThree()
+  // Where each label is drawn, as an offset from the point it belongs to, and whether it is a bubble
+  // or a dot: a label moving to another place glides there (see put).
+  const glide = useRef<Record<string, { dx: number; dy: number; dot: boolean }>>({})
+  // The thin lines from fanned bubbles to their things, in one SVG under the bubbles.
+  const lines = useRef<SVGSVGElement | null>(null)
+  const fanIds = Object.keys(fan).join(' ')
+  useEffect(() => {
+    if (!fanIds) return
+    const layer = gl.domElement.closest('.street3d')?.querySelector('.street-pins')
+    if (!layer) return
+    const NS = 'http://www.w3.org/2000/svg'
+    const svg = document.createElementNS(NS, 'svg')
+    svg.setAttribute('class', 'street-lines')
+    svg.setAttribute('aria-hidden', 'true')
+    for (const id of fanIds.split(' ')) {
+      const g = document.createElementNS(NS, 'g')
+      g.dataset.id = id
+      g.style.visibility = 'hidden'
+      g.append(document.createElementNS(NS, 'line'), document.createElementNS(NS, 'circle'))
+      g.lastElementChild!.setAttribute('r', '3')
+      svg.append(g)
+    }
+    layer.prepend(svg)
+    lines.current = svg
+    return () => { svg.remove(); lines.current = null }
+  }, [fanIds, gl])
   const box = useRef(new Box3())
   const anchors = useRef<Record<string, Vector3>>({})
   // The middle of each thing, which a dot keeps clear of.
@@ -267,7 +335,25 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
   const floorAt = useRef({ width: 0, height: 0, floor: 0 })
   // Where each dot was last placed: a tapped dot grows into its full bubble there.
   const dotAt = useRef<Record<string, { x: number; y: number }>>({})
-  useFrame(() => {
+  /** Draws label el for point (ax, ay) at (x, y): a label that was already shown there as the same
+   * kind (bubble or dot) glides to its new place; one just shown, or turned into a dot, goes there at once. */
+  const put = (id: string, el: HTMLElement, ax: number, ay: number, x: number, y: number, dot: boolean, dt: number) => {
+    let at = glide.current[id]
+    if (!at || at.dot !== dot || el.style.visibility === 'hidden') at = glide.current[id] = { dx: x - ax, dy: y - ay, dot }
+    else {
+      const k = Math.min(1, dt * 6)
+      at.dx += (x - ax - at.dx) * k
+      at.dy += (y - ay - at.dy) * k
+      if (Math.abs(x - ax - at.dx) < 0.5) at.dx = x - ax
+      if (Math.abs(y - ay - at.dy) < 0.5) at.dy = y - ay
+    }
+    el.style.visibility = ''
+    const where = `translate(${ax + at.dx}px, ${ay + at.dy}px) translate(-50%, ${dot ? '-50%' : '-100%'})`
+    if (el.style.transform !== where) el.style.transform = where
+    return { x: ax + at.dx, y: ay + at.dy }
+  }
+  useFrame((_, dt) => {
+    for (const id of small ?? []) { const el = pins.current[id]; if (el && !el.classList.contains('small')) el.classList.add('small') }
     // On a phone every thing shows as a dot, so labels never flash between a bubble and a dot as
     // things move. A tapped dot grows into its full name (see BubbleLinks).
     // A phone held sideways is wide but short, so it gets dots too.
@@ -294,7 +380,16 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
         // Which edge the thing is past; none for a thing on the picture whose bubble had no room.
         const side = p.x < -1 ? 'left' : p.x > 1 ? 'right' : p.y > 1 ? 'top' : p.y < -1 ? 'bottom' : ''
         const m = middles.current[id].clone().project(camera)
-        return { id, x: ((p.x + 1) / 2) * size.width, y: ((1 - p.y) / 2) * size.height, mx: ((m.x + 1) / 2) * size.width, my: ((1 - m.y) / 2) * size.height, off: back || out, back, side }
+        // A fanned bubble sits off its point by its own offset, a little closer on a small screen;
+        // its line goes to the middle of the thing itself.
+        const f = fan[id], k = Math.min(1, Math.max(0.6, size.width / 1150))
+        let thing: { x: number; y: number } | undefined
+        if (f) {
+          const c = box.current.setFromObject(g!).getCenter(new Vector3()).project(camera)
+          thing = { x: ((c.x + 1) / 2) * size.width, y: ((1 - c.y) / 2) * size.height }
+        }
+        const x = ((p.x + 1) / 2) * size.width + (f ? f[0] * k : 0), y = ((1 - p.y) / 2) * size.height + (f ? f[1] * k : 0)
+        return { id, x, y, mx: ((m.x + 1) / 2) * size.width, my: ((1 - m.y) / 2) * size.height, off: back || out, back, side, thing }
       })
       // Lowest first; moving things' bubbles go last.
       .sort((a, b) => Number(follow.has(a.id)) - Number(follow.has(b.id)) || b.y - a.y)
@@ -319,11 +414,14 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
       const { w, h } = sizes.current[grown.id] ??= { w: el.offsetWidth, h: el.offsetHeight }
       const at = dotAt.current[grown.id] ?? { x: grown.x, y: grown.y - half }
       const x = Math.min(Math.max(at.x, w / 2 + 4), size.width - w / 2 - 4)
-      const y = Math.min(Math.max(at.y + h / 2, h + 4), floor)
+      const y = Math.min(Math.max(at.y + h / 2, h + 4 + ceiling), floor)
       placed.push({ x, y, w, h })
       el.style.visibility = ''
       el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`
+      delete glide.current[grown.id]
     }
+    // Where each fanned label was drawn, for its line.
+    const drawn: Record<string, { x: number; y: number; h: number; dot: boolean }> = {}
     for (const o of order) {
       const el = pins.current[o.id]!
       if (o === grown) continue
@@ -331,8 +429,8 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
         if (!o.back) dots.push(o)
         continue
       }
-      // On a phone a thing on the picture gets a dot just above it.
-      if (compact) {
+      // On a phone a thing on the picture gets a dot just above it; so does a thing outside the zone shown.
+      if (compact || (named && !named.has(o.id))) {
         dots.push({ ...o, y: o.y - half })
         continue
       }
@@ -347,10 +445,10 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
       const x = Math.min(Math.max(o.x, w / 2 + 4), size.width - w / 2 - 4)
       const hits = (y: number) => placed.find((q) => Math.abs(x - q.x) < (w + q.w) / 2 + 4 && y > q.y - q.h - 4 && y - h < q.y + 4)
       // Move up past any bubble it would cover; with no room at the top, move down instead.
-      let y = Math.max(o.y, h + 4)
+      let y = Math.max(o.y, h + 4 + ceiling)
       for (let q = hits(y), n = 0; q && n < 12; q = hits(y), n++) y = q.y - q.h - 6
-      if (y - h < 4) {
-        y = Math.max(o.y, h + 4)
+      if (y - h < 4 + ceiling) {
+        y = Math.max(o.y, h + 4 + ceiling)
         for (let q = hits(y), n = 0; q && n < 12; q = hits(y), n++) y = q.y + h + 6
       }
       // A bubble pushed down into the hint bar at the bottom becomes a dot.
@@ -360,8 +458,9 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
       }
       placed.push({ x, y, w, h })
       if (el.classList.contains('edge')) el.classList.remove('edge')
-      el.style.visibility = ''
-      el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`
+      drawn[o.id] = { ...put(o.id, el, o.x, o.y, x, y, false, dt), h, dot: false }
+      // A fanned bubble below its thing has no arrow: its line goes up from its top instead.
+      if (o.thing) { const under = o.thing.y < y - h; if (el.classList.contains('under') !== under) el.classList.toggle('under', under) }
     }
     // A thing off the picture shows as a small dot at the edge on its side, with an arrow to it, so
     // every topic can still be found in the world (a phone shows only part of it). A dot opens its
@@ -369,7 +468,7 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
     // Things round the back of something hide: turning the world brings them into view.
     for (const o of order) if (o.back) pins.current[o.id]!.style.visibility = 'hidden'
     // Room above the top dots for their ▲.
-    const top = half + 12, bottom = floor - half
+    const top = half + 12 + ceiling, bottom = floor - half
     const free = (x: number, y: number) => !placed.some((q) => Math.abs(x - q.x) < (D + q.w) / 2 && y - half < q.y && y + half > q.y - q.h)
     // A dot on the picture sits next to its thing: the nearest place, in rings round the point
     // above the thing, that is inside the picture, clear of other dots and clear of the middle of
@@ -396,9 +495,8 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
         spot = beside(o)
         if (!el.classList.contains('edge')) el.classList.add('edge')
         if (el.dataset.side !== '') el.dataset.side = ''
-        el.style.visibility = spot ? '' : 'hidden'
-        if (!spot) continue
-        el.style.transform = `translate(${spot.x}px, ${spot.y}px) translate(-50%, -50%)`
+        if (!spot) { el.style.visibility = 'hidden'; continue }
+        drawn[o.id] = { ...put(o.id, el, o.x, o.y, spot.x, spot.y, true, dt), h: D, dot: true }
         dotAt.current[o.id] = spot
         placed.push({ x: spot.x, y: spot.y + half, w: D, h: D })
         continue
@@ -422,12 +520,27 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
       // covered by the dot outside it.
       const side = (o.side === 'left' || o.side === 'right') && column > 0 ? '' : o.side
       if (el.dataset.side !== side) el.dataset.side = side
-      el.style.visibility = spot ? '' : 'hidden'
-      if (!spot) continue
-      el.style.transform = `translate(${spot.x}px, ${spot.y}px) translate(-50%, -50%)`
+      if (!spot) { el.style.visibility = 'hidden'; continue }
+      put(o.id, el, o.x, o.y, spot.x, spot.y, true, dt)
       dotAt.current[o.id] = spot
       // A dot is placed like a bubble whose bottom is its own bottom edge.
       placed.push({ x: spot.x, y: spot.y + half, w: D, h: D })
+    }
+    // Each fanned label's line, from its arrow (or a dot's middle) to the middle of its thing.
+    for (const g of lines.current?.children ?? []) {
+      const id = (g as SVGGElement).dataset.id!, o = order.find((t) => t.id === id), at = drawn[id]
+      const show = Boolean(o?.thing && at && !o.off)
+      if ((g as SVGGElement).style.visibility !== (show ? '' : 'hidden')) (g as SVGGElement).style.visibility = show ? '' : 'hidden'
+      if (!show) continue
+      const [line, dot] = g.children
+      // From a dot's middle; from a bubble's arrow, or from its top when the thing is above it.
+      const from = { x: at.x, y: at.dot ? at.y : o!.thing!.y < at.y - at.h ? at.y - at.h : at.y + 9 }
+      line.setAttribute('x1', `${from.x}`)
+      line.setAttribute('y1', `${from.y}`)
+      line.setAttribute('x2', `${o!.thing!.x}`)
+      line.setAttribute('y2', `${o!.thing!.y}`)
+      dot.setAttribute('cx', `${o!.thing!.x}`)
+      dot.setAttribute('cy', `${o!.thing!.y}`)
     }
   })
   return null
