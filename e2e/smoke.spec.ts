@@ -177,6 +177,16 @@ test('in the body world, a mouse on a part shows its name; on the picked part, t
   await expect(page.locator('.body-whole canvas')).toBeVisible({ timeout: 20_000 })
   await page.waitForTimeout(2500)
   const tip = page.locator('.body-tip'), tag = page.locator('.body-tag')
+  // Moves the mouse down from the orange tag until it is on the picked part; returns what the tag says then.
+  const pointAtPicked = async () => {
+    const t = (await tag.boundingBox())!
+    for (let dy = 12; dy < 200; dy += 10) for (const dx of [0, -25, 25, -50, 50, -75, 75]) {
+      await page.mouse.move(t.x + t.width / 2 + dx, t.y + t.height + dy)
+      await page.waitForTimeout(40)
+      if (await tag.evaluate((el) => el.classList.contains('hot'))) return tag.innerText()
+    }
+    return tag.innerText()
+  }
   await expect(tag).toHaveText('頭髮 Hair', { useInnerText: true })
   await expect(tip).toBeHidden()
   // Feel across the head until the pointer rests on a part that is not the hair.
@@ -206,6 +216,9 @@ test('in the body world, a mouse on a part shows its name; on the picked part, t
     expect(covers, `"${await tip.textContent()}" covers the tag at ${x}, ${y}`).toBe(false)
   }
   expect(shown).toBeGreaterThan(3)
+  // On the picked eyes, the tag says a click opens them, and no white bubble shows.
+  expect(await pointAtPicked()).toBe('眼睛 Eyes · 打開 Open ›')
+  await expect(tip).toBeHidden()
   // Back to the hair, the picked part at the start.
   await page.getByRole('button', { name: '上一個 Previous' }).click()
   await page.getByRole('button', { name: '上一個 Previous' }).click()
@@ -214,10 +227,74 @@ test('in the body world, a mouse on a part shows its name; on the picked part, t
   // The orange tag stays on the picked part.
   await expect(tag).toHaveText('頭髮 Hair', { useInnerText: true })
   // On the hair itself: no white bubble, and the tag says a click opens it.
-  const t = (await tag.boundingBox())!
-  await page.mouse.move(t.x + t.width / 2, t.y + t.height + 40)
-  await expect(tag).toHaveText('頭髮 Hair · 打開 Open ›', { useInnerText: true })
+  expect(await pointAtPicked()).toBe('頭髮 Hair · 打開 Open ›')
   await expect(tip).toBeHidden()
+})
+
+test('in the body world, after a click turns the camera, the names follow what is now under the mouse', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.addInitScript(() => sessionStorage.setItem('glint:body', '1'))
+  await page.goto('/#body')
+  await expect(page.locator('.body-whole canvas')).toBeVisible({ timeout: 20_000 })
+  await page.waitForTimeout(2500)
+  // What the names say about the mouse: the tag's "Open" and the white bubble.
+  const state = () => page.evaluate(() => {
+    const tip = document.querySelector<HTMLElement>('.body-tip')!
+    return `${document.querySelector('.body-tag')!.classList.contains('hot')} ${tip.style.visibility === 'hidden' ? '' : tip.textContent}`
+  })
+  const r = (await page.locator('.body-whole').boundingBox())!
+  let checked = 0
+  // Click parts round the head; each click turns the camera to the new part, under a still mouse.
+  for (const [fx, fy] of [[0.83, 0.52], [0.3, 0.55], [0.5, 0.75], [0.38, 0.45]]) {
+    await page.mouse.move(r.x + r.width * fx, r.y + r.height * fy)
+    await page.waitForTimeout(300)
+    if (!(await page.evaluate(() => document.body.style.cursor === 'pointer'))) continue
+    await page.mouse.down()
+    await page.mouse.up()
+    // The camera eases for nearly 3 s; the white bubble hides while it moves.
+    await page.waitForTimeout(4000)
+    const after = await state()
+    // A move away and back to the same point makes the page look again at what is under the mouse.
+    // (Not a 1 px move: at the edge between two parts, 1 px can rightly name the other one.)
+    await page.mouse.move(r.x + r.width * fx + 1, r.y + r.height * fy)
+    await page.mouse.move(r.x + r.width * fx, r.y + r.height * fy)
+    await page.waitForTimeout(300)
+    expect(after, `after a click at ${fx}, ${fy}`).toBe(await state())
+    checked++
+  }
+  expect(checked).toBeGreaterThan(1)
+})
+
+test('a finger has no hover: a tap shows no white name bubble and lights no bubble', async ({ browser }) => {
+  // An iPad: big enough for bubbles, with touch.
+  const context = await browser.newContext({ baseURL: 'http://localhost:5317', viewport: { width: 820, height: 1180 }, hasTouch: true, isMobile: true })
+  const page = await context.newPage()
+  await page.addInitScript(() => { sessionStorage.setItem('glint:body', '1'); sessionStorage.setItem('glint:space', '1') })
+  await page.goto('/#body')
+  await expect(page.locator('.body-whole canvas')).toBeVisible({ timeout: 20_000 })
+  await page.waitForTimeout(2000)
+  // Tap round the head: a tap picks a part (the orange tag moves), but never shows the white bubble.
+  const r = (await page.locator('.body-whole').boundingBox())!
+  const tags = new Set<string>()
+  for (const [fx, fy] of [[0.5, 0.45], [0.3, 0.55], [0.7, 0.55], [0.5, 0.7]]) {
+    await page.touchscreen.tap(r.x + r.width * fx, r.y + r.height * fy)
+    await page.waitForTimeout(700)
+    await expect(page.locator('.body-tip')).toBeHidden()
+    await expect(page.locator('.body-tag')).not.toHaveClass(/hot/)
+    tags.add(await page.locator('.body-tag').innerText())
+  }
+  // The taps did reach the parts.
+  expect(tags.size).toBeGreaterThan(1)
+  // A finger on a bubble in another world does not mark it as pointed at.
+  await page.goto('/#space')
+  await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
+  const pin = page.locator('.street-pin[href="#mars"]')
+  await expect(pin).toBeVisible()
+  await pin.dispatchEvent('pointerover', { pointerType: 'touch', bubbles: true })
+  await page.waitForTimeout(300)
+  expect(await pin.getAttribute('data-hover')).toBeNull()
+  await expect(page.locator('.street-pin.hot')).toHaveCount(0)
+  await context.close()
 })
 
 test('a 3D world glints every few seconds until a child taps a thing, so a child sees what can be tapped', async ({ page }) => {

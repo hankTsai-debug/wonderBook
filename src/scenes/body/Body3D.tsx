@@ -646,9 +646,21 @@ function BodyCamera({ spots, at, still, held, spin, tag, hover, tip }: {
   hover: Hover; tip: RefObject<HTMLDivElement | null>
 }) {
   const { camera, size } = useThree()
+  const canvas = useThree((st) => st.gl.domElement)
+  // Where a mouse or pen rests on the picture, if it does (not while a button is down: that is a drag).
+  const mouse = useRef<{ x: number; y: number } | null>(null)
+  useEffect(() => {
+    const keep = (e: PointerEvent) => { mouse.current = e.pointerType === 'touch' || e.buttons ? null : { x: e.clientX, y: e.clientY } }
+    const gone = () => { mouse.current = null }
+    canvas.addEventListener('pointermove', keep)
+    canvas.addEventListener('pointerleave', gone)
+    return () => { canvas.removeEventListener('pointermove', keep); canvas.removeEventListener('pointerleave', gone) }
+  }, [canvas])
   // The pointed-at part, measured once each time the pointer comes to it, and where the camera was a frame ago.
   const pointed = useRef<{ id: string; top: Vector3 }>({ id: '', top: new Vector3() })
   const last = useRef(new Vector3())
+  const wasMoving = useRef(false)
+  const looked = useRef(0)
   const aim = useRef<{ az: number; d: number; target: Vector3 } | null>(null)
   const seen = useRef<{ id: string; c: Vector3; top: Vector3; g: Group | null }>({ id: '', c: new Vector3(), top: new Vector3(), g: null })
   const drift = useRef(0)
@@ -700,8 +712,18 @@ function BodyCamera({ spots, at, still, held, spin, tag, hover, tip }: {
     }
     // A pointer that rests on another part gets that part's name in a small white bubble. It waits a
     // moment (so a pointer passing over the face does not flash names) and hides while the camera moves.
-    const moving = cam.position.distanceTo(last.current) > now.d * 0.0005
+    const step = cam.position.distanceTo(last.current)
+    const moving = step > now.d * 0.0005
     last.current.copy(cam.position)
+    // While the camera moves (it turns to a picked part after a click, or drifts), the parts move under a
+    // still pointer: look again at what is under it a few times a second, and once more when it stops.
+    const t = performance.now()
+    if (mouse.current && ((step > 0 && t - looked.current > 150) || (step === 0 && wasMoving.current))) {
+      looked.current = t
+      // A move to the same place makes the picture find what is under the pointer now, as a real move does.
+      canvas.dispatchEvent(new PointerEvent('pointermove', { clientX: mouse.current.x, clientY: mouse.current.y, pointerType: 'mouse', bubbles: true }))
+    }
+    wasMoving.current = step > 0
     const b = tip.current
     if (!b) return
     const part = h.id && h.id !== at ? spots.current[h.id] : null

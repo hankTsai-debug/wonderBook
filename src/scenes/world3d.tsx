@@ -195,7 +195,13 @@ export function Spot({ id, live, at, spots, pin = true, children }: { id: string
   const shine = useGlow(g, live, tour?.at === id)
   // The thing's bubble: pointing at the thing lights the bubble, and pointing at the bubble lights the thing.
   const bubble = useRef<HTMLElement | null>(null)
-  const pinOf = () => (bubble.current ??= document.querySelector<HTMLElement>(`.street-pin[href="#${id}"]`))
+  // A world with no bubbles (the phone tour) is looked at once a second at most, not on every frame.
+  const looked = useRef(-Infinity)
+  const pinOf = () => {
+    if (bubble.current || performance.now() - looked.current < 1000) return bubble.current
+    looked.current = performance.now()
+    return (bubble.current = document.querySelector<HTMLElement>(`.street-pin[href="#${id}"]`))
+  }
   useEffect(() => () => bubble.current?.classList.remove('hot'), [])
   useEffect(() => {
     if (!pin) return
