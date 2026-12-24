@@ -254,7 +254,7 @@ export const TOPICS: Topic[] = [
       source: PENGUIN_AAD,
       text: {
         zh: '爸爸孵蛋時會擠在一起取暖，很冷時每平方公尺能擠進 10 隻。擠在一起最多能少流失一半的熱，中間最暖可到 24 度。牠們會輪流從吹風的外圍，走到溫暖的中間。',
-        en: 'While keeping their eggs warm, the fathers huddle, up to 10 penguins in every square metre. Huddling cuts heat loss by up to half, and the inside can reach 24 °C. They take turns moving from the windy edge to the warm centre.',
+        en: 'While keeping their eggs warm in very cold weather, the fathers huddle, up to 10 penguins in every square metre. Huddling cuts heat loss by up to half, and the inside can reach 24 °C. They take turns moving from the windy edge to the warm centre.',
       },
     },
     quiz: {

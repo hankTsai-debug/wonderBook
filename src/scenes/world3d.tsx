@@ -1,7 +1,6 @@
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { createContext, type MouseEvent as TapEvent, type PointerEvent as FingerEvent, type ReactNode, type RefObject, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { Box3, Color, type Group, type Material, type Mesh, type Object3D, type PerspectiveCamera, Shape, Sphere, Vector3 } from 'three'
-import { findTopic } from '../content/index.ts'
 import { loadLevel } from '../level.ts'
 import { say } from '../speech.ts'
 import { dotOf } from './worldNames.ts'
@@ -576,9 +575,9 @@ export function BubbleLinks({ live, pins, names }: { live: Set<string>; pins: Pi
     e.preventDefault()
     for (const p of Object.values(pins.current)) p?.classList.remove('grown')
     a.classList.add('grown')
-    // A child who can't read yet hears the name too (the topic's title has a clip).
-    const topic = findTopic(a.getAttribute('href')!.slice(1))
-    if (topic && loadLevel() === 'little') say([{ text: topic.title.zh, lang: 'zh' }, { text: topic.title.en, lang: 'en' }])
+    // A child who can't read yet hears the name too: the same short name the bubble shows.
+    const name = names[a.getAttribute('href')!.slice(1)]
+    if (name && loadLevel() === 'little') say([{ text: name[0], lang: 'zh' }, { text: name[1], lang: 'en' }])
     clearTimeout(shrinkLater.current)
     shrinkLater.current = window.setTimeout(() => a.classList.remove('grown'), 4000)
   }

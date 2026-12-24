@@ -411,8 +411,8 @@ export const TOPICS: Topic[] = [
       focus: 'first',
       source: PTEROSAURS_NHM,
       text: {
-        zh: '最早的翼龍，大約在 2 億 1,500 萬年前出現。像始祖鳥這樣像鳥的恐龍，大約 1 億 6,500 萬年前才開始出現。所以翼龍飛上天空，比牠們早了 5,000 萬年以上。',
-        en: 'The first pterosaurs appeared about 215 million years ago. Bird-like dinosaurs, such as Archaeopteryx, came from about 165 million years ago. So pterosaurs were flying at least 50 million years earlier.',
+        zh: '最早的翼龍，大約在 2 億 1,500 萬年前出現。始祖鳥這些像鳥的恐龍，生活在 1 億 6,500 萬到 1 億 5,000 萬年前。所以翼龍飛上天空，比牠們早了 5,000 萬年以上。',
+        en: 'The first pterosaurs appeared about 215 million years ago. Bird-like dinosaurs, such as Archaeopteryx, came much later, between 165 and 150 million years ago. So pterosaurs were flying at least 50 million years earlier.',
       },
     },
     quiz: {

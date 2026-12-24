@@ -39,7 +39,7 @@ test('a child picks 小小 once, and the app remembers it', async ({ page }) => 
   await expect(page.getByText(/33 萬個地球/)).toBeVisible()
 })
 
-test('the first visit asks the child\'s age once, with a picture for each level, and 小小 then reads aloud', async ({ page }) => {
+test('the first visit asks the child\'s age once, with a picture for each level, and remembers the answer', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { name: /你幾歲？/ })).toBeVisible()
   await expect(page.locator('nav.tiles')).toHaveCount(0)

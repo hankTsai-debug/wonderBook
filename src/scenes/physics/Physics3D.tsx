@@ -264,23 +264,31 @@ function Tank({ boat }: Pick<Parts, 'boat'>) {
   )
 }
 
-/** 水壓: a tall bottle of water with three holes; the deeper the hole, the further its water squirts. */
-const JETS = [{ y: 3.4, reach: 0.9 }, { y: 2.3, reach: 1.6 }, { y: 1.2, reach: 2.3 }]
+/**
+ * 水壓: a tall bottle of water with three holes, on a stand. The deeper a hole, the faster its water
+ * comes out. How far a jet lands also depends on how high the hole is, so on a bottle standing on the
+ * tray the middle jet would land furthest (Torricelli: reach = 2·√(depth · height)). On a stand
+ * 1.6 high, the lowest jet lands furthest, as the picture should teach: the reaches below are those
+ * of Torricelli's law (5.4 : 5.1 : 3.5), scaled to fit the tray.
+ */
+const STAND = 1.6
+const JETS = [{ y: 3.4 + STAND, reach: 1.5 }, { y: 2.3 + STAND, reach: 2.15 }, { y: 1.2 + STAND, reach: 2.3 }]
 const DROPS_PER_JET = 6
 function Bottle({ drops }: Pick<Parts, 'drops'>) {
   return (
     <group>
-      <group position={[-0.9, 0, 0]}>
+      <mesh position={[-0.9, STAND / 2, 0]}><boxGeometry args={[1.4, STAND, 1.4]} /><meshStandardMaterial color="#56708F" /></mesh>
+      <group position={[-0.9, STAND, 0]}>
         <Glass p={[0, 2.3, 0]}><cylinderGeometry args={[0.8, 0.8, 4.4, 24]} /></Glass>
-        <mesh position={[0, 2.1, 0]}><cylinderGeometry args={[0.75, 0.75, 3.9, 24]} /><meshStandardMaterial color="#5FB4FF" transparent opacity={0.5} depthWrite={false} /></mesh>
-        {JETS.map(({ y }) => <mesh key={y} position={[0.79, y, 0]} rotation-z={Math.PI / 2}><circleGeometry args={[0.1, 12]} /><meshBasicMaterial color="#1B4F8C" /></mesh>)}
+        <mesh position={[0, 2.1, 0]}><cylinderGeometry args={[0.75, 0.75, 3.9, 24]} /><meshStandardMaterial color="#2F8CEB" transparent opacity={0.75} depthWrite={false} /></mesh>
+        {JETS.map(({ y }) => <mesh key={y} position={[0.79, y - STAND, 0]} rotation-z={Math.PI / 2}><circleGeometry args={[0.1, 12]} /><meshBasicMaterial color="#1B4F8C" /></mesh>)}
       </group>
       {/* a tray catches the water */}
       <mesh position={[1, 0.12, 0]}><boxGeometry args={[3, 0.24, 1.6]} /><meshStandardMaterial color="#B9C4D2" /></mesh>
       {JETS.flatMap((_, j) => Array.from({ length: DROPS_PER_JET }, (_, i) => (
         <mesh key={`${j}${i}`} ref={(m) => { drops.current[j * DROPS_PER_JET + i] = m }}>
-          <sphereGeometry args={[0.1, 10, 8]} />
-          <meshStandardMaterial color="#3D8BFF" />
+          <sphereGeometry args={[0.13, 10, 8]} />
+          <meshStandardMaterial color="#1E6FE0" />
         </mesh>
       )))}
     </group>

@@ -68,7 +68,7 @@ export const NAMES = {
 // repeat another thing's in the same world. A name with no entry uses its first character.
 const DOT: Record<string, string> = {
   microwave: '爐', 'tap-water': '水', toilet: '桶', 'traffic-light': '燈', elevator: '梯', escalator: '扶', easycard: '卡', 'parking-tower': '塔',
-  'utility-pipes': '管', reservoir: '庫', 'garbage-compactor': '斗', railway: '車', 'high-speed-rail': '鐵', 'tall-building': '樓',
+  'utility-pipes': '管', 'phone-call': '機', reservoir: '庫', 'garbage-compactor': '斗', railway: '車', 'high-speed-rail': '鐵', 'tall-building': '樓',
   'solar-system': '陽', 'space-station': '站', rocket: '箭', 'space-food': '食', 'saturn-rings': '環',
   'sea-turtle': '龜', shark: '鯊', 'blue-whale': '鯨',
   triceratops: '角', fossils: '石',
@@ -76,7 +76,7 @@ const DOT: Record<string, string> = {
   tornado: '捲', seasons: '季',
   brain: '腦', hair: '髮', 'skin-color': '色', stronger: '壯', nails: '甲', scab: '痂', fart: '屁', 'water-body': '水', sweat: '汗',
   hiccups: '嗝', growing: '高', fingerprints: '紋', numb: '麻',
-  elephant: '象', penguin: '鵝', 'black-bear': '熊', 'leopard-cat': '虎', giraffe: '鹿', 'weddell-seal': '豹', krill: '蝦',
+  elephant: '象', penguin: '企', 'black-bear': '熊', 'leopard-cat': '虎', giraffe: '鹿', 'weddell-seal': '海', krill: '蝦',
 }
 export const dotOf = (id: string, name: string) => DOT[id] ?? [...name][0]
 

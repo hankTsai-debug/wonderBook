@@ -99,7 +99,7 @@ const SCAB = 'https://my.clevelandclinic.org/health/body/scab'
 const CUTS = 'https://www.nemours.org/kidshealth/parents/articles/cuts-sheet.html'
 // KidsHealth "Your Child's Nose": the moist mucous membrane makes mucus ("snot") that captures dust, germs and
 // small particles that could irritate the lungs; nose hairs trap larger particles like dirt or pollen; tiny
-// cilia move the mucus along; when something gets trapped you sneeze, which can send particles out at 100 mph.
+// cilia move the mucus along; when something gets trapped you sneeze. The mucous membrane warms the air and moistens it.
 const NOSE = 'https://www.nemours.org/kidshealth/parents/articles/nose.html'
 // KidsHealth "Fighting Germs": most germs spread through the air in sneezes or coughs; cover your mouth and
 // nose with a tissue and throw it out, or sneeze into your elbow, not your hands.
@@ -1889,8 +1889,8 @@ export const TOPICS: Topic[] = [
       focus: 'sneeze',
       source: NOSE,
       text: {
-        zh: '噴嚏的力量很大。它能讓鼻子裡的小顆粒，用每小時大約 160 公里的速度飛出去。',
-        en: 'A sneeze is so strong that it can send trapped bits out of your nose at about 160 kilometres an hour.',
+        zh: '鼻子裡濕濕的黏膜，會把吸進來的空氣變暖，也變濕。所以空氣到了肺，就不會又冷又乾。',
+        en: 'The thin, wet lining inside your nose warms the air you breathe in and makes it damp. So the air is not cold and dry when it reaches your lungs.',
       },
     },
     quiz: {
