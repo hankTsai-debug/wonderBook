@@ -163,8 +163,9 @@ a.tile:hover { transform: translateY(-3px); }
 .street-pin.grown::after { display: none; }
 .street-pin.grown small::after { content: " · 打開 Open ›"; content: " · 打開 Open ›" / ""; }
 .street-pin:hover, .street-pin:focus-visible { background: #E6261F; outline: 3px solid #FFB400; outline-offset: 2px; }
-/* A mouse on a thing in the world lights its bubble the same way, a little bigger and in front. */
-.street-pin.hot { z-index: 3; scale: 1.08; background: #E6261F; outline: 3px solid #FFB400; outline-offset: 2px; }
+/* A mouse on a thing in the world lights its bubble the same way, in front. (Not bigger: a scale would
+   also scale the bubble's place, which Bubbles sets in transform, and move it off its thing.) */
+.street-pin.hot { z-index: 3; background: #E6261F; outline: 3px solid #FFB400; outline-offset: 2px; }
 .street-pin.edge.hot { background: none; outline: 0; }
 .street-pin.edge.hot::after { background: #E6261F; }
 /* Full screen: a phone turned sideways. The bar on top holds the ✕, so it never covers a dot in

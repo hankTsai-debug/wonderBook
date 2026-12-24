@@ -145,6 +145,8 @@ test('a mouse over a thing in a 3D world makes it glow gold', async ({ page }) =
   await page.waitForTimeout(1500)
   const box = await underBubble(page, 'tall-building')
   const off = await goldIn(page, box)
+  const pin = page.locator('.street-pin[href="#tall-building"]')
+  const before = (await pin.boundingBox())!
   await page.mouse.move(box.x + 40, box.y + 40)
   await expect.poll(() => page.evaluate(() => document.body.style.cursor)).toBe('pointer')
   await page.waitForTimeout(400)
@@ -152,6 +154,10 @@ test('a mouse over a thing in a 3D world makes it glow gold', async ({ page }) =
   expect(on, `gold ${off.toFixed(1)} → ${on.toFixed(1)}`).toBeGreaterThan(off + 6)
   // Its bubble lights up too, and only its bubble.
   expect(await page.locator('.street-pin.hot').evaluateAll((as) => as.map((x) => x.getAttribute('href')))).toEqual(['#tall-building'])
+  // A lit bubble stays where it was, over its thing.
+  const lit = (await pin.boundingBox())!
+  expect(Math.abs(lit.x + lit.width / 2 - (before.x + before.width / 2))).toBeLessThan(4)
+  expect(Math.abs(lit.y + lit.height - (before.y + before.height))).toBeLessThan(4)
   // The mouse leaves, and the glow goes.
   await mouseOnWorld(page)
   await page.waitForTimeout(400)
@@ -183,6 +189,28 @@ test('in the body world, a mouse on a part shows its name; on the picked part, t
   }
   expect(named).toMatch(/^\S+ \S/)
   expect(named).not.toContain('Hair')
+  // The white bubble never covers the orange tag. With the eyes picked (in the middle of the face),
+  // every part round them is pointed at in turn.
+  await page.getByRole('button', { name: '下一個 Next' }).click()
+  await page.getByRole('button', { name: '下一個 Next' }).click()
+  await expect(tag).toHaveText('眼睛 Eyes', { useInnerText: true })
+  await page.waitForTimeout(2000)
+  let shown = 0
+  for (let y = r.y + 160; y < r.y + 560; y += 40) for (let x = r.x + 60; x < r.x + r.width - 60; x += 40) {
+    await page.mouse.move(x, y)
+    await page.waitForTimeout(160)
+    if (!(await tip.isVisible())) continue
+    shown++
+    const [a, b] = [(await tip.boundingBox())!, (await tag.boundingBox())!]
+    const covers = a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height
+    expect(covers, `"${await tip.textContent()}" covers the tag at ${x}, ${y}`).toBe(false)
+  }
+  expect(shown).toBeGreaterThan(3)
+  // Back to the hair, the picked part at the start.
+  await page.getByRole('button', { name: '上一個 Previous' }).click()
+  await page.getByRole('button', { name: '上一個 Previous' }).click()
+  await page.mouse.move(r.x + 4, r.y + r.height - 4)
+  await page.waitForTimeout(2000)
   // The orange tag stays on the picked part.
   await expect(tag).toHaveText('頭髮 Hair', { useInnerText: true })
   // On the hair itself: no white bubble, and the tag says a click opens it.

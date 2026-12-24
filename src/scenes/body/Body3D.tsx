@@ -693,9 +693,10 @@ function BodyCamera({ spots, at, still, held, spin, tag, hover, tip }: {
     // "打開 Open" to it: a click there opens the topic.
     const el = tag.current
     const h = hover.current
+    let picked: { x: number; y: number } | null = null
     if (el) {
-      place(el, top, at, cam, size)
       el.classList.toggle('hot', h.id === at)
+      picked = place(el, top, at, cam, size)
     }
     // A pointer that rests on another part gets that part's name in a small white bubble. It waits a
     // moment (so a pointer passing over the face does not flash names) and hides while the camera moves.
@@ -715,18 +716,28 @@ function BodyCamera({ spots, at, still, held, spin, tag, hover, tip }: {
       const n = names[h.id as keyof typeof names] as readonly [string, string]
       b.textContent = `${n[0]} ${n[1]}`
     }
-    place(b, pointed.current.top, h.id, cam, size)
+    const p = place(b, pointed.current.top, h.id, cam, size)
+    // The white bubble never covers the orange tag: when they would overlap, it goes just above the tag.
+    if (el && picked && p && el.style.visibility !== 'hidden') {
+      const w = b.offsetWidth, hh = b.offsetHeight, tw = el.offsetWidth, th = el.offsetHeight
+      if (Math.abs(p.x - picked.x) < (w + tw) / 2 + 4 && p.y > picked.y - th - 4 && p.y - hh < picked.y + 4) {
+        // Above the tag, unless that is under the zone buttons at the top; then just below it.
+        const up = picked.y - th - 10
+        b.style.transform = `translate(${p.x}px, ${up - hh < 64 ? picked.y + hh + 12 : up}px) translate(-50%, -100%)`
+      }
+    }
   })
   return null
 }
 
-/** Puts a name tag just above a point of a part, inside the picture. */
+/** Puts a name tag just above a point of a part, inside the picture. Returns where its bottom middle is. */
 function place(el: HTMLElement, top: Vector3, id: string, cam: PerspectiveCamera, size: { width: number; height: number }) {
   const p = top.clone().project(cam)
   const x = Math.round(Math.min(Math.max((p.x + 1) / 2 * size.width, 70), size.width - 70))
   const y = Math.round(Math.min(Math.max((1 - p.y) / 2 * size.height - (SMALL.has(id) || ANCHOR[id] ? 34 : 10), 104), size.height - 30))
   el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`
   el.style.visibility = p.z < 1 ? 'visible' : 'hidden'
+  return { x, y }
 }
 
 /** The picked topic, big: its own scene, which shows each of its facts in turn, and a line from it. */
