@@ -5,6 +5,7 @@ test('save a picture of every scene', async ({ page }) => {
   test.setTimeout(300_000)
   await page.setViewportSize({ width: 820, height: 1000 })
   await page.goto('/')
+  await page.getByRole('button', { name: /中 Middle/ }).click()
   const cats = await page.locator('nav.tiles a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
   for (const c of cats) {
     await page.goto(`/${c}`)

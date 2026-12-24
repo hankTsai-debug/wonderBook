@@ -1,13 +1,15 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
-import { CATEGORIES, findTopic, topicsIn, type Category, type Level } from './content/index.ts'
-import { loadLevel, saveLevel } from './level.ts'
+import { type CSSProperties, lazy, Suspense, useEffect, useState } from 'react'
+import { CATEGORIES, findTopic, LEVEL_NAMES, LEVELS, topicsIn, type Category, type Level, type Text } from './content/index.ts'
+import { hasLevel, loadLevel, saveLevel } from './level.ts'
 import LevelPicker from './LevelPicker.tsx'
 import TopicPage from './TopicPage.tsx'
-import { hasWorld, type NAMES, TOURS } from './scenes/worldNames.ts'
+import { hasWorld, type NAMES, tileName, TOURS } from './scenes/worldNames.ts'
+import { canSay, onClips, say } from './speech.ts'
+import { ASK_AGE } from './voice/lines.ts'
 
 // Some shelves open on a 3D world: a street for 生活科技, a solar system for 宇宙, a sea for 海洋,
 // a valley long ago for 恐龍, a globe for 地球, a town under a big sky for 天氣,
-// a see-through kid for 人體, an animal park for 動物.
+// a see-through kid for 人體, an animal park for 動物, a science room for 物理.
 // three.js downloads only when such a shelf is opened.
 const WORLDS = {
   tech: lazy(() => import('./scenes/tech/Street3D.tsx')),
@@ -18,6 +20,7 @@ const WORLDS = {
   weather: lazy(() => import('./scenes/weather/Weather3D.tsx')),
   body: lazy(() => import('./scenes/body/Body3D.tsx')),
   animals: lazy(() => import('./scenes/animals/Animals3D.tsx')),
+  physics: lazy(() => import('./scenes/physics/Physics3D.tsx')),
 } satisfies Record<keyof typeof NAMES, unknown>
 
 function hasWebGL() {
@@ -36,9 +39,17 @@ const readHash = () => decodeURIComponent(location.hash.slice(1))
 export default function App() {
   const [hash, setHash] = useState(readHash)
   const [level, setLevel] = useState(loadLevel)
+  const [asked, setAsked] = useState(hasLevel)
+  // Speaker buttons show once the voice clip list has loaded.
+  const [, setClipsIn] = useState(0)
+  useEffect(() => {
+    const off = onClips(() => setClipsIn((n) => n + 1))
+    return () => { off() }
+  }, [])
   const pick = (l: Level) => {
     setLevel(l)
     saveLevel(l)
+    setAsked(true)
   }
   useEffect(() => {
     const onHash = () => {
@@ -52,8 +63,84 @@ export default function App() {
   const topic = findTopic(hash)
   if (topic) return <TopicPage key={topic.id} topic={topic} level={level} onLevel={pick} />
   const category = CATEGORIES.find((c) => c.id === hash)
-  if (category) return <CategoryPage category={category} />
+  if (category) return <CategoryPage category={category} level={level} />
+  if (!asked) return <Welcome onPick={pick} />
   return <Home level={level} onLevel={pick} />
+}
+
+// The first visit asks the child's age before the home page, so a 4–6 child starts at 小小 (read
+// aloud) and not at 中. Each choice is a picture of a child, small to tall. The question can be
+// heard: a browser won't play sound before the first tap, so the speaker button pulses.
+const KIDS: Record<Level, { h: number; shirt: string }> = {
+  little: { h: 0.62, shirt: '#E8590C' },
+  middle: { h: 0.8, shirt: '#2457C5' },
+  big: { h: 1, shirt: '#3D7A2E' },
+}
+
+function Kid({ level }: { level: Level }) {
+  const { h, shirt } = KIDS[level]
+  const top = 100 - 92 * h
+  const head = 9 + 4 * h
+  return (
+    <svg width="72" height="100" viewBox="0 0 72 100" aria-hidden="true">
+      <circle cx="36" cy={top + head} r={head} fill="#F2C29B" />
+      <path d={`M${36 - head} ${top + head * 0.9}a${head} ${head} 0 0 1 ${head * 2} 0c-4-5-14-6-${head * 2} 0z`} fill="#4A2F1B" />
+      <rect x={36 - 7 - 6 * h} y={top + head * 2 + 2} width={14 + 12 * h} height={(100 - top - head * 2) * 0.55} rx="7" fill={shirt} />
+      <rect x={36 - 3 - 6 * h} y={top + head * 2 + 2 + (100 - top - head * 2) * 0.5} width={5 + 2 * h} height={(100 - top - head * 2) * 0.48} rx="2.5" fill="#3B4252" />
+      <rect x={36 + 6 * h - 4} y={top + head * 2 + 2 + (100 - top - head * 2) * 0.5} width={5 + 2 * h} height={(100 - top - head * 2) * 0.48} rx="2.5" fill="#3B4252" />
+    </svg>
+  )
+}
+
+function Welcome({ onPick }: { onPick: (l: Level) => void }) {
+  const parts = [{ text: ASK_AGE.zh, lang: 'zh' as const }, { text: ASK_AGE.en, lang: 'en' as const }]
+  return (
+    <main className="home welcome">
+      <Brand />
+      <section className="ask" aria-labelledby="ask-title">
+        <div className="ask-head">
+          <h2 id="ask-title">{ASK_AGE.zh} <span>{ASK_AGE.en}</span></h2>
+          {canSay(parts) && (
+            <button type="button" className="listen nudge" onClick={() => say(parts)}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" /><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" /></svg>
+              聽一聽 Listen
+            </button>
+          )}
+        </div>
+        <div className="ask-row">
+          {LEVELS.map((l) => (
+            <button key={l} type="button" onClick={() => onPick(l)}>
+              <Kid level={l} />
+              <span className="lv-name">{LEVEL_NAMES[l].zh} {LEVEL_NAMES[l].en}</span>
+              <span className="lv-ages">{LEVEL_NAMES[l].ages} 歲</span>
+            </button>
+          ))}
+        </div>
+        <p className="ask-note">大人可以之後在首頁改。A grown-up can change this later on the home page.</p>
+      </section>
+    </main>
+  )
+}
+
+// A tile shows the picture of its shelf's world or its topic's scene (public/thumb, made by
+// scripts/thumbs.mjs), so a child who can't read yet can find a topic. At 小小 a speaker button
+// on the tile says its name; a tap anywhere else on the tile opens it.
+function Tile({ id, name, level, topic = false, style }: { id: string; name: Text; level: Level; topic?: boolean; style: CSSProperties }) {
+  const parts = [{ text: name.zh, lang: 'zh' as const }, { text: name.en, lang: 'en' as const }]
+  return (
+    <div className="tile-wrap">
+      <a className={topic ? 'tile topic-tile' : 'tile'} href={`#${id}`} style={style}>
+        <img src={`${import.meta.env.BASE_URL}thumb/${id}.jpg`} alt="" width="360" height="225" loading="lazy" decoding="async" />
+        <span className="zh">{name.zh}</span>
+        <span className="en">{name.en}</span>
+      </a>
+      {level === 'little' && canSay(parts) && (
+        <button type="button" className="tile-say" aria-label={`聽 ${name.zh} Hear ${name.en}`} onClick={() => say(parts)}>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" /><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" /></svg>
+        </button>
+      )}
+    </div>
+  )
 }
 
 function Brand() {
@@ -79,10 +166,7 @@ function Home({ level, onLevel }: { level: Level; onLevel: (l: Level) => void })
       <LevelPicker level={level} onPick={onLevel} />
       <nav className="tiles" aria-label="主題 Topics">
         {CATEGORIES.map((c) => (
-          <a key={c.id} className="tile" href={`#${c.id}`} style={{ background: c.tint, color: c.color }}>
-            <span className="zh">{c.name.zh}</span>
-            <span className="en">{c.name.en}</span>
-          </a>
+          <Tile key={c.id} id={c.id} name={c.name} level={level} style={{ background: c.tint, color: c.color }} />
         ))}
       </nav>
       <p className="foot"><a href="https://kidsplayground.tw">← 孩子遊樂場 Kids Playground</a></p>
@@ -130,7 +214,7 @@ function ShelfWorld({ id, name }: { id: keyof typeof WORLDS; name: string }) {
           <button type="button" className="world-close" onClick={() => setClosed(true)} aria-label="關閉全螢幕 Close full screen">✕</button>
         </div>
       ) : !TOURS.has(id) && (
-        <p className="world-turn">📱↻ 手機轉橫，看整個世界 Turn your phone sideways to see the whole world</p>
+        <p className="world-turn">📱↻ 轉橫看全部 Turn sideways</p>
       )}
       <Suspense fallback={<p className="loading street-loading">3D 世界載入中… Loading the 3D world…</p>}>
         <World ids={topicsIn(id).map((t) => t.id)} />
@@ -139,7 +223,7 @@ function ShelfWorld({ id, name }: { id: keyof typeof WORLDS; name: string }) {
   )
 }
 
-function CategoryPage({ category }: { category: Category }) {
+function CategoryPage({ category, level }: { category: Category; level: Level }) {
   return (
     <main className="home">
       <a className="back" href="#">← 回首頁 Home</a>
@@ -147,10 +231,7 @@ function CategoryPage({ category }: { category: Category }) {
       {hasWorld(category.id) && hasWebGL() && <ShelfWorld id={category.id} name={`${category.name.zh} ${category.name.en}`} />}
       <nav className="tiles" aria-label={`${category.name.zh} ${category.name.en}`}>
         {topicsIn(category.id).map((t) => (
-          <a key={t.id} className="tile topic-tile" href={`#${t.id}`} style={{ background: category.tint, color: category.color }}>
-            <span className="zh">{t.title.zh}</span>
-            <span className="en">{t.title.en}</span>
-          </a>
+          <Tile key={t.id} id={t.id} name={tileName(t)} level={level} topic style={{ background: category.tint, color: category.color }} />
         ))}
       </nav>
     </main>

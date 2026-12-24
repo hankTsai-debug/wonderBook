@@ -5,6 +5,7 @@ import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import { Box3, type Group, type Mesh, type MeshStandardMaterial, Vector3 } from 'three'
 import { NAMES, TECH_ZONES } from '../worldNames.ts'
 import { B, BubbleLinks, Bubbles, Cyl, Egg, type Focus, type Pins, Rod, Spot, type Spots, TourCamera, TourCard, TourCtx, TourSteps, usePhone, useSwipe, useTour, type V3, Glints } from '../world3d.tsx'
+import WorldHint from '../WorldHint.tsx'
 
 // 生活科技 shelf page: a toy street in 3D. Each thing on the street is a topic. A child taps the
 // thing or its bubble to open the topic. The tile list stays under the street, for keyboards,
@@ -709,7 +710,7 @@ export default function Street3D({ ids }: { ids: string[] }) {
             ))}
           </div>
           <BubbleLinks live={live} pins={pins} names={NAMES.tech} />
-          <p className="scene-hint">一指轉一轉，兩指滑動或縮放，點東西或泡泡 One finger turns, two fingers slide or zoom, tap a thing or a bubble</p>
+          <WorldHint text="一指轉一轉，兩指滑動或縮放，點東西或泡泡 One finger turns, two fingers slide or zoom, tap a thing or a bubble" />
         </>}
       </div>
       {phone && <TourCard at={tour.at} order={tour.order} names={NAMES.tech} />}

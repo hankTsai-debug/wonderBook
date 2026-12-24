@@ -20,6 +20,15 @@ const enWords = (s: string) => s.split(/\s+/).filter(Boolean).length
 
 describe('reading levels', () => {
   for (const topic of TOPICS) {
+    if (topic.deeper) {
+      it(`${topic.id} deeper fact (大 only): short enough for 大`, () => {
+        const { zh, en } = topic.deeper!.text
+        expect(zhSentences(zh).length).toBeLessThanOrEqual(LIMITS.big.sentences)
+        expect(enSentences(en).length).toBeLessThanOrEqual(LIMITS.big.sentences)
+        for (const s of zhSentences(zh)) expect(zhLength(s), s).toBeLessThanOrEqual(LIMITS.big.zhChars)
+        for (const s of enSentences(en)) expect(enWords(s), s).toBeLessThanOrEqual(LIMITS.big.enWords)
+      })
+    }
     for (const [i, fact] of topic.facts.entries()) {
       for (const level of LEVELS) {
         const { zh, en } = fact.text[level]

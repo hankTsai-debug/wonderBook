@@ -5,6 +5,7 @@ import { type ReactNode, type RefObject, useEffect, useMemo, useRef } from 'reac
 import { AdditiveBlending, BufferAttribute, Color, ExtrudeGeometry, type Group, type Mesh, PlaneGeometry, Shape, Vector3 } from 'three'
 import { NAMES } from '../worldNames.ts'
 import { BubbleLinks, Bubbles, Egg, Eye, FROND, type Pins, Point, Rod, Spot, useHold, type V3, Glints } from '../world3d.tsx'
+import WorldHint from '../WorldHint.tsx'
 
 // 海洋 shelf page: the sea cut open like a fish tank, from a sunny reef by an island down to the dark
 // deep. Each animal is a topic: the coral reef, a sea turtle, a shark, an octopus on the seabed and a
@@ -379,7 +380,7 @@ export default function Ocean3D({ ids }: { ids: string[] }) {
           minPolarAngle={1.1} maxPolarAngle={1.85} minAzimuthAngle={-0.7} maxAzimuthAngle={0.7} />
       </Canvas>
       <BubbleLinks live={live} pins={pins} names={names} />
-      <p className="scene-hint">一指轉，兩指滑或縮放，點動物或泡泡；手放上去動物會停 One finger turns, two slide or zoom. Touch it and the animals stop</p>
+      <WorldHint text="一指轉，兩指滑或縮放，點動物或泡泡；手放上去動物會停 One finger turns, two slide or zoom. Touch it and the animals stop" />
     </div>
   )
 }

@@ -1,5 +1,5 @@
-import { Suspense, useEffect, useState } from 'react'
-import { CATEGORIES, topicsIn, type Level, type Topic } from './content/index.ts'
+import { Suspense, useEffect, useRef, useState } from 'react'
+import { CATEGORIES, factsFor, topicsIn, type Level, type Topic } from './content/index.ts'
 import LevelPicker from './LevelPicker.tsx'
 import { answerOrder } from './content/quizOrder.ts'
 import { relatedTo } from './content/related.ts'
@@ -11,12 +11,15 @@ import VideoCard from './VideoCard.tsx'
 import { PRAISE, RETRY } from './voice/lines.ts'
 
 export default function TopicPage({ topic, level, onLevel }: { topic: Topic; level: Level; onLevel: (l: Level) => void }) {
-  const [fact, setFact] = useState(0)
+  const facts = factsFor(topic, level)
+  const [picked, setFact] = useState(0)
+  // 大 has a 4th fact; moving to another level from it shows that level's last fact.
+  const fact = Math.min(picked, facts.length - 1)
   const [answer, setAnswer] = useState<number | null>(null)
   const [deep, setDeep] = useState(false)
   const category = CATEGORIES.find((c) => c.id === topic.category)!
-  const f = topic.facts[fact]
-  const t = f.text[level]
+  const f = facts[fact]
+  const t = f.text
   const scene = SCENES[topic.scene]
   const Deep = scene.deep
   const Scene = deep && Deep ? Deep : scene.flat
@@ -45,7 +48,7 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
   // True when the browser refused to read aloud by itself: the Listen button then pulses.
   const [nudge, setNudge] = useState(false)
   const readFact = (i: number, onBlocked?: () => void) => {
-    const words = topic.facts[i].text[level]
+    const words = facts[i].text
     say([{ text: words.zh, lang: 'zh' }, { text: words.en, lang: 'en' }], onBlocked)
   }
   // The little level (4–6) can't read yet, so each new fact is read aloud as soon as it is tapped.
@@ -54,6 +57,25 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
     setNudge(false)
     if (level === 'little') readFact(i)
   }
+  // The quiz is read aloud too: the question, then each answer in the order shown, Chinese first.
+  // A child who can't read yet can then answer it.
+  const quizRef = useRef<HTMLElement>(null)
+  const order = answerOrder(topic)
+  const quizWords = (lang: 'zh' | 'en') => [topic.quiz.question, ...order.map((i) => topic.quiz.answers[i])].map((w) => ({ text: w[lang], lang }))
+  const quizParts = [...quizWords('zh'), ...quizWords('en')]
+  const canListenQuiz = canSay(quizParts)
+  const readQuiz = () => say(quizParts)
+  // After the last fact, Next becomes "Quiz time": it brings the quiz into view, and at 小小 reads it.
+  const toQuiz = () => {
+    const q = quizRef.current
+    if (!q) return
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    q.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' })
+    q.focus({ preventScroll: true })
+    if (level === 'little') readQuiz()
+    else hush()
+  }
+  const last = fact === facts.length - 1
   const choose = (i: number) => {
     setAnswer(i)
     const reply = i === topic.quiz.correct ? PRAISE : RETRY
@@ -64,7 +86,7 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
   // when a child switches to 小小: only a new topic, a new level or the clips arriving start a
   // reading, not a new fact. Leaving the level stops the reading. A topic with its own tune (the
   // garbage truck's 給愛麗絲) lets the tune play instead, and the Listen button pulses for the fact.
-  const first = topic.facts[0].text[level]
+  const first = facts[0].text
   const clipsIn = canSay([{ text: first.zh, lang: 'zh' }, { text: first.en, lang: 'en' }])
   useEffect(() => {
     if (level !== 'little' || !clipsIn) return
@@ -106,7 +128,12 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
           <h1><span className="kicker" style={{ color: category.color }}>{category.name.zh} · {category.name.en}</span>{topic.title.zh} <span>{topic.title.en}</span></h1>
           <div className="fact" aria-live="polite">
             <div className="fact-head">
-              <p className="count">你知道嗎？Did you know? · {fact + 1} / {topic.facts.length}</p>
+              <p className="count">你知道嗎？Did you know?</p>
+              <div className="fact-dots" role="group" aria-label={`第 ${fact + 1} 個，共 ${facts.length} 個 Fact ${fact + 1} of ${facts.length}`}>
+                {facts.map((_, i) => (
+                  <button key={i} type="button" aria-pressed={i === fact} aria-label={`${i + 1}`} onClick={() => goTo(i)} />
+                ))}
+              </div>
               {canListen && (
                 <button type="button" className={nudge ? 'listen nudge' : 'listen'} onClick={() => { setNudge(false); readFact(fact) }}>
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" /><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" /></svg>
@@ -120,16 +147,30 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
           </div>
           <div className="row">
             <button type="button" className="ghost" disabled={fact === 0} onClick={() => goTo(fact - 1)}>← 上一個 Back</button>
-            <button type="button" className="primary" disabled={fact === topic.facts.length - 1} onClick={() => goTo(fact + 1)}>下一個 Next →</button>
+            {last ? (
+              <button type="button" className="primary to-quiz" onClick={toQuiz}>
+                {topic.quiz.tip ? '小提醒 Tip ↓' : '考考你 Quiz ↓'}
+              </button>
+            ) : (
+              <button type="button" className="primary" onClick={() => goTo(fact + 1)}>下一個 Next →</button>
+            )}
           </div>
         </section>
 
         <div className="more">
-          <section className="quiz" aria-label={quizName}>
-            <p className="quiz-title">{quizName}</p>
-            <p>{topic.quiz.question.zh}<br />{topic.quiz.question.en}</p>
+          <section className="quiz" aria-label={quizName} ref={quizRef} tabIndex={-1}>
+            <div className="fact-head">
+              <p className="quiz-title">{quizName}</p>
+              {canListenQuiz && (
+                <button type="button" className="listen" onClick={readQuiz}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" /><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" /></svg>
+                  聽一聽 Listen
+                </button>
+              )}
+            </div>
+            <p className="quiz-q">{topic.quiz.question.zh}<br /><span>{topic.quiz.question.en}</span></p>
             <div className="row">
-              {answerOrder(topic).map((i) => (
+              {order.map((i) => (
                 <button key={i} type="button" onClick={() => choose(i)}
                   className={answer === i ? (i === topic.quiz.correct ? 'answer good' : 'answer bad') : 'answer'}>
                   {topic.quiz.answers[i].zh} {topic.quiz.answers[i].en}
@@ -138,8 +179,12 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
             </div>
             {answer !== null && (
               <p className={right ? 'result good' : 'result bad'} role="status">
+                <span aria-hidden="true">{right ? '✓ ' : '↻ '}</span>
                 {right ? `${PRAISE.zh}${PRAISE.en}` : `${RETRY.zh}${RETRY.en}`}
               </p>
+            )}
+            {right && nextTopic !== topic && (
+              <a className="next-big" href={`#${nextTopic.id}`}>下一個主題 Next topic：{nextTopic.title.zh} →</a>
             )}
           </section>
           {related.length > 0 && (
@@ -153,7 +198,7 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
               </div>
             </nav>
           )}
-          {nextTopic !== topic && (
+          {nextTopic !== topic && !right && (
             <a className="next-topic" href={`#${nextTopic.id}`}>下一個主題 Next topic：{nextTopic.title.zh} →</a>
           )}
           {VIDEOS[topic.id] && <VideoCard videos={VIDEOS[topic.id]} />}

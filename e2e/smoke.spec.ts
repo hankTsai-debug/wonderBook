@@ -7,6 +7,8 @@ test('a child opens Space, steps through facts, switches to 3D and answers the q
   page.on('pageerror', (e) => errors.push(e.message))
 
   await page.goto('/')
+  // The first visit asks the child's age.
+  await page.getByRole('button', { name: /中 Middle/ }).click()
   await page.getByRole('link', { name: /宇宙/ }).click()
   await page.getByRole('link', { name: /太陽和行星/ }).click()
   await expect(page.getByRole('heading', { name: /太陽和行星/ })).toBeVisible()
@@ -37,10 +39,23 @@ test('a child picks 小小 once, and the app remembers it', async ({ page }) => 
   await expect(page.getByText(/33 萬個地球/)).toBeVisible()
 })
 
+test('the first visit asks the child\'s age once, with a picture for each level, and 小小 then reads aloud', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: /你幾歲？/ })).toBeVisible()
+  await expect(page.locator('nav.tiles')).toHaveCount(0)
+  await expect(page.locator('.ask-row button svg')).toHaveCount(3)
+  await page.getByRole('button', { name: /小小 Little/ }).click()
+  await expect(page.locator('nav.tiles a')).toHaveCount(9)
+  await page.reload()
+  await expect(page.getByRole('heading', { name: /你幾歲？/ })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /小小 Little/ })).toHaveAttribute('aria-pressed', 'true')
+})
+
 test('every topic page opens and shows its scene without errors', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto('/')
+  await page.getByRole('button', { name: /中 Middle/ }).click()
   const categories = await page.locator('nav.tiles a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
   expect(categories.length).toBe(9)
   for (const c of categories) {
@@ -357,6 +372,10 @@ test('on a computer the 生活科技 street shows dots, and a zone button shows 
   await page.getByRole('button', { name: /家裡/ }).click()
   await expect(page.getByRole('button', { name: /家裡/ })).toHaveAttribute('aria-pressed', 'true')
   await expect.poll(shown).toEqual(['#fridge', '#microwave', '#p-trap', '#tap-water', '#toilet'])
+  // Things outside the zone hide, even as dots, so the zone's names stand out.
+  const seen = () => page.locator('.street-pin').evaluateAll((as) => as
+    .filter((a) => (a as HTMLElement).style.visibility !== 'hidden').map((a) => a.getAttribute('href')).sort())
+  await expect.poll(seen).toEqual(['#fridge', '#microwave', '#p-trap', '#tap-water', '#toilet'])
   // A name opens its topic at once.
   await page.locator('.street-pin[href="#fridge"]').click()
   await expect(page.getByRole('heading', { name: /冰箱/ })).toBeVisible()
@@ -542,8 +561,50 @@ test('at 小小, when the browser refuses sound, the Listen button pulses instea
   await page.getByRole('button', { name: /小小 Little/ }).click()
   await page.goto('/#solar-system')
   await expect(page.locator('.listen.nudge')).toBeVisible()
-  await page.locator('.listen').click()
+  // The fact's Listen button (the quiz has one too).
+  await page.locator('.fact .listen').click()
   await expect(page.locator('.listen.nudge')).toHaveCount(0)
+})
+
+test('after the last fact, Next becomes Quiz; at 小小 the quiz is read aloud, and a right answer offers the next topic', async ({ page }) => {
+  await recordPlays(page)
+  await page.goto('/')
+  await page.getByRole('button', { name: /小小 Little/ }).click()
+  await page.goto('/#volcano')
+  await expect(page.locator('.fact-dots button')).toHaveCount(3)
+  await page.locator('.fact-dots button').nth(2).click()
+  await expect(page.getByRole('button', { name: /下一個 Next/ })).toHaveCount(0)
+  const before = (await voicePlays(page)).length
+  await page.getByRole('button', { name: /考考你 Quiz/ }).click()
+  await expect(page.locator('.quiz')).toBeFocused()
+  await expect(page.locator('.quiz')).toBeInViewport()
+  await expect.poll(async () => (await voicePlays(page)).length).toBeGreaterThan(before)
+  await expect(page.locator('.quiz .listen')).toBeVisible()
+  await page.getByRole('button', { name: /熔岩 Lava/ }).click()
+  await expect(page.getByRole('status')).toHaveText(/✓/)
+  await expect(page.getByRole('link', { name: /下一個主題 Next topic：地震/ })).toHaveCount(1)
+})
+
+test('every home and shelf tile has its picture; at 小小 a speaker on the tile says its name', async ({ page }) => {
+  await recordPlays(page)
+  await page.goto('/')
+  await page.getByRole('button', { name: /小小 Little/ }).click()
+  const loaded = () => page.locator('nav.tiles img').evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0))
+  await expect.poll(loaded).toEqual(Array(9).fill(true))
+  await page.goto('/#tech')
+  const tiles = page.locator('nav.tiles .tile')
+  await expect(tiles).toHaveCount(topicsIn('tech').length)
+  for (const img of await page.locator('nav.tiles img').all()) await img.scrollIntoViewIfNeeded()
+  await expect.poll(async () => (await loaded()).every(Boolean)).toBe(true)
+  // A short name on the tile; the topic page keeps the question.
+  await expect(page.locator('nav.tiles .tile[href="#microwave"] .zh')).toHaveText('微波爐')
+  const before = (await voicePlays(page)).length
+  await page.getByRole('button', { name: /聽 微波爐/ }).click()
+  await expect.poll(async () => (await voicePlays(page)).length).toBeGreaterThan(before)
+  await expect(page).toHaveURL(/#tech$/)
+  await page.goto('/')
+  await page.getByRole('button', { name: /中 Middle/ }).click()
+  await expect(page.locator('.tile-say')).toHaveCount(0)
 })
 
 test('at 中 Middle, a topic does not read aloud by itself', async ({ page }) => {
@@ -567,7 +628,9 @@ test('on a phone, every thing in a 3D world shows as a dot, and a dot grows into
     expect(hidden, shelf).toEqual([])
     // Each dot sits inside the picture and above the hint bar, and covers no bubble or dot.
     const world = (await page.locator('.street3d').boundingBox())!
-    const hintTop = (await page.locator('.street3d .scene-hint').boundingBox())!.y
+    // The hint is a hand now, not a bar of text, except space's 不照比例 line.
+    const bar = page.locator('.street3d .scene-hint')
+    const hintTop = (await bar.count()) ? (await bar.boundingBox())!.y : world.y + world.height
     const boxes = await page.locator('.street-pin').evaluateAll((as) => as.map((a) => {
       // A dot's visible circle is 30 px, 7 px inside its 44 px link.
       const r = a.getBoundingClientRect(), i = a.classList.contains('edge') ? 7 : 0
@@ -633,7 +696,7 @@ test('a phone turned sideways fills the screen with the 3D world; upright, a lin
   await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
   // Upright: the normal page, with a line that says to turn the phone, and no full-screen button.
   await expect(frame).not.toHaveClass(/big/)
-  await expect(page.getByText('Turn your phone sideways to see the whole world')).toBeVisible()
+  await expect(page.getByText('Turn sideways')).toBeVisible()
   await expect(page.getByRole('button', { name: /Full screen/ })).toHaveCount(0)
   // Sideways: the world fills the screen by itself, and keeps dots (it is short).
   await page.setViewportSize({ width: 844, height: 390 })
@@ -652,7 +715,7 @@ test('a phone turned sideways fills the screen with the 3D world; upright, a lin
   await expect(frame).not.toHaveClass(/big/)
   // A computer never sees the line.
   await page.setViewportSize({ width: 1280, height: 900 })
-  await expect(page.getByText('Turn your phone sideways to see the whole world')).toBeHidden()
+  await expect(page.getByText('Turn sideways')).toBeHidden()
 })
 
 test('on a phone the 生活科技 street is a tour: swipe or ‹ › to the next thing, and a big button opens it', async ({ page }) => {
@@ -665,7 +728,7 @@ test('on a phone the 生活科技 street is a tour: swipe or ‹ › to the next
   // No bubbles, no dots, no "turn your phone" line: one thing at a time, left to right, starting at the reservoir.
   await expect(card).toContainText(`水庫Reservoir · 1 / ${n}`)
   await expect(page.locator('.street-pin')).toHaveCount(0)
-  await expect(page.getByText('Turn your phone sideways')).toBeHidden()
+  await expect(page.getByText('Turn sideways')).toBeHidden()
   // The buttons a finger uses are big: 52 px steps and a 56 px Open button.
   for (const b of [page.getByRole('button', { name: /Next/ }), page.getByRole('link', { name: /打開 Open/ })]) {
     const box = (await b.boundingBox())!
@@ -761,5 +824,41 @@ test(`the body world at ${size.width}px is a split view: the whole kid, and the 
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await page.goBack()
   await expect(card).toContainText('腎臟Kidneys')
+  expect(errors).toEqual([])
+})
+
+test('the physics shelf opens on a lab world: every experiment has a bubble, bubbles never cover each other, and a bubble opens its topic', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  for (const size of [{ width: 1280, height: 900 }, { width: 820, height: 1180 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(size)
+    // A new hash only would keep the world of the last size; a fresh load starts it at this size.
+    await page.goto('/#physics')
+    await page.reload()
+    await expect(page.locator('.street3d.world-physics canvas')).toBeVisible({ timeout: 20_000 })
+    await expect(page.locator('.street-pin')).toHaveCount(topicsIn('physics').length)
+    await mouseOnWorld(page)
+    await page.waitForTimeout(1500)
+    const boxes = await page.locator('.street-pin').evaluateAll((as) => as
+      .filter((a) => (a as HTMLElement).style.visibility !== 'hidden')
+      .map((a) => { const r = a.getBoundingClientRect(), i = a.classList.contains('edge') ? 7 : 0; return { id: a.getAttribute('href'), l: r.left + i, r: r.right - i, t: r.top + i, b: r.bottom - i } }))
+    expect(boxes).toHaveLength(topicsIn('physics').length)
+    for (const a of boxes) for (const b of boxes) {
+      if (a.id! >= b.id!) continue
+      expect(a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b, `${a.id} and ${b.id} at ${size.width}px`).toBe(false)
+    }
+  }
+  // Under the mouse the experiments stop, so the bubbles hold still.
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/#physics')
+  await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
+  await mouseOnWorld(page)
+  await page.waitForTimeout(1000)
+  const where = () => page.locator('.street-pin').evaluateAll((as) => as.map((a) => (a as HTMLElement).style.transform))
+  const before = await where()
+  await page.waitForTimeout(800)
+  expect(await where()).toEqual(before)
+  await openFromWorld(page, 'magnets')
+  await expect(page.getByRole('heading', { name: /磁鐵/ })).toBeVisible()
   expect(errors).toEqual([])
 })

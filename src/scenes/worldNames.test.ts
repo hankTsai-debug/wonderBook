@@ -8,5 +8,8 @@ describe('edge dots', () => {
       expect(dots.length).toBe(new Set(dots).size)
       for (const d of dots) expect([...d]).toHaveLength(1)
     })
+    it(`${world}: every dot's character comes from the thing's own name`, () => {
+      for (const [id, [zh]] of Object.entries(names)) expect(zh, id).toContain(dotOf(id, zh))
+    })
   }
 })

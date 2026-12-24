@@ -34,8 +34,10 @@ a { color: var(--blue); }
 .tile .en { font-size: 16px; font-weight: 800; }
 .tile .soon { margin-top: 6px; font-size: 13px; font-weight: 800; background: #fff; border-radius: 999px; padding: 2px 10px; }
 .foot { margin-top: 32px; text-align: center; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
 
-.back { display: inline-block; font-weight: 800; text-decoration: none; padding: 10px 0; }
+.back { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 999px; background: var(--card); border: 2px solid var(--line);
+  font-weight: 800; text-decoration: none; }
 .topic-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 14px; }
 .topic-bar .levels.compact { flex: 0 1 380px; }
 .music { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 2px solid currentColor; background: #fff; color: #3F5873; font-weight: 800; font-size: 15px; cursor: pointer; }
@@ -72,14 +74,26 @@ a { color: var(--blue); }
 .count { font-size: 13px; font-weight: 800; color: var(--muted); }
 .fact-zh { font-size: 23px; font-weight: 800; line-height: 1.4; }
 .fact-en { font-size: 17px; color: #4d4136; }
-.source { font-size: 13px; font-weight: 700; align-self: flex-start; }
+.source { font-size: 13px; font-weight: 700; align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; }
-.row > button { flex: 1 1 120px; min-height: 52px; border-radius: 16px; font-weight: 900; font-size: 17px; }
+.row > button { flex: 1 1 120px; min-height: 56px; border-radius: 16px; font-weight: 900; font-size: 17px; }
 .primary { border: 0; background: var(--blue); color: #fff; }
 .ghost { border: 2px solid var(--blue); background: #fff; color: var(--blue); }
 .quiz { background: var(--card); border: 2px solid var(--line); border-radius: 24px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
 .quiz p { margin: 0; }
 .quiz-title { font-weight: 900; }
+.quiz:focus { outline: none; }
+.quiz:focus-visible { outline: 3px solid #FFB400; outline-offset: 3px; }
+.quiz-q { font-size: 21px; font-weight: 800; line-height: 1.4; }
+.quiz-q span { font-size: 17px; font-weight: 600; color: #4d4136; }
+.row > .answer { font-size: 18px; }
+.fact-dots { display: flex; gap: 0; margin: -8px 0; }
+.fact-dots button { width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.fact-dots button::before { content: ''; display: block; width: 16px; height: 16px; margin: auto; border-radius: 50%; background: #d9ccb6; }
+.fact-dots button[aria-pressed='true']::before { background: var(--blue); width: 20px; height: 20px; }
+.fact-dots button:focus-visible { outline: 3px solid #FFB400; outline-offset: -4px; border-radius: 50%; }
+.next-big { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 8px 18px; border-radius: 16px;
+  background: var(--good); color: #fff; font-weight: 900; font-size: 18px; text-decoration: none; text-align: center; }
 .answer { border: 2px solid #d9ccb6; background: #fff; color: var(--ink); }
 .answer.good { background: var(--good); border-color: var(--good); color: #fff; }
 .answer.bad { background: var(--bad); border-color: var(--bad); color: #fff; }
@@ -109,7 +123,7 @@ a.tile:hover { transform: translateY(-3px); }
 .cat-title span { font-size: 0.6em; }
 .topic-tile { min-height: 140px; padding: 12px; text-align: center; }
 .topic-tile .zh { font-size: 24px; }
-.next-topic { font-weight: 900; text-decoration: none; padding: 12px 0; }
+.next-topic { display: inline-flex; align-items: center; min-height: 48px; font-weight: 900; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { a.tile:hover { transform: none; } }
 .listen { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 0; background: #ffb020; color: #3a2400; font-weight: 900; font-size: 16px;
   display: flex; align-items: center; justify-content: center; gap: 8px; }
@@ -250,8 +264,8 @@ html.world-big, html.world-big body { overflow: hidden; }
 .body-texts { display: grid; }
 .body-texts > div { grid-area: 1 / 1; }
 .body-texts > .off { visibility: hidden; }
-.body-dots { display: flex; gap: 2px; margin: -4px 0 2px -10px; }
-.body-dots button { width: 32px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
+.body-dots { display: flex; gap: 0; margin: -10px 0 -4px -14px; }
+.body-dots button { width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
 .body-dots button::before { content: ''; display: block; width: 12px; height: 12px; margin: auto; border-radius: 50%; background: #C9D3E0; }
 .body-dots button[aria-pressed='true']::before { background: #E8590C; }
 .body-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 20px; background: #fff; box-shadow: 0 4px 14px #0002; }
@@ -278,3 +292,45 @@ html.world-big, html.world-big body { overflow: hidden; }
 .world-frame.big .body-zones button { min-height: 40px; }
 .world-frame.big .body-zones span { display: none; }
 .body-card .tour-name b, .body-card .tour-name span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* First visit: 你幾歲？ with three pictures of children (Welcome in App.tsx). */
+.ask { background: var(--card); border: 2px solid var(--line); border-radius: 28px; padding: 22px; }
+.ask-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.ask h2 { margin: 0; font-size: 32px; font-weight: 900; }
+.ask h2 span { font-size: 20px; color: var(--muted); }
+.ask-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ask-row button { min-height: 180px; border-radius: 22px; border: 3px solid #d9ccb6; background: #fff; color: var(--ink); cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; padding: 14px 6px; }
+.ask-row button:hover { border-color: var(--blue); }
+.ask-row .lv-name { font-size: 20px; }
+.ask-row .lv-ages { font-size: 15px; }
+.ask-note { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+
+/* World hints (WorldHint.tsx): the words are for screen readers; a hand shows the moves once. */
+.world-help { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.world-hand { position: absolute; left: 50%; top: 55%; z-index: 3; pointer-events: none; filter: drop-shadow(0 3px 6px #0006);
+  animation: hand-move 4.2s ease-in-out forwards; }
+.world-hand .hand-ring { opacity: 0; animation: hand-ring 4.2s ease-out forwards; }
+@keyframes hand-move {
+  0% { opacity: 0; transform: translate(-50%, 10px); }
+  10%, 22% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  28% { transform: translate(-50%, 0) scale(0.88); }
+  36%, 46% { transform: translate(-50%, 0) scale(1); }
+  70% { opacity: 1; transform: translate(calc(-50% + 70px), 0) scale(0.9); }
+  85% { opacity: 1; transform: translate(calc(-50% - 30px), 0) scale(0.9); }
+  100% { opacity: 0; transform: translate(-50%, 0); }
+}
+@keyframes hand-ring { 0%, 24% { opacity: 0; } 28% { opacity: 1; transform-origin: 22px 14px; transform: scale(0.6); } 40% { opacity: 0; transform: scale(1.5); } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .world-hand { animation: hand-still 4.2s linear forwards; transform: translate(-50%, 0); }
+  .world-hand .hand-ring { animation: none; opacity: 1; }
+  @keyframes hand-still { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+}
+
+/* Tiles with pictures (Tile in App.tsx). The 小小 speaker sits on the tile's corner. */
+.tile-wrap { position: relative; display: grid; min-width: 0; }
+.tile-wrap > .tile { min-width: 0; justify-content: flex-start; padding: 10px 10px 14px; overflow: hidden; }
+.tile img { display: block; width: 100%; max-width: 100%; height: auto; min-height: 0; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; margin-bottom: 8px; background: #fff6; }
+.tile-say { position: absolute; top: 4px; right: 4px; width: 52px; height: 52px; border-radius: 50%; border: 3px solid #fff; background: #ffb020; color: #3a2400;
+  display: grid; place-items: center; cursor: pointer; box-shadow: 0 2px 6px #0003; }
+.tile-say:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }

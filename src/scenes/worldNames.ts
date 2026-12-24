@@ -1,5 +1,5 @@
-// Short bubble names for the things in each 3D shelf world. The tile list below a world shows the
-// full titles. A category with an entry here gets a 3D world on its shelf page.
+// Short names for the things in each 3D shelf world: on their bubbles, and on their tiles below the
+// world (see tileName). The topic page shows the full title. A category with an entry here gets a 3D world on its shelf page.
 import type { CategoryId } from '../content/types.ts'
 
 type Names = Record<string, [string, string]>
@@ -55,13 +55,28 @@ export const NAMES = {
     'black-bear': ['臺灣黑熊', 'Black bear'], 'leopard-cat': ['石虎', 'Leopard cat'], giraffe: ['長頸鹿', 'Giraffe'],
     'weddell-seal': ['威德爾海豹', 'Seal'], krill: ['磷蝦', 'Krill'],
   }),
+  physics: names({
+    magnets: ['磁鐵', 'Magnets'], electricity: ['電', 'Electricity'], 'light-shadow': ['光和影子', 'Light and shadow'], sound: ['聲音', 'Sound'],
+    'sound-on-mars': ['火星的聲音', 'Sound on Mars'], gravity: ['重力', 'Gravity'], 'simple-machines': ['槓桿', 'Lever'],
+    'float-sink': ['浮和沉', 'Float or sink'], 'water-pressure': ['水壓', 'Water pressure'], 'air-pressure': ['氣壓', 'Air pressure'], heat: ['熱', 'Heat'],
+  }),
 } satisfies Partial<Record<CategoryId, Names>>
 
 /** The categories whose shelf page opens on a 3D world. */
-// The one character on a thing's edge dot (a thing off a phone's picture). It is the name's first
-// character, except where that would repeat another thing's in the same world.
+// The one character on a thing's edge dot (a thing off a phone's picture). It is the character that
+// names the thing best, most often the last one (鯊 for 大白鯊, 樓 for 大樓), never one that would
+// repeat another thing's in the same world. A name with no entry uses its first character.
 const DOT: Record<string, string> = {
-  'garbage-compactor': '斗', fingerprints: '紋', escalator: '梯', 'space-station': '站', 'space-food': '食', rocket: '箭', 'inside-earth': '核',
+  microwave: '爐', 'tap-water': '水', toilet: '桶', 'traffic-light': '燈', elevator: '梯', escalator: '扶', easycard: '卡', 'parking-tower': '塔',
+  'utility-pipes': '管', reservoir: '庫', 'garbage-compactor': '斗', railway: '車', 'high-speed-rail': '鐵', 'tall-building': '樓',
+  'solar-system': '陽', 'space-station': '站', rocket: '箭', 'space-food': '食', 'saturn-rings': '環',
+  'sea-turtle': '龜', shark: '鯊', 'blue-whale': '鯨',
+  triceratops: '角', fossils: '石',
+  'oceans-continents': '洲', mountains: '山', earthquake: '震',
+  tornado: '捲', seasons: '季',
+  brain: '腦', hair: '髮', 'skin-color': '色', stronger: '壯', nails: '甲', scab: '痂', fart: '屁', 'water-body': '水', sweat: '汗',
+  hiccups: '嗝', growing: '高', fingerprints: '紋', numb: '麻',
+  elephant: '象', penguin: '鵝', 'black-bear': '熊', 'leopard-cat': '虎', giraffe: '鹿', 'weddell-seal': '豹', krill: '蝦',
 }
 export const dotOf = (id: string, name: string) => DOT[id] ?? [...name][0]
 
@@ -94,3 +109,13 @@ export const BODY_ZONES = [
 ] as const
 
 export const hasWorld = (id: CategoryId): id is keyof typeof NAMES => id in NAMES
+
+/**
+ * The name on a topic's tile: the same short name as its bubble in the world (微波爐, not
+ * 微波爐怎麼把飯變熱？), so one thing has one name and every tile fits on one or two lines.
+ * The topic page keeps the full title as its heading.
+ */
+export const tileName = (topic: { id: string; category: CategoryId; title: { zh: string; en: string } }) => {
+  const n = hasWorld(topic.category) ? (NAMES[topic.category] as Names)[topic.id] : undefined
+  return n ? { zh: n[0], en: n[1] } : topic.title
+}

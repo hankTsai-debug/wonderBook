@@ -1,6 +1,9 @@
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { createContext, type MouseEvent as TapEvent, type PointerEvent as FingerEvent, type ReactNode, type RefObject, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { Box3, Color, type Group, type Material, type Mesh, type Object3D, type PerspectiveCamera, Shape, Sphere, Vector3 } from 'three'
+import { findTopic } from '../content/index.ts'
+import { loadLevel } from '../level.ts'
+import { say } from '../speech.ts'
 import { dotOf } from './worldNames.ts'
 
 // Parts shared by the 3D shelf worlds (the 生活科技 street, the 宇宙 solar system, ...).
@@ -288,7 +291,8 @@ export function Spot({ id, live, at, spots, pin = true, children }: { id: string
  * Earth) sit at a fixed place on the screen, this many px from their anchor point (x right, y down,
  * to the bubble's arrow), and a thin line joins each bubble to its thing. Only the line follows the
  * thing as it goes round, so the bubble does not jump about and does not cover the thing.
- * named: when given, only these things show their names; the others show as dots (a zone of the street).
+ * named: a zone of the street: only these things show, with their names; the others hide. Empty: the
+ * whole street, every thing a dot.
  * ceiling: room kept free at the top of the world, for buttons there.
  * small: bubbles with smaller names.
  * A bubble pushed to another place by its neighbours glides there, so it never jumps.
@@ -425,11 +429,17 @@ export function Bubbles({ spots, live, pins, lift = {}, anchor = {}, follow = ne
     for (const o of order) {
       const el = pins.current[o.id]!
       if (o === grown) continue
+      // A thing outside the zone shown hides, even off the picture, so the zone's own names stand out.
+      // An empty set is the whole street, where every thing is a dot (below).
+      if (named?.size && !named.has(o.id)) {
+        el.style.visibility = 'hidden'
+        continue
+      }
       if (o.off) {
         if (!o.back) dots.push(o)
         continue
       }
-      // On a phone a thing on the picture gets a dot just above it; so does a thing outside the zone shown.
+      // On a phone a thing on the picture gets a dot just above it; so does every thing on the whole street.
       if (compact || (named && !named.has(o.id))) {
         dots.push({ ...o, y: o.y - half })
         continue
@@ -566,6 +576,9 @@ export function BubbleLinks({ live, pins, names }: { live: Set<string>; pins: Pi
     e.preventDefault()
     for (const p of Object.values(pins.current)) p?.classList.remove('grown')
     a.classList.add('grown')
+    // A child who can't read yet hears the name too (the topic's title has a clip).
+    const topic = findTopic(a.getAttribute('href')!.slice(1))
+    if (topic && loadLevel() === 'little') say([{ text: topic.title.zh, lang: 'zh' }, { text: topic.title.en, lang: 'en' }])
     clearTimeout(shrinkLater.current)
     shrinkLater.current = window.setTimeout(() => a.classList.remove('grown'), 4000)
   }

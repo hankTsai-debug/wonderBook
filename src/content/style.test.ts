@@ -9,6 +9,7 @@ import { TOPICS, type Text } from './index.ts'
 const texts = (): { where: string; t: Text }[] => TOPICS.flatMap((topic) => [
   { where: `${topic.id} title`, t: topic.title },
   ...topic.facts.flatMap((f, i) => Object.entries(f.text).map(([level, t]) => ({ where: `${topic.id} fact ${i + 1} ${level}`, t }))),
+  ...(topic.deeper ? [{ where: `${topic.id} deeper`, t: topic.deeper.text }] : []),
   { where: `${topic.id} quiz`, t: topic.quiz.question },
   ...topic.quiz.answers.map((t, i) => ({ where: `${topic.id} answer ${i + 1}`, t })),
 ])

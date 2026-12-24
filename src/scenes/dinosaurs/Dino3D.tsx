@@ -5,6 +5,7 @@ import { type ReactNode, type RefObject, useEffect, useRef } from 'react'
 import { AdditiveBlending, type Group, type Mesh, type MeshBasicMaterial, Shape, Vector3 } from 'three'
 import { NAMES } from '../worldNames.ts'
 import { B, BubbleLinks, Bubbles, Egg, Eye, FROND, type Pins, Point, Rod, Spot, useHold, type V3, Glints } from '../world3d.tsx'
+import WorldHint from '../WorldHint.tsx'
 
 // 恐龍 shelf page: a valley long ago, with the ground cut open in front like a cake to show a fossil.
 // Each thing is a topic: a T-rex, a Triceratops, pterosaurs flying over, a small feathered dinosaur
@@ -440,7 +441,7 @@ export default function Dino3D({ ids }: { ids: string[] }) {
           minPolarAngle={0.6} maxPolarAngle={1.5} minAzimuthAngle={-0.9} maxAzimuthAngle={0.9} />
       </Canvas>
       <BubbleLinks live={live} pins={pins} names={names} />
-      <p className="scene-hint">一指轉，兩指滑或縮放，點恐龍或泡泡；手放上去，會動的東西會停 One finger turns, two slide or zoom. Touch it and moving things stop</p>
+      <WorldHint text="一指轉，兩指滑或縮放，點恐龍或泡泡；手放上去，會動的東西會停 One finger turns, two slide or zoom. Touch it and moving things stop" />
     </div>
   )
 }

@@ -7,6 +7,7 @@ import { loadLevel } from '../../level.ts'
 import { BODY_ZONES, NAMES } from '../worldNames.ts'
 import { B, Egg, Glints, glow, Rod, type Spots, useGlow, useHold, useSwipe, useTour, type V3 } from '../world3d.tsx'
 import { SCENES } from './index.ts'
+import WorldHint from '../WorldHint.tsx'
 
 // 人體 shelf page, as a split view. On one side stands a big, friendly, see-through kid, with every
 // topic in its place on or in the body: the brain, eyes and mouth in the head; the heart and lungs in
@@ -844,7 +845,7 @@ export default function Body3D({ ids }: { ids: string[] }) {
         </Canvas>
         {n && <div ref={tag} className="body-tag" aria-hidden="true">{n[0]} {n[1]}<span className="body-tag-open"> · 打開 Open ›</span></div>}
         <div ref={tip} className="body-tip" aria-hidden="true" style={{ visibility: 'hidden' }} />
-        <p className="body-hint">點身體，拖一拖轉身體 Tap the body; drag to turn it</p>
+        <WorldHint text="點身體，拖一拖轉身體 Tap the body; drag to turn it" />
         <div className="body-zones" role="group" aria-label="身體的區域 Parts of the body">
           {BODY_ZONES.map((z) => {
             const first = z.ids.find((id) => live.has(id))

@@ -5,6 +5,7 @@ import { type ReactNode, type RefObject, useEffect, useMemo, useRef } from 'reac
 import { AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, type Group, type Mesh, SRGBColorSpace, Vector3 } from 'three'
 import { NAMES } from '../worldNames.ts'
 import { BubbleLinks, Bubbles, Egg, type Pins, Point, Rod, Spot, useHold, type V3, Glints } from '../world3d.tsx'
+import WorldHint from '../WorldHint.tsx'
 
 // 宇宙 shelf page: a solar system in 3D, not to scale. Each thing is a topic: the Sun, Mars,
 // Saturn, the Moon, the space station, a rocket, a comet, a far star, the Moon's shadow (eclipse)
@@ -375,7 +376,8 @@ export default function Space3D({ ids }: { ids: string[] }) {
           minPolarAngle={0.2} maxPolarAngle={1.45} />
       </Canvas>
       <BubbleLinks live={live} pins={pins} names={names} />
-      <p className="scene-hint">一指轉，兩指滑或縮放，點星球或泡泡；手放上去星球會停。不照比例 One finger turns, two slide or zoom. Touch it and the planets stop. Not to scale</p>
+      <WorldHint text="一指轉，兩指滑或縮放，點星球或泡泡；手放上去星球會停。不照比例 One finger turns, two slide or zoom. Touch it and the planets stop. Not to scale" />
+      <p className="scene-hint">不照比例 Not to scale</p>
     </div>
   )
 }

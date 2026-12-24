@@ -6,6 +6,7 @@ import { AdditiveBlending, BoxGeometry, BufferAttribute, CanvasTexture, type Buf
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { NAMES } from '../worldNames.ts'
 import { B, BubbleLinks, Bubbles, Egg, type Pins, Point, Rod, Spot, useHold, type V3, Glints } from '../world3d.tsx'
+import WorldHint from '../WorldHint.tsx'
 
 // 天氣 shelf page: one day over one land. Left to right: the far sea, the harbour and coast, the town, the farmland
 // inland, and the high mountains; and early morning, noon, evening, night. Each weather is where it really happens:
@@ -958,7 +959,7 @@ export default function Weather3D({ ids }: { ids: string[] }) {
           minPolarAngle={0.9} maxPolarAngle={1.62} minAzimuthAngle={-0.7} maxAzimuthAngle={0.7} />
       </Canvas>
       <BubbleLinks live={live} pins={pins} names={names} />
-      <p className="scene-hint">一指轉，兩指滑或縮放，點天上的東西或泡泡；手放上去，會動的東西會停 One finger turns, two slide or zoom. Touch it and moving things stop</p>
+      <WorldHint text="一指轉，兩指滑或縮放，點天上的東西或泡泡；手放上去，會動的東西會停 One finger turns, two slide or zoom. Touch it and moving things stop" />
     </div>
   )
 }

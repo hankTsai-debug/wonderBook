@@ -6,6 +6,7 @@ import { CanvasTexture, type Group, type Mesh, Quaternion, RepeatWrapping, Spher
 import land from 'world-atlas/land-110m.json'
 import { NAMES } from '../worldNames.ts'
 import { BubbleLinks, Bubbles, type Pins, Spot, useHold, Glints } from '../world3d.tsx'
+import WorldHint from '../WorldHint.tsx'
 
 // 地球 shelf page: a globe that turns slowly, with one slice cut out over the Pacific to show the
 // layers inside. Each thing is a topic: the two poles, the oceans and continents, high mountains,
@@ -271,7 +272,7 @@ export default function Earth3D({ ids }: { ids: string[] }) {
         <OrbitControls target={[0, 0, 0]} enableDamping enablePan={false} minDistance={R * 1.6} maxDistance={R * 5} />
       </Canvas>
       <BubbleLinks live={live} pins={pins} names={names} />
-      <p className="scene-hint">一指轉地球，兩指縮放，點地方或泡泡；手放上去地球會停 One finger turns the globe, two zoom. Touch it and it stops</p>
+      <WorldHint text="一指轉地球，兩指縮放，點地方或泡泡；手放上去地球會停 One finger turns the globe, two zoom. Touch it and it stops" />
     </div>
   )
 }

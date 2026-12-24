@@ -29,6 +29,11 @@ export type Topic = {
   scene: string
   facts: Fact[]
   /**
+   * One more fact for 大 (10–12) only: a "why" or a number the three facts don't give (Hank's T-1,
+   * 2026-12-24). It shows as the 4th fact at 大. Its focus is one of the topic's own focus parts.
+   */
+  deeper?: { focus: string; source: string; text: Text }
+  /**
    * tip: a safety question the facts don't teach (keep the fridge door shut, take the stairs in a
    * fire). The page calls it a safety tip, not a quiz, so a child isn't tested on what wasn't taught.
    */
@@ -50,3 +55,9 @@ export const CATEGORIES: Category[] = [
   { id: 'earth', name: { zh: '地球', en: 'Earth' }, color: '#6D4C2F', tint: '#EFE3D6' },
   { id: 'tech', name: { zh: '生活科技', en: 'How things work' }, color: '#3F5873', tint: '#E0E7EF' },
 ]
+
+/** The facts a child at this level steps through: the three, and at 大 the deeper one too. */
+export function factsFor(topic: Topic, level: Level): { focus: string; source: string; text: Text }[] {
+  const facts = topic.facts.map((f) => ({ focus: f.focus, source: f.source, text: f.text[level] }))
+  return level === 'big' && topic.deeper ? [...facts, topic.deeper] : facts
+}
