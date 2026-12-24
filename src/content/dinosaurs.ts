@@ -62,6 +62,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'teeth',
+      source: TREX,
+      text: {
+        zh: '暴龍的大腦有很大一部分，是用來處理氣味的。所以牠的嗅覺很好，能從很遠的地方找到食物。',
+        en: 'A large part of the Tyrannosaurus brain worked on smells. So it had a great sense of smell and could find food from far away.',
+      },
+    },
     quiz: {
       question: { zh: '暴龍的手臂長得怎麼樣？', en: 'What were the arms of Tyrannosaurus like?' },
       answers: [
@@ -123,6 +131,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'horns',
+      source: TRICERATOPS,
+      text: {
+        zh: '科學家找到一塊三角龍化石，牠的角曾被咬斷，咬痕和暴龍的牙齒吻合。斷掉的地方，後來又長好了。可見有些三角龍被暴龍攻擊後，還活了下來。',
+        en: 'Scientists found a Triceratops fossil with a horn bitten off, and the bite marks match Tyrannosaurus. The horn had healed afterwards. So at least some Triceratops survived these attacks.',
+      },
+    },
     quiz: {
       question: { zh: '三角龍吃什麼？', en: 'What did Triceratops eat?' },
       answers: [
@@ -184,6 +200,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'bones',
+      source: FOSSILS,
+      text: {
+        zh: '我們找到的化石，大約 99% 來自海裡的動物，像貝類和鯊魚。因為在海裡，沙和泥能很快把牠們埋起來。大多數恐龍化石，也來自住在湖邊或河邊的恐龍。',
+        en: 'Around 99% of the fossils we find come from sea animals, like shellfish and sharks. In the sea, sand and mud could bury their remains quickly. Most dinosaur fossils also come from animals that lived near a lake or river.',
+      },
+    },
     quiz: {
       question: { zh: '骨頭怎麼變成石頭？', en: 'How do bones turn to stone?' },
       answers: [
@@ -245,6 +269,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'family',
+      source: BIRDS,
+      text: {
+        zh: '始祖鳥是侏羅紀晚期的化石，有時被叫做「最早的鳥」。但是科學家發現，恐龍在始祖鳥出現以前很久，就已經有很多像鳥的特徵了。',
+        en: 'Archaeopteryx, a fossil from the Late Jurassic, is sometimes called the earliest bird. But scientists now know dinosaurs had bird-like features long before Archaeopteryx appeared.',
+      },
+    },
     quiz: {
       question: { zh: '哪一種動物是活著的恐龍？', en: 'Which animal is a living dinosaur?' },
       answers: [
@@ -306,6 +338,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'asteroid',
+      source: ASTEROID,
+      text: {
+        zh: '世界各地的岩石裡，都有一層和恐龍滅絕同時的黏土。這層黏土有很多「銥」，一種地球上很少、隕石裡比較多的金屬。這是小行星撞上地球的線索。',
+        en: 'Rocks around the world hold a layer of clay from the time the dinosaurs died out. It is rich in iridium, a metal rare on Earth but more common in meteorites. That is a clue that an asteroid hit Earth.',
+      },
+    },
     quiz: {
       question: { zh: '哪一種恐龍活到了今天？', en: 'Which dinosaurs are still alive today?' },
       answers: [
@@ -367,6 +407,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'first',
+      source: PTEROSAURS_NHM,
+      text: {
+        zh: '最早的翼龍，大約在 2 億 1,500 萬年前出現。像始祖鳥這樣像鳥的恐龍，大約 1 億 6,500 萬年前才開始出現。所以翼龍飛上天空，比牠們早了 5,000 萬年以上。',
+        en: 'The first pterosaurs appeared about 215 million years ago. Bird-like dinosaurs, such as Archaeopteryx, came from about 165 million years ago. So pterosaurs were flying at least 50 million years earlier.',
+      },
+    },
     quiz: {
       question: { zh: '翼龍是恐龍嗎？', en: 'Were pterosaurs dinosaurs?' },
       answers: [

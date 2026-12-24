@@ -44,6 +44,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'size',
+      source: 'https://www.fisheries.noaa.gov/species/blue-whale',
+      text: {
+        zh: '藍鯨是地球上最大聲的動物之一，會發出一連串低沉的叫聲。在合適的海水裡，大約 1,600 公里外的鯨魚，也可能聽得到牠的聲音。',
+        en: 'Blue whales are among the loudest animals on the planet, with pulses, groans and moans. In the right conditions, other whales may hear them up to about 1,600 kilometres away.',
+      },
+    },
     quiz: {
       question: { zh: '藍鯨是魚嗎？', en: 'Is a blue whale a fish?' },
       answers: [
@@ -96,6 +104,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'arms',
+      source: 'https://www.fisheries.noaa.gov/science-blog/view-inside-kodiak-lab-aquarium-post-4',
+      text: {
+        zh: '章魚的吸盤不只會吸住東西，也是很重要的感覺器官。吸盤讓章魚的嗅覺和觸覺都很靈敏。這幫助牠在海裡找到螺、螃蟹和魚來吃。',
+        en: 'An octopus’s suckers do more than grip; they are important sense organs. They give the octopus a sharp sense of smell and touch. This helps it find snails, crabs and fish to eat.',
+      },
+    },
     quiz: {
       question: { zh: '章魚有幾顆心臟？', en: 'How many hearts does an octopus have?' },
       answers: [
@@ -148,6 +164,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'reef',
+      source: 'https://oceanservice.noaa.gov/education/tutorial_corals/coral04_reefs.html',
+      text: {
+        zh: '圓圓大塊的珊瑚，一年只長 0.3 到 2 公分。分枝狀的珊瑚長得快一點，一年最多大約 10 公分。所以一片珊瑚礁，最久可能要花一萬年才會長成。',
+        en: 'Big rounded corals grow only 0.3 to 2 centimetres a year. Branching corals grow faster, up to about 10 centimetres a year. So a coral reef can take up to 10,000 years to form.',
+      },
+    },
     quiz: {
       question: { zh: '珊瑚是什麼？', en: 'What is a coral?' },
       answers: [
@@ -200,6 +224,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'nest',
+      source: 'https://www.fisheries.noaa.gov/species/green-turtle',
+      text: {
+        zh: '綠蠵龜一窩大約會生 110 顆蛋。蛋在溫暖的沙子裡過了大約兩個月，小海龜就孵出來了。牠們會朝著最亮的天邊爬，那通常就是大海的方向。',
+        en: 'A green turtle lays about 110 eggs in each nest. After about two months in the warm sand, the babies hatch. They crawl towards the brightest horizon, which is usually over the sea.',
+      },
+    },
     quiz: {
       question: { zh: '海龜要去哪裡呼吸？', en: 'Where do sea turtles go to breathe?' },
       answers: [
@@ -252,6 +284,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'size',
+      source: 'https://www.fisheries.noaa.gov/species/white-shark',
+      text: {
+        zh: '大白鯊有一部分是溫血的，身體可以比四周的海水暖。所以在比較冷的海裡，冷血動物的動作會變慢，牠還是能快速捕食。',
+        en: 'White sharks are partly warm-blooded, so their bodies stay warmer than the water around them. In cooler seas, where cold-blooded animals slow down, they can still hunt fast.',
+      },
+    },
     quiz: {
       question: { zh: '大白鯊的名字從哪裡來？', en: 'Where does the white shark get its name?' },
       answers: [

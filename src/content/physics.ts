@@ -66,6 +66,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'poles',
+      source: EARTH_MAGNET_JAXA,
+      text: {
+        zh: '把磁鐵放進鐵砂裡，鐵砂會被吸到兩個磁極。鐵砂排出的線條，讓我們看見磁鐵四周看不見的磁場。',
+        en: 'Put a magnet into iron sand, and the sand is pulled to both poles. The lines the sand makes show the invisible magnetic field around the magnet.',
+      },
+    },
     quiz: {
       question: { zh: '兩塊磁鐵的北極靠在一起，會怎樣？', en: 'What happens when two north poles meet?' },
       answers: [
@@ -118,6 +126,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'block',
+      source: LIGHT_SHADOWS,
+      text: {
+        zh: '光源的大小，會讓影子變清楚或變模糊。手機手電筒這種小光源，照出的影子比天花板的大燈更清楚。影子落在白牆上，也比較容易看見。',
+        en: 'The size of a light source can make a shadow sharp or blurry. A small light like a phone torch makes a clearer shadow than a big ceiling light. Shadows are also easier to see on a white wall.',
+      },
+    },
     quiz: {
       question: { zh: '一天裡，什麼時候影子最短？', en: 'When in the day are shadows shortest?' },
       answers: [
@@ -170,6 +186,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'space',
+      source: SOUND_IN_SPACE,
+      text: {
+        zh: '太空其實不是完全空的，有些地方有大片的氣體和塵埃。它們也能傳聲波。可是粒子離得太遠，聲音太低沉，人的耳朵聽不到。',
+        en: 'Space is not completely empty: some areas have huge clouds of gas and dust. These can carry sound waves. But the bits are so spread out that the sounds are far too low for human ears.',
+      },
+    },
     quiz: {
       question: { zh: '聲音在哪裡傳不過去？', en: 'Where can sound not travel?' },
       answers: [
@@ -222,6 +246,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'moon',
+      source: GRAVITY,
+      text: {
+        zh: '月球繞著地球轉，是因為地球的重力拉著它。月球的重力也會把海水拉向它，造成漲潮和退潮，叫做潮汐。',
+        en: 'Earth\'s gravity keeps the Moon going around Earth. The Moon\'s gravity pulls on the seas too, making the tides rise and fall.',
+      },
+    },
     quiz: {
       question: { zh: '哪裡的重力比較小？', en: 'Where is gravity weaker?' },
       answers: [
@@ -274,6 +306,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'shape',
+      source: SALT_WATER,
+      text: {
+        zh: '水會把東西往上推，推的力就等於東西推開的那些水的重量。這叫做阿基米德原理。所以一艘船推開的水要跟船一樣重或更重，才浮得起來。',
+        en: 'Water pushes up on an object with a force equal to the weight of the water it pushes aside. This is called Archimedes\' principle. So a boat floats only if the water it pushes aside weighs as much as the boat, or more.',
+      },
+    },
     quiz: {
       question: { zh: '同一團黏土，怎樣比較容易浮起來？', en: 'How can the same clay float?' },
       answers: [
@@ -326,6 +366,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'circuit',
+      source: EIA_SCIENCE,
+      text: {
+        zh: '電其實是很小很小的電子，從一個原子跑到另一個原子。銅和鋁這類金屬的電子抓得比較鬆，很容易被推動。閃電也是電，是電子從一朵雲跳到另一朵雲或地面。',
+        en: 'Electricity is really tiny particles called electrons moving from one atom to another. Metals like copper and aluminium hold their electrons loosely, so they are easy to push along. Lightning is electricity too: electrons jumping between clouds or to the ground.',
+      },
+    },
     quiz: {
       question: { zh: '電要有什麼才能流動？', en: 'What does electricity need to flow?' },
       answers: [
@@ -378,6 +426,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'pulley',
+      source: PULLEYS,
+      text: {
+        zh: '動滑輪是跟著東西一起移動的滑輪，用它拉起東西只要一半的力氣。把四個滑輪組合起來，只要四分之一的力氣。不過要拉的繩子，也會變成四倍長。',
+        en: 'A movable pulley rises with the load, and it halves the pull you need. Four pulleys working together cut it to a quarter. But you must pull four times as much rope.',
+      },
+    },
     quiz: {
       question: { zh: '升旗時，旗桿用了哪一種機械？', en: 'Which machine helps raise a flag?' },
       answers: [
@@ -430,6 +486,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'metal',
+      source: HEAT_APS,
+      text: {
+        zh: '你的皮膚大約是 34°C，比房間暖大約 10 度。把金屬湯匙和塑膠湯匙放進熱飲裡，金屬湯匙會熱得快很多。最後，兩支湯匙都會變得和熱飲一樣燙。',
+        en: 'Your skin is about 34°C, around 10 degrees warmer than the room. Put a metal spoon and a plastic spoon in a hot drink, and the metal one heats up much faster. In the end, both spoons reach the drink\'s temperature.',
+      },
+    },
     quiz: {
       question: { zh: '金屬為什麼摸起來比木頭冰？', en: 'Why does metal feel colder than wood?' },
       answers: [
@@ -482,6 +546,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'push',
+      source: MOUNTAIN_AIR_CSIRO,
+      text: {
+        zh: '空氣是有重量的。在地上畫一個 1 平方公尺的格子，上面的空氣大約重 1 萬公斤。這差不多是兩頭大象那麼重！',
+        en: 'Air has weight. Above a 1-metre square on the ground sits about 10,000 kilograms of air. That is about as heavy as two elephants!',
+      },
+    },
     quiz: {
       question: { zh: '爬到高山上，氣壓會變得怎樣？', en: 'What happens to air pressure high on a mountain?' },
       answers: [
@@ -534,6 +606,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'deep-sea',
+      source: OCEAN_PRESSURE,
+      text: {
+        zh: '鯨魚的肋骨連著可以彎的軟骨，所以肋骨架在深海被壓扁也不會斷。牠的肺也能安全的被壓扁。所以抹香鯨能潛到 2000 多公尺深，去抓大王魷魚。',
+        en: 'A whale\'s ribs are joined by bendable cartilage, so its rib cage can fold under pressure that would break our bones. Its lungs can safely fold too. That lets sperm whales hunt giant squid more than 2,000 metres down.',
+      },
+    },
     quiz: {
       question: { zh: '在水裡越往下，水壓會怎樣？', en: 'What happens to water pressure as you go deeper?' },
       answers: [
@@ -586,6 +666,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'quiet',
+      source: SOUND_ON_MARS_NASA,
+      text: {
+        zh: '火星的空氣有 96% 是二氧化碳，會吸收高音。所以哨子聲、鈴聲和鳥叫聲，在火星上幾乎聽不見。只有低沉的聲音，才能傳得比較遠。',
+        en: 'Mars\'s air is 96% carbon dioxide, which soaks up high-pitched sounds. So whistles, bells and bird songs would be almost impossible to hear there. Only low sounds would travel far.',
+      },
+    },
     quiz: {
       question: { zh: '在火星上，聲音聽起來會怎樣？', en: 'How would sounds be on Mars?' },
       answers: [

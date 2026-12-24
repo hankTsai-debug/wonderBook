@@ -192,6 +192,10 @@ const FOUNDATIONS_MUSEUM = 'https://old.skyscraper.org/EXHIBITIONS/DOWNTOWN_NEW_
 // with ductility, to bend back and forth without breaking, like a paperclip; codes aim at a 1% chance of
 // collapse in 50 years.
 const QUAKE_VT = 'https://news.vt.edu/videos/y/2026/06/PE6YuscvBrc.html'
+// 國立自然科學博物館 article "摩天大樓的制震": 臺北101 hangs a 660-ton tuned mass damper (風阻尼器) at the 91st
+// floor; it weighs less than 1% of the building; when the building sways west the damper swings east, and so
+// holds the building's sway back.
+const TALL_DAMPER_NMNS = 'https://libknowledge.nmns.edu.tw/nmns/lib/PDF/103/323/6.pdf'
 // Bridge: TeachEngineering "Bridge Types: Tensile & Compressive Forces": beam bridges are the simplest
 // and cheapest; a load squeezes the top of the beam and stretches the bottom; the farther apart the piers,
 // the weaker; an arch carries the load outward along its curve to the supports, in compression, and Roman
@@ -250,6 +254,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'store',
+      source: RESERVOIR_RAIN_PTS,
+      text: {
+        zh: '颱風和大雨會把山上的泥沙沖進水庫，沉在水底。泥沙越積越多，水庫能存的水就變少了。臺灣的96座水庫，平均將近三成的空間被泥沙佔掉。',
+        en: "Typhoons and heavy rain wash mud from the mountains into reservoirs, where it sinks to the bottom. As the mud piles up, there is less room for water. Across Taiwan's 96 reservoirs, mud fills nearly 30 percent of the space on average.",
+      },
+    },
     // The answer comes from RESERVOIR_BANK_FEITSUI: a reservoir is like a water bank.
     quiz: {
       question: { zh: '為什麼要蓋水庫？', en: 'Why do people build reservoirs?' },
@@ -303,6 +315,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'food',
+      source: FRIDGE_FDA,
+      text: {
+        zh: '冷凍庫比冷藏室更冷，要保持在零下18°C。這麼冷的時候，細菌會停止生長。不過，冷凍不會把大多數細菌殺死。',
+        en: 'The freezer is even colder, and it should stay at -18 °C. That cold stops bacteria from growing. But freezing does not kill most of them.',
+      },
+    },
     // The answer comes from FRIDGE_DOOR_MN.
     quiz: {
       tip: true,
@@ -357,6 +377,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'waves',
+      source: MICROWAVE_FDA,
+      text: {
+        zh: '玻璃、紙和陶瓷做的碗，微波可以直接穿過去。所以微波加熱的是食物，不是碗。碗會變燙，是被裡面的熱食物燙到的。',
+        en: 'Microwaves pass straight through bowls made of glass, paper or ceramic. So the waves heat the food, not the bowl. A bowl gets hot only from the hot food inside it.',
+      },
+    },
     // The answer comes from MICROWAVE_FDA: metal pans or aluminum foil should not be used, as the
     // microwaves are reflected off them.
     quiz: {
@@ -411,6 +439,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'clean',
+      source: TAPWATER_PLANT,
+      text: {
+        zh: '大臺北約390萬人的自來水，來自5座淨水場。這些淨水場每天送出超過250萬立方公尺的水。1立方公尺的水，就能裝滿1000個1公升的水瓶。',
+        en: 'Five water plants clean the tap water for about 3.9 million people around Taipei. Together they send out more than 2.5 million cubic metres of water a day. One cubic metre would fill 1,000 one-litre bottles.',
+      },
+    },
     // The answer comes from TAPWATER_SAVE_WRA.
     quiz: {
       tip: true,
@@ -465,6 +501,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'dry',
+      source: PTRAP_DRY_SDSD,
+      text: {
+        zh: '有個方法能讓水封撐更久：在存水彎的水上倒一點礦物油。油會浮在水面上，像蓋子一樣蓋住水。這樣水就蒸發得很慢，水封可以維持很久。',
+        en: 'One trick keeps the seal for longer: pour a little mineral oil onto the water in the trap. The oil floats on top like a lid. Then the water dries up much more slowly.',
+      },
+    },
     // The answer comes from PTRAP_SEAL_LAW: the water seal keeps sewer gas out of the house.
     quiz: {
       question: { zh: '存水彎裡留著的水有什麼用？', en: 'What does the water left in the trap do?' },
@@ -518,6 +562,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'flush',
+      source: TOILET_TANK_NTNU,
+      text: {
+        zh: '水箱的止水塞是橡膠做的，用久了會變老，蓋不緊。水就會一直偷偷流進馬桶，用的人卻沒發覺。這樣一座馬桶，一年可能漏掉63000公升的水。',
+        en: 'The stopper is made of rubber, and after years of use it gets old and stops sealing well. Then water keeps trickling into the bowl, and nobody notices. A toilet like this can leak 63,000 litres in a year.',
+      },
+    },
     // The answer comes from TOILET_FLUSH_SYDNEY.
     quiz: {
       question: { zh: '上完廁所，哪一個可以丟進馬桶？', en: 'Which one can go down the toilet?' },
@@ -571,6 +623,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'spin',
+      source: PUMP_IMPELLER_PEDIA,
+      text: {
+        zh: '葉輪轉得很快時，中心的壓力最低。所以水的入口，就開在壓力最低的中心。離心泵小巧又便宜，轉起來也很平穩、安靜。',
+        en: 'When the impeller spins fast, the pressure is lowest at its centre. That is why the water comes in there. Centrifugal pumps are also small and cheap, and they run smoothly and quietly.',
+      },
+    },
     // The answer comes from PUMP_TAIPEI_MANUAL: pipe pressure serves the 1st floor; higher floors need a pump.
     quiz: {
       question: { zh: '為什麼高樓需要抽水馬達？', en: 'Why do tall buildings need pumps?' },
@@ -624,6 +684,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'pipes',
+      source: UTILITY_PIPES_KCG,
+      text: {
+        zh: '在高雄，每年大約核發一萬張挖馬路的許可證。需要緊急搶修的管線裡，自來水管最多，大約占四成。',
+        en: 'In Kaohsiung, about 10,000 permits to dig up roads are given out each year. Of the pipes that need urgent repairs, water pipes are the most common, about 4 in 10.',
+      },
+    },
     // The answer comes from UTILITY_PIPES_COVER_PERMIT_TC: even pipe companies need a permit to open one.
     quiz: {
       tip: true,
@@ -678,6 +746,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'walk',
+      source: TRAFFIC_RULES,
+      text: {
+        zh: '小綠人閃爍的時間，是照路口寬度和走路速度算出來的。一般路口用每秒1公尺來算，學童多的地方用每秒0.8公尺。所以同樣寬的路口，學童多的地方會閃比較久。',
+        en: "How long the green walking person flashes is worked out from the road's width and walking speed. Most crossings use 1 metre a second, but places with many schoolchildren use 0.8 metres. So on roads of the same width, it flashes longer where many children cross.",
+      },
+    },
     // The answer comes from TRAFFIC_WALK_207: 綠色燈號閃光顯示時 ... 尚未進入道路者，避免跨入.
     quiz: {
       tip: true,
@@ -732,6 +808,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'recycle',
+      source: GARBAGE_MUSIC_TT,
+      text: {
+        zh: '2000年時，臺北的垃圾只有大約2%被回收。現在大家把垃圾分類，回收率升到將近67%。送去焚化廠燒的垃圾，也少了三分之二。',
+        en: "In 2000, only about 2 percent of Taipei's trash was recycled. Now that families sort their trash, the rate is nearly 67 percent. The trash sent to be burned has fallen by two-thirds.",
+      },
+    },
     // The answer comes from GARBAGE_RECYCLE_NTPC.
     quiz: {
       question: { zh: '喝完的寶特瓶，要交給哪一台車？', en: 'Which truck should get an empty plastic bottle?' },
@@ -785,6 +869,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'squeeze',
+      source: GARBAGE_COMPACTOR_POPSCI,
+      text: {
+        zh: '收垃圾、壓垃圾，要重複好幾百次，車斗才會裝滿。垃圾壓得緊，車子就不用常常跑去倒垃圾。這樣可以少用油，也比較省錢。',
+        en: 'Picking up and squeezing trash happens hundreds of times before the truck is full. Because the trash is packed tight, the truck does not have to go and empty it as often. That saves fuel and money.',
+      },
+    },
     // The answer comes from GARBAGE_COMPACTOR_POPSCI: the packing blade pushes trash deeper and compacts it,
     // so each truck carries more.
     quiz: {
@@ -839,6 +931,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'lift',
+      source: PARKING_TOWER_TNU,
+      text: {
+        zh: '升降機式停車塔只讓升降機直直上下，不用帶動整台機器。所以它比較省電，零件也比較不容易壞。它的升降機，一分鐘最快可以升高200公尺。',
+        en: 'In a lift tower, only the lift moves, straight up and down, not the whole machine. So it uses less electricity and wears out more slowly. Its lift can climb as fast as 200 metres a minute.',
+      },
+    },
     // The answer comes from PARKING_TOWER_NLMA: "除駕駛者，餘人員勿進入" and "禁止進入停車裝置內".
     quiz: {
       question: { zh: '停車塔在搬車子的時候，你應該在哪裡？', en: 'While a parking tower moves a car, where should you be?' },
@@ -892,6 +992,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'motor',
+      source: TAIPEI_101,
+      text: {
+        zh: '台北101有兩部去觀景台的快速電梯，每分鐘能爬升1010公尺。從5樓到89樓，只要37秒。這大約是每小時60公里的速度。',
+        en: 'Taipei 101 has two fast elevators to its viewing deck that climb 1,010 metres a minute. They go from the 5th floor to the 89th in just 37 seconds. That is about 60 km an hour.',
+      },
+    },
     // The answer comes from FIRE_STAIRS_EESF.
     quiz: {
       tip: true,
@@ -946,6 +1054,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'tower',
+      source: PHONE_WSU,
+      text: {
+        zh: '手機會改變電波的高低和快慢，用來表示0和1。這種做法叫做調變。像英文字母h，寫成0和1就是01101000。',
+        en: 'Your phone changes how tall or how fast its radio waves are, so they stand for 0s and 1s. This is called modulating. The letter h, for example, is 01101000 in this code.',
+      },
+    },
     // The answer comes from PHONE_WSU: the waves "zoom through the air to the nearest cell tower".
     quiz: {
       question: { zh: '手機用什麼把聲音送到基地台？', en: 'What carries your voice from your phone to the cell tower?' },
@@ -999,6 +1115,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'loop',
+      source: ESCALATOR_SCHINDLER,
+      text: {
+        zh: '手扶梯的階梯一直不停地轉，是很有效率的載人方法。一座手扶梯，一個小時可以載4000到7000人。有的手扶梯只上一層樓，有的一次跨過好幾層。',
+        en: 'Escalator steps never stop moving, so they are a very efficient way to carry people. One escalator can carry 4,000 to 7,000 people an hour. Some go up one floor, and some skip floors.',
+      },
+    },
     // The answer comes from ESCALATOR_RULES_METRO: 緊握扶手，站穩踏階; 請勿在電扶梯上嬉戲或奔跑.
     quiz: {
       question: { zh: '搭手扶梯的時候，要怎麼做？', en: 'What should you do on an escalator?' },
@@ -1052,6 +1176,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'coil',
+      source: EASYCARD_COIL,
+      text: {
+        zh: '線圈繞的圈數越多，感應出來的電就越大。一卡通、捷運單程票和門禁卡，也是用同樣的方法。',
+        en: 'The more times the coil loops round, the more electricity the waves can make in it. iPASS cards, MRT single-trip tickets and door key cards work the same way.',
+      },
+    },
     // The answer comes from EASYCARD_COIL: 悠遊卡內部沒電池 ... 卻能從讀卡機身上得到電力.
     quiz: {
       question: { zh: '悠遊卡裡面有電池嗎？', en: 'Does an EasyCard have a battery inside?' },
@@ -1105,6 +1237,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'tbm',
+      source: SUBWAY_SHIELD_DORTS,
+      text: {
+        zh: '臺北捷運從1992年起，已經用過95部潛盾機。到2022年，潛盾機挖好的隧道加起來超過133公里。測量人員一路校正方向，挖了一千多公尺還能準準到達。',
+        en: "Since 1992, Taipei's MRT builders have used 95 tunnel boring machines. By 2022, the tunnels they finished added up to more than 133 km. Surveyors keep each machine on course, so it arrives right on target after more than a kilometre.",
+      },
+    },
     // The answer comes from SUBWAY_SHIELD_DORTS: 臺北捷運的地下隧道以潛盾工法為主要的施工方法.
     quiz: {
       question: { zh: '臺北捷運的地下隧道，大多是用什麼機器挖的？', en: "What machine digs most of Taipei's MRT tunnels?" },
@@ -1158,6 +1298,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'wheels',
+      source: RAILWAY_WHEEL_SCIAM,
+      text: {
+        zh: '兩個輪子用一根車軸連在一起，永遠轉得一樣快。如果輪子往左偏，左輪就用大的那圈跑，走得比右輪遠。火車就會自己往右轉，回到軌道中間。',
+        en: 'The two wheels share one axle, so they always turn at the same rate. If they drift left, the left wheel rolls on its bigger part and goes farther than the right one. That steers the train back to the middle of the track.',
+      },
+    },
     // The answer comes from RAILWAY_WHEEL_SCIAM: a flange on the inner side keeps the train on the tracks.
     quiz: {
       question: { zh: '火車的輪子為什麼不會滑出鐵軌？', en: 'What keeps train wheels on the rails?' },
@@ -1211,6 +1359,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'power',
+      source: HSR_POWER_CICHE,
+      text: {
+        zh: '鐵軌上方的電線不是直直的，而是左右彎成之字形。電線會在中心的左右各偏15到25公分。這樣集電弓上的碳刷才會平均磨損，不會只磨同一個地方。',
+        en: "The wire above the track is not hung dead straight but in a zigzag. It swings 15 to 25 cm to each side of the centre. That way the pantograph's carbon strip wears evenly, not in one spot.",
+      },
+    },
     // The answer comes from HSR_POWER_CICHE: "列車以集電弓碰觸電車線下緣將電力引入".
     quiz: {
       question: { zh: '高鐵的電從哪裡來？', en: 'Where does the high-speed train get its power?' },
@@ -1264,6 +1420,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'engine',
+      source: AIRPLANE_NASA_FORCES,
+      text: {
+        zh: '一架大客機的四具引擎，推力加起來只有飛機重量的五分之一。這麼小的力，抬不起整架飛機。滑翔機甚至沒有引擎，也能飛得很好。',
+        en: "On one big airliner, the four engines together push with only a fifth of the plane's weight. That is far too little to lift the plane. Gliders have no engines at all, yet they fly just fine.",
+      },
+    },
     // The answer comes from AIRPLANE_NASA_LIFT: "no motion, no lift".
     quiz: {
       question: { zh: '飛機要往前跑得很快，才飛得起來嗎？', en: 'Does a plane need to move fast to fly?' },
@@ -1326,6 +1490,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'sway',
+      source: TALL_DAMPER_NMNS,
+      text: {
+        zh: '台北101在91樓掛著一顆660公噸重的風阻尼器，像個大鐘擺。大樓往西晃時，它就往東擺，拉住大樓的搖晃。它的重量，還不到整棟大樓的百分之一。',
+        en: 'Taipei 101 has a 660-tonne damper hanging at the 91st floor, like a giant pendulum. When the building sways west, the damper swings east and holds the swaying back. It weighs less than 1 percent of the whole building.',
+      },
+    },
     // The answer comes from FOUNDATIONS_MUSEUM.
     quiz: {
       question: { zh: '大樓的重量，最後要送到哪裡？', en: 'Where does the weight of a tall building finally go?' },
@@ -1388,6 +1560,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'cables',
+      source: BRIDGE_TYPES_TE,
+      text: {
+        zh: '現代的拱橋，大多跨過30到457公尺。斜張橋通常跨過152到914公尺。吊橋跨得最遠，可以從610公尺跨到2134公尺。',
+        en: 'Most modern arch bridges span 30 to 457 metres. Cable-stayed bridges usually span 152 to 914 metres. Suspension bridges reach farthest, from 610 to 2,134 metres.',
+      },
+    },
     quiz: {
       question: { zh: '哪一種橋能跨過最長的距離？', en: 'Which kind of bridge can cross the longest gap?' },
       answers: [
@@ -1449,6 +1629,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'balance',
+      source: TOWER_CRANE_ABC,
+      text: {
+        zh: '吊的東西離塔身越遠，越容易把起重機拉倒。所以越重的東西，要吊在越靠近塔身的地方。例如有的起重機吊10公噸的東西，最遠只能離塔身30公尺。',
+        en: 'The farther a load hangs from the tower, the harder it pulls the crane over. So heavier loads are lifted closer to the tower. One crane, for example, can hold a 10-tonne load no more than 30 metres out.',
+      },
+    },
     quiz: {
       question: { zh: '起重機短短的那隻手臂上，掛著什麼？', en: 'What hangs on the crane\'s short arm?' },
       answers: [

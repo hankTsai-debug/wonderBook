@@ -14,6 +14,9 @@ const LEOPARD_CAT = 'https://www.moa.gov.tw/ws.php?id=2508352'
 const LEOPARD_CAT_ZOO = 'https://www-ws.gov.taipei/001/Upload/432/relfile/57289/8446574/208fb4a9-91a5-4692-ac3b-4fe1edeb1936.pdf'
 const GIRAFFE = 'https://animals.sandiegozoo.org/animals/giraffe'
 const WEDDELL_SEAL = 'https://www.antarctica.gov.au/about-antarctica/animals/seals/weddell-seal/'
+const PENGUIN_AAD = 'https://www.antarctica.gov.au/about-antarctica/animals/penguins/emperor-penguin/'
+// Taipei Zoo's answer sheet for 臺灣黑熊: largest land carnivore, and its numbers show forest health.
+const BEAR_ZOO_SHEET = 'https://www-ws.gov.taipei/001/Upload/432/relfile/57289/8446574/c8733302-1d55-4910-820a-6f5bb71df965.pdf'
 const KRILL = 'https://www.antarctica.gov.au/about-antarctica/animals/krill/'
 
 export const TOPICS: Topic[] = [
@@ -63,6 +66,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'caterpillar',
+      source: MONARCH,
+      text: {
+        zh: '帝王斑蝶鮮豔的顏色，是在警告敵人牠有毒。牠的毒，來自當毛毛蟲時吃下的乳草。吃過帝王斑蝶的動物會覺得不舒服，以後就不敢再吃了。',
+        en: 'A monarch\'s bright colours warn predators that it is poisonous. The poison comes from the milkweed it ate as a caterpillar. An animal that eats one feels sick and avoids monarchs after that.',
+      },
+    },
     quiz: {
       question: { zh: '帝王斑蝶的毛毛蟲吃什麼？', en: 'What do monarch caterpillars eat?' },
       answers: [
@@ -115,6 +126,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'workers',
+      source: HONEYBEE,
+      text: {
+        zh: '整個冬天，蜜蜂都靠存起來的蜂蜜和花粉過活。牠們會擠成一顆球來保暖。雄蜂在冬天會被趕出蜂窩，因為冬天的蜂窩要省著過日子。',
+        en: 'All winter, honeybees live on the honey and pollen they stored. They huddle into a ball to keep warm. Male bees, called drones, are pushed out for the winter, when the hive must survive on very little.',
+      },
+    },
     quiz: {
       question: { zh: '一個蜂窩通常有幾隻蜂后？', en: 'How many queens does a hive usually have?' },
       answers: [
@@ -170,6 +189,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'food',
+      source: ELEPHANT,
+      text: {
+        zh: '亞洲象一生有 6 套牙齒，出生時就都藏在頭骨裡。舊牙磨壞了，會像輸送帶一樣往前移然後掉出來，更大的新牙就補上來。科學家看大象的臼齒，就能估計牠幾歲。',
+        en: 'An Asian elephant has six sets of teeth, all hidden in its skull at birth. Worn teeth move forward and fall out, like on a conveyor belt, and bigger ones take their place. By looking at its molars, scientists can estimate an elephant\'s age.',
+      },
+    },
     quiz: {
       question: { zh: '大象為什麼要搧耳朵？', en: 'Why do elephants flap their ears?' },
       answers: [
@@ -222,6 +249,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'egg',
+      source: PENGUIN_AAD,
+      text: {
+        zh: '爸爸孵蛋時會擠在一起取暖，很冷時每平方公尺能擠進 10 隻。擠在一起最多能少流失一半的熱，中間最暖可到 24 度。牠們會輪流從吹風的外圍，走到溫暖的中間。',
+        en: 'While keeping their eggs warm, the fathers huddle, up to 10 penguins in every square metre. Huddling cuts heat loss by up to half, and the inside can reach 24 °C. They take turns moving from the windy edge to the warm centre.',
+      },
+    },
     quiz: {
       question: { zh: '誰把企鵝蛋放在腳上保暖？', en: 'Which parent keeps the egg warm on its feet?' },
       answers: [
@@ -274,6 +309,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'frog',
+      source: FROG,
+      text: {
+        zh: '青蛙的長舌頭能一下子彈出去抓住蟲子，不到一秒就拉回嘴裡。吞東西時，牠的眼睛會往裡面縮，幫忙把食物推進喉嚨。',
+        en: 'A frog\'s long tongue darts out to grab an insect and pulls it into its mouth in less than a second. When it swallows, its eyes pull inward to help push the food down its throat.',
+      },
+    },
     quiz: {
       question: { zh: '蝌蚪長大會變成什麼？', en: 'What does a tadpole grow into?' },
       answers: [
@@ -335,6 +378,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'many',
+      source: FLY_EYES_ABER,
+      text: {
+        zh: '蒼蠅看東西很快，卻看得很模糊。人在 6 公尺外看得清的視力表，家蠅要湊到 6 公分才看得清。蒼蠅想看得跟人一樣清楚，眼睛得大到直徑 1 公尺！',
+        en: 'A fly sees fast but blurry. A housefly would need to be 6 centimetres from an eye chart to see what we see from 6 metres. To see as sharply as us, its eyes would need to be about one metre wide!',
+      },
+    },
     quiz: {
       question: { zh: '蒼蠅的大眼睛是由什麼組成的？', en: 'What is a fly’s big eye made of?' },
       answers: [
@@ -378,6 +429,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'food',
+      source: BEAR_ZOO_SHEET,
+      text: {
+        zh: '臺灣黑熊是臺灣陸地上最大的食肉動物，站在食物鏈的最頂端。所以黑熊的數量穩不穩定，可以看出臺灣的森林健不健康。',
+        en: 'The Formosan black bear is the biggest land carnivore in Taiwan, at the top of the food chain. So whether bear numbers stay steady shows whether Taiwan\'s forests are healthy.',
+      },
+    },
     quiz: {
       question: { zh: '臺灣黑熊胸前的白色斑紋是什麼形狀？', en: "What shape is the white mark on the bear's chest?" },
       answers: [
@@ -421,6 +480,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'help',
+      source: LEOPARD_CAT,
+      text: {
+        zh: '石虎以前在臺灣很常見。現在因為人類的影響，牠們可能只剩苗栗到嘉義之間的淺山。野外的石虎，估計不到 500 隻。',
+        en: 'Leopard cats were once common in Taiwan. Because of human activity, they may now live only in the low hills between Miaoli and Chiayi. Fewer than 500 are thought to be left in the wild.',
+      },
+    },
     quiz: {
       question: { zh: '怎樣做可以幫助石虎？', en: 'How can we help leopard cats?' },
       answers: [
@@ -464,6 +531,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'tongue',
+      source: GIRAFFE,
+      text: {
+        zh: '金合歡的葉子含有很多水，所以長頸鹿可以很久不喝水。牠喝水時得把頭低到很下面，比較容易被鱷魚這類敵人抓到。所以長頸鹿會一起去水邊，輪流把風。',
+        en: 'Acacia leaves hold lots of water, so giraffes can go a long time without drinking. To drink, a giraffe must bend far down, which makes it easier for predators like crocodiles to catch it. So giraffes visit the water together and take turns keeping watch.',
+      },
+    },
     quiz: {
       question: { zh: '長頸鹿的脖子有幾塊骨頭？', en: "How many bones are in a giraffe's neck?" },
       answers: [
@@ -507,6 +582,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'home',
+      source: WEDDELL_SEAL,
+      text: {
+        zh: '威德爾海豹寶寶出生時重 25 到 30 公斤。媽媽照顧牠 6 個星期，牠就長到 110 到 140 公斤。寶寶才 1 週大，就開始學游泳了。',
+        en: 'A Weddell seal pup weighs 25 to 30 kilograms at birth. After 6 weeks of its mother\'s care, it has grown to 110 to 140 kilograms. Pups start learning to swim at just one week old.',
+      },
+    },
     quiz: {
       question: { zh: '威德爾海豹用什麼把冰打開？', en: 'What does a Weddell seal use to open the ice?' },
       answers: [
@@ -550,6 +633,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'food',
+      source: KRILL,
+      text: {
+        zh: '南極的冬天食物很少，但磷蝦能撐大約 200 天不吃東西。牠們會一次次脫殼讓身體變小，把自己身體裡的蛋白質當成燃料。',
+        en: 'In the Antarctic winter, food is scarce, but krill can survive about 200 days without eating. They moult and shrink their bodies, using their own body protein as fuel.',
+      },
+    },
     quiz: {
       question: { zh: '一大群磷蝦可以把海水變成什麼顏色？', en: 'What colour can a huge krill swarm turn the sea?' },
       answers: [

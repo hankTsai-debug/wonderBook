@@ -25,6 +25,8 @@ const FOG_GLOSSARY = 'https://forecast.weather.gov/glossary.php?word=fog'
 const FOG_DRIVING = 'https://www.weather.gov/safety/fog-driving'
 const HAIL_BASICS = 'https://www.nssl.noaa.gov/education/svrwx101/hail/'
 const SNOWFLAKES_NOAA = 'https://www.noaa.gov/stories/how-do-snowflakes-form-get-science-behind-snow'
+const USGS_RAINBOW = 'https://www.usgs.gov/media/images/if-there-no-landscape-interfere-rainbows-are-actually-circular'
+const NSIDC_SNOW = 'https://nsidc.org/learn/parts-cryosphere/snow/science-snow'
 const TAM_SOLSTICE_2025 ='https://tam.gov.taipei/News_Content.aspx?n=B64052C7930D4913&sms=2CF1F5E2E0B96411&s=C881A8681CC67490'
 
 export const TOPICS: Topic[] = [
@@ -71,6 +73,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'evaporation',
+      source: WATER_CYCLE,
+      text: {
+        zh: '地球上大約 97% 的水，都是海裡的鹹水。淡水大約有 68% 凍在冰川和冰層裡。湖泊、河流和濕地的水還不到淡水的 1%，卻是人們最重要的用水來源。',
+        en: 'About 97% of Earth\'s water is salty ocean water. About 68% of the fresh water is frozen in glaciers and ice sheets. Lakes, rivers and wetlands hold less than 1% of it, yet they are the most important water source for people.',
+      },
+    },
     quiz: {
       question: { zh: '水氣變成什麼，就成了雲？', en: 'What does water vapour turn into to make clouds?' },
       answers: [
@@ -123,6 +133,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'thunder',
+      source: THUNDER,
+      text: {
+        zh: '閃電的光一下子就看到，雷聲卻要大約 3 秒才走 1 公里。數一數閃電到雷聲隔幾秒，除以 3，就大約知道閃電有幾公里遠。不過要先待在安全的室內再數。',
+        en: 'You see lightning at once, but thunder takes about 3 seconds to travel 1 kilometre. Count the seconds from flash to thunder and divide by 3 to get the distance in kilometres. Count only once you are safely indoors.',
+      },
+    },
     quiz: {
       question: { zh: '聽到打雷時，應該怎麼做？', en: 'What should you do when you hear thunder?' },
       answers: [
@@ -175,6 +193,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'colors',
+      source: USGS_RAINBOW,
+      text: {
+        zh: '彩虹其實是一個圓圈，只是下半部常被地面擋住。坐飛機時，常常可以看到整圈的彩虹。雨滴越大，彩虹就越鮮豔。',
+        en: 'A rainbow is really a full circle, but the ground usually hides the bottom part. From an aeroplane, people often see the whole circle. The bigger the raindrops, the brighter the rainbow.',
+      },
+    },
     quiz: {
       question: { zh: '看到彩虹時，太陽在哪裡？', en: 'When you see a rainbow, where is the Sun?' },
       answers: [
@@ -227,6 +253,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'seeds',
+      source: CLOUDS_FORM,
+      text: {
+        zh: '雲形成之前，上升的空氣每升高 1 公里，大約會變冷 10 度。雲裡的小水滴一直有的在形成、有的在蒸發。所以雲會一下出現、一下消失，形狀也一直在變。',
+        en: 'Before a cloud forms, rising air cools by about 10 °C for every kilometre it climbs. Inside a cloud, droplets are always forming and evaporating. That is why clouds appear, vanish and keep changing shape.',
+      },
+    },
     quiz: {
       question: { zh: '雲是由什麼組成的？', en: 'What are clouds made of?' },
       answers: [
@@ -279,6 +313,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'eye',
+      source: TYPHOON_CWA_KIDS,
+      text: {
+        zh: '颱風眼外面不遠的地方雲層最厚，風雨也最大，叫做「眼牆」。越往外，風雨就慢慢變弱。臺灣還有「追風計畫」，派飛機去觀測可能侵襲臺灣的颱風。',
+        en: 'Just outside the eye, the clouds are thickest and the wind and rain are strongest: this ring is called the eyewall. Farther out, the storm slowly gets weaker. Taiwan even sends aircraft to study typhoons that may hit the island.',
+      },
+    },
     quiz: {
       question: { zh: '颱風的風雨突然停了，可能是什麼？', en: 'If a typhoon’s wind and rain suddenly stop, what may it be?' },
       answers: [
@@ -340,6 +382,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'funnel',
+      source: TORNADO_BASICS,
+      text: {
+        zh: '風是看不見的，所以龍捲風通常很難看見。要等它形成漏斗雲，裡面有小水滴、灰塵和碎片，我們才看得到它。',
+        en: 'Wind is invisible, so a tornado is hard to see. We usually see one only when it forms a funnel of water droplets, dust and debris.',
+      },
+    },
     quiz: {
       question: { zh: '龍捲風來了，躲在哪裡最安全？', en: 'If a tornado comes, where is the safest place to hide?' },
       answers: [
@@ -398,6 +448,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'noon-sun',
+      source: TAM_SOLSTICE_2025,
+      text: {
+        zh: '夏至那天，臺北的白天有 13 小時 42 分，比冬至多 3 小時以上。可是夏至不是最熱的時候。地面和空氣要慢慢累積熱，所以最熱的日子在夏至後幾個星期才來。',
+        en: 'On the summer solstice, daytime in Taipei lasts 13 hours 42 minutes, over 3 hours longer than at the winter solstice. Yet it is not the hottest time. The ground and air store heat slowly, so the hottest days come weeks later.',
+      },
+    },
     quiz: {
       question: { zh: '地球離太陽最近的時候，臺灣是什麼季節？', en: 'When Earth is closest to the Sun, what season is it in Taiwan?' },
       answers: [
@@ -450,6 +508,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'glow',
+      source: AURORA_SPACEPLACE,
+      text: {
+        zh: '極光不只出現在地球上。只要行星有大氣和磁場，可能就會有極光。科學家已經在木星和土星上，看到很壯觀的極光。',
+        en: 'Auroras do not happen only on Earth. Any planet with an atmosphere and a magnetic field probably has them. Scientists have seen amazing auroras on Jupiter and Saturn.',
+      },
+    },
     quiz: {
       question: { zh: '極光最常出現在哪裡？', en: 'Where do auroras usually appear?' },
       answers: [
@@ -511,6 +577,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'pressure',
+      source: WIND_ORIGIN,
+      text: {
+        zh: '低氣壓附近的空氣擠在一起，只好往上升。上升的空氣變冷，水氣凝結成雲，常常會下雨。高氣壓附近的空氣往下沉、變暖，雲就散了，所以常是好天氣。',
+        en: 'Near a low, air crowds together and has to rise. Rising air cools, so clouds form and it often rains. Near a high, air sinks and warms, clouds fade away, and the weather is often fine.',
+      },
+    },
     quiz: {
       question: { zh: '晴天的白天在海邊，風常從哪裡吹來？', en: 'On a sunny day at the beach, where does the wind often come from?' },
       answers: [
@@ -572,6 +646,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'droplets',
+      source: FOG_GLOSSARY,
+      text: {
+        zh: '霧裡也會出現彩虹，叫做「霧虹」。它是一道白色的光帶，外圈帶一點紅色，內圈帶一點藍色。',
+        en: 'A rainbow can even appear in fog: it is called a fogbow. It is a white band, edged with red on the outside and blue on the inside.',
+      },
+    },
     quiz: {
       question: { zh: '霧是什麼做成的？', en: 'What is fog made of?' },
       answers: [
@@ -633,6 +715,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'falls',
+      source: HAIL_BASICS,
+      text: {
+        zh: '冰雹裡的冰有的透明、有的白白的，原因在空氣泡泡。水滴一撞上就馬上結冰，泡泡被關在裡面，冰就變白。水慢慢結冰時泡泡跑得掉，冰就是透明的。',
+        en: 'Why is some hail ice clear and some cloudy? If water freezes the instant it hits, air bubbles get trapped and the ice turns cloudy. If it freezes slowly, the bubbles escape and the ice stays clear.',
+      },
+    },
     quiz: {
       question: { zh: '冰雹是在哪裡長大的？', en: 'Where do hailstones grow?' },
       answers: [
@@ -694,6 +784,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'unique',
+      source: NSIDC_SNOW,
+      text: {
+        zh: '每片雪花都不一樣，堆在一起卻是白色的。因為乾淨的雪，幾乎把各種顏色的光都反射回來。可是在雪地挖個深洞往下看，洞裡可能會有點藍藍的。',
+        en: 'Snowflakes are all different, yet a pile of snow looks white. That is because clean snow reflects back almost all colours of light. But poke a deep hole in the snow and look down, and it may look bluish.',
+      },
+    },
     quiz: {
       question: { zh: '一片雪花有幾隻手臂？', en: 'How many arms does a snowflake have?' },
       answers: [

@@ -244,6 +244,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'chambers',
+      source: HEART,
+      text: {
+        zh: '心臟裡有叫「瓣膜」的小門，讓血只往一個方向流。心跳「咚、噠」兩聲，就是這些小門關上的聲音。',
+        en: 'Little doors called valves keep blood flowing one way through the heart. The "lub-dub" sound of a heartbeat is these valves closing.',
+      },
+    },
     quiz: {
       question: { zh: '運動的時候，心臟會怎樣？', en: 'What does your heart do when you exercise?' },
       answers: [
@@ -302,6 +310,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'protect',
+      source: BONES,
+      text: {
+        zh: '骨頭很輕，卻撐得起全身的重量。它的骨架是一種叫膠原蛋白的蛋白質，再由含鈣的礦物質變得又硬又強壯。骨頭還會存鈣，身體別的地方需要時再放出來。',
+        en: 'Bones are light, yet strong enough to hold up your whole weight. A framework of a protein called collagen is made hard by a calcium mineral. Bones also store calcium and release it when other parts of the body need it.',
+      },
+    },
     quiz: {
       question: { zh: '大人通常有幾塊骨頭？', en: 'How many bones does a grown-up usually have?' },
       answers: [
@@ -357,6 +373,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'enamel',
+      source: TEETH,
+      text: {
+        zh: '琺瑯質下面是象牙質，它占了牙齒的大部分，和骨頭一樣硬。牙齒看起來有一點黃，就是象牙質的顏色。',
+        en: 'Under the enamel is dentin, which makes up most of the tooth and is as hard as bone. Dentin is what gives teeth their slightly yellow colour.',
+      },
+    },
     quiz: {
       question: { zh: '小朋友一開始會長幾顆乳牙？', en: 'How many baby teeth do kids grow first?' },
       answers: [
@@ -412,6 +436,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'messages',
+      source: BRAIN,
+      text: {
+        zh: '你學東西時，訊息會一次又一次走同一條路，在神經元之間連成通道。所以新技能一開始要很專心，練熟以後就變得很自然。',
+        en: 'As you learn, messages travel from neuron to neuron over and over, building pathways in the brain. That is why a new skill takes lots of concentration at first but later feels natural.',
+      },
+    },
     quiz: {
       question: { zh: '哪個部分幫你保持平衡？', en: 'Which part helps you keep your balance?' },
       answers: [
@@ -473,6 +505,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'oxygen',
+      source: LUNGS,
+      text: {
+        zh: '喉嚨底部分成兩條管子，一條給空氣走，一條給食物走。吞東西時，一片叫「會厭」的小蓋子會蓋住空氣的管子。這樣食物和水就不會跑進肺裡。',
+        en: 'At the bottom of your throat, the path splits into one pipe for air and one for food. When you swallow, a small flap called the epiglottis covers the air pipe. This keeps food and drink out of your lungs.',
+      },
+    },
     quiz: {
       question: { zh: '身體的細胞需要哪一種氣體？', en: 'Which gas do the cells in your body need?' },
       answers: [
@@ -534,6 +574,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'grow',
+      source: SLEEP_NEMOURS,
+      text: {
+        zh: '一整晚的睡眠由好幾個睡眠週期組成。到了上學的年紀，一個週期大約 90 分鐘。在「快速動眼期」，眼睛在眼皮下快速轉動，手腳卻動不了。',
+        en: 'A night\'s sleep is made of several sleep cycles. By school age, one cycle lasts about 90 minutes. In REM sleep, your eyes move quickly under your eyelids, but your arms and legs can\'t move.',
+      },
+    },
     quiz: {
       question: { zh: '睡眠怎麼幫助大腦？', en: 'How does sleep help your brain?' },
       answers: [
@@ -595,6 +643,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'tears',
+      source: BLINKING_AAO_TEARS,
+      text: {
+        zh: '哭的時候，眼睛一下子做出很多眼淚，眼角的小孔來不及排走。所以眼淚會流下臉頰，有時還會從鼻子流出來。',
+        en: 'When you cry, your eyes make so many tears that the tiny drain holes can\'t keep up. So tears spill down your cheeks and sometimes run out of your nose.',
+      },
+    },
     quiz: {
       question: { zh: '人通常每分鐘眨眼大約幾次？', en: 'About how many times a minute do people usually blink?' },
       answers: [
@@ -656,6 +712,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'gut',
+      source: DIGESTION,
+      text: {
+        zh: '小腸內壁長滿了好幾百萬個像小手指的突起，叫做絨毛。食物裡的養分穿過絨毛進到血液裡，再被送到全身。',
+        en: 'The inside wall of the small intestine is covered with millions of tiny, finger-like bumps called villi. Nutrients pass through the villi into your blood, which carries them all over the body.',
+      },
+    },
     quiz: {
       question: { zh: '消化是從哪裡開始的？', en: 'Where does digestion start?' },
       answers: [
@@ -717,6 +781,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'tendon',
+      source: MUSCLES,
+      text: {
+        zh: '你決定要動的時候，大腦會送出電訊號，經過脊髓和神經傳到肌肉。右半邊的大腦管左半邊身體的肌肉，左半邊的大腦管右半邊。',
+        en: 'When you decide to move, your brain sends an electrical signal through your spinal cord and nerves to your muscles. The right side of your brain controls the muscles on the left side of your body, and the left side controls the right.',
+      },
+    },
     quiz: {
       question: { zh: '肌肉怎麼讓骨頭動？', en: 'How do muscles move bones?' },
       answers: [
@@ -778,6 +850,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'cochlea',
+      source: EARS,
+      text: {
+        zh: '內耳還有三條相連的小管子，叫半規管，裡面有液體和小毛，幫你保持平衡。轉圈後停下來，管子裡的液體還在晃，大腦以為你還在轉。所以你會頭暈，等液體停下來才會好。',
+        en: 'Your inner ear also has three tiny tubes full of fluid and hairs, called semicircular canals, that help you balance. When you spin and stop, the fluid keeps sloshing, so your brain thinks you are still spinning. That is why you feel dizzy until the fluid settles.',
+      },
+    },
     quiz: {
       question: { zh: '全身最小的骨頭在哪裡？', en: 'Where is the smallest bone in your body?' },
       answers: [
@@ -839,6 +919,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'red',
+      source: BLOOD,
+      text: {
+        zh: '紅血球裡的血紅素在肺裡接到氧氣時，血就變成鮮紅色。血流到全身各處時，血紅素再把氧氣交給身體。',
+        en: 'Blood turns bright red when the haemoglobin in red blood cells picks up oxygen in the lungs. As blood travels round the body, the haemoglobin hands the oxygen over.',
+      },
+    },
     quiz: {
       question: { zh: '哪一種血球會打敗病菌？', en: 'Which blood cells fight germs?' },
       answers: [
@@ -900,6 +988,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'layers',
+      source: SKIN,
+      text: {
+        zh: '表皮在不同地方厚薄不一樣。眼皮上的表皮很薄，腳底的表皮比較厚，因為腳底需要更多保護。',
+        en: 'The epidermis is not the same thickness everywhere. It is thin on your eyelids and thicker on the soles of your feet, which need more protection.',
+      },
+    },
     quiz: {
       question: { zh: '皮膚會幫身體做什麼？', en: 'What does your skin do?' },
       answers: [
@@ -961,6 +1057,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'guard',
+      source: HAIR_SKIN_NAILS,
+      text: {
+        zh: '除了手掌、腳底和嘴唇，身上幾乎到處都長毛髮。鼻子、耳朵和眼睛周圍的毛，能擋住灰塵和小顆粒。眉毛和睫毛還能幫眼睛擋住強光。',
+        en: 'Hair grows almost everywhere on your body, except your palms, the soles of your feet and your lips. Hair in your nose and ears and around your eyes keeps out dust. Eyebrows and eyelashes also shield your eyes from bright light.',
+      },
+    },
     quiz: {
       question: { zh: '剪頭髮為什麼不會痛？', en: 'Why doesn\'t a haircut hurt?' },
       answers: [
@@ -1022,6 +1126,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'plate',
+      source: HAIR_SKIN_NAILS,
+      text: {
+        zh: '指甲看起來粉粉的，是因為指甲下面有許多細小的血管。指甲和頭髮一樣，夏天長得比冬天快。',
+        en: 'Your nails look pink because of a network of tiny blood vessels underneath them. Like hair, nails grow faster in summer than in winter.',
+      },
+    },
     quiz: {
       question: { zh: '指甲是從哪裡長出來的？', en: 'Where does a nail grow from?' },
       answers: [
@@ -1083,6 +1195,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'sun',
+      source: SUN_SAFETY,
+      text: {
+        zh: '紫外線通常在早上 10 點到下午 4 點最強，這段時間最好待在陰涼處。紫外線也會從水面和雪地反射，所以在水邊更容易曬傷。',
+        en: 'UV rays are usually strongest between 10 in the morning and 4 in the afternoon, so try to stay in the shade then. UV also bounces off water and snow, so you burn more easily near water.',
+      },
+    },
     quiz: {
       question: { zh: '皮膚的顏色是哪一種東西給的？', en: 'What gives skin its colour?' },
       answers: [
@@ -1144,6 +1264,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'play',
+      source: EXERCISE,
+      text: {
+        zh: '專家建議 6 到 17 歲的孩子，每天至少活動 60 分鐘，動到心跳變快。每週至少有 3 天，要做讓肌肉和骨頭變強壯的運動。',
+        en: 'Experts suggest that children aged 6 to 17 are active for at least 60 minutes every day, enough to speed up their heartbeat. On at least 3 days a week, this should include activities that strengthen muscles and bones.',
+      },
+    },
     quiz: {
       question: { zh: '哪一種方法能讓骨頭變強壯？', en: 'Which helps build strong bones?' },
       answers: [
@@ -1205,6 +1333,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'light',
+      source: EYES_NEMOURS,
+      text: {
+        zh: '眼睛裡的水晶體會改變形狀。看近的東西時，它會變厚；看遠的東西時，它會變薄。這樣影像才能清楚地落在視網膜上。',
+        en: 'The lens inside your eye changes its shape. It gets thicker when you look at things close up, and thinner for things far away. That keeps the picture focused on the retina.',
+      },
+    },
     quiz: {
       question: { zh: '兩隻眼睛一起看，可以幫我們知道什麼？', en: 'What do your two eyes together help you tell?' },
       answers: [
@@ -1266,6 +1402,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'brain',
+      source: NOSE_NEMOURS,
+      text: {
+        zh: '鼻子裡有幾百種不同的嗅覺受器，每一種只認得某些氣味分子。一種氣味常會同時啟動好幾種受器。大腦看是哪幾種一起作用，就認出那是什麼味道。',
+        en: 'Your nose has hundreds of kinds of smell receptors, and each kind senses only certain odour molecules. One smell can switch on several kinds at once. Your brain reads that mix to recognise the smell.',
+      },
+    },
     quiz: {
       question: { zh: '鼻子塞住時，食物吃起來會怎樣？', en: 'When your nose is blocked, how does food taste?' },
       answers: [
@@ -1327,6 +1471,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'five',
+      source: TASTE_NIDCD,
+      text: {
+        zh: '薄荷的涼和辣椒的辣，其實不是味覺。它們來自嘴巴、鼻子和眼睛表面成千上萬的神經末梢。還有別的神經負責感覺冷、熱和口感。',
+        en: 'The coolness of mint and the burn of chilli are not tastes. They come from thousands of nerve endings, especially in your mouth, nose and eyes. Other nerves sense heat, cold and texture.',
+      },
+    },
     quiz: {
       question: { zh: '舌頭上不同的地方，會嘗不同的味道嗎？', en: 'Does each part of your tongue taste something different?' },
       answers: [
@@ -1388,6 +1540,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'folds',
+      source: VOCAL_FOLDS_CC,
+      text: {
+        zh: '剛出生的寶寶，聲帶只有大約 6 到 8 毫米長。聲帶會跟著你一起長大。聲帶的長度和厚度，會影響聲音是高還是低。',
+        en: 'A newborn baby\'s vocal folds are only about 6 to 8 millimetres long. They grow as you grow up. Their length and thickness help decide how high or low your voice is.',
+      },
+    },
     quiz: {
       question: { zh: '說話時，是什麼在抖動發出聲音？', en: 'What shakes to make the sound of your voice?' },
       answers: [
@@ -1449,6 +1609,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'stretch',
+      source: YAWN_CC,
+      text: {
+        zh: '打哈欠最用力的時候，喉嚨會撐開到平常的三到四倍寬。大人平均一天打大約 9 次哈欠。貓、狗、鳥，甚至魚也會打哈欠。',
+        en: 'At the peak of a yawn, your throat opens to three or four times its usual width. Grown-ups yawn about nine times a day on average. Cats, dogs, birds and even fish yawn too.',
+      },
+    },
     quiz: {
       question: { zh: '看到別人打哈欠，常常會怎樣？', en: 'What often happens when you see someone yawn?' },
       answers: [
@@ -1510,6 +1678,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'tiny',
+      source: GERMS_WHAT,
+      text: {
+        zh: '生病時流鼻水、打噴嚏和咳嗽，不只是病菌造成的。身體會派出白血球和抗體去對付病菌，這場戰鬥也會帶來這些症狀。',
+        en: 'Sniffles, sneezes and coughs are not caused by germs alone. Your body sends out white blood cells and antibodies to fight the germs, and that fight causes symptoms too.',
+      },
+    },
     quiz: {
       question: { zh: '用肥皂洗手，要搓大約多久？', en: 'How long should you scrub with soap?' },
       answers: [
@@ -1571,6 +1747,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'white-cells',
+      source: IMMUNE,
+      text: {
+        zh: '抗體能抓住病菌，卻沒辦法自己把它消滅。T 細胞會找到被抗體做了記號的病菌，把它們消滅掉。有些 T 細胞甚至叫做「殺手細胞」。',
+        en: 'Antibodies can lock onto a germ, but they can\'t destroy it without help. T cells destroy the germs that antibodies have tagged. Some T cells are even called killer cells.',
+      },
+    },
     quiz: {
       question: { zh: '發燒對身體有什麼幫助？', en: 'How does a fever help your body?' },
       answers: [
@@ -1632,6 +1816,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'heal',
+      source: SCAB,
+      text: {
+        zh: '痂通常是深紅色或咖啡色，底下的皮膚慢慢長好時，顏色會變淡。洗澡後痂可能會變白，因為它吸了水。',
+        en: 'A scab is usually dark red or brown, and it gets lighter as the skin underneath heals. After a bath, it may turn white because it has soaked up water.',
+      },
+    },
     quiz: {
       question: { zh: '痂的下面，正在做什麼？', en: 'What is happening under a scab?' },
       answers: [
@@ -1693,6 +1885,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'sneeze',
+      source: NOSE,
+      text: {
+        zh: '噴嚏的力量很大。它能讓鼻子裡的小顆粒，用每小時大約 160 公里的速度飛出去。',
+        en: 'A sneeze is so strong that it can send trapped bits out of your nose at about 160 kilometres an hour.',
+      },
+    },
     quiz: {
       question: { zh: '沒有衛生紙時，打噴嚏要用哪裡擋？', en: "If you don't have a tissue, what should you sneeze into?" },
       answers: [
@@ -1754,6 +1954,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'normal',
+      source: GAS_CAUSES,
+      text: {
+        zh: '有一點脹氣和放屁是正常的，特別是在吃飯時或剛吃完飯。屁的臭味，可能來自氣體裡的硫。',
+        en: 'Having some gas is normal, especially during or after meals. The smell of a fart may come from sulphur in the gas.',
+      },
+    },
     quiz: {
       question: { zh: '放屁的氣體，有一部分是從哪裡來的？', en: 'Where does some of the gas in a fart come from?' },
       answers: [
@@ -1815,6 +2023,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'drink',
+      source: BODY_WATER,
+      text: {
+        zh: '身體需要水的時候，大腦深處的神經中樞會讓你覺得口渴。身體越缺水，口渴的感覺就越強。水夠了，口渴的感覺就會消失。',
+        en: 'When your body needs water, nerve centres deep in your brain make you feel thirsty. The more water your body needs, the stronger the feeling gets. When you have enough water, the thirst goes away.',
+      },
+    },
     quiz: {
       question: { zh: '身體一天裡的水，大部分是怎麼離開的？', en: 'How does most of the water leave your body?' },
       answers: [
@@ -1876,6 +2092,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'glands',
+      source: SWEAT,
+      text: {
+        zh: '汗水本身其實沒有味道。皮膚上本來就住著一些細菌，它們分解汗水時，才會產生汗臭味。',
+        en: 'Sweat itself has no smell at all. The smell comes when bacteria that normally live on your skin break the sweat down.',
+      },
+    },
     quiz: {
       question: { zh: '汗水怎麼讓身體涼下來？', en: 'How does sweat cool you down?' },
       answers: [
@@ -1937,6 +2161,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'muscle',
+      source: GOOSEBUMPS,
+      text: {
+        zh: '這些小肌肉收縮時，會產生一點熱。科學家還發現，同一條神經也會叫醒負責長出新毛髮的細胞。',
+        en: 'When these tiny muscles squeeze, they make a little heat. Scientists have also found that the same nerves wake up the cells that grow new hair.',
+      },
+    },
     quiz: {
       question: { zh: '起雞皮疙瘩時，是什麼把汗毛拉起來？', en: 'What pulls your hairs up when you get goosebumps?' },
       answers: [
@@ -1998,6 +2230,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'fast',
+      source: HICCUPS,
+      text: {
+        zh: '有人說憋氣數到 10，或在舌頭下放一點糖，就能止住打嗝。可是到現在，還沒有一種方法被證明有效。',
+        en: 'Some people say that holding your breath and counting to 10, or putting sugar under your tongue, stops hiccups. But no way of stopping hiccups has been proven to work.',
+      },
+    },
     quiz: {
       question: { zh: '打嗝的時候，是哪一塊肌肉突然抽一下？', en: 'Which muscle suddenly jumps when you hiccup?' },
       answers: [
@@ -2059,6 +2299,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'filter',
+      source: URINARY,
+      text: {
+        zh: '大人的每個腎臟，大約和一個拳頭一樣大。大多數人有兩個腎臟，但只有一個也能健康地生活。',
+        en: 'Each of a grown-up\'s kidneys is about the size of a fist. Most people have two kidneys, but a person can live a healthy life with just one.',
+      },
+    },
     quiz: {
       question: { zh: '腎臟把血裡的廢物變成什麼？', en: 'What do your kidneys turn waste from your blood into?' },
       answers: [
@@ -2120,6 +2368,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'knee',
+      source: REFLEXES,
+      text: {
+        zh: '冷的時候發抖，也是一種反射，能幫身體調節溫度。還有一些反射幫你保持平衡和姿勢，讓你坐著、站著都不會跌倒。',
+        en: 'Shivering when you are cold is a reflex too, and it helps control your body temperature. Other reflexes help you balance, so you can sit and stand without falling over.',
+      },
+    },
     quiz: {
       question: { zh: '摸到燙的東西時，訊息先跑到哪裡？', en: 'When you touch something hot, where does the message go first?' },
       answers: [
@@ -2181,6 +2437,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'kinds',
+      source: BONES,
+      text: {
+        zh: '車軸關節能讓骨頭轉動，像是頭向左右轉。脊椎的骨頭之間由軟骨連著，每一節只能動一點點。這些小動作加起來，背就能彎得很靈活。',
+        en: 'Pivot joints allow turning, like when your head turns from side to side. The bones of your spine are linked by cartilage, so each one moves only a little. Together, those small movements make your back flexible.',
+      },
+    },
     quiz: {
       question: { zh: '哪個關節像門一樣，只往一個方向彎？', en: 'Which joint bends one way, like a door?' },
       answers: [
@@ -2242,6 +2506,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'hormone',
+      source: GROWTH_HORMONE,
+      text: {
+        zh: '腦下垂體不是自己決定什麼時候放出生長激素。大腦裡有個地方叫下視丘，會送出訊號叫它放出，或叫它停下來。',
+        en: 'The pituitary gland doesn\'t decide by itself when to release growth hormone. A part of the brain called the hypothalamus sends signals that tell it to release the hormone or to stop.',
+      },
+    },
     quiz: {
       question: { zh: '每個小朋友長高的速度都一樣嗎？', en: 'Do all kids grow at the same speed?' },
       answers: [
@@ -2303,6 +2575,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'unique',
+      source: FINGERPRINTS,
+      text: {
+        zh: '指紋紋路的大小、形狀和間距，似乎受到好幾個基因影響。負責長出皮膚各層和下面肌肉、脂肪、血管的基因，也可能有關係。科學家對指紋怎麼形成，知道的還很少。',
+        en: 'Several genes seem to shape the size, shape and spacing of fingerprint ridges. Genes that build the layers of skin, and the muscles, fat and blood vessels beneath, may play a part. Scientists still know surprisingly little about it.',
+      },
+    },
     quiz: {
       question: { zh: '雙胞胎的指紋一樣嗎？', en: 'Do twins have the same fingerprints?' },
       answers: [
@@ -2364,6 +2644,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'cord',
+      source: UMBILICAL_CORD,
+      text: {
+        zh: '臍帶看起來像一條有螺旋的粗繩子，會長到大約 50 到 60 公分長。這些螺旋讓臍帶更強壯，寶寶長大時也不容易被壓扁。',
+        en: 'The umbilical cord looks like a thick, coiled rope, and it grows to about 50 to 60 centimetres long. The coils make it stronger and help stop it getting squashed as the baby grows.',
+      },
+    },
     quiz: {
       question: { zh: '出生前，臍帶送什麼給寶寶？', en: 'What did the umbilical cord bring a baby before birth?' },
       answers: [
@@ -2425,6 +2713,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'move',
+      source: PARESTHESIA,
+      text: {
+        zh: '手肘撞到東西時，可能會有像觸電一樣的刺麻感。大家說這是撞到「麻筋」，其實是撞到經過手肘的尺神經。',
+        en: 'Bumping your elbow can give you a sharp, tingly, shock-like feeling. People call this hitting your funny bone, but it is really your ulnar nerve.',
+      },
+    },
     quiz: {
       question: { zh: '坐在腳上以後，腳為什麼會麻？', en: 'Why does your foot go numb after you sit on it?' },
       answers: [

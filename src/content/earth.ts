@@ -73,6 +73,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'lava',
+      source: VOLCANO_ANATOMY,
+      text: {
+        zh: '最常見的火山有三種：火山渣錐、複式火山和盾狀火山。火山渣錐是火山灰和小塊熔岩石堆成的小火山。它通常不到 330 公尺高，幾個月就堆好了。',
+        en: 'The three most common kinds of volcano are cinder cones, composite volcanoes and shield volcanoes. A cinder cone is a small volcano of ash and small lumps of lava rock. It is usually under 330 metres tall and built in just a few months.',
+      },
+    },
     quiz: {
       question: { zh: '岩漿跑到地面上以後，叫做什麼？', en: 'What do we call magma once it comes out onto the ground?' },
       answers: [
@@ -125,6 +133,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'plates',
+      source: 'https://scweb.cwa.gov.tw/zh-TW/Guidance/FAQdetail/55',
+      text: {
+        zh: '臺灣在環太平洋地震帶上，地震很多。中央氣象署每年大約測到 4 萬次地震。其中人感覺得到的，大約只有 1,000 次。',
+        en: 'Taiwan sits on the Pacific Ring of Fire, a belt of frequent earthquakes. The Central Weather Administration records about 40,000 earthquakes a year. Only about 1,000 of them are strong enough for people to feel.',
+      },
+    },
     quiz: {
       question: { zh: '在屋子裡遇到地震，應該怎麼做？', en: 'What should you do in an earthquake when you are indoors?' },
       answers: [
@@ -177,6 +193,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'sedimentary',
+      source: SEDIMENTARY,
+      text: {
+        zh: '有些沉積岩是生物變成的。植物一層層堆起來、被壓緊，可以變成煤。海裡生物的遺骸堆起來，可以變成石灰岩。',
+        en: 'Some sedimentary rock is made from living things. Piled-up plants, pressed together, can become coal. The remains of sea creatures can become limestone.',
+      },
+    },
     quiz: {
       question: { zh: '沙子和泥巴被壓緊，會變成哪一種岩石？', en: 'Sand and mud pressed together make which kind of rock?' },
       answers: [
@@ -229,6 +253,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'yushan',
+      source: YUSHAN_TERRAIN,
+      text: {
+        zh: '玉山國家公園裡，有 30 座 3,000 公尺以上的「百岳」。「百岳」是臺灣一百座有名的高山。日本統治臺灣時，玉山比日本的富士山還高，因此很出名。',
+        en: 'Yushan National Park has 30 peaks over 3,000 metres on Taiwan’s list of 100 famous peaks. When Japan ruled Taiwan, Yushan became famous for being taller than Mount Fuji.',
+      },
+    },
     quiz: {
       question: { zh: '臺灣最高的山是哪一座？', en: 'Which is the highest mountain in Taiwan?' },
       answers: [
@@ -281,6 +313,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'continents',
+      source: CONTINENT,
+      text: {
+        zh: '大約 2 億 4,000 萬年前，地球上幾乎所有的陸地都連成一塊超級大陸。大約 2 億年前，它開始裂開，慢慢漂成今天的各大洲。北美洲和歐洲現在每年還在分開大約 2.5 公分。',
+        en: 'About 240 million years ago, almost all the land on Earth was joined in one huge supercontinent. About 200 million years ago, it began to break apart into today’s continents. North America and Europe still move about 2.5 centimetres further apart every year.',
+      },
+    },
     quiz: {
       question: { zh: '地球表面大部分是什麼？', en: 'What covers most of the surface of the Earth?' },
       answers: [
@@ -333,6 +373,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'core',
+      source: 'https://scweb.cwa.gov.tw/zh-TW/Guidance/FAQdetail/25',
+      text: {
+        zh: '地震波穿過地球時，碰到地核會轉彎。所以離地震很遠的地方，有一圈收不到直接傳來的地震波，叫做「陰影帶」。科學家靠它證明，地球裡面分成不同的層。',
+        en: 'When earthquake waves pass through Earth, they bend at the core. So a ring of places far from the earthquake gets no direct waves, called the shadow zone. This proved that Earth’s inside has different layers.',
+      },
+    },
     quiz: {
       question: { zh: '我們住在地球的哪一層上？', en: 'Which layer of the Earth do we live on?' },
       answers: [
@@ -385,6 +433,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'valley',
+      source: GRAND_CANYON,
+      text: {
+        zh: '河流大多是在淹大水的時候往下切。大水推著大石頭，在河床上一路彈跳。這些石頭像鑿子一樣，把河床一小塊一小塊敲下來。',
+        en: 'A river cuts down mostly during floods. Floodwater pushes big rocks and boulders along the riverbed. They act like chisels, chipping off pieces of the riverbed as they bounce.',
+      },
+    },
     quiz: {
       question: { zh: '河水會往哪裡流？', en: 'Which way does river water flow?' },
       answers: [
@@ -437,6 +493,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'sea-ice',
+      source: NORTH_POLE,
+      text: {
+        zh: '北極比南極暖和很多。因為北極在海平面高度，又在海洋中間，海水比冰凍的南極大陸暖。不過就算是夏天，北極也只有大約 0 °C。',
+        en: 'The North Pole is much warmer than the South Pole. It sits at sea level, in the middle of an ocean that is warmer than icy Antarctica. Even in summer, though, it is only about 0 °C.',
+      },
+    },
     quiz: {
       question: { zh: '北極的「地面」是什麼？', en: 'What is the ground at the North Pole?' },
       answers: [
@@ -489,6 +553,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'ice-cap',
+      source: ANTARCTICA,
+      text: {
+        zh: '南極洲內陸每年只下大約 50 到 100 毫米的水，而且全都是雪。所以南極洲雖然到處是冰，卻是世界上最乾的沙漠之一。',
+        en: 'Inland Antarctica gets only about 50 to 100 millimetres of water a year, all as snow. So although it is covered in ice, it is one of the driest deserts in the world.',
+      },
+    },
     quiz: {
       question: { zh: '南極點的冰下面是什麼？', en: 'What is under the ice at the South Pole?' },
       answers: [
@@ -541,6 +613,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'flow',
+      source: NASA_GLACIER_CLUES,
+      text: {
+        zh: '冰河可以把巨大的石頭搬離原來的地方，有的重達 60 噸。冰河融化以後，這些大石頭就被留下來。它們叫做「漂礫」，英文名字來自拉丁文的「流浪」。',
+        en: 'A glacier can carry huge boulders, some weighing 60 tons, away from where they started. When the ice melts, the boulders are left behind. They are called erratics, from a Latin word meaning “to wander”.',
+      },
+    },
     quiz: {
       question: { zh: '冰河挖出的山谷，是什麼形狀？', en: 'What shape is a valley carved by a glacier?' },
       answers: [
@@ -602,6 +682,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'dust',
+      source: GREEN_SAHARA_MIT,
+      text: {
+        zh: '科學家從非洲外海的海底取出泥土。泥土裡有幾千年來從陸地吹來的沙塵，一層一層堆著。他們發現 6,000 年前，吹出來的沙塵只有現在的五分之一。',
+        en: 'Scientists took mud from the sea floor off the coast of Africa. It holds dust blown from the land, layer by layer, over thousands of years. They found that 6,000 years ago, there was only a fifth as much dust as today.',
+      },
+    },
     quiz: {
       question: { zh: '撒哈拉很久以前是什麼樣子？', en: 'What was the Sahara like long ago?' },
       answers: [

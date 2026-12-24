@@ -59,6 +59,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'sun',
+      source: 'https://science.nasa.gov/sun/facts/',
+      text: {
+        zh: '太陽的中心大約有 1,500 萬 °C。我們看到的太陽表面算是比較「涼」，也有大約 5,500 °C。中心這麼熱，才能產生讓太陽發光的能量。',
+        en: 'The centre of the Sun is about 15 million °C. Even its surface, the part we see, is about 5,500 °C. The hot centre makes the energy that lets the Sun shine.',
+      },
+    },
     quiz: {
       question: { zh: '地球繞太陽一圈要多久？', en: 'How long does Earth take to go around the Sun?' },
       answers: [
@@ -111,6 +119,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'light',
+      source: 'https://science.nasa.gov/moon/facts/',
+      text: {
+        zh: '月亮自轉一圈的時間，和它繞地球一圈的時間一樣長。所以月亮總是用同一面對著地球。我們在地球上，永遠看不到月亮的背面。',
+        en: 'The Moon spins once in the same time it takes to go around Earth. So the same side of the Moon always faces us. From Earth, we never see its far side.',
+      },
+    },
     quiz: {
       question: { zh: '月亮的光是從哪裡來的？', en: 'Where does moonlight come from?' },
       answers: [
@@ -163,6 +179,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'dust',
+      source: 'https://science.nasa.gov/mars/facts/',
+      text: {
+        zh: '火星的一天大約 24.6 小時，和地球的一天差不多長。但是火星繞太陽一圈，要 687 個地球天。所以火星上的一年，將近地球的兩年。',
+        en: 'A day on Mars lasts about 24.6 hours, close to a day on Earth. But Mars takes 687 Earth days to go around the Sun. So a year on Mars is nearly two Earth years.',
+      },
+    },
     quiz: {
       question: { zh: '火星為什麼是紅色的？', en: 'Why is Mars red?' },
       answers: [
@@ -215,6 +239,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'sun',
+      source: 'https://spaceplace.nasa.gov/sun-compare/en/',
+      text: {
+        zh: '太陽是獨自一顆的恆星，身邊只有行星、彗星和小行星。但宇宙裡一半以上的恆星，都和別的恆星在一起。那裡的行星，天空中可能有兩個太陽！',
+        en: 'Our Sun is a star on its own, with only planets, comets and asteroids around it. But more than half of all stars share their system with other stars. A planet there might see two suns in the sky!',
+      },
+    },
     quiz: {
       question: { zh: '太陽是什麼？', en: 'What is the Sun?' },
       answers: [
@@ -267,6 +299,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'crew',
+      source: 'https://www.nasa.gov/international-space-station/space-station-facts-and-figures/',
+      text: {
+        zh: '在幾乎感覺不到重力的太空站裡，太空人的肌肉和骨頭會慢慢變少。為了保持強壯，他們每天至少運動兩個小時。',
+        en: 'In near-weightless space, astronauts slowly lose muscle and bone. To stay strong, they exercise for at least two hours every day.',
+      },
+    },
     quiz: {
       question: { zh: '太空站繞地球一圈大約要多久？', en: 'How long does the station take to go around Earth?' },
       answers: [
@@ -328,6 +368,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'push',
+      source: ROCKET_PRINCIPLES,
+      text: {
+        zh: '牛頓第三定律說：每個作用力，都有一個大小相等、方向相反的反作用力。從滑板上往前跳下來，滑板就會往反方向滑走。火箭升空，也是同一個道理。',
+        en: 'Newton’s third law says every action has an equal and opposite reaction. Jump off a skateboard, and the skateboard rolls the other way. A rocket lifting off works the same way.',
+      },
+    },
     quiz: {
       question: { zh: '火箭把氣體往下推，火箭會往哪裡走？', en: 'A rocket pushes gas down. Which way does the rocket go?' },
       answers: [
@@ -389,6 +437,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'tail',
+      source: COMETS_NASA,
+      text: {
+        zh: '彗星靠近太陽時，會噴出塵埃和氣體，形成一顆發光的頭。這顆頭比大多數的行星還要大。它的尾巴可以拉長到幾百萬公里以上。',
+        en: 'Near the Sun, a comet throws out dust and gas into a glowing head. This head can be bigger than most planets. Its tail can stretch for millions of kilometres.',
+      },
+    },
     quiz: {
       question: { zh: '彗星的尾巴指向哪一邊？', en: 'Which way does a comet’s tail point?' },
       answers: [
@@ -450,6 +506,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'taste',
+      source: SPACE_FOOD_DRINKS_RMG,
+      text: {
+        zh: '太空站的菜單有一百多種食物，連番茄醬和芥末醬都有。太空人每天吃三餐加點心，至少吃到 2,500 大卡。大卡是用來算食物能量的單位。',
+        en: 'The station’s menu has more than a hundred foods, even ketchup and mustard. Astronauts get three meals a day plus snacks. That gives each of them at least 2,500 calories, the energy in food.',
+      },
+    },
     quiz: {
       question: { zh: '太空人為什麼吃墨西哥薄餅，不吃麵包？', en: 'Why do astronauts eat tortillas instead of bread?' },
       answers: [
@@ -511,6 +575,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'ice',
+      source: RINGS_NASA_SATURN,
+      text: {
+        zh: '科學家認為，土星環原本是彗星、小行星或衛星的碎片。它們還沒撞上土星，就被土星強大的重力扯碎了。',
+        en: 'Scientists think Saturn’s rings were once pieces of comets, asteroids or moons. Saturn’s strong gravity tore them apart before they could reach the planet.',
+      },
+    },
     quiz: {
       question: { zh: '土星的光環是用什麼做的？', en: 'What are Saturn’s rings made of?' },
       answers: [
@@ -569,6 +641,14 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    deeper: {
+      focus: 'same-size',
+      source: ECLIPSE_SPACE_PLACE,
+      text: {
+        zh: '月亮每年離地球遠大約 3.8 公分，所以看起來會越來越小。超過 6 億年以後，月亮就再也遮不住整個太陽。那時候，地球上就不會再有日全食了。',
+        en: 'The Moon’s orbit grows about 3.8 centimetres every year, so the Moon slowly looks smaller. In more than 600 million years, it will look too small to cover the whole Sun. Then there will be no more total solar eclipses.',
+      },
+    },
     quiz: {
       question: { zh: '日食的時候，要怎麼看太陽才安全？', en: 'How can you watch a solar eclipse safely?' },
       answers: [

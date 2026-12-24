@@ -40,6 +40,14 @@ describe('content', () => {
         for (const f of t.facts) expect(SCENES[t.scene]?.focus).toContain(f.focus)
       })
 
+      it('has a deeper fact for 大, in both languages, with an https source and its own focus part', () => {
+        expect(t.deeper, 'deeper').toBeDefined()
+        expect(t.deeper!.text.zh.trim()).not.toBe('')
+        expect(t.deeper!.text.en.trim()).not.toBe('')
+        expect(t.deeper!.source).toMatch(/^https:\/\//)
+        expect(t.facts.map((f) => f.focus)).toContain(t.deeper!.focus)
+      })
+
       it('has a quiz whose right answer exists', () => {
         expect(t.quiz.answers.length).toBeGreaterThanOrEqual(2)
         expect(t.quiz.answers[t.quiz.correct]).toBeDefined()
