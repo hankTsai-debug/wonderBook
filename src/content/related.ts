@@ -20,6 +20,10 @@ export const RELATED: [string, string][] = [
   ['space-exercise', 'muscles'], // 運動讓肌肉變強 Exercise keeps muscles strong
   ['space-exercise', 'gravity'], // 重力讓身體用力 Gravity makes the body work
   ['spacesuit', 'rocket'], // 太空沒有空氣，都自己帶氧氣 Space has no air: both bring their own oxygen
+  ['space-clean', 'teeth'], // 在太空怎麼刷牙 Brushing teeth in space
+  ['space-clean', 'hair'], // 不用沖水的洗頭 Washing hair with no rinsing
+  ['space-writing', 'gravity'], // 沒有重力，墨水不會往下流 Without gravity, ink does not flow down
+  ['space-writing', 'air-pressure'], // 加壓的氣體把墨水推出來 Squeezed gas pushes the ink out
   ['comets', 'dinosaur-extinction'], // 太空岩石撞地球 A space rock hit Earth
   ['solar-eclipse', 'light-shadow'], // 日食是一個大影子 An eclipse is a big shadow
   ['blue-whale', 'krill'], // 藍鯨吃磷蝦 Blue whales eat krill

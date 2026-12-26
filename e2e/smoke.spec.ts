@@ -78,7 +78,8 @@ test('every topic page opens and shows its scene without errors', async ({ page 
 })
 
 test('topics inside the space station show on its page, not on the 宇宙 shelf or in its world; their back link goes to the station', async ({ page }) => {
-  const inside = ['space-food', 'space-sleep', 'space-toilet', 'space-exercise', 'spacesuit']
+  // 2026-12-27: 保持乾淨 and 在太空寫字 joined the station (7 inside).
+  const inside = ['space-food', 'space-sleep', 'space-toilet', 'space-exercise', 'spacesuit', 'space-clean', 'space-writing']
   await page.goto('/')
   await page.getByRole('button', { name: /小小 Little/ }).click()
   await page.setViewportSize({ width: 1280, height: 900 })
@@ -107,6 +108,8 @@ test('topics inside the space station show on its page, not on the 宇宙 shelf 
   await expect(back).toHaveText(/太空站 Space station/)
   await expect(page.locator('.next-topic')).toHaveAttribute('href', '#space-toilet')
   await page.goto('/#spacesuit')
+  await expect(page.locator('.next-topic')).toHaveAttribute('href', '#space-clean')
+  await page.goto('/#space-writing')
   await expect(page.locator('.next-topic')).toHaveAttribute('href', '#space-food')
   await back.click()
   await expect(page.getByRole('heading', { name: /國際太空站/ })).toBeVisible()

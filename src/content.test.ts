@@ -11,8 +11,8 @@ describe('content', () => {
     for (const id of ids) expect(id).toMatch(/^[a-z0-9-]+$/)
   })
 
-  // Hank chose how many topics each category has (2026-12-17; 天氣 got 龍捲風 on 2026-12-20; on 2026-12-21 天氣 +4, 動物 +5, 人體 +4; 人體 +4 more later that day, then 指甲; 手腳為什麼會麻 on 2026-12-23; 生活科技 +3 on 2026-12-21; 海洋 +5 on 2026-12-26; 宇宙 +4 inside the space station on 2026-12-26: 9 on the shelf, 5 inside 太空站). Change a number only on purpose.
-  const PLANNED: Record<string, number> = { space: 14, ocean: 10, animals: 11, weather: 12, dinosaurs: 6, body: 37, physics: 11, earth: 11, tech: 23 }
+  // Hank chose how many topics each category has (2026-12-17; 天氣 got 龍捲風 on 2026-12-20; on 2026-12-21 天氣 +4, 動物 +5, 人體 +4; 人體 +4 more later that day, then 指甲; 手腳為什麼會麻 on 2026-12-23; 生活科技 +3 on 2026-12-21; 海洋 +5 on 2026-12-26; 宇宙 +4 inside the space station on 2026-12-26: 9 on the shelf, 5 inside 太空站; 宇宙 +2 inside the space station on 2026-12-27, 保持乾淨 and 在太空寫字: 9 on the shelf, 7 inside 太空站). Change a number only on purpose.
+  const PLANNED: Record<string, number> = { space: 16, ocean: 10, animals: 11, weather: 12, dinosaurs: 6, body: 37, physics: 11, earth: 11, tech: 23 }
   it('has the planned number of topics in every category', () => {
     expect(CATEGORIES.map((c) => c.id).sort()).toEqual(Object.keys(PLANNED).sort())
     for (const c of CATEGORIES) expect(TOPICS.filter((t) => t.category === c.id).length, c.id).toBe(PLANNED[c.id])
@@ -56,13 +56,15 @@ describe('content', () => {
   }
 
   // Hank, 2026-12-26: 太空食物 and four new topics sit inside 太空站, not on the 宇宙 shelf.
+  // 2026-12-27: two more, keeping clean and writing in space.
+  const STATION = ['space-food', 'space-sleep', 'space-toilet', 'space-exercise', 'spacesuit', 'space-clean', 'space-writing']
   describe('topics inside another topic', () => {
-    it('puts space food, sleeping, the toilet, exercise and the spacesuit inside the space station, in that order', () => {
-      expect(topicsInside('space-station').map((t) => t.id)).toEqual(['space-food', 'space-sleep', 'space-toilet', 'space-exercise', 'spacesuit'])
+    it('puts space food, sleeping, the toilet, exercise, the spacesuit, keeping clean and writing inside the space station, in that order', () => {
+      expect(topicsInside('space-station').map((t) => t.id)).toEqual(STATION)
     })
     it('keeps them off the 宇宙 shelf, which still has its other 9 topics', () => {
       const shelf = topicsIn('space').map((t) => t.id)
-      for (const id of ['space-food', 'space-sleep', 'space-toilet', 'space-exercise', 'spacesuit']) expect(shelf).not.toContain(id)
+      for (const id of STATION) expect(shelf).not.toContain(id)
       expect(shelf).toContain('space-station')
       expect(shelf.length).toBe(9)
     })

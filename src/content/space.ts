@@ -20,6 +20,12 @@ const TOILET_NASA_WATER = 'https://www.nasa.gov/missions/station/iss-research/na
 const EXERCISE_CSA = 'https://www.asc-csa.gc.ca/eng/astronauts/living-in-space/physical-activity-in-space.asp'
 const SPACESUIT_NASA_K4 = 'https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-a-spacesuit-grades-k-4/'
 const SPACESUIT_NASA_58 = 'https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-a-spacesuit-2/'
+const CLEAN_CSA_TEETH = 'https://www.asc-csa.gc.ca/eng/multimedia/search/video/17858'
+const CLEAN_CSA_HYGIENE = 'https://www.asc-csa.gc.ca/eng/astronauts/living-in-space/personal-hygiene-in-space.asp'
+const CLEAN_CSA_ORION = 'https://www.asc-csa.gc.ca/eng/multimedia/search/video/19698'
+const WRITING_SCIAM_2006 = 'https://www.scientificamerican.com/article/fact-or-fiction-nasa-spen/'
+const WRITING_SCIAM_2007 = 'https://www.scientificamerican.com/article/nasa-spent-millions-on-a-pen-able-t/'
+const WRITING_NASA_SPACE_PEN = 'https://www.nasa.gov/technology/tech-transfer-spinoffs/space-pens-pencils-and-how-nasa-takes-notes-in-space/'
 
 export const TOPICS: Topic[] = [
   {
@@ -799,6 +805,146 @@ export const TOPICS: Topic[] = [
         { zh: '氧氣', en: 'Oxygen' },
       ],
       correct: 1,
+    },
+  },
+  {
+    id: 'space-clean',
+    category: 'space',
+    inside: 'space-station',
+    title: { zh: '在太空保持乾淨', en: 'Keeping clean in space' },
+    scene: 'space-clean',
+    facts: [
+      {
+        focus: 'teeth',
+        source: CLEAN_CSA_TEETH,
+        text: {
+          little: { zh: '太空人刷完牙，把牙膏吞下去。', en: 'Astronauts swallow the toothpaste after brushing their teeth.' },
+          middle: {
+            zh: '太空站沒有洗手臺，水會飄成一顆球。太空人刷完牙，就把牙膏吞下去。',
+            en: 'The station has no sink, and water floats as a ball. After brushing, astronauts swallow the toothpaste.',
+          },
+          big: {
+            zh: '太空站不能裝水龍頭和洗手臺，因為水會到處飄。太空人從水袋擠出一顆水球，沾濕牙刷。刷完把牙膏吞下去，再用一點水把牙刷洗乾淨。',
+            en: 'There is no tap or sink, because the water would float everywhere. Astronauts squeeze a ball of water from a bag to wet the brush. Then they swallow the toothpaste and rinse the brush with a little water.',
+          },
+        },
+      },
+      {
+        focus: 'hair',
+        source: CLEAN_CSA_HYGIENE,
+        text: {
+          little: { zh: '太空人洗頭，用不必沖掉的洗髮精。', en: 'Astronauts use a shampoo that needs no rinsing.' },
+          middle: {
+            zh: '把洗髮精抹在頭上，用力搓一搓。再用毛巾擦乾，讓頭髮自己乾。',
+            en: 'They rub the shampoo into their hair. Then they dry it with a towel and let it air-dry.',
+          },
+          big: {
+            zh: '洗頭不用沖水：抹上洗髮精、用力按摩頭皮，再用毛巾擦乾。掉下來的頭髮會飄走，可能被吸進鼻子，或刺激眼睛。',
+            en: 'No rinsing: they rub in the shampoo, massage the scalp, then towel it dry. Loose hairs float away, and could be breathed in or bother the eyes.',
+          },
+        },
+      },
+      {
+        focus: 'shower',
+        source: CLEAN_CSA_HYGIENE,
+        text: {
+          little: { zh: '太空站沒有淋浴，要用濕毛巾擦身體。', en: 'The station has no shower: astronauts wipe with wet cloths.' },
+          middle: {
+            zh: '在太空，水不會往下流，所以不能淋浴。太空人用毛巾沾免沖的清潔液擦身體。',
+            en: 'In space, water does not flow down, so there is no shower. Astronauts wash with a cloth and a no-rinse soap.',
+          },
+          big: {
+            zh: '太空站的水很少，非常珍貴。太空人用毛巾沾免沖洗的清潔液擦澡。衣服也不洗：穿到太髒就丟掉，和垃圾一起在大氣層裡燒掉。',
+            en: 'Water on the station is scarce and precious. Astronauts wash with a cloth and a no-rinse soap. Clothes are not washed: when too dirty, they are thrown out and burn up with the rubbish.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'teeth',
+      source: CLEAN_CSA_ORION,
+      text: {
+        zh: '在獵戶座太空船上刷牙，不想吞下去的話，就吐在毛巾上。',
+        en: 'Brushing teeth on the Orion spaceship, astronauts who do not want to swallow spit into a towel.',
+      },
+    },
+    quiz: {
+      question: { zh: '太空人刷完牙，牙膏怎麼辦？', en: 'After brushing, what do astronauts do with the toothpaste?' },
+      answers: [
+        { zh: '吐進洗手臺', en: 'Spit it into the sink' },
+        { zh: '吞下去', en: 'Swallow it' },
+      ],
+      correct: 1,
+    },
+  },
+  {
+    id: 'space-writing',
+    category: 'space',
+    inside: 'space-station',
+    title: { zh: '在太空寫字', en: 'Writing in space' },
+    scene: 'space-writing',
+    facts: [
+      {
+        focus: 'pen',
+        source: WRITING_SCIAM_2006,
+        text: {
+          little: { zh: '一般的原子筆，要靠重力讓墨水流下來。', en: 'An ordinary pen needs gravity to pull its ink down.' },
+          middle: {
+            zh: '原子筆的墨水，靠重力流到筆尖的小圓珠。在太空，墨水可能不會流下來。',
+            en: 'In a ballpoint pen, gravity pulls the ink down to the tiny ball at the tip. In space, the ink may not flow.',
+          },
+          big: {
+            zh: '大部分的原子筆，靠重力把墨水送到筆尖的小圓珠。到了太空，墨水可能不會好好流下來。最早的美國和蘇聯太空人，都用鉛筆寫字。',
+            en: 'Most ballpoint pens use gravity to bring ink to the little ball at the tip. In space, the ink may not flow well. The first American and Soviet astronauts wrote with pencils.',
+          },
+        },
+      },
+      {
+        focus: 'pencil',
+        source: WRITING_SCIAM_2007,
+        text: {
+          little: { zh: '斷掉的鉛筆芯會在太空裡飄來飄去。', en: 'A broken pencil tip floats around in space.' },
+          middle: {
+            zh: '鉛筆芯會斷掉、掉碎屑，在太空船裡飄來飄去。它們可能傷到太空人，或弄壞機器。',
+            en: 'Pencil tips can flake or break off and drift around. The bits could hurt an astronaut or harm machines.',
+          },
+          big: {
+            zh: '鉛筆芯會斷掉、掉碎屑，可能傷到太空人或弄壞機器。鉛筆也會燒起來。阿波羅 1 號失火以後，NASA 盡量不讓會燒的東西上太空船。',
+            en: 'Pencil tips can flake or break off, and the bits could hurt an astronaut or harm machines. Pencils can also burn. After the Apollo 1 fire, NASA wanted fewer things on board that could burn.',
+          },
+        },
+      },
+      {
+        focus: 'spacepen',
+        source: WRITING_NASA_SPACE_PEN,
+        text: {
+          little: { zh: '太空筆裡有氣體，把墨水推出來。', en: 'In a space pen, gas pushes the ink out.' },
+          middle: {
+            zh: '太空筆的墨水管裡裝了加壓的氮氣，把墨水推向筆尖。倒過來也能寫。',
+            en: 'In a space pen, squeezed nitrogen gas pushes the ink to the tip. It writes upside down too.',
+          },
+          big: {
+            zh: '很多人以為 NASA 花了好幾百萬美元發明太空筆。其實不是：保羅．費雪的筆公司早就在做，NASA 負責測試。從 1968 年起，每次 NASA 載人任務都帶著它。',
+            en: 'Many people think NASA spent millions of dollars inventing the space pen. Not true: Paul Fisher’s pen company was already working on it, and NASA tested it. It has flown on every NASA crewed mission since 1968.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'spacepen',
+      source: WRITING_SCIAM_2007,
+      text: {
+        zh: '據說費雪的公司花了大約 100 萬美元做太空筆。這些錢都不是 NASA 出的。後來 NASA 買了 400 支太空筆，給阿波羅任務用。',
+        en: 'Fisher’s company is said to have spent about 1 million US dollars making the space pen. None of that money came from NASA. Later, NASA bought 400 of the pens for the Apollo missions.',
+      },
+    },
+    quiz: {
+      question: { zh: '太空筆用什麼把墨水推出來？', en: 'What pushes the ink out of a space pen?' },
+      answers: [
+        { zh: '氣體', en: 'Gas' },
+        { zh: '磁鐵', en: 'Magnets' },
+      ],
+      correct: 0,
     },
   },
   {
