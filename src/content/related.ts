@@ -12,7 +12,6 @@ export const RELATED: [string, string][] = [
   ['mars', 'sound-on-mars'], // 火星上的聲音 Sound on Mars
   ['rocket', 'space-station'], // 火箭把人送上太空站 Rockets carry people to the station
   ['rocket', 'airplane'], // 都會飛，方法不一樣 Both fly, in different ways
-  ['space-station', 'space-food'], // 太空站上怎麼吃飯 Eating on the station
   ['space-station', 'gravity'], // 太空人為什麼會飄 Why astronauts float
   ['space-sleep', 'sleep'], // 睡覺 Sleep
   ['space-toilet', 'toilet'], // 地球上的馬桶和太空廁所 A toilet on Earth and one in space
