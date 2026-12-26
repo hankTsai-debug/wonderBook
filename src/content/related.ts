@@ -59,6 +59,14 @@ export const RELATED: [string, string][] = [
   ['aurora', 'magnets'], // 地球像一塊大磁鐵 Earth is like a big magnet
   ['snowflake', 'glaciers'], // 雪堆積成冰河 Snow piles up into glaciers
   ['snowflake', 'hail'], // 都是雲裡的冰 Both are ice from clouds
+  ['cold-air-mass', 'snowflake'], // 冷氣團讓高山下雪 Cold air brings snow to the high mountains
+  ['cold-air-mass', 'wind'], // 東北季風也是風 The northeast monsoon is a wind
+  ['raindrop-shape', 'water-cycle'], // 雨滴從雲裡落下 Raindrops fall from clouds
+  ['raindrop-shape', 'rainbow'], // 陽光照進雨滴變彩虹 Sunlight in raindrops makes rainbows
+  ['sky-color', 'rainbow'], // 陽光裡有彩虹的顏色 Sunlight holds the rainbow's colours
+  ['sky-color', 'clouds'], // 天空是藍的，雲是白的 Why the sky is blue and clouds are white
+  ['cloud-types', 'clouds'], // 雲是什麼做的，雲有哪些種類 What clouds are made of, and their kinds
+  ['cloud-types', 'lightning'], // 積雨雲帶來閃電 Cumulonimbus clouds bring lightning
   ['t-rex', 'triceratops'], // 同一個時代 They lived at the same time
   ['fossils', 'rocks'], // 化石藏在岩石裡 Fossils are found in rock
   ['dinosaur-extinction', 'fossils'], // 化石告訴我們恐龍的故事 Fossils tell the dinosaurs' story

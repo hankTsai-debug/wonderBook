@@ -42,6 +42,7 @@ export const NAMES = {
     'water-cycle': ['雨', 'Rain'], lightning: ['閃電', 'Lightning'], rainbow: ['彩虹', 'Rainbow'], clouds: ['雲', 'Clouds'],
     typhoon: ['颱風', 'Typhoon'], tornado: ['龍捲風', 'Tornado'], seasons: ['四季', 'Seasons'], aurora: ['極光', 'Aurora'],
     snowflake: ['雪花', 'Snowflake'], wind: ['風', 'Wind'], hail: ['冰雹', 'Hail'], fog: ['霧', 'Fog'],
+    'cold-air-mass': ['冷氣團', 'Cold air'], 'raindrop-shape': ['雨滴', 'Raindrop'], 'sky-color': ['天空', 'Sky colour'], 'cloud-types': ['雲的種類', 'Cloud shapes'],
   }),
   body: names({
     heart: ['心臟', 'Heart'], bones: ['骨頭', 'Bones'], teeth: ['牙齒', 'Teeth'], brain: ['大腦', 'Brain'], lungs: ['肺', 'Lungs'],
@@ -79,7 +80,7 @@ const DOT: Record<string, string> = {
   'sea-turtle': '龜', shark: '鯊', 'blue-whale': '鯨', clownfish: '丑', dolphin: '豚', seahorse: '馬',
   triceratops: '角', fossils: '石',
   'oceans-continents': '洲', mountains: '山', earthquake: '震',
-  tornado: '捲', seasons: '季',
+  tornado: '捲', seasons: '季', 'raindrop-shape': '滴', 'cloud-types': '種',
   brain: '腦', hair: '髮', 'skin-color': '色', stronger: '壯', nails: '甲', scab: '痂', fart: '屁', 'water-body': '水', sweat: '汗',
   hiccups: '嗝', growing: '高', fingerprints: '紋', numb: '麻',
   elephant: '象', penguin: '企', 'black-bear': '熊', 'leopard-cat': '虎', giraffe: '鹿', 'weddell-seal': '海', krill: '蝦',
