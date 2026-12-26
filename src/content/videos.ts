@@ -314,6 +314,10 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
   "spacesuit": {
     en: { id: "s-w3HSqzHro", title: "David Saint-Jacques explains how a spacesuit works", channel: "Canadian Space Agency", seconds: 113 },
   },
+  // 2026-12-27: the length is from the CSA's own page for the same video (video/17858, PT3M11S).
+  "space-clean": {
+    en: { id: "3bCoGC532p8", title: "Chris Hadfield Brushes his Teeth in Space", channel: "Canadian Space Agency", seconds: 191 },
+  },
   "sound-on-mars": {
     en: { id: "GHenFGnixzU", title: "NASA's Perseverance Rover Captures the Sounds of Mars", channel: "NASA Jet Propulsion Laboratory", seconds: 196 },
   },

@@ -12,6 +12,8 @@ import SpaceSleep from './SpaceSleep.tsx'
 import SpaceToilet from './SpaceToilet.tsx'
 import SpaceExercise from './SpaceExercise.tsx'
 import Spacesuit from './Spacesuit.tsx'
+import SpaceClean from './SpaceClean.tsx'
+import SpaceWriting from './SpaceWriting.tsx'
 import SaturnRings from './SaturnRings.tsx'
 import SolarEclipse from './SolarEclipse.tsx'
 
@@ -60,6 +62,16 @@ export const SCENES: Record<string, Scene> = {
     flat: Spacesuit,
     focus: ['spacecraft', 'air', 'shield'],
     label: '太空漫步時穿著太空衣的太空人 An astronaut in a spacesuit on a spacewalk',
+  },
+  'space-clean': {
+    flat: SpaceClean,
+    focus: ['teeth', 'hair', 'shower'],
+    label: '太空站裡刷牙、洗頭、擦身體的太空人 An astronaut brushing teeth, washing hair and washing with a cloth on the space station',
+  },
+  'space-writing': {
+    flat: SpaceWriting,
+    focus: ['pen', 'pencil', 'spacepen'],
+    label: '太空站裡的原子筆、鉛筆和太空筆 A ballpoint pen, a pencil and a space pen on the space station',
   },
   'saturn-rings': { flat: SaturnRings, focus: ['ice', 'thin', 'others'], label: '土星和它的光環 Saturn and its rings' },
   'solar-eclipse': {
