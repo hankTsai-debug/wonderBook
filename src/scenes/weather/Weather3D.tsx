@@ -2,7 +2,7 @@ import { OrbitControls } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useReducedMotion } from 'motion/react'
 import { type ReactNode, type RefObject, useEffect, useMemo, useRef } from 'react'
-import { AdditiveBlending, BoxGeometry, BufferAttribute, CanvasTexture, type BufferGeometry, Color, ConeGeometry, CylinderGeometry, Euler, type Group, Matrix4, type Mesh, type MeshBasicMaterial, type MeshStandardMaterial, PlaneGeometry, Quaternion, SphereGeometry, type Sprite, type SpriteMaterial, TorusGeometry, Vector3 } from 'three'
+import { AdditiveBlending, BoxGeometry, BufferAttribute, CatmullRomCurve3, CanvasTexture, type BufferGeometry, Color, ConeGeometry, CylinderGeometry, Euler, type Group, LatheGeometry, Matrix4, type Mesh, type MeshBasicMaterial, type MeshStandardMaterial, PlaneGeometry, Quaternion, SphereGeometry, type Sprite, type SpriteMaterial, TorusGeometry, TubeGeometry, Vector2, Vector3 } from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { NAMES } from '../worldNames.ts'
 import { B, BubbleLinks, Bubbles, Egg, type Pins, Point, Rod, Spot, useHold, type V3, Glints } from '../world3d.tsx'
@@ -15,6 +15,9 @@ import WorldHint from '../WorldHint.tsx'
 // drift over the calm town, where a tree goes through the four seasons. One big thunderstorm stands over the farmland:
 // its lightning strikes a lone tree, its hail bounces off a car on the farm road, and a tornado drops from its back
 // over the open fields, away from the houses. Snowflakes fall on the high peaks, and the aurora waves above them at night.
+// Cold air from the continent streams in from the right, over the snowy peaks, with snowflakes in it; a magnifying ring
+// beside the rain cloud shows the real shape of raindrops; a low orange sun sets in the sunset part of the sky, its light
+// scattering blue; and far out over the morning sea the four kinds of cloud stand at their own heights.
 // While a finger or the mouse is on the picture, everything stops, so a small child can tap a bubble.
 
 const names = NAMES.weather
@@ -22,6 +25,7 @@ const LIFT: Record<string, number> = { 'water-cycle': 0.6, lightning: 0.6, rainb
 const ANCHOR: Record<string, V3> = {
   'water-cycle': [0, 3.6, 0], lightning: [0, 4.4, 0], aurora: [0, 9, 0], typhoon: [0, 4.4, 0], tornado: [0, 3.2, 0],
   wind: [0, 8.6, 0], fog: [0, 3.2, 0], hail: [0, 2.8, 0], snowflake: [0, 8.6, 1.5],
+  'cold-air-mass': [-2, 2.6, 0], 'raindrop-shape': [0, 3.6, 0], 'sky-color': [0, 3.6, 0], 'cloud-types': [0, 18, 0],
 }
 
 const DAWN = '#F9C9A8', DAY = '#8ED2F6', DUSK = '#F7C6A3', NIGHT = '#141D4A'
@@ -70,7 +74,7 @@ function useCurtain() {
 
 // ---- Small shared tools: many little repeated parts are merged into one shape, so the picture stays quick. ----
 
-const _m = new Matrix4(), _q = new Quaternion(), _e = new Euler()
+const _m = new Matrix4(), _q = new Quaternion(), _e = new Euler(), _v = new Vector3()
 /** Moves, turns and sizes a shape in place (size first, then turn, then move), and returns it. */
 function at<T extends BufferGeometry>(g: T, p: V3 = [0, 0, 0], r: V3 = [0, 0, 0], s: number | V3 = 1): T {
   const k: V3 = typeof s === 'number' ? [s, s, s] : s
@@ -494,6 +498,36 @@ const TY_WAVES = once(() => merge(Array.from({ length: 34 }, (_, i) => {
 /** The wind turbine's blade: wide near the hub and thin at the tip, with a red tip. */
 const BLADE = once(() => merge([at(new ConeGeometry(0.24, 2.5, 20), [0, 1.3, 0], [0, 0.35, 0], [1, 1, 0.28])]))
 
+/** A raindrop as it really falls, seen from the side: round on top, flattened underneath by the air, like a bun. */
+const BUN = once(() => new LatheGeometry([[0, -0.32], [0.3, -0.33], [0.46, -0.27], [0.5, -0.12], [0.46, 0.08], [0.33, 0.25], [0.16, 0.33], [0, 0.35]].map(([x, y]) => new Vector2(x, y)), 32))
+/** A very big drop just before it breaks: blown into an open bag, thin at the top, with a thick rim at the bottom. */
+const BAG = once(() => new LatheGeometry([[0.05, 0.45], [0.3, 0.42], [0.55, 0.25], [0.68, 0], [0.66, -0.18], [0.58, -0.24], [0.6, -0.14], [0.6, 0], [0.5, 0.2], [0.28, 0.36], [0.05, 0.4]].map(([x, y]) => new Vector2(x, y)), 32))
+/** The small round drop and the bits the big drop breaks into, in one shape. */
+const DROPLETS = once(() => merge([ball(0.24, [-1.35, 0, 0.3], 1, 24), ...([[-0.45, -0.6], [0.1, -0.75], [0.5, -0.55]] as const).map(([x, y]) => ball(0.09, [1.35 + x * 0.75, 0.1 + y * 0.75, 0.4], 1, 12))]))
+/** Cirrus: thin, high wisps of ice, combed out by the wind. */
+const CIRRUS = once(() => merge(Array.from({ length: 6 }, (_, i) => ball(1, [(i % 3) * 2.6 - 2.6 + (i > 2 ? 1.2 : 0), i > 2 ? -0.7 : 0, 0], [1.5, 0.1, 0.5], 18))))
+/** Stratus: one low, flat, grey blanket of cloud. */
+const STRATUS = once(() => merge(Array.from({ length: 7 }, (_, i) => ball(1, [i * 1.25 - 3.75, (rnd(i + 40) - 0.5) * 0.12, (rnd(i + 50) - 0.5) * 0.6], [1.1, 0.32, 1.2], 20))))
+/** Cumulonimbus: a tall tower of cloud on a dark, puffy base, with a flat anvil spreading out at the top. */
+const CB_BODY = once(() => merge([3.4, 4.5, 5.6, 6.7, 7.8, 8.8].flatMap((y, i) => [
+  ball(1.75 - i * 0.07, [0, y, 0], 1, 20),
+  ball(1.15 - i * 0.04, [-1.15, y + 0.4, 0.3 * (i % 2 ? 1 : -1)], 1, 16),
+  ball(1.15 - i * 0.04, [1.15, y + 0.1, -0.3 * (i % 2 ? 1 : -1)], 1, 16),
+])))
+const CB_BASE = once(() => merge(([[-1.6, 2.3, 0, 1.25], [0, 2.1, 0.3, 1.5], [1.6, 2.3, -0.1, 1.25]] as const).map(([x, y, z, r]) => ball(r, [x, y, z], [1, 0.7, 1], 18))))
+const CB_ANVIL = once(() => merge([ball(1, [1, 10.2, 0], [4.2, 0.55, 1.9], 28), ball(1, [-0.6, 10.4, 0.2], [1.6, 0.5, 1.3], 20), ball(1, [2.6, 10.1, -0.2], [1.8, 0.45, 1.2], 20)]))
+/** The cold air from the continent: three streams in from the right, falling over the snowy peaks (in the spot's space). */
+const COLD_PATH = new CatmullRomCurve3([[12, 2.5, -2], [6, 1.6, -1], [0, 0, 0], [-5, -2, 2], [-8.5, -4, 4]].map(([x, y, z]) => new Vector3(x, y, z)))
+const COLD_AIR = once(() => merge(([[0, 0, 0, 0.42], [0, 1.1, -0.8, 0.26], [0.4, -0.95, 0.8, 0.26]] as const).map(([dx, dy, dz, r]) =>
+  at(new TubeGeometry(COLD_PATH, 48, r, 10, false), [dx, dy, dz]))))
+/** Bits of cold air pointing the way it blows: little cones along the middle stream. */
+const COLD_ARROWS = once(() => merge([0.2, 0.42, 0.64, 0.86].map((k) => {
+  const p = COLD_PATH.getPointAt(k), d = COLD_PATH.getTangentAt(k)
+  const g = new ConeGeometry(0.42, 0.9, 12).rotateZ(-Math.PI / 2)
+  g.applyMatrix4(_m.compose(p, _q.setFromUnitVectors(new Vector3(1, 0, 0), d), new Vector3(1, 1, 1)))
+  return g
+})))
+
 /** A zig-zag lightning bolt from the bottom of the storm cloud down to the lone tree in the field. */
 const BOLT: [number, number][] = [[0, 0], [-0.8, -1.5], [0.3, -2.2], [-0.6, -3.8], [0.6, -4.6], [-0.4, -6.1], [0.3, -7], [0, -8.4]]
 
@@ -584,6 +618,9 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
   const flakes = useRef<(Mesh | null)[]>([])
   const birds = useRef<(Group | null)[]>([])
   const waves = useRef<Mesh>(null)
+  const coldFlakes = useRef<(Mesh | null)[]>([])
+  const wobble = useRef<Mesh>(null)
+  const scatter = useRef<(Mesh | null)[]>([])
   const time = useRef(2)
   const tint = useMemo(() => new Color(), [])
   const curtain = useCurtain()
@@ -683,6 +720,23 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       m.rotation.set(Math.sin(t * 0.4 + i) * 0.5, t * 0.3 + i, 0)
     })
     river.current.forEach((m, i) => { if (m) m.position.x = 14 - ((t * 0.8 + i * 4.5) % 27) })
+    // Snowflakes ride the cold air in from the continent.
+    coldFlakes.current.forEach((m, i) => {
+      if (!m) return
+      const k = still ? 0.1 + i * 0.18 : (t * 0.05 + i / coldFlakes.current.length) % 1
+      m.position.copy(COLD_PATH.getPointAt(k)).add(_v.set(Math.sin(i * 2.3) * 0.5, Math.cos(i * 1.7) * 0.6, 0.3))
+      m.rotation.set(Math.sin(t * 0.4 + i) * 0.5, t * 0.6 + i, 0)
+    })
+    // The middle raindrop wobbles a little, as a falling drop does.
+    const w = still ? 0 : Math.sin(t * 5)
+    wobble.current?.scale.set(1 + w * 0.05, 1 - w * 0.07, 1 + w * 0.05)
+    // Blue light bounces off the air in every direction round the setting sun's ray: blue sparks drift out and fade.
+    scatter.current.forEach((m, i) => {
+      if (!m) return
+      const k = still ? 0.5 : (t * 0.2 + (i % 3) / 3) % 1, a = (i / scatter.current.length) * Math.PI * 2 + 0.3, r = 2.8 + k * 4
+      m.position.set(Math.cos(a) * r, Math.sin(a) * r, 0.6)
+      ;(m.material as MeshBasicMaterial).opacity = still ? 0.8 : Math.sin(k * Math.PI) * 0.9
+    })
   })
 
   const s = (id: string, where: V3, children: ReactNode) => (
@@ -955,6 +1009,50 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
         {Array.from({ length: 10 }, (_, i) => (
           <mesh key={`g${i}`} position={[Math.sin(i * 2.7) * 2.4, 0.1, Math.cos(i * 1.9) * 0.9]}><sphereGeometry args={[0.09, 10, 8]} /><meshStandardMaterial color="#F4FAFF" /></mesh>
         ))}
+      </group>)}
+
+      {/* cold air from the continent: very cold, heavy air streams in from the right, over the snowy peaks, with snow in it */}
+      {s('cold-air-mass', [33, 10.5, -13], <>
+        <mesh geometry={COLD_AIR()}><meshStandardMaterial color="#BFE6FF" emissive="#6FB8F0" emissiveIntensity={0.35} transparent opacity={0.55} depthWrite={false} roughness={1} /></mesh>
+        <mesh geometry={COLD_ARROWS()}><meshStandardMaterial color="#E8F6FF" emissive="#9FD2F5" emissiveIntensity={0.4} /></mesh>
+        {Array.from({ length: 5 }, (_, i) => (
+          <mesh key={i} ref={(m) => { coldFlakes.current[i] = m }} geometry={flake} scale={0.9}>
+            <meshStandardMaterial color="#FFFFFF" emissive="#CFEFFF" emissiveIntensity={0.5} />
+          </mesh>
+        ))}
+      </>)}
+
+      {/* the real shape of a raindrop, in a magnifying ring beside the rain: a small drop is round, a bigger drop is
+          flattened underneath like a bun (not a teardrop), and a very big drop blows open like a bag and breaks up */}
+      {s('raindrop-shape', [-13.8, 6, -3], <group scale={1.35}>
+        <mesh><torusGeometry args={[2.3, 0.12, 12, 64]} /><meshStandardMaterial color="#3F5873" /></mesh>
+        <mesh position={[0, 0, -0.1]}><circleGeometry args={[2.25, 48]} /><meshBasicMaterial color="#EAF6FF" transparent opacity={0.75} /></mesh>
+        <mesh geometry={DROPLETS()}><meshStandardMaterial color="#4FA3E8" roughness={0.2} /></mesh>
+        <mesh ref={wobble} geometry={BUN()} position={[0, 0, 0.4]}><meshStandardMaterial color="#4FA3E8" roughness={0.2} /></mesh>
+        <mesh geometry={BAG()} position={[1.35, 0.1, 0.4]} scale={0.75}><meshStandardMaterial color="#4FA3E8" roughness={0.2} side={2} transparent opacity={0.85} /></mesh>
+      </group>)}
+
+      {/* the colour of the sky: in the sunset part of the sky a low orange sun shines through a lot of air; the air bounces
+          the blue of its light away in all directions (blue sparks), so only orange and red come through */}
+      {s('sky-color', [8, 5.5, -36], <>
+        <mesh><sphereGeometry args={[2.2, 40, 28]} /><meshBasicMaterial color="#FF8A3D" /></mesh>
+        <mesh position={[0, 0, -0.5]}><circleGeometry args={[3.6, 48]} /><meshBasicMaterial color="#FFC27A" transparent opacity={0.55} /></mesh>
+        {Array.from({ length: 10 }, (_, i) => (
+          <mesh key={i} ref={(m) => { scatter.current[i] = m }}><sphereGeometry args={[0.36, 12, 8]} /><meshBasicMaterial color="#3F8FFF" transparent opacity={0.8} depthWrite={false} /></mesh>
+        ))}
+      </>)}
+
+      {/* the kinds of cloud, far out over the morning sea, each at its own height: a low grey blanket of stratus, a puffy
+          cumulus above it, thin wisps of cirrus ice highest of all, and a tall cumulonimbus with a flat anvil top */}
+      {s('cloud-types', [-26.5, 0, -19], <group scale={1.2}>
+        <group position={[2, 4.2, 0]}><Part geo={STRATUS()} c="#B9C3CF" rough={1} shadow={false} /></group>
+        <group position={[2, 8.6, -1]}><Cloud k={0.65} /></group>
+        <mesh geometry={CIRRUS()} position={[2, 13.6, -2]} rotation-z={0.1}><meshBasicMaterial color="#FFFFFF" transparent opacity={0.85} /></mesh>
+        <group position={[-5.5, 0, 1]}>
+          <Part geo={CB_BASE()} c="#7E8A98" rough={1} shadow={false} />
+          <Part geo={CB_BODY()} c="#E4E9EF" rough={1} shadow={false} />
+          <Part geo={CB_ANVIL()} c="#F2F5F8" rough={1} shadow={false} />
+        </group>
       </group>)}
 
       <Bubbles spots={spots} live={live} pins={pins} lift={LIFT} anchor={ANCHOR} />

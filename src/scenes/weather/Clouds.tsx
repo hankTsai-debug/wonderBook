@@ -3,11 +3,16 @@ import type { SceneProps } from '../types.ts'
 
 // Three kinds of cloud in one sky: high wispy cirrus, a puffy cumulus and a flat stratus layer.
 // `droplets` zooms into the cumulus to show tiny drops and bits of ice, `seeds` shows vapor
-// gathering on a speck of dust, and `shapes` names each kind of cloud.
+// gathering on a speck of dust, and `white` shines sunlight of every colour into the cumulus and
+// shows the cloud scattering all of them the same way, so it looks white. (The kinds of cloud have
+// their own topic, 雲的種類.)
 
 const ZOOM = { x: 470, y: 190, r: 84 }
 const DROPS = [[-40, -30], [-10, -46], [26, -36], [50, -6], [-52, 8], [-20, 2], [14, 16], [40, 34], [-30, 40], [2, 50]]
 const ICE = [[-6, -20], [30, 6], [-36, 24]]
+// Sunlight going into the cumulus in many colours, and white light coming out every way.
+const SUN_RAYS = ['#E6261F', '#FFD23F', '#4CB84C', '#2F8FDB']
+const OUT_RAYS = [[236, 150, 280, 104], [282, 196, 340, 172], [286, 240, 350, 250], [60, 220, 20, 236], [170, 120, 170, 76]]
 const VAPOR = [[-60, -40], [56, -44], [64, 40], [-58, 46], [0, -66], [0, 66]]
 
 export default function Clouds({ focus }: SceneProps) {
@@ -16,13 +21,13 @@ export default function Clouds({ focus }: SceneProps) {
     still ? { animate: { x: 0 }, transition: { duration: 0 } }
       : { animate: { x: [0, dx, 0] }, transition: { duration, repeat: Infinity, ease: 'easeInOut' as const } }
   const zoom = focus === 'droplets' || focus === 'seeds'
-  const shapes = focus === 'shapes'
+  const white = focus === 'white'
   return (
     <svg viewBox="0 0 640 420" className="scene" role="img" aria-label="天空裡的卷雲、積雲和層雲 Cirrus, cumulus and stratus clouds in the sky">
       <rect width="640" height="420" fill="#3F78BE" />
       {/* Cirrus: high, thin wisps. */}
       <motion.g {...drift(20, 14)}>
-        <motion.g animate={{ opacity: shapes ? 1 : 0.7 }} transition={{ duration: 0.6 }}
+        <motion.g animate={{ opacity: 0.7 }} transition={{ duration: 0.6 }}
           stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" fill="none">
           <path d="M340 70c40-24 90-30 130-14" />
           <path d="M400 86c50-20 110-22 160-4" />
@@ -31,7 +36,7 @@ export default function Clouds({ focus }: SceneProps) {
       </motion.g>
       {/* Cumulus: a puffy heap. */}
       <motion.g {...drift(14, 10)}>
-        <motion.g animate={{ scale: shapes ? 1.1 : 1 }}
+        <motion.g animate={{ scale: white ? 1.1 : 1 }}
           transition={{ type: 'spring', stiffness: 140, damping: 12 }} fill="#FFFFFF">
           <ellipse cx="170" cy="236" rx="110" ry="30" />
           <circle cx="110" cy="214" r="38" />
@@ -41,7 +46,7 @@ export default function Clouds({ focus }: SceneProps) {
       </motion.g>
       {/* Stratus: a flat, wide layer. */}
       <motion.rect x={30} y={328} width={580} height={36} rx={18} fill="#DDE6F2"
-        animate={{ opacity: shapes ? 1 : 0.85 }} transition={{ duration: 0.6 }} />
+        animate={{ opacity: 0.85 }} transition={{ duration: 0.6 }} />
       {zoom && (
         <motion.g
           initial={{ scale: still ? 1 : 0.2, opacity: still ? 1 : 0 }} animate={{ scale: 1, opacity: 1 }}
@@ -73,13 +78,19 @@ export default function Clouds({ focus }: SceneProps) {
       )}
       {focus === 'droplets' && <text x={ZOOM.x} y={304} textAnchor="middle" className="label">小水滴和冰 Water and ice</text>}
       {focus === 'seeds' && <text x={ZOOM.x} y={304} textAnchor="middle" className="label">灰塵或鹽 Dust or salt</text>}
-      {shapes && (
-        <>
-          <text x={470} y={124} textAnchor="middle" className="label">卷雲 Cirrus</text>
-          <text x={170} y={300} textAnchor="middle" className="label">積雲 Cumulus</text>
-          <text x={320} y={398} textAnchor="middle" className="label">層雲 Stratus</text>
-        </>
-      )}
+      {/* white: sunlight of every colour goes into the cloud, and comes out scattered, all colours alike: white. */}
+      <motion.g animate={{ opacity: white ? 1 : 0 }} transition={{ duration: 0.5 }}>
+        <circle cx="52" cy="52" r="34" fill="#FFE25A" />
+        {SUN_RAYS.map((c, i) => (
+          <path key={c} d={`M${78 + i * 4} ${74 - i * 4}L${128 + i * 14} ${168 - i * 6}`} stroke={c} strokeWidth="6" strokeLinecap="round" />
+        ))}
+        {OUT_RAYS.map(([x1, y1, x2, y2], i) => (
+          <motion.path key={i} d={`M${x1} ${y1}L${x2} ${y2}`} stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round"
+            animate={still || !white ? { pathLength: 1 } : { pathLength: [0, 1] }}
+            transition={still || !white ? { duration: 0 } : { duration: 1.2, delay: i * 0.15, repeat: Infinity, repeatDelay: 0.6 }} />
+        ))}
+      </motion.g>
+      {white && <text x={400} y={304} textAnchor="middle" className="label">每種顏色一樣彈開 All colours bounce alike</text>}
     </svg>
   )
 }

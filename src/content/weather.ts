@@ -9,6 +9,19 @@ const RAINBOW_SIMULATOR = 'https://www.nesdis.noaa.gov/about/k-12-education/opti
 const CLOUDS = 'https://www.noaa.gov/jetstream/clouds'
 const CLOUDS_FORM = 'https://www.noaa.gov/jetstream/clouds/how-clouds-form'
 const CLOUD_TYPES = 'https://www.noaa.gov/jetstream/clouds/four-core-types-of-clouds'
+const CLOUD_COLOR = 'https://www.noaa.gov/jetstream/clouds/color-of-clouds'
+const CLOUD_LOW_MO = 'https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/clouds/low-level-clouds'
+const SKY_SPACEPLACE = 'https://spaceplace.nasa.gov/blue-sky/en/'
+const SKY_METOFFICE = 'https://weather.metoffice.gov.uk/learn-about/weather/optical-effects/why-is-the-sky-blue'
+const RAINDROP_GPM = 'https://gpm.nasa.gov/science/anatomy-of-a-raindrop'
+const RAINDROP_GPM_FAQ = 'https://gpm.nasa.gov/resources/faq/are-raindrops-really-shaped-teardrops'
+const RAINDROP_USGS = 'https://www.usgs.gov/water-science-school/science/are-raindrops-shaped-teardrops'
+// 中央氣象署 氣候百問 (the answer loads under the list page at its #id)
+const CWA_MONSOON_WINTER = 'https://www.cwa.gov.tw/V8/C/K/Encyclopedia/climate/climate6_list.html#climate6-03'
+const CWA_RAIN_REGIONS = 'https://www.cwa.gov.tw/V8/C/K/Encyclopedia/climate/climate2_list.html#climate2-08'
+const CWA_COLD_LEVELS = 'https://www.cwa.gov.tw/V8/C/K/Encyclopedia/climate/climate3_list.html#climate3-11'
+// 公視新聞 2020-01-13, quoting the CWA: a cold air mass plus moisture from South China brought snow above 3,000 m
+const PTS_HEHUAN_SNOW = 'https://news.pts.org.tw/article/462567'
 const TYPHOON_CWA_KIDS = 'https://pweb.cwa.gov.tw/PopularScience/wt/wt_14.html'
 const TYPHOON_CWA_FAQ = 'https://www.cwa.gov.tw/V8/C/K/Encyclopedia/typhoon/index.html'
 const TORNADO_BASICS = 'https://www.nssl.noaa.gov/education/svrwx101/tornadoes/'
@@ -241,14 +254,14 @@ export const TOPICS: Topic[] = [
         },
       },
       {
-        focus: 'shapes',
-        source: CLOUD_TYPES,
+        focus: 'white',
+        source: CLOUD_COLOR,
         text: {
-          little: { zh: '積雲白白的，像一團團棉花。', en: 'Puffy cumulus clouds look like cotton balls.' },
-          middle: { zh: '積雲像一團團棉花，層雲像一條大毯子。下雨的雲通常最厚。', en: 'Cumulus clouds look like cotton balls, and stratus clouds spread like a blanket. Rain clouds are usually the thickest.' },
+          little: { zh: '雲滴把每種顏色都彈開，所以雲是白的。', en: 'Cloud drops bounce back all colours, so clouds look white.' },
+          middle: { zh: '雲滴和光波差不多大，會把每種顏色一樣地散射。所有顏色混在一起，看起來就是白的。', en: 'Cloud drops are about as big as light waves, so they scatter every colour the same. All the colours mixed together look white.' },
           big: {
-            zh: '積雲像蓬鬆的棉花球，層雲像鋪開的毯子。卷雲由冰晶組成，又高又細，像一絲絲頭髮。大部分的雨，都是從最厚的雨雲落下來的。',
-            en: 'Cumulus clouds look like fluffy cotton balls, and stratus clouds spread like a blanket. Cirrus clouds are high and wispy like hair, and made of ice crystals. Most rain falls from nimbus clouds, which are usually the thickest.',
+            zh: '雲滴和陽光的波長差不多大，會把每種顏色一樣地散射，所以雲看起來是白的。雲變厚時，陽光透不過來，雲就變成灰色。有霾或灰塵時，雲還可能變黃、變橘或變紅。',
+            en: 'Cloud droplets are about the same size as the waves of sunlight, so they scatter all colours equally and the cloud looks white. When a cloud gets thick, less sunlight gets through, so it looks grey. Haze and dust can make clouds look yellow, orange or red.',
           },
         },
       },
@@ -797,6 +810,247 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '六隻', en: 'Six' },
         { zh: '四隻', en: 'Four' },
+      ],
+      correct: 0,
+    },
+  },
+  // Four topics added 2026-12-27: cold air from the continent, the shape of a raindrop, the colour of the sky, and cloud types.
+  {
+    id: 'cold-air-mass',
+    category: 'weather',
+    title: { zh: '大陸冷氣團', en: 'Cold air from the continent' },
+    scene: 'cold-air-mass',
+    facts: [
+      {
+        focus: 'flow',
+        source: CWA_MONSOON_WINTER,
+        text: {
+          little: { zh: '冬天，亞洲大陸很冷的空氣會吹到臺灣。', en: 'In winter, very cold air blows from Asia to Taiwan.' },
+          middle: { zh: '冬天，亞洲大陸冷得比海洋快。又冷又重的空氣往外吹，一路吹到臺灣。', en: 'In winter, the land of Asia cools faster than the sea. Its cold, heavy air flows out, all the way to Taiwan.' },
+          big: {
+            zh: '冬天，亞洲大陸冷得比海洋快。冷空氣密度大、氣壓高，形成西伯利亞高壓。風從冷的陸地吹向暖的海洋，到臺灣附近變成東北風，就是東北季風。',
+            en: 'In winter, the land of Asia cools faster than the sea. The cold, dense air makes high pressure, called the Siberian High. Wind blows from the cold land to the warmer sea and turns into a northeast wind near Taiwan: the northeast monsoon.',
+          },
+        },
+      },
+      {
+        focus: 'monsoon',
+        source: CWA_RAIN_REGIONS,
+        text: {
+          little: { zh: '冬天，臺灣北部的雨比南部多。', en: 'In winter, northern Taiwan gets more rain than the south.' },
+          middle: { zh: '東北季風迎面吹到北部和東部，帶來雨。中央山脈擋住了風，中南部比較乾。', en: 'The northeast monsoon blows straight onto the north and east, which get rain. The Central Mountain Range blocks it, so the middle and south stay drier.' },
+          big: {
+            zh: '東北季風迎面吹向北部和東部。那裡在 12 月和 1 月，平均每天約有 3 毫米的雨。中央山脈擋住了風，背風的中南部每天還不到 1 毫米。',
+            en: 'The northeast monsoon blows straight onto the north and east. There, December and January bring about 3 mm of rain a day on average. The Central Mountain Range blocks the wind, so the sheltered middle and south get less than 1 mm a day.',
+          },
+        },
+      },
+      {
+        focus: 'levels',
+        source: CWA_COLD_LEVELS,
+        text: {
+          little: { zh: '臺北冷到 10 度或更低，就叫寒流。', en: '10 °C or colder in Taipei means a cold wave.' },
+          middle: { zh: '氣象署看臺北一天最冷的溫度，替冷空氣分等級。降到 10 度或更低，就叫寒流。', en: "Taiwan's weather agency grades cold air by Taipei's lowest temperature of the day. At 10 °C or colder, it is called a cold wave." },
+          big: {
+            zh: '冷氣團來時，氣象署用臺北一天的最低溫來分等級。降到 14 度以下叫大陸冷氣團，12 度以下叫強烈大陸冷氣團。10 度或更低，就是寒流。',
+            en: "When cold air comes, the weather agency grades it by Taipei's lowest temperature of the day. At 14 °C or below it is a continental cold air mass, and at 12 °C or below a strong one. At 10 °C or below, it is a cold wave.",
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'monsoon',
+      source: PTS_HEHUAN_SNOW,
+      text: {
+        zh: '冷氣團來時，如果又有水氣，3000 公尺以上的高山就可能下雪。2020 年 1 月，合歡山的雪最深積到 10 公分。山頂的氣象站，量到零下 2 到 3 度。',
+        en: 'When cold air comes and there is also enough moisture, mountains over 3,000 metres high can get snow. In January 2020, snow on Hehuanshan was up to 10 centimetres deep. The weather station on its top measured −2 to −3 °C.',
+      },
+    },
+    quiz: {
+      question: { zh: '冬天的冷空氣是從哪裡吹來的？', en: "Where does winter's cold air come from?" },
+      answers: [
+        { zh: '亞洲大陸', en: 'The land of Asia' },
+        { zh: '熱熱的赤道', en: 'The hot equator' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'raindrop-shape',
+    category: 'weather',
+    title: { zh: '雨滴的形狀', en: 'The shape of a raindrop' },
+    scene: 'raindrop-shape',
+    facts: [
+      {
+        focus: 'round',
+        source: RAINDROP_GPM,
+        text: {
+          little: { zh: '小雨滴是圓圓的，像一顆小球。', en: 'Small raindrops are round, like tiny balls.' },
+          middle: { zh: '雨滴不是眼淚的形狀。小雨滴的水會緊緊黏在一起，變成圓球。', en: 'Raindrops are not shaped like tears. In a small drop, the water clings together into a round ball.' },
+          big: {
+            zh: '很多人以為雨滴像眼淚，其實不是。水有表面張力，像一層皮把水黏在一起。所以小於 1 毫米的小雨滴，都是圓圓的。',
+            en: "Many people think raindrops look like tears, but they don't. Water has surface tension, which works like a skin that holds the water together. So small raindrops, under 1 millimetre in size, stay round.",
+          },
+        },
+      },
+      {
+        focus: 'bun',
+        source: RAINDROP_GPM,
+        text: {
+          little: { zh: '大一點的雨滴，下面被空氣壓扁了。', en: 'Bigger raindrops get pushed flat underneath by the air.' },
+          middle: { zh: '雨滴落下時，下面的空氣往上推。大一點的雨滴就被壓扁，像漢堡上面那片麵包。', en: 'As a raindrop falls, air pushes up on its bottom. A bigger drop gets flattened, like the top of a hamburger bun.' },
+          big: {
+            zh: '大約 2 到 3 毫米的雨滴，落下時會被空氣推擠。下面的氣流比上面強，所以底部被壓扁。上面還是圓的，整顆就像漢堡的上層麵包。',
+            en: 'Drops of about 2 to 3 millimetres are pushed by the air as they fall. The airflow under the drop is stronger than on top, so its bottom flattens. The top stays round, so the drop looks like the top of a hamburger bun.',
+          },
+        },
+      },
+      {
+        focus: 'break',
+        source: RAINDROP_USGS,
+        text: {
+          little: { zh: '太大的雨滴會裂開，變成幾顆小雨滴。', en: 'Very big raindrops break apart into smaller drops.' },
+          middle: { zh: '雨滴越大，落得越快，被空氣壓得越扁。太大時，它就破掉，變成幾顆小雨滴。', en: 'The bigger a drop is, the faster it falls and the flatter it gets. When it gets too big, it bursts into smaller drops.' },
+          big: {
+            zh: '雨滴的形狀，是表面張力和空氣在拔河。雨滴半徑超過大約 4.5 毫米，就會很快變得像降落傘。接著它就破掉，變成幾顆比較小的雨滴。',
+            en: "A raindrop's shape is a tug-of-war between surface tension and the air. When its radius grows past about 4.5 millimetres, it quickly turns into a shape like a parachute. Then it breaks up into smaller drops.",
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'bun',
+      source: RAINDROP_GPM_FAQ,
+      text: {
+        zh: '雨滴被壓扁，雷達從側面照到它時，彈回來的訊號就會不一樣。所以看清楚雨滴的形狀，能幫科學家把雨量估得更準。',
+        en: 'A flattened drop changes the signal that bounces back when a radar shines on it from the side. So knowing the real shape of raindrops helps scientists estimate rainfall better.',
+      },
+    },
+    quiz: {
+      question: { zh: '落下的雨滴，真正的形狀像什麼？', en: 'What does a falling raindrop really look like?' },
+      answers: [
+        { zh: '漢堡上面那片麵包', en: 'The top of a hamburger bun' },
+        { zh: '一滴眼淚', en: 'A teardrop' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'sky-color',
+    category: 'weather',
+    title: { zh: '天空的顏色', en: 'The colour of the sky' },
+    scene: 'sky-color',
+    facts: [
+      {
+        focus: 'white-light',
+        source: SKY_SPACEPLACE,
+        text: {
+          little: { zh: '陽光看起來是白的，其實有彩虹的顏色。', en: 'Sunlight looks white, but it has every rainbow colour.' },
+          middle: { zh: '陽光看起來是白的，其實混著彩虹的所有顏色。用三稜鏡把光分開，就看得到這些顏色。', en: 'Sunlight looks white, but it is a mix of all the colours of the rainbow. A prism splits the light so you can see them.' },
+          big: {
+            zh: '陽光看起來是白的，其實是彩虹所有顏色混在一起。光像波浪一樣前進，藍光的波比紅光短。光會走直線，除非被東西反射、折射或散射。',
+            en: 'Sunlight looks white, but it is all the colours of the rainbow mixed together. Light travels in waves, and blue light has shorter waves than red light. Light goes in a straight line unless something reflects, bends or scatters it.',
+          },
+        },
+      },
+      {
+        focus: 'blue',
+        source: SKY_SPACEPLACE,
+        text: {
+          little: { zh: '空氣把藍光撒到各處，天空就是藍的。', en: 'Air spreads blue light everywhere, so the sky is blue.' },
+          middle: { zh: '陽光碰到空氣，會被彈向四面八方。藍光被彈開最多，所以天空看起來是藍的。', en: 'When sunlight hits the air, it gets scattered in all directions. Blue light is scattered the most, so the sky looks blue.' },
+          big: {
+            zh: '陽光進入大氣，被空氣裡的氣體和微粒散射到四面八方。藍光的波又短又小，被散射得比其他顏色多。所以我們大部分時間看到的天空，都是藍的。',
+            en: 'Sunlight entering the atmosphere is scattered in all directions by the gases and particles in the air. Blue light travels in shorter, smaller waves, so it is scattered more than other colours. That is why we see a blue sky most of the time.',
+          },
+        },
+      },
+      {
+        focus: 'sunset',
+        source: SKY_METOFFICE,
+        text: {
+          little: { zh: '太陽下山時，天空會變成紅色和橘色。', en: 'At sunset, the sky turns red and orange.' },
+          middle: { zh: '日出和日落時，陽光要穿過更厚的空氣。藍光在路上被散射掉，剩下紅光和橘光。', en: 'At sunrise and sunset, sunlight passes through much more air. The blue is scattered away on the way, leaving red and orange.' },
+          big: {
+            zh: '日出和日落時，太陽很低，陽光要穿過更厚的大氣層。走得越遠，藍光被散射掉越多。剩下波長比較長的紅光和橘光，讓天空變得紅紅的。',
+            en: 'At sunrise and sunset, the Sun is low, so its light passes through a thicker layer of atmosphere. The farther it travels, the more blue light is scattered away. The longer red and orange waves are left, and they colour the sky.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'blue',
+      source: SKY_METOFFICE,
+      text: {
+        zh: '紫光被散射得比藍光還多。可是我們的眼睛對藍光比較敏感，陽光裡的紫光也比較少。所以天空看起來是藍的，不是紫的。',
+        en: 'Violet light is scattered even more than blue. But our eyes are more sensitive to blue, and sunlight has less violet to begin with. So the sky looks blue, not purple.',
+      },
+    },
+    quiz: {
+      question: { zh: '為什麼白天的天空是藍的？', en: 'Why is the daytime sky blue?' },
+      answers: [
+        { zh: '空氣把藍光散射得最多', en: 'Air scatters blue light the most' },
+        { zh: '天空映出藍色的大海', en: 'It reflects the blue sea' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'cloud-types',
+    category: 'weather',
+    title: { zh: '雲的種類', en: 'Cloud shapes' },
+    scene: 'cloud-types',
+    facts: [
+      {
+        focus: 'cumulus',
+        source: CLOUD_TYPES,
+        text: {
+          little: { zh: '積雲白白蓬蓬的，像一團團棉花。', en: 'Cumulus clouds are white and fluffy, like cotton balls.' },
+          middle: { zh: '積雲像一團團白色的棉花，邊緣很清楚。它們的底部通常是平的。', en: 'Cumulus clouds look like white cotton balls with sharp edges. Their bottoms are usually flat.' },
+          big: {
+            zh: '積雲像一團團白色的棉花，邊緣很清楚。它們是熱空氣往上升時形成的。空氣升到某個高度，水氣就凝結，所以雲的底部平平的。',
+            en: 'Cumulus clouds look like white cotton balls with sharp edges. They show warm air rising. Their flat bottoms are at the height where water vapour in the rising air condenses.',
+          },
+        },
+      },
+      {
+        focus: 'layers',
+        source: CLOUD_TYPES,
+        text: {
+          little: { zh: '層雲像毯子，卷雲像細細的頭髮。', en: 'Stratus is like a blanket; cirrus is like thin hair.' },
+          middle: { zh: '層雲又寬又平，像一條大毯子蓋住天空。卷雲在很高的地方，是冰做的細絲。', en: 'Stratus clouds are wide and flat, spread like a big blanket. Cirrus clouds are high, thin wisps made of ice.' },
+          big: {
+            zh: '層雲又寬又廣，像一條毯子，邊緣模模糊糊的。卷雲由冰晶組成，白白的，像一絲絲頭髮。卷雲常在暴風雨或颱風來之前先出現。',
+            en: 'Stratus clouds are broad and spread like a blanket, with fuzzy edges. Cirrus clouds are made of ice crystals and look white, like strands of hair. Cirrus often appears first, before a storm or a typhoon arrives.',
+          },
+        },
+      },
+      {
+        focus: 'cumulonimbus',
+        source: CLOUD_LOW_MO,
+        text: {
+          little: { zh: '積雨雲又高又大，會打雷下大雨。', en: 'Cumulonimbus clouds are very tall and bring thunderstorms.' },
+          middle: { zh: '積雨雲像一座高塔，頂端平平的。它會帶來大雨、打雷和閃電。', en: 'A cumulonimbus cloud is like a tall tower with a flat top. It brings heavy rain, thunder and lightning.' },
+          big: {
+            zh: '積雨雲又叫雷雨雲，像高塔一樣衝上天空。它的頂端是冰，形狀像鐵砧。它是唯一會帶來冰雹、雷和閃電的雲。',
+            en: 'Cumulonimbus clouds, also called thunderclouds, rise high into the sky like towers. Their tops are icy and shaped like an anvil. They are the only clouds that can make hail, thunder and lightning.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'cumulonimbus',
+      source: CLOUD_LOW_MO,
+      text: {
+        zh: '積雨雲常常是從小積雲，一路長大變成的。它可以一直長高，頂到對流層最上面。再要長，就只能往旁邊攤開，所以頂部變成平平的鐵砧形。',
+        en: 'A cumulonimbus often grows from a small cumulus cloud. It can grow until it reaches the top of the troposphere. To grow any more, it must spread sideways, so its top becomes a flat anvil.',
+      },
+    },
+    quiz: {
+      question: { zh: '哪一種雲會帶來打雷和閃電？', en: 'Which cloud brings thunder and lightning?' },
+      answers: [
+        { zh: '積雨雲', en: 'Cumulonimbus' },
+        { zh: '卷雲', en: 'Cirrus' },
       ],
       correct: 0,
     },

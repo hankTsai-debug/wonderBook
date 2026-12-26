@@ -368,6 +368,17 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     en: { id: "UIJ1PrQOyLM", title: "What is hail, and how does it happen? | CBC Kids News", channel: "CBC Kids News", seconds: 147 },
     zh: { id: "zuYxbZs1xmY", title: "為什麼會有冰雹？｜小行星樂樂TV【天氣小知識】", channel: "樂樂TV", seconds: 172 },
   },
+  // Three of the four weather topics added 2026-12-27, each from the page's own publisher (NASA, NASA Space Place, NOAA),
+  // checked with oEmbed only; the length is read from the publisher's own MP4 of the same video. 大陸冷氣團 has none yet.
+  "raindrop-shape": {
+    en: { id: "46otS0Wjz-E", title: "NASA | Anatomy of a Raindrop", channel: "NASA Goddard", seconds: 170 },
+  },
+  "sky-color": {
+    en: { id: "ehUIlhKhzDA", title: "Why Is the Sky Blue?", channel: "NASA Space Place", seconds: 168 },
+  },
+  "cloud-types": {
+    en: { id: "JIkEMBiT6hQ", title: "What Are the Different Types of Clouds?", channel: "NOAA SciJinks", seconds: 176 },
+  },
   "snowflake": {
     en: { id: "-M48RfaWcWA", title: "Where Do Snowflakes Come From? | Weather Science | SciShow Kids", channel: "SciShow Kids", seconds: 221 },
     zh: { id: "L91__KB3eSY", title: "下雪為什麼要低溫？下雪和雨的關係是什麼？臺灣哪裡看得到雪景？｜小行星樂樂TV【天氣小知識】", channel: "樂樂TV", seconds: 181 },
