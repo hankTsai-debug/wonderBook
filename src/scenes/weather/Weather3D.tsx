@@ -118,11 +118,11 @@ const CLOUD = once(() => merge(CLOUD_PUFFS.map(([x, y, z, r]) => ball(r, [x, y, 
 const CLOUD_BASE = once(() => ball(1, [0, -0.85, 0], [3.9, 0.35, 1.5], 40))
 
 /** A puffy cloud: many round puffs, with a flat, slightly shaded bottom like real fair-weather clouds. */
-function Cloud({ c = '#FFFFFF', k = 1 }: { c?: string; k?: number }) {
+function Cloud({ c = '#FFFFFF', k = 1, shadow = true }: { c?: string; k?: number; shadow?: boolean }) {
   const under = useMemo(() => `#${new Color(c).multiplyScalar(0.86).getHexString()}`, [c])
   return (
     <group scale={k}>
-      <Part geo={CLOUD()} c={c} rough={1} />
+      <Part geo={CLOUD()} c={c} rough={1} shadow={shadow} />
       <Part geo={CLOUD_BASE()} c={under} rough={1} shadow={false} />
     </group>
   )
@@ -1046,7 +1046,7 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
           cumulus above it, thin wisps of cirrus ice highest of all, and a tall cumulonimbus with a flat anvil top */}
       {s('cloud-types', [-26.5, 0, -19], <group scale={1.2}>
         <group position={[2, 4.2, 0]}><Part geo={STRATUS()} c="#B9C3CF" rough={1} shadow={false} /></group>
-        <group position={[2, 8.6, -1]}><Cloud k={0.65} /></group>
+        <group position={[2, 8.6, -1]}><Cloud k={0.65} shadow={false} /></group>
         <mesh geometry={CIRRUS()} position={[2, 13.6, -2]} rotation-z={0.1}><meshBasicMaterial color="#FFFFFF" transparent opacity={0.85} /></mesh>
         <group position={[-5.5, 0, 1]}>
           <Part geo={CB_BASE()} c="#7E8A98" rough={1} shadow={false} />

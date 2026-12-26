@@ -260,8 +260,8 @@ export const TOPICS: Topic[] = [
           little: { zh: '雲滴把每種顏色都彈開，所以雲是白的。', en: 'Cloud drops bounce back all colours, so clouds look white.' },
           middle: { zh: '雲滴和光波差不多大，會把每種顏色一樣地散射。所有顏色混在一起，看起來就是白的。', en: 'Cloud drops are about as big as light waves, so they scatter every colour the same. All the colours mixed together look white.' },
           big: {
-            zh: '雲滴和陽光的波長差不多大，會把每種顏色一樣地散射，所以雲看起來是白的。雲變厚時，陽光透不過來，雲就變成灰色。有霾或灰塵時，雲還可能變黃、變橘或變紅。',
-            en: 'Cloud droplets are about the same size as the waves of sunlight, so they scatter all colours equally and the cloud looks white. When a cloud gets thick, less sunlight gets through, so it looks grey. Haze and dust can make clouds look yellow, orange or red.',
+            zh: '雲滴和陽光的波長差不多大，會把每種顏色一樣地散射，所以雲看起來是白的。雲變厚時，陽光變少或透不過來，雲就變成灰色。有霾或灰塵時，雲還可能變黃、變橘或變紅。',
+            en: 'Cloud droplets are about the same size as the waves of sunlight, so they scatter all colours equally and the cloud looks white. When a cloud gets thick, the sunlight through it dims or is blocked, so it looks grey. Haze and dust can make clouds look yellow, orange or red.',
           },
         },
       },
@@ -888,8 +888,8 @@ export const TOPICS: Topic[] = [
           little: { zh: '小雨滴是圓圓的，像一顆小球。', en: 'Small raindrops are round, like tiny balls.' },
           middle: { zh: '雨滴不是眼淚的形狀。小雨滴的水會緊緊黏在一起，變成圓球。', en: 'Raindrops are not shaped like tears. In a small drop, the water clings together into a round ball.' },
           big: {
-            zh: '很多人以為雨滴像眼淚，其實不是。水有表面張力，像一層皮把水黏在一起。所以小於 1 毫米的小雨滴，都是圓圓的。',
-            en: "Many people think raindrops look like tears, but they don't. Water has surface tension, which works like a skin that holds the water together. So small raindrops, under 1 millimetre in size, stay round.",
+            zh: '很多人以為雨滴像眼淚，其實不是。水有表面張力，讓水分子緊緊黏在一起。所以小於 1 毫米的小雨滴，都是圓圓的。',
+            en: "Many people think raindrops look like tears, but they don't. Water has surface tension, which makes its molecules cling together. So small raindrops, under 1 millimetre in size, stay round.",
           },
         },
       },
