@@ -281,7 +281,6 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
   },
   "parking-tower": {
     en: { id: "voYdl7IFZsM", title: "I climbed inside a giant robotic parking garage", channel: "Tom Scott", seconds: 275 },
-    zh: { id: "6xp1oxf-CWw", title: "工頭冷知識-機械停車位內部空間大解密", channel: "工程圖輯隊-新北工務局", seconds: 77 },
   },
   "reservoir": {
     en: { id: "q5DZcEl2zCw", title: "What is a dam? - Icon Water Education Videos", channel: "Icon Water", seconds: 101 },

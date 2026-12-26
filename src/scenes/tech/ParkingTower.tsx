@@ -27,6 +27,25 @@ const COLORS = ['#E0463A', '#2F6FD6', '#2E8B57', '#F2A541', '#8A5CC2', '#3FA7B5'
 const HIGHLIGHT = '#E8A33A'
 const INK = '#33475B'
 
+// The Ferris-wheel tower's chain loop: straight sides from y 142 to 194 at x 538 and 598, joined by half
+// circles of radius 30. loopPoint(u) is the point a share u (0 to 1) of the way round, clockwise from the top.
+const LOOP_STEPS = 48
+const PALLETS = [0, 1, 2, 3, 4, 5]
+function loopPoint(u: number): [number, number] {
+  const r = 30, side = 52, arc = Math.PI * r, total = 2 * side + 2 * arc
+  let d = (((u % 1) + 1) % 1) * total
+  if (d < arc / 2) { const a = d / r; return [568 + r * Math.sin(a), 142 - r * Math.cos(a)] }
+  d -= arc / 2
+  if (d < side) return [598, 142 + d]
+  d -= side
+  if (d < arc) { const a = d / r; return [568 + r * Math.cos(a), 194 + r * Math.sin(a)] }
+  d -= arc
+  if (d < side) return [538, 194 - d]
+  d -= side
+  const a = d / r
+  return [568 - r * Math.cos(a), 142 - r * Math.sin(a)]
+}
+
 // A car seen from the side, standing on y. Its middle is at x.
 function Car({ x, y, color }: { x: number; y: number; color: string }) {
   return (
@@ -149,16 +168,29 @@ export default function ParkingTower({ focus }: SceneProps) {
         <text x={435} y={242} textAnchor="middle" fontSize="13" fontWeight="800" fill={INK}>像把書放上書架</text>
         <text x={435} y={258} textAnchor="middle" fontSize="13" fontWeight="800" fill={INK}>Like a book on a shelf</text>
 
-        <text x={568} y={84} textAnchor="middle" fontSize="13" fontWeight="800" fill={INK}>摩天輪式</text>
-        <text x={568} y={100} textAnchor="middle" fontSize="13" fontWeight="800" fill={INK}>Ferris-wheel type</text>
+        <text x={568} y={66} textAnchor="middle" fontSize="13" fontWeight="800" fill={INK}>摩天輪式</text>
+        <text x={568} y={82} textAnchor="middle" fontSize="13" fontWeight="800" fill={INK}>Ferris-wheel type</text>
+        {/* Drawn 1.4 times bigger, so the cars on it can be seen. */}
+        <g transform="translate(568 176) scale(1.4) translate(-568 -168)">
         <rect x={538} y={112} width={60} height={112} rx={30} fill="none" stroke="#6B7785" strokeWidth="4" />
-        <motion.g initial={false} animate={lift && !still ? { rotate: 360 } : { rotate: 0 }}
-          transition={lift && !still ? { duration: 8, repeat: Infinity, ease: 'linear' } : fade}>
-          {[0, 60, 120, 180, 240, 300].map((a) => (
-            <rect key={a} x={568 - 11 + 30 * Math.sin((a * Math.PI) / 180)} y={168 - 4 - 40 * Math.cos((a * Math.PI) / 180)}
-              width={22} height={8} rx={2} fill={HIGHLIGHT} />
-          ))}
-        </motion.g>
+        {/* The chain loop, and 6 cars on trays that ride round it and stay level, as in a real tower. */}
+        <circle cx={568} cy={142} r={4} fill="#6B7785" />
+        <circle cx={568} cy={194} r={4} fill="#6B7785" />
+        {PALLETS.map((k) => {
+          const pts = Array.from({ length: LOOP_STEPS + 1 }, (_, i) => loopPoint((i + k * (LOOP_STEPS / PALLETS.length)) / LOOP_STEPS))
+          const rest = pts[0]!
+          return (
+            <motion.g key={k} initial={false}
+              animate={lift && !still ? { x: pts.map((q) => q[0]), y: pts.map((q) => q[1]) } : { x: rest[0], y: rest[1] }}
+              transition={lift && !still ? { duration: 12, repeat: Infinity, ease: 'linear' } : fade}>
+              <circle cx={0} cy={0} r={2.5} fill="#6B7785" />
+              <rect x={-0.75} y={0} width={1.5} height={6} fill="#6B7785" />
+              <rect x={-12} y={6} width={24} height={3} rx={1} fill={HIGHLIGHT} />
+              <g transform="translate(0 6) scale(0.34)"><Car x={0} y={0} color={COLORS[k + 1]} /></g>
+            </motion.g>
+          )
+        })}
+        </g>
       </motion.g>
 
       {/* Save space: the same land holds 2 cars flat, or many cars in a tower. */}
