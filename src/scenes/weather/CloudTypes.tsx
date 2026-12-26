@@ -45,10 +45,11 @@ export default function CloudTypes({ focus }: SceneProps) {
           <circle cx="244" cy="230" r="32" />
           <circle cx="268" cy="248" r="18" />
           <rect x="122" y="236" width="160" height="30" rx="6" />
+          {/* The flat bottom, marked; it rises with the cloud. */}
+          <motion.path d="M112 274h176" fill="none" stroke="#FFD23F" strokeWidth="5" strokeLinecap="round" strokeDasharray="10 8"
+            animate={{ opacity: cu ? 1 : 0 }} transition={{ duration: 0.4 }} />
         </motion.g>
       </motion.g>
-      <motion.path d="M112 274h176" stroke="#FFD23F" strokeWidth="5" strokeLinecap="round" strokeDasharray="10 8"
-        animate={{ opacity: cu ? 1 : 0 }} transition={{ duration: 0.4 }} />
       {/* Stratus: a low, flat, grey blanket. */}
       <motion.rect x={40} y={316} width={360} height={34} rx={17} fill="#C3CCD6"
         animate={{ opacity: layers ? 1 : 0.85 }} transition={{ duration: 0.5 }} />

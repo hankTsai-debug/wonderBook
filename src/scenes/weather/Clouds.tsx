@@ -27,12 +27,11 @@ export default function Clouds({ focus }: SceneProps) {
       <rect width="640" height="420" fill="#3F78BE" />
       {/* Cirrus: high, thin wisps. */}
       <motion.g {...drift(20, 14)}>
-        <motion.g animate={{ opacity: 0.7 }} transition={{ duration: 0.6 }}
-          stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" fill="none">
+        <g opacity={0.7} stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" fill="none">
           <path d="M340 70c40-24 90-30 130-14" />
           <path d="M400 86c50-20 110-22 160-4" />
           <path d="M470 54c30-14 70-16 100-6" />
-        </motion.g>
+        </g>
       </motion.g>
       {/* Cumulus: a puffy heap. */}
       <motion.g {...drift(14, 10)}>
@@ -45,8 +44,7 @@ export default function Clouds({ focus }: SceneProps) {
         </motion.g>
       </motion.g>
       {/* Stratus: a flat, wide layer. */}
-      <motion.rect x={30} y={328} width={580} height={36} rx={18} fill="#DDE6F2"
-        animate={{ opacity: 0.85 }} transition={{ duration: 0.6 }} />
+      <rect x={30} y={328} width={580} height={36} rx={18} fill="#DDE6F2" opacity={0.85} />
       {zoom && (
         <motion.g
           initial={{ scale: still ? 1 : 0.2, opacity: still ? 1 : 0 }} animate={{ scale: 1, opacity: 1 }}

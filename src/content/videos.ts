@@ -377,6 +377,11 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
   },
   // Three of the four weather topics added 2026-12-27, each from the page's own publisher (NASA, NASA Space Place, NOAA),
   // checked with oEmbed only; the length is read from the publisher's own MP4 of the same video. 大陸冷氣團 has none yet.
+  // 2026-12-27: Hank approved both. Checked with oEmbed; lengths from each video's watch page. The zh one is the CWA's own, linked from its 氣候百問.
+  "cold-air-mass": {
+    en: { id: "kvk-hBFnBTI", title: "What are air masses?", channel: "Met Office - UK Weather", seconds: 276 },
+    zh: { id: "_j976P4TpG8", title: "氣象局影音白板--氣團短片", channel: "CWA氣象署", seconds: 105 },
+  },
   "raindrop-shape": {
     en: { id: "46otS0Wjz-E", title: "NASA | Anatomy of a Raindrop", channel: "NASA Goddard", seconds: 170 },
   },

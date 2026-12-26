@@ -15,7 +15,6 @@ const SKY_SPACEPLACE = 'https://spaceplace.nasa.gov/blue-sky/en/'
 const SKY_METOFFICE = 'https://weather.metoffice.gov.uk/learn-about/weather/optical-effects/why-is-the-sky-blue'
 const RAINDROP_GPM = 'https://gpm.nasa.gov/science/anatomy-of-a-raindrop'
 const RAINDROP_GPM_FAQ = 'https://gpm.nasa.gov/resources/faq/are-raindrops-really-shaped-teardrops'
-const RAINDROP_USGS = 'https://www.usgs.gov/water-science-school/science/are-raindrops-shaped-teardrops'
 // 中央氣象署 氣候百問 (the answer loads under the list page at its #id)
 const CWA_MONSOON_WINTER = 'https://www.cwa.gov.tw/V8/C/K/Encyclopedia/climate/climate6_list.html#climate6-03'
 const CWA_RAIN_REGIONS = 'https://www.cwa.gov.tw/V8/C/K/Encyclopedia/climate/climate2_list.html#climate2-08'
@@ -257,7 +256,7 @@ export const TOPICS: Topic[] = [
         focus: 'white',
         source: CLOUD_COLOR,
         text: {
-          little: { zh: '雲滴把每種顏色都彈開，所以雲是白的。', en: 'Cloud drops bounce back all colours, so clouds look white.' },
+          little: { zh: '雲滴把每種顏色都彈開，所以雲是白的。', en: 'Cloud drops bounce every colour alike, so clouds look white.' },
           middle: { zh: '雲滴和光波差不多大，會把每種顏色一樣地散射。所有顏色混在一起，看起來就是白的。', en: 'Cloud drops are about as big as light waves, so they scatter every colour the same. All the colours mixed together look white.' },
           big: {
             zh: '雲滴和陽光的波長差不多大，會把每種顏色一樣地散射，所以雲看起來是白的。雲變厚時，陽光變少或透不過來，雲就變成灰色。有霾或灰塵時，雲還可能變黃、變橘或變紅。',
@@ -849,7 +848,7 @@ export const TOPICS: Topic[] = [
         focus: 'levels',
         source: CWA_COLD_LEVELS,
         text: {
-          little: { zh: '臺北冷到 10 度或更低，就叫寒流。', en: '10 °C or colder in Taipei means a cold wave.' },
+          little: { zh: '寒流來，臺北會冷到 10 度或更低。', en: 'A cold wave makes Taipei 10 °C or colder.' },
           middle: { zh: '氣象署看臺北一天最冷的溫度，替冷空氣分等級。降到 10 度或更低，就叫寒流。', en: "Taiwan's weather agency grades cold air by Taipei's lowest temperature of the day. At 10 °C or colder, it is called a cold wave." },
           big: {
             zh: '冷氣團來時，氣象署用臺北一天的最低溫來分等級。降到 14 度以下叫大陸冷氣團，12 度以下叫強烈大陸冷氣團。10 度或更低，就是寒流。',
@@ -862,8 +861,8 @@ export const TOPICS: Topic[] = [
       focus: 'monsoon',
       source: PTS_HEHUAN_SNOW,
       text: {
-        zh: '冷氣團來時，如果又有水氣，3000 公尺以上的高山就可能下雪。2020 年 1 月，合歡山的雪最深積到 10 公分。山頂的氣象站，量到零下 2 到 3 度。',
-        en: 'When cold air comes and there is also enough moisture, mountains over 3,000 metres high can get snow. In January 2020, snow on Hehuanshan was up to 10 centimetres deep. The weather station on its top measured −2 to −3 °C.',
+        zh: '冷氣團來時，如果又有水氣，3000 公尺以上的高山就可能下雪。2020 年 1 月，合歡山的雪最深積到 10 公分。山頂的氣象站，量到大約零下 2 度。',
+        en: 'When cold air comes and there is also moisture, mountains over 3,000 metres high can get snow. In January 2020, snow on Hehuanshan was up to 10 centimetres deep. The weather station on its top measured about −2 °C.',
       },
     },
     quiz: {
@@ -907,13 +906,13 @@ export const TOPICS: Topic[] = [
       },
       {
         focus: 'break',
-        source: RAINDROP_USGS,
+        source: RAINDROP_GPM,
         text: {
           little: { zh: '太大的雨滴會裂開，變成幾顆小雨滴。', en: 'Very big raindrops break apart into smaller drops.' },
           middle: { zh: '雨滴越大，落得越快，被空氣壓得越扁。太大時，它就破掉，變成幾顆小雨滴。', en: 'The bigger a drop is, the faster it falls and the flatter it gets. When it gets too big, it bursts into smaller drops.' },
           big: {
-            zh: '雨滴的形狀，是表面張力和空氣在拔河。雨滴半徑超過大約 4.5 毫米，就會很快變得像降落傘。接著它就破掉，變成幾顆比較小的雨滴。',
-            en: "A raindrop's shape is a tug-of-war between surface tension and the air. When its radius grows past about 4.5 millimetres, it quickly turns into a shape like a parachute. Then it breaks up into smaller drops.",
+            zh: '雨滴越大，掉得越快，底下的空氣也推得越用力。雨滴長到超過大約 4.5 毫米，就會被推成像降落傘的形狀。最後它破掉，變成幾顆比較小的雨滴。',
+            en: "The bigger a raindrop, the faster it falls, and the harder the air pushes on its bottom. A drop that grows larger than about 4.5 millimetres is pushed into a shape like a parachute. In the end it breaks up into smaller drops.",
           },
         },
       },
@@ -973,7 +972,7 @@ export const TOPICS: Topic[] = [
           middle: { zh: '日出和日落時，陽光要穿過更厚的空氣。藍光在路上被散射掉，剩下紅光和橘光。', en: 'At sunrise and sunset, sunlight passes through much more air. The blue is scattered away on the way, leaving red and orange.' },
           big: {
             zh: '日出和日落時，太陽很低，陽光要穿過更厚的大氣層。走得越遠，藍光被散射掉越多。剩下波長比較長的紅光和橘光，讓天空變得紅紅的。',
-            en: 'At sunrise and sunset, the Sun is low, so its light passes through a thicker layer of atmosphere. The farther it travels, the more blue light is scattered away. The longer red and orange waves are left, and they colour the sky.',
+            en: 'At sunrise and sunset, the Sun is low, so its light passes through a thicker layer of atmosphere. The farther it travels, the more blue light is scattered away. The longer red and orange waves are left, and they turn the sky red and orange.',
           },
         },
       },
@@ -1008,7 +1007,7 @@ export const TOPICS: Topic[] = [
           little: { zh: '積雲白白蓬蓬的，像一團團棉花。', en: 'Cumulus clouds are white and fluffy, like cotton balls.' },
           middle: { zh: '積雲像一團團白色的棉花，邊緣很清楚。它們的底部通常是平的。', en: 'Cumulus clouds look like white cotton balls with sharp edges. Their bottoms are usually flat.' },
           big: {
-            zh: '積雲像一團團白色的棉花，邊緣很清楚。它們是熱空氣往上升時形成的。空氣升到某個高度，水氣就凝結，所以雲的底部平平的。',
+            zh: '積雲像一團團白色的棉花，邊緣很清楚。看到積雲，就表示有熱空氣在往上升。空氣升到某個高度，水氣就凝結，所以雲的底部平平的。',
             en: 'Cumulus clouds look like white cotton balls with sharp edges. They show warm air rising. Their flat bottoms are at the height where water vapour in the rising air condenses.',
           },
         },

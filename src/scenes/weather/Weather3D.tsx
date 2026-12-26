@@ -115,6 +115,8 @@ const tufts = (spots: [number, number][], h = 0.32) => spots.flatMap(([x, z], i)
 const CLOUD_PUFFS: [number, number, number, number][] = [[0, 0, 0, 1.6], [1.6, -0.3, 0.2, 1.2], [-1.6, -0.35, 0, 1.15], [0.7, 0.8, -0.2, 1.1], [-0.8, 0.6, 0.3, 1],
   [2.8, -0.6, 0, 0.8], [-2.8, -0.6, 0.1, 0.75], [0.2, 0.25, 0.9, 0.9], [-0.3, 0.1, -0.9, 0.95], [1.9, 0.35, -0.4, 0.75], [-1.9, 0.2, 0.5, 0.7], [3.5, -0.75, 0.2, 0.5], [-3.5, -0.75, -0.1, 0.45], [0.9, 1.35, 0.2, 0.6]]
 const CLOUD = once(() => merge(CLOUD_PUFFS.map(([x, y, z, r]) => ball(r, [x, y, z], 1, 32))))
+// One shared ball for the 10 blue sparks round the setting sun (each keeps its own material, to fade on its own).
+const SPARK = once(() => new SphereGeometry(0.36, 12, 8))
 const CLOUD_BASE = once(() => ball(1, [0, -0.85, 0], [3.9, 0.35, 1.5], 40))
 
 /** A puffy cloud: many round puffs, with a flat, slightly shaded bottom like real fair-weather clouds. */
@@ -1024,7 +1026,7 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
 
       {/* the real shape of a raindrop, in a magnifying ring beside the rain: a small drop is round, a bigger drop is
           flattened underneath like a bun (not a teardrop), and a very big drop blows open like a bag and breaks up */}
-      {s('raindrop-shape', [-13.8, 6, -3], <group scale={1.35}>
+      {s('raindrop-shape', [-12.6, 7.6, -4], <group scale={1.35}>
         <mesh><torusGeometry args={[2.3, 0.12, 12, 64]} /><meshStandardMaterial color="#3F5873" /></mesh>
         <mesh position={[0, 0, -0.1]}><circleGeometry args={[2.25, 48]} /><meshBasicMaterial color="#EAF6FF" transparent opacity={0.75} /></mesh>
         <mesh geometry={DROPLETS()}><meshStandardMaterial color="#4FA3E8" roughness={0.2} /></mesh>
@@ -1038,7 +1040,7 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
         <mesh><sphereGeometry args={[2.2, 40, 28]} /><meshBasicMaterial color="#FF8A3D" /></mesh>
         <mesh position={[0, 0, -0.5]}><circleGeometry args={[3.6, 48]} /><meshBasicMaterial color="#FFC27A" transparent opacity={0.55} /></mesh>
         {Array.from({ length: 10 }, (_, i) => (
-          <mesh key={i} ref={(m) => { scatter.current[i] = m }}><sphereGeometry args={[0.36, 12, 8]} /><meshBasicMaterial color="#3F8FFF" transparent opacity={0.8} depthWrite={false} /></mesh>
+          <mesh key={i} ref={(m) => { scatter.current[i] = m }} geometry={SPARK()}><meshBasicMaterial color="#3F8FFF" transparent opacity={0.8} depthWrite={false} /></mesh>
         ))}
       </>)}
 

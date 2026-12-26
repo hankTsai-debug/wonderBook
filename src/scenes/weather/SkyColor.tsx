@@ -57,7 +57,7 @@ export default function SkyColor({ focus }: SceneProps) {
       {/* blue: blue light bounces off the bits of air in all directions; red and yellow go on. */}
       <motion.g animate={{ opacity: blue ? 1 : 0 }} transition={{ duration: 0.5 }}>
         <path d="M112 92L440 260" stroke="#FFFFFF" strokeWidth="8" strokeLinecap="round" opacity="0.9" />
-        <path d="M440 260L600 342" stroke="#FFB347" strokeWidth="8" strokeLinecap="round" />
+        <path d="M440 260L600 342" stroke="#FFF6D6" strokeWidth="8" strokeLinecap="round" opacity="0.9" />
         {AIR.map(([x, y], i) => (
           <g key={x}>
             {OUT.map((a) => (
