@@ -835,8 +835,8 @@ export const TOPICS: Topic[] = [
         text: {
           little: { zh: '太空人洗頭，用不必沖掉的洗髮精。', en: 'Astronauts use a shampoo that needs no rinsing.' },
           middle: {
-            zh: '把洗髮精抹在頭上，用力搓一搓。再用毛巾擦乾，讓頭髮自己乾。',
-            en: 'They rub the shampoo into their hair. Then they dry it with a towel and let it air-dry.',
+            zh: '把洗髮精抹在頭上，用力搓一搓，不用沖水。再用毛巾擦乾，讓頭髮自己乾。',
+            en: 'They rub the shampoo hard into their hair, with no rinsing. Then they dry it with a towel and let it air-dry.',
           },
           big: {
             zh: '洗頭不用沖水：抹上洗髮精、用力按摩頭皮，再用毛巾擦乾。掉下來的頭髮會飄走，可能被吸進鼻子，或刺激眼睛。',

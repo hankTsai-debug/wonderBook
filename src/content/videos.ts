@@ -317,6 +317,10 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
   "space-clean": {
     en: { id: "3bCoGC532p8", title: "Chris Hadfield Brushes his Teeth in Space", channel: "Canadian Space Agency", seconds: 191 },
   },
+  // 2026-12-27: Hank chose a science-centre video, as NASA, CSA and ESA have none on this. Checked with oEmbed; length from the watch page.
+  "space-writing": {
+    en: { id: "XecbrPaI3Rw", title: "The Myth of the Space Pen", channel: "National Space Centre", seconds: 112 },
+  },
   "sound-on-mars": {
     en: { id: "GHenFGnixzU", title: "NASA's Perseverance Rover Captures the Sounds of Mars", channel: "NASA Jet Propulsion Laboratory", seconds: 196 },
   },
