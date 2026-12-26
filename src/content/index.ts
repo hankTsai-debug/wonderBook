@@ -14,5 +14,8 @@ export * from './types.ts'
 
 export const TOPICS = [...space, ...ocean, ...animals, ...weather, ...dinosaurs, ...body, ...physics, ...earth, ...tech]
 
-export const topicsIn = (category: CategoryId) => TOPICS.filter((t) => t.category === category)
+/** The topics on a shelf, and in its 3D world: not the ones inside another topic. */
+export const topicsIn = (category: CategoryId) => TOPICS.filter((t) => t.category === category && !t.inside)
+/** The topics inside a topic, shown as tiles on its page (太空站's sleeping, toilet, ...). */
+export const topicsInside = (parentId: string) => TOPICS.filter((t) => t.inside === parentId)
 export const findTopic = (id: string) => TOPICS.find((t) => t.id === id)

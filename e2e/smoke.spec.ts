@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
-import { type CategoryId, topicsIn } from '../src/content/index.ts'
+import { type CategoryId, TOPICS, topicsIn, topicsInside } from '../src/content/index.ts'
 import { TOURS } from '../src/scenes/worldNames.ts'
 
 test('a child opens Space, steps through facts, switches to 3D and answers the quiz', async ({ page }) => {
@@ -63,13 +63,57 @@ test('every topic page opens and shows its scene without errors', async ({ page 
     const topics = await page.locator('nav.tiles a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
     // The page shows exactly the topics in src/content (the unit test checks the planned count per category).
     expect(topics, String(c)).toEqual(topicsIn(c!.slice(1) as CategoryId).map((t) => `#${t.id}`))
-    for (const t of topics) {
+    // A topic page lists the topics inside it (太空站裡面); those open from there, so they are visited too.
+    for (let i = 0; i < topics.length; i++) {
+      const t = topics[i]!
       await page.goto(`/${t}`)
       await expect(page.locator('.stage svg.scene'), String(t)).toBeVisible()
+      const inside = await page.locator('nav.inside a.tile').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
+      expect(inside, String(t)).toEqual(topicsInside(t.slice(1)).map((x) => `#${x.id}`))
+      topics.push(...inside)
       for (let i = 0; i < 2; i++) await page.getByRole('button', { name: /下一個 Next/ }).click()
     }
   }
   expect(errors).toEqual([])
+})
+
+test('topics inside the space station show on its page, not on the 宇宙 shelf or in its world; their back link goes to the station', async ({ page }) => {
+  const inside = ['space-food', 'space-sleep', 'space-toilet', 'space-exercise', 'spacesuit']
+  await page.goto('/')
+  await page.getByRole('button', { name: /小小 Little/ }).click()
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/#space')
+  await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
+  await expect(page.locator('nav.tiles .tile[href="#space-station"]')).toHaveCount(1)
+  await expect(page.locator('.street-pin[href="#space-station"]')).toHaveCount(1)
+  for (const id of inside) {
+    await expect(page.locator(`nav.tiles .tile[href="#${id}"]`), id).toHaveCount(0)
+    await expect(page.locator(`.street-pin[href="#${id}"]`), id).toHaveCount(0)
+  }
+  await page.goto('/#space-station')
+  const row = page.getByRole('navigation', { name: /太空站裡面 Inside the space station/ })
+  await expect(row.locator('.tile')).toHaveCount(inside.length)
+  expect(await row.locator('.tile').evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(inside.map((id) => `#${id}`))
+  // Each tile has its picture, its short name, and at 小小 a speaker.
+  for (const img of await row.locator('img').all()) await img.scrollIntoViewIfNeeded()
+  await expect.poll(() => row.locator('img').evaluateAll((imgs) => imgs.every((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0))).toBe(true)
+  await expect(row.locator('.tile[href="#spacesuit"] .zh')).toHaveText('太空衣')
+  await expect(row.locator('.tile-say')).toHaveCount(inside.length)
+  await row.locator('.tile[href="#space-sleep"]').click()
+  await expect(page.getByRole('heading', { name: /在太空睡覺/ })).toBeVisible()
+  // Back goes to the station, not to the shelf; the next topic is the next one inside the station.
+  const back = page.locator('.topic-bar .back')
+  await expect(back).toHaveAttribute('href', '#space-station')
+  await expect(back).toHaveText(/太空站 Space station/)
+  await expect(page.locator('.next-topic')).toHaveAttribute('href', '#space-toilet')
+  await page.goto('/#spacesuit')
+  await expect(page.locator('.next-topic')).toHaveAttribute('href', '#space-food')
+  await back.click()
+  await expect(page.getByRole('heading', { name: /國際太空站/ })).toBeVisible()
+  // A topic with nothing inside shows no such row; every topic inside another is found from its parent.
+  await page.goto('/#mars')
+  await expect(page.locator('nav.inside')).toHaveCount(0)
+  expect(TOPICS.filter((t) => t.inside).map((t) => t.id).sort()).toEqual([...inside].sort())
 })
 
 test('a video loads nothing from YouTube until a child taps play', async ({ page }) => {
@@ -394,7 +438,8 @@ test('in space, the names round the Earth hold their places and never cover the 
   await page.waitForTimeout(2000)
   // The planets keep going round (no mouse on the picture). Each name, and the point of each thin line at its thing.
   const read = () => page.evaluate(() => {
-    const ids = ['the-moon', 'space-station', 'space-food', 'rocket', 'solar-eclipse']
+    // 太空食物 is inside the station now (on its page), not in the world.
+    const ids = ['the-moon', 'space-station', 'rocket', 'solar-eclipse']
     return ids.map((id) => {
       const r = document.querySelector(`.street-pin[href="#${id}"]`)!.getBoundingClientRect()
       const dot = document.querySelector(`.street-lines g[data-id="${id}"] circle`)!.getBoundingClientRect()

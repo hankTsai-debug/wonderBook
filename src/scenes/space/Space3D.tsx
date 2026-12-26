@@ -4,12 +4,13 @@ import { useReducedMotion } from 'motion/react'
 import { type ReactNode, type RefObject, useEffect, useMemo, useRef } from 'react'
 import { AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, type Group, type Mesh, SRGBColorSpace, Vector3 } from 'three'
 import { NAMES } from '../worldNames.ts'
-import { BubbleLinks, Bubbles, Egg, type Pins, Point, Rod, Spot, useHold, type V3, Glints } from '../world3d.tsx'
+import { BubbleLinks, Bubbles, type Pins, Point, Rod, Spot, useHold, type V3, Glints } from '../world3d.tsx'
 import WorldHint from '../WorldHint.tsx'
 
 // 宇宙 shelf page: a solar system in 3D, not to scale. Each thing is a topic: the Sun, Mars,
-// Saturn, the Moon, the space station, a rocket, a comet, a far star, the Moon's shadow (eclipse)
-// and an astronaut eating by the station. The planets go round slowly; while a finger or the mouse
+// Saturn, the Moon, the space station, a rocket, a comet, a far star and the Moon's shadow
+// (eclipse). The topics inside the station (space food, sleeping, ...) are on the station's page, not
+// here. The planets go round slowly; while a finger or the mouse
 // is on the picture everything stops, so a small child can tap a bubble.
 
 const names = NAMES.space
@@ -22,13 +23,13 @@ const PLANETS: [string, number, number, number, number][] = [
 const EARTH = 2, MARS = 3, SATURN = 5
 const SPEED = 0.1
 // Bubbles of things that go round follow them; the Sun and the far star stand still.
-const FOLLOW = new Set(['mars', 'saturn-rings', 'the-moon', 'space-station', 'space-food', 'rocket', 'comets', 'solar-eclipse'])
+const FOLLOW = new Set(['mars', 'saturn-rings', 'the-moon', 'space-station', 'rocket', 'comets', 'solar-eclipse'])
 const LIFT: Record<string, number> = { 'solar-system': 1.2, stars: 1 }
-// Five small things go round the small Earth. Their bubbles sit in a fixed ring round the Earth (px
+// Four small things go round the small Earth. Their bubbles sit in a fixed ring round the Earth (px
 // from its middle, to each bubble's arrow), and a thin line joins each bubble to its thing, so the
 // bubbles do not jump about as the Moon and the station go round, and do not cover them.
 const FAN: Record<string, [number, number]> = {
-  rocket: [0, -78], 'the-moon': [-122, -28], 'space-station': [122, -28], 'solar-eclipse': [-112, 92], 'space-food': [112, 92],
+  rocket: [0, -78], 'the-moon': [-122, -28], 'space-station': [122, -28], 'solar-eclipse': [-112, 92],
 }
 // Their spots sit at the Earth's middle, so this is the Earth's middle.
 const ANCHOR = Object.fromEntries(Object.keys(FAN).map((id) => [id, [0, 0, 0] as V3]))
@@ -269,11 +270,6 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
             {[-0.3, 0.3].map((x) => <mesh key={x} position={[x, 0.15, 0]}><boxGeometry args={[0.12, 0.25, 0.01]} /><meshStandardMaterial color="#F2F5F8" /></mesh>)}
           </group>
         ))}
-        {s('space-food', [0, 0, 0], (
-          <group>
-            <SpaceFood station={station} />
-          </group>
-        ))}
         {s('rocket', [0, 0, 0], (
           <group ref={rocket}>
             <Rod p={[0, 0, 0]} h={1} r={0.22} c="#FFFFFF" />
@@ -315,28 +311,6 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
 
       <Bubbles spots={spots} live={live} pins={pins} lift={LIFT} anchor={ANCHOR} follow={FOLLOW} fan={FAN} small={FOLLOW} />
     </>
-  )
-}
-
-/** The astronaut floats a little behind the station and goes round the Earth with it. */
-function SpaceFood({ station }: { station: RefObject<Group | null> }) {
-  const g = useRef<Group>(null)
-  useFrame(() => {
-    if (g.current && station.current) g.current.position.copy(station.current.position).add(new Vector3(0.9, -0.6, 0.6))
-  })
-  return (
-    <group ref={g}>
-      {/* a white suit with a backpack, a helmet with a gold visor, arms and legs, and a food pouch */}
-      <Egg s={[0.2, 0.26, 0.17]} c="#FFFFFF" />
-      <mesh position={[-0.17, 0.03, 0]}><boxGeometry args={[0.12, 0.34, 0.28]} /><meshStandardMaterial color="#DDE3EA" /></mesh>
-      <mesh position={[0, 0.4, 0]}><sphereGeometry args={[0.19, 28, 20]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
-      <Egg s={[0.08, 0.12, 0.14]} p={[0.13, 0.4, 0]} c="#E0B04F" />
-      <Rod p={[0.17, 0.05, 0.16]} h={0.28} r={0.06} c="#FFFFFF" rz={-1} />
-      <Rod p={[0.05, -0.05, -0.18]} h={0.28} r={0.06} c="#FFFFFF" rz={0.4} />
-      {[0.08, -0.08].map((z) => <Rod key={z} p={[0.04, -0.36, z]} h={0.32} r={0.07} c="#FFFFFF" rz={0.25} />)}
-      <mesh position={[0.32, 0.17, 0.16]}><boxGeometry args={[0.16, 0.2, 0.05]} /><meshStandardMaterial color="#E6261F" /></mesh>
-      <mesh position={[0.32, 0.29, 0.16]}><boxGeometry args={[0.06, 0.05, 0.05]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
-    </group>
   )
 }
 

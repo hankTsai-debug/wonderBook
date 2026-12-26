@@ -47,9 +47,15 @@ for (const shelf of shelves) {
   const world = page.locator('.street3d')
   if (await world.waitFor({ timeout: 20_000 }).then(() => true, () => false)) await shoot(shelf, world, 5000)
   else console.warn(`${shelf}: no 3D world, so no shelf picture`)
-  for (const t of topics) {
+  // A topic page can list topics inside it (太空站裡面): those are not on the shelf, so they are
+  // found here and shot too.
+  for (let i = 0; i < topics.length; i++) {
+    const t = topics[i]
     await page.goto(`${base}#${t}`)
     await shoot(t, page.locator('.stage'), 900)
+    await page.locator('.stage').waitFor({ timeout: 30_000 })
+    const inside = await page.locator('nav.inside a.tile').evaluateAll((as) => as.map((a) => a.getAttribute('href').slice(1)))
+    for (const id of inside) if (!topics.includes(id)) topics.push(id)
   }
 }
 await browser.close()

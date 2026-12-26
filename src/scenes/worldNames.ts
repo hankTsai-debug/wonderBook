@@ -1,5 +1,6 @@
 // Short names for the things in each 3D shelf world: on their bubbles, and on their tiles below the
-// world (see tileName). The topic page shows the full title. A category with an entry here gets a 3D world on its shelf page.
+// world (see tileName). A topic inside another topic (太空睡覺 inside 太空站) is not in the world, but
+// its short name is here too, for its tile on its parent's page. The topic page shows the full title. A category with an entry here gets a 3D world on its shelf page.
 import type { CategoryId } from '../content/types.ts'
 
 type Names = Record<string, [string, string]>
@@ -19,6 +20,9 @@ export const NAMES = {
     'solar-system': ['太陽和行星', 'Sun and planets'], 'the-moon': ['月亮', 'Moon'], mars: ['火星', 'Mars'], stars: ['星星', 'Stars'],
     'space-station': ['太空站', 'Space station'], rocket: ['火箭', 'Rocket'], comets: ['彗星', 'Comet'], 'space-food': ['太空食物', 'Space food'],
     'saturn-rings': ['土星光環', "Saturn's rings"], 'solar-eclipse': ['日食', 'Eclipse'],
+    // Inside the space station, on its page only:
+    'space-sleep': ['在太空睡覺', 'Sleeping'], 'space-toilet': ['太空廁所', 'Space toilet'], 'space-exercise': ['在太空運動', 'Exercise'],
+    spacesuit: ['太空衣', 'Spacesuit'],
   }),
   ocean: names({
     'coral-reef': ['珊瑚礁', 'Coral reef'], 'sea-turtle': ['海龜', 'Sea turtle'], shark: ['大白鯊', 'Shark'], octopus: ['章魚', 'Octopus'],
@@ -71,6 +75,7 @@ const DOT: Record<string, string> = {
   microwave: '爐', 'tap-water': '水', toilet: '桶', 'traffic-light': '燈', elevator: '梯', escalator: '扶', easycard: '卡', 'parking-tower': '塔',
   'utility-pipes': '管', 'phone-call': '機', reservoir: '庫', 'garbage-compactor': '斗', railway: '車', 'high-speed-rail': '鐵', 'tall-building': '樓',
   'solar-system': '陽', 'space-station': '站', rocket: '箭', 'space-food': '食', 'saturn-rings': '環',
+  'space-sleep': '睡', 'space-toilet': '廁', 'space-exercise': '運', spacesuit: '衣',
   'sea-turtle': '龜', shark: '鯊', 'blue-whale': '鯨', clownfish: '丑', dolphin: '豚', seahorse: '馬',
   triceratops: '角', fossils: '石',
   'oceans-continents': '洲', mountains: '山', earthquake: '震',
