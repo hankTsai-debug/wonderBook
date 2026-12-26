@@ -20,6 +20,8 @@ export const RELATED: [string, string][] = [
   ['coral-reef', 'sea-turtle'], // 海龜住在珊瑚礁 Turtles visit reefs
   ['coral-reef', 'octopus'], // 章魚躲在礁石裡 Octopuses hide in reefs
   ['shark', 'sea-turtle'], // 都在海裡游很遠 Both swim far across the sea
+  ['clownfish', 'coral-reef'], // 小丑魚住在珊瑚礁的海葵裡 Clownfish live in anemones on reefs
+  ['dolphin', 'blue-whale'], // 都是用肺呼吸的哺乳動物 Both are mammals that breathe air
   ['blue-whale', 'oceans-continents'], // 藍鯨游遍五大洋 Blue whales swim every ocean
   ['butterfly', 'honeybee'], // 都是會採花的昆蟲 Both are insects that visit flowers
   ['butterfly', 'frog'], // 長大會變身 Both change shape as they grow

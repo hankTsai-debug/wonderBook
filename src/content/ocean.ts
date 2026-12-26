@@ -301,4 +301,304 @@ export const TOPICS: Topic[] = [
       correct: 0,
     },
   },
+  {
+    id: 'jellyfish',
+    category: 'ocean',
+    title: { zh: '水母', en: 'The jellyfish' },
+    scene: 'jellyfish',
+    facts: [
+      {
+        focus: 'water',
+        source: 'https://oceanservice.noaa.gov/facts/jellyfish.html',
+        text: {
+          little: { zh: '水母的身體大多是水。', en: 'A jellyfish is mostly water.' },
+          middle: { zh: '水母的身體大約有百分之九十五是水。離開海水，牠就變成軟軟的一團。', en: 'A jellyfish is about 95 percent water. Out of the sea, it becomes a soft blob.' },
+          big: {
+            zh: '水母的身體只有大約 5% 是固體，其他都是水。牠的身體有三層，中間那層像果凍一樣，又厚又有彈性。',
+            en: 'Only about 5 percent of a jellyfish is solid; the rest is water. Its body has three layers, and the middle one is a thick, stretchy jelly.',
+          },
+        },
+      },
+      {
+        focus: 'brain',
+        source: 'https://oceanservice.noaa.gov/facts/jellyfish.html',
+        text: {
+          little: { zh: '水母沒有腦，也沒有心臟。', en: 'A jellyfish has no brain and no heart.' },
+          middle: { zh: '水母沒有腦、沒有心臟，也沒有血。牠靠一張「神經網」感覺光和氣味。', en: 'Jellyfish have no brain, no heart and no blood. A simple nerve net lets them sense light and smell.' },
+          big: {
+            zh: '水母沒有腦、心臟，也沒有血。牠全身有一張簡單的神經網，讓牠聞得到氣味、感覺得到光，也能做出反應。',
+            en: 'Jellyfish have no brain, no heart and no blood. A simple nerve net lets them smell, sense light and respond to things around them.',
+          },
+        },
+      },
+      {
+        focus: 'tentacles',
+        source: 'https://www.montereybayaquarium.org/animals/animals-a-to-z/sea-nettle',
+        text: {
+          little: { zh: '水母用觸手抓食物。', en: 'A jellyfish catches food with its tentacles.' },
+          middle: { zh: '水母的觸手上有會螫人的細胞。小動物一碰到，就被抓住了。', en: 'A jellyfish’s tentacles have stinging cells. When small animals touch them, they get caught.' },
+          big: {
+            zh: '海刺水母拖著長長的觸手，捕捉漂在海裡的小動物。觸手上布滿刺細胞，一碰到獵物，就讓牠動不了，還會緊緊黏住。',
+            en: 'A sea nettle hunts tiny drifting animals by trailing its long tentacles. They are covered with stinging cells, which stop the prey moving and stick tight.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'tentacles',
+      source: 'https://oceanservice.noaa.gov/facts/jellyfish.html',
+      text: {
+        zh: '水母的消化腔又當胃、又當腸子，而且只有一個開口。吃東西和排出廢物，都是用同一個洞！',
+        en: 'A jellyfish’s simple gut works as both its stomach and its intestine. It has just one opening, so food goes in and waste comes out the same way!',
+      },
+    },
+    quiz: {
+      question: { zh: '水母的身體大多是什麼？', en: 'What is a jellyfish mostly made of?' },
+      answers: [
+        { zh: '水', en: 'Water' },
+        { zh: '骨頭', en: 'Bones' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'clownfish',
+    category: 'ocean',
+    title: { zh: '小丑魚', en: 'The clownfish' },
+    scene: 'clownfish',
+    facts: [
+      {
+        focus: 'mucus',
+        source: 'https://www.nationalgeographic.com/animals/fish/facts/clownfish',
+        text: {
+          little: { zh: '小丑魚住在海葵裡。', en: 'A clownfish lives in a sea anemone.' },
+          middle: { zh: '海葵的觸手會螫魚。小丑魚身上有一層黏液，所以不會被螫。', en: 'A sea anemone’s tentacles sting fish. A clownfish has a coat of slime, so it is not stung.' },
+          big: {
+            zh: '海葵會用有毒的觸手螫魚來吃。小丑魚皮膚上有一層黏液，保護牠不被螫。搬進去以前，牠會先輕輕碰觸手，慢慢適應。',
+            en: 'Sea anemones sting fish and eat them. A layer of mucus on a clownfish’s skin protects it from the sting. Before moving in, it gently touches the tentacles to get used to them.',
+          },
+        },
+      },
+      {
+        focus: 'partners',
+        source: 'https://www.nationalgeographic.com/animals/fish/facts/clownfish',
+        text: {
+          little: { zh: '小丑魚和海葵互相幫忙。', en: 'Clownfish and anemones help each other.' },
+          middle: { zh: '海葵保護小丑魚。小丑魚幫海葵趕走入侵者，也幫牠清潔。', en: 'The anemone keeps the clownfish safe. The clownfish chases off intruders and cleans the anemone.' },
+          big: {
+            zh: '海葵給小丑魚一個安全的家，還有吃剩的食物。小丑魚就幫海葵趕走入侵者，也幫牠清掉身上的寄生蟲。',
+            en: 'The anemone gives the clownfish safety and food scraps. In return, the clownfish drives off intruders and cleans its host, removing parasites.',
+          },
+        },
+      },
+      {
+        focus: 'stripes',
+        source: 'https://www.nationalgeographic.com/animals/fish/facts/clownfish',
+        text: {
+          little: { zh: '小丑魚是橘色的，有白色條紋。', en: 'A clownfish is orange with white stripes.' },
+          middle: { zh: '小丑魚是亮橘色的，身上有三條白色條紋。牠大約 11 公分長。', en: 'Clownfish are bright orange with three white bands. They grow to about 11 centimetres long.' },
+          big: {
+            zh: '最常見的公子小丑魚大約 11 公分長，亮橘色的身上有三條白色條紋。小丑魚一共至少有 30 種，大多住在印度洋、紅海和西太平洋的淺海。',
+            en: 'The best-known clownfish, the clown anemonefish, grows to about 11 centimetres and is bright orange with three white bands. There are at least 30 kinds of clownfish, mostly in shallow parts of the Indian Ocean, Red Sea and western Pacific.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'partners',
+      source: 'https://www.nationalgeographic.com/animals/fish/facts/clownfish',
+      text: {
+        zh: '小丑魚出生的時候，全部都是雄魚。一群小丑魚裡，只有一條會變成雌魚，當上這群的老大。',
+        en: 'All clownfish are born male. They can change, but only to become the leading female of their group.',
+      },
+    },
+    quiz: {
+      question: { zh: '小丑魚為什麼不怕海葵螫？', en: 'Why don’t anemones sting clownfish?' },
+      answers: [
+        { zh: '身上有一層黏液', en: 'A layer of slime on its skin' },
+        { zh: '牠游得很快', en: 'It swims very fast' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'dolphin',
+    category: 'ocean',
+    title: { zh: '海豚', en: 'The dolphin' },
+    scene: 'dolphin',
+    facts: [
+      {
+        focus: 'blowhole',
+        source: 'https://oceanservice.noaa.gov/facts/dolphin.html',
+        text: {
+          little: { zh: '海豚用頭頂的洞呼吸。', en: 'A dolphin breathes through a hole on its head.' },
+          middle: { zh: '海豚不是魚，是哺乳動物。牠用肺呼吸，頭頂的噴氣孔就像鼻子。', en: 'Dolphins are mammals, not fish. They breathe air with lungs, and the blowhole on top works like a nose.' },
+          big: {
+            zh: '海豚一直住在海裡，卻是哺乳動物，不是魚。魚用鰓呼吸，海豚卻用肺呼吸空氣，所以要常常游到海面換氣。頭頂的噴氣孔就是牠的「鼻子」。',
+            en: 'Dolphins live in the sea all the time, but they are mammals, not fish. Fish breathe with gills, but dolphins breathe air with lungs, so they often come up for a breath. The blowhole on top of the head acts as a nose.',
+          },
+        },
+      },
+      {
+        focus: 'sound',
+        source: 'https://www.nationalgeographic.com/animals/mammals/facts/common-bottlenose-dolphin',
+        text: {
+          little: { zh: '海豚用聲音找食物。', en: 'Dolphins find food with sound.' },
+          middle: { zh: '海豚會發出喀喀聲。聲音碰到魚會彈回來，海豚就知道魚在哪裡。', en: 'Dolphins make clicking sounds. The echoes bounce back from fish, showing the dolphin where they are.' },
+          big: {
+            zh: '海豚用「回聲定位」找獵物，一秒鐘最多可以發出 1,000 次喀喀聲。聲音碰到東西會彈回來，告訴海豚它在哪裡、多大、是什麼形狀。',
+            en: 'Dolphins track prey with echolocation, making up to 1,000 clicks a second. The sounds bounce back off objects, telling the dolphin where they are, how big they are and what shape they are.',
+          },
+        },
+      },
+      {
+        focus: 'pod',
+        source: 'https://www.nationalgeographic.com/animals/mammals/facts/common-bottlenose-dolphin',
+        text: {
+          little: { zh: '海豚喜歡成群一起游。', en: 'Dolphins like to swim together in groups.' },
+          middle: { zh: '海豚成群生活，用吱吱聲和口哨聲互相溝通。', en: 'Dolphins live in groups and talk to each other with squeaks and whistles.' },
+          big: {
+            zh: '瓶鼻海豚成群生活，用複雜的吱吱聲和口哨聲互相溝通。牠們游得很快，時速可以超過 29 公里。',
+            en: 'Bottlenose dolphins live in groups and talk with a complex system of squeaks and whistles. They can swim faster than 29 kilometres an hour.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'blowhole',
+      source: 'https://www.nationalgeographic.com/animals/mammals/facts/common-bottlenose-dolphin',
+      text: {
+        zh: '瓶鼻海豚很常浮上海面呼吸，大約一分鐘兩到三次。',
+        en: 'Bottlenose dolphins come up to breathe often, about two or three times a minute.',
+      },
+    },
+    quiz: {
+      question: { zh: '海豚用什麼呼吸？', en: 'What does a dolphin breathe with?' },
+      answers: [
+        { zh: '肺', en: 'Lungs' },
+        { zh: '鰓', en: 'Gills' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'seahorse',
+    category: 'ocean',
+    title: { zh: '海馬', en: 'The seahorse' },
+    scene: 'seahorse',
+    facts: [
+      {
+        focus: 'pouch',
+        source: 'https://www.nationalgeographic.com/animals/fish/facts/seahorses',
+        text: {
+          little: { zh: '海馬寶寶是爸爸生的！', en: 'Seahorse dads give birth to the babies!' },
+          middle: { zh: '海馬媽媽把卵放進爸爸前面的育兒袋。爸爸照顧卵，再把寶寶生出來。', en: 'A mother seahorse puts her eggs into the father’s pouch. He looks after them and gives birth to the babies.' },
+          big: {
+            zh: '在海馬家族裡，懷孕的是爸爸。媽媽把卵放進爸爸的育兒袋，爸爸照顧牠們兩到四週，再生下寶寶。',
+            en: 'In the seahorse family, it is the fathers that get pregnant. The mother puts her eggs into his brood pouch, and he carries the young for two to four weeks.',
+          },
+        },
+      },
+      {
+        focus: 'tail',
+        source: 'https://www.nationalgeographic.com/animals/fish/facts/seahorses',
+        text: {
+          little: { zh: '海馬用尾巴抓住海草。', en: 'A seahorse holds on to seaweed with its tail.' },
+          middle: { zh: '海馬的尾巴像一隻手，可以捲住海草，就不會被海水沖走。', en: 'A seahorse’s tail can grip like a hand. It holds on to seaweed so it does not drift away.' },
+          big: {
+            zh: '海馬的尾巴可以像手一樣抓住東西。牠用尾巴捲住海底的海草，不讓自己漂走。求偶的時候，兩隻海馬也會把尾巴勾在一起。',
+            en: 'A seahorse’s tail can grip things, much like a hand. It holds on to seaweed on the seabed so it does not drift. When courting, two seahorses link tails.',
+          },
+        },
+      },
+      {
+        focus: 'fin',
+        source: 'https://www.nationalgeographic.com/animals/fish/facts/seahorses',
+        text: {
+          little: { zh: '海馬游得很慢。', en: 'Seahorses swim slowly.' },
+          middle: { zh: '海馬不太會游泳。牠背上的小鰭拍得很快，才能慢慢前進。', en: 'Seahorses are not good swimmers. A small fin on the back beats very fast to move them along.' },
+          big: {
+            zh: '海馬是直立著游泳的魚，游得不太好。牠靠背上的鰭快速拍動前進，一秒最多拍 70 次，再用胸前的小鰭控制方向。',
+            en: 'Seahorses swim upright and are poor swimmers. A fin on the back beats up to 70 times a second to push them along, and tiny side fins steer.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'pouch',
+      source: 'https://www.nationalgeographic.com/animals/fish/facts/seahorses',
+      text: {
+        zh: '有些海馬爸爸一次可以生下一千多隻寶寶。',
+        en: 'Some seahorse fathers can give birth to more than a thousand babies at once.',
+      },
+    },
+    quiz: {
+      question: { zh: '誰把海馬寶寶生出來？', en: 'Who gives birth to seahorse babies?' },
+      answers: [
+        { zh: '爸爸', en: 'The father' },
+        { zh: '媽媽', en: 'The mother' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'anglerfish',
+    category: 'ocean',
+    title: { zh: '深海鮟鱇魚', en: 'The deep-sea anglerfish' },
+    scene: 'anglerfish',
+    facts: [
+      {
+        focus: 'lure',
+        source: 'https://www.mbari.org/animal/deep-sea-anglerfish/',
+        text: {
+          little: { zh: '鮟鱇魚媽媽頭上有一盞燈。', en: 'A mother anglerfish has a light on its head.' },
+          middle: { zh: '雌的深海鮟鱇魚頭上有一根「釣竿」，尖端會發光。小魚和小蝦都會被光吸引過來。', en: 'A female deep-sea anglerfish has a “fishing rod” on its head with a glowing tip. Small fish and shrimp are drawn to the light.' },
+          big: {
+            zh: '雌的深海鮟鱇魚，背鰭的第一根刺變成了一根釣竿。尖端有一個小囊，裡面住著會發光的細菌。這個發光的誘餌，會把小魚和小蝦吸引過來。',
+            en: 'In a female deep-sea anglerfish, the first ray of the back fin is shaped like a fishing rod. At its tip is a sac of glowing bacteria. This shining lure draws small fish and crustaceans closer.',
+          },
+        },
+      },
+      {
+        focus: 'dark',
+        source: 'https://www.mbari.org/animal/deep-sea-anglerfish/',
+        text: {
+          little: { zh: '深海鮟鱇魚住在很深很黑的海裡。', en: 'Deep-sea anglerfish live deep down in the dark sea.' },
+          middle: { zh: '深海鮟鱇魚住在幾百到幾千公尺深的海裡。那裡很黑，食物也很少。', en: 'Deep-sea anglerfish live hundreds to thousands of metres down. It is dark there, and food is scarce.' },
+          big: {
+            zh: '深海鮟鱇魚住在約 300 到 4,000 公尺深的海裡，那裡很黑，食物也很少。牠的皮膚黑黑的，會吸收光線，讓牠藏在黑暗裡。',
+            en: 'Deep-sea anglerfish live about 300 to 4,000 metres deep, where it is dark and food is scarce. Their dark skin soaks up light, which helps them hide.',
+          },
+        },
+      },
+      {
+        focus: 'mouth',
+        source: 'https://www.nationalgeographic.com/animals/fish/facts/anglerfish',
+        text: {
+          little: { zh: '深海鮟鱇魚的嘴巴好大！', en: 'A deep-sea anglerfish has a huge mouth!' },
+          middle: { zh: '深海鮟鱇魚有很大的嘴巴和尖尖的牙齒。小魚游近，牠就一口咬住。', en: 'Anglerfish have huge mouths and sharp teeth. When prey comes close, they snap it up.' },
+          big: {
+            zh: '鮟鱇魚的頭很大，嘴巴像彎彎的月亮，裡面有尖尖的透明牙齒。牠的嘴巴和身體都很有彈性，可以吞下比自己大一倍的獵物。',
+            en: 'Anglerfish have large heads and huge crescent-shaped mouths full of sharp, see-through teeth. Their mouths and bodies stretch so much that they can swallow prey twice their size.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'lure',
+      source: 'https://oceanexplorer.noaa.gov/facts/bioluminescence.html',
+      text: {
+        zh: '在海面下 200 到 1,000 公尺深的海裡，大約八成的動物都會自己發光。這些光通常是藍色的，因為藍光在海水裡傳得最好。',
+        en: 'Between 200 and 1,000 metres deep, about 80 percent of the animals make their own light. It is usually blue, because blue light travels best through water.',
+      },
+    },
+    quiz: {
+      question: { zh: '深海鮟鱇魚頭上的燈有什麼用？', en: 'What is the light on a deep-sea anglerfish’s head for?' },
+      answers: [
+        { zh: '把小魚吸引過來', en: 'To bring small fish close' },
+        { zh: '幫牠看路', en: 'To light its way' },
+      ],
+      correct: 0,
+    },
+  },
 ]

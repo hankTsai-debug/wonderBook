@@ -22,7 +22,8 @@ export const NAMES = {
   }),
   ocean: names({
     'coral-reef': ['珊瑚礁', 'Coral reef'], 'sea-turtle': ['海龜', 'Sea turtle'], shark: ['大白鯊', 'Shark'], octopus: ['章魚', 'Octopus'],
-    'blue-whale': ['藍鯨', 'Blue whale'],
+    'blue-whale': ['藍鯨', 'Blue whale'], jellyfish: ['水母', 'Jellyfish'], clownfish: ['小丑魚', 'Clownfish'], dolphin: ['海豚', 'Dolphin'],
+    seahorse: ['海馬', 'Seahorse'], anglerfish: ['深海鮟鱇魚', 'Deep-sea anglerfish'],
   }),
   dinosaurs: names({
     't-rex': ['暴龍', 'T-rex'], triceratops: ['三角龍', 'Triceratops'], fossils: ['化石', 'Fossil'], 'birds-are-dinosaurs': ['鳥是恐龍', 'Birds are dinosaurs'],
@@ -70,7 +71,7 @@ const DOT: Record<string, string> = {
   microwave: '爐', 'tap-water': '水', toilet: '桶', 'traffic-light': '燈', elevator: '梯', escalator: '扶', easycard: '卡', 'parking-tower': '塔',
   'utility-pipes': '管', 'phone-call': '機', reservoir: '庫', 'garbage-compactor': '斗', railway: '車', 'high-speed-rail': '鐵', 'tall-building': '樓',
   'solar-system': '陽', 'space-station': '站', rocket: '箭', 'space-food': '食', 'saturn-rings': '環',
-  'sea-turtle': '龜', shark: '鯊', 'blue-whale': '鯨',
+  'sea-turtle': '龜', shark: '鯊', 'blue-whale': '鯨', clownfish: '丑', dolphin: '豚', seahorse: '馬',
   triceratops: '角', fossils: '石',
   'oceans-continents': '洲', mountains: '山', earthquake: '震',
   tornado: '捲', seasons: '季',

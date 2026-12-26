@@ -10,7 +10,7 @@ import WorldHint from '../WorldHint.tsx'
 
 // 天氣 shelf page: one day over one land. Left to right: the far sea, the harbour and coast, the town, the farmland
 // inland, and the high mountains; and early morning, noon, evening, night. Each weather is where it really happens:
-// a typhoon turns far out at sea; fog lies in the early-morning harbour; a sea breeze turns a wind turbine on the coast;
+// a big typhoon turns far out at sea; fog lies in the early-morning harbour; a sea breeze turns a wind turbine on the coast;
 // vapour rises from the sea into a rain cloud over the coast, and a rainbow stands where the shower ends; fluffy clouds
 // drift over the calm town, where a tree goes through the four seasons. One big thunderstorm stands over the farmland:
 // its lightning strikes a lone tree, its hail bounces off a car on the farm road, and a tornado drops from its back
@@ -20,7 +20,7 @@ import WorldHint from '../WorldHint.tsx'
 const names = NAMES.weather
 const LIFT: Record<string, number> = { 'water-cycle': 0.6, lightning: 0.6, rainbow: 0.4, clouds: 0.6, typhoon: 0.8, seasons: 0.5, aurora: 0.4, tornado: 0.4 }
 const ANCHOR: Record<string, V3> = {
-  'water-cycle': [0, 3.6, 0], lightning: [0, 4.4, 0], aurora: [0, 9, 0], typhoon: [0, 1.8, 0], tornado: [0, 3.2, 0],
+  'water-cycle': [0, 3.6, 0], lightning: [0, 4.4, 0], aurora: [0, 9, 0], typhoon: [0, 4.4, 0], tornado: [0, 3.2, 0],
   wind: [0, 8.6, 0], fog: [0, 3.2, 0], hail: [0, 2.8, 0], snowflake: [0, 8.6, 1.5],
 }
 
@@ -453,12 +453,44 @@ const BRIDGE = once(() => merge([
   ...[-1.25, 1.25].flatMap((z) => [-0.7, 0, 0.7].map((x) => box([0.12, 0.45, 0.12], [x, 0.72, z]))),
   ...[0.6, -0.6].map((x) => at(new TorusGeometry(1.1, 0.12, 8, 32, Math.PI), [x, 0.3, 0], [0, Math.PI / 2, 0], [1, 0.3, 1])),
 ]))
-/** The typhoon's puffs of cloud: inner puffs are a little grey. */
-const TYPHOON = (inner: boolean) => merge([0, 1, 2, 3].flatMap((arm) => Array.from({ length: 9 }, (_, j) => j).filter((j) => (j < 3) === inner).map((j) => {
-  const a = arm * (Math.PI / 2) + j * 0.32, r = 1 + j * 0.55
-  return ball(0.55 + j * 0.08, [Math.cos(a) * r, 0, Math.sin(a) * r], [1, 0.45, 1], 20)
+// The typhoon, seen from the side and a little above: a tall wall of cloud (the eyewall) round a clear eye, and four
+// rain bands that spiral in to it. Going out along a band you turn clockwise, so the bands wind in anticlockwise, as
+// in the north. The bands are white on top and grey underneath, rain falls from them, and the sea below is rough.
+const TY_ARMS = 4, TY_PUFFS = 26
+/** Where each puff of a rain band sits: [x, y, z, radius]. Inner puffs are higher and bigger. */
+const TY_BAND: [number, number, number, number][] = Array.from({ length: TY_ARMS }, (_, arm) => Array.from({ length: TY_PUFFS }, (_, j) => {
+  const a = arm * ((Math.PI * 2) / TY_ARMS) + j * 0.15, k = arm * TY_PUFFS + j
+  // Near the eye a band is two or three puffs wide; out at its end it thins to one. Sizes and places vary a little.
+  const rows = j < 10 ? [-0.45, 0, 0.45] : j < 18 ? [-0.25, 0.25] : [0]
+  return rows.map((d, n) => {
+    const r = 2.5 + j * 0.2 + d + (rnd(k * 5 + n) - 0.5) * 0.25
+    const s = (1.05 - j * 0.022) * (d === 0 ? 1 : 0.8) * (0.8 + rnd(k * 7 + n) * 0.4)
+    return [Math.cos(a) * r, 1.9 - j * 0.045 + (rnd(k * 3 + n) - 0.5) * 0.3, Math.sin(a) * r, s] as [number, number, number, number]
+  })
+}).flat()).flat()
+/** The eyewall: three rings of puffs, one above the other, round the eye. */
+const TY_WALL = once(() => merge([0.6, 1.4, 2.2, 2.9].flatMap((y, k) => Array.from({ length: 22 }, (_, i) => {
+  const a = (i / 22) * Math.PI * 2 + k * 0.15, r = 1.8 + k * 0.12
+  return ball(0.78 - k * 0.06, [Math.cos(a) * r, y, Math.sin(a) * r], [1, 0.85, 1], 11)
+}))))
+const TY_TOPS = once(() => merge(TY_BAND.map(([x, y, z, r]) => ball(r, [x, y, z], [1, 0.62, 1], 11))))
+const TY_BASES = once(() => merge(TY_BAND.map(([x, y, z, r]) => ball(r * 0.95, [x, y - r * 0.4, z], [1.1, 0.3, 1.1], 10))))
+/** Rain: thin grey streaks from under the bands and the eyewall down to the sea. */
+const TY_RAIN = once(() => merge([
+  ...TY_BAND.filter((_, i) => i % 4 === 0).flatMap(([x, y, z, r], i) => [-0.35, 0, 0.35].map((d, j) => {
+    const h = y - r * 0.5
+    return box([0.035, h, 0.035], [x + d * r, h / 2, z + (rnd(i * 3 + j) - 0.5) * r * 0.6])
+  })),
+  ...Array.from({ length: 14 }, (_, i) => {
+    const a = (i / 14) * Math.PI * 2, r = 1.9 + rnd(i + 90) * 0.5
+    return box([0.035, 0.6, 0.035], [Math.cos(a) * r, 0.3, Math.sin(a) * r])
+  }),
+]))
+/** White caps on the rough sea under the storm. */
+const TY_WAVES = once(() => merge(Array.from({ length: 34 }, (_, i) => {
+  const a = rnd(i * 3 + 5) * Math.PI * 2, r = 2.6 + rnd(i * 7 + 1) * 4.6
+  return at(new TorusGeometry(0.35 + rnd(i) * 0.3, 0.05, 4, 16, Math.PI * 0.6), [Math.cos(a) * r, 0.06, Math.sin(a) * r], [-Math.PI / 2, 0, a + 1.2])
 })))
-const TYPHOON_IN = once(() => TYPHOON(true)), TYPHOON_OUT = once(() => TYPHOON(false))
 /** The wind turbine's blade: wide near the hub and thin at the tip, with a red tip. */
 const BLADE = once(() => merge([at(new ConeGeometry(0.24, 2.5, 20), [0, 1.3, 0], [0, 0.35, 0], [1, 1, 0.28])]))
 
@@ -813,15 +845,21 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
         ))}
       </>)}
 
-      {/* a typhoon far out at sea, small on the horizon: a spinning wheel of cloud with a calm eye in the middle */}
-      {s('typhoon', [-27, 1.6, -19], (
-        <group rotation-x={0.35} scale={0.6}>
-          <group ref={storm}>
-            <Part geo={TYPHOON_IN()} c="#E8EEF5" rough={1} />
-            <Part geo={TYPHOON_OUT()} c="#FFFFFF" rough={1} />
-            <mesh><torusGeometry args={[1, 0.35, 16, 48]} /><meshStandardMaterial color="#D6DEE8" /></mesh>
+      {/* a typhoon far out at sea: a tall eyewall round a clear eye, rain bands spiralling in, rain, rough sea, and a thin
+          veil of ice cloud spreading out over the top. The clouds are tipped a little toward us, so the eye shows. */}
+      {s('typhoon', [-23, 0.05, -13], (
+        <group>
+          {/* the dark, rough sea under the storm, and the calmer sea in the eye; these stay flat on the sea */}
+          <mesh rotation-x={-Math.PI / 2} position={[0, 0.02, 0]}><circleGeometry args={[7.6, 48]} /><meshStandardMaterial color="#2E6E9E" roughness={0.4} /></mesh>
+          <mesh rotation-x={-Math.PI / 2} position={[0, 0.04, 0]}><circleGeometry args={[1.2, 32]} /><meshStandardMaterial color="#3F8FD0" roughness={0.3} /></mesh>
+          <mesh geometry={TY_WAVES()}><meshBasicMaterial color="#FFFFFF" transparent opacity={0.75} /></mesh>
+          <group ref={storm} rotation-x={0.14}>
+            <mesh geometry={TY_RAIN()}><meshBasicMaterial color="#8A98AA" transparent opacity={0.55} depthWrite={false} /></mesh>
+            <Part geo={TY_BASES()} c="#9AA7B6" rough={1} shadow={false} />
+            <Part geo={TY_TOPS()} c="#FFFFFF" rough={1} shadow={false} />
+            <Part geo={TY_WALL()} c="#DCE3EC" rough={1} shadow={false} />
+            <mesh rotation-x={-Math.PI / 2} position={[0, 3.55, 0]}><ringGeometry args={[2.7, 8, 48, 1]} /><meshBasicMaterial color="#FFFFFF" transparent opacity={0.28} side={2} depthWrite={false} /></mesh>
           </group>
-          <mesh rotation-x={-Math.PI / 2} position={[0, -0.25, 0]}><circleGeometry args={[0.75, 32]} /><meshStandardMaterial color="#2B6FA8" /></mesh>
         </group>
       ))}
 

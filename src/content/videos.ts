@@ -47,6 +47,26 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     en: { id: "ZFk0xhqT5fQ", title: "Super Sharks! | Amazing Animals! | SciShow Kids", channel: "SciShow Kids", seconds: 262 },
     zh: { id: "uaTV5na0-QE", title: "[4K] 认识动物 - 大白鲨 ( Meet the Animals - Great White Shark) | 海洋 | Animals | Chinese | By Little Fox", channel: "Little Fox Chinese - Stories & Songs for Learners", seconds: 179 },
   },
+  // The five sea animals added 2026-12-26 (Hank's O2), picked from children's channels and checked with oEmbed.
+  "jellyfish": {
+    en: { id: "u9Q9knJlhww", title: "All About Jellyfish for Kids: Jellyfish for Children - FreeSchool", channel: "Free School", seconds: 354 },
+    zh: { id: "cQoJ-Hh-Aok", title: "101動物教室：無腦、無骨、無血的水母《國家地理》雜誌", channel: "國家地理雜誌 National Geographic Magazine", seconds: 235 },
+  },
+  "clownfish": {
+    en: { id: "hwtLABCaZbs", title: "Ocean Clown | Scuba Sam's World | Nat Geo Kids", channel: "Nat Geo Kids", seconds: 147 },
+    zh: { id: "FegVVIK0b0I", title: "世界真奇妙S3【04-Q2：為什麼小丑魚喜歡躲在海葵裡呢？】momokids", channel: "momokids親子台", seconds: 116 },
+  },
+  "dolphin": {
+    en: { id: "hREPV58WNp0", title: "5 Reasons Why Dolphins Are Awesome", channel: "SciShow Kids", seconds: 237 },
+    zh: { id: "yonvTv5GbFs", title: "世界真奇妙S3【12-Q2：海豚在海裡怎麼睡覺呢？】momokids", channel: "momokids親子台", seconds: 118 },
+  },
+  "seahorse": {
+    en: { id: "XqP0xqbnAMU", title: "Seahorse | Amazing Animals | Nat Geo Kids", channel: "Nat Geo Kids", seconds: 76 },
+    zh: { id: "gbHZO4Qs21o", title: "世界真奇妙S2【13-Q2：為什麼公海馬能懷孕生小孩呢？】momokids", channel: "momokids親子台", seconds: 113 },
+  },
+  "anglerfish": {
+    en: { id: "B0PQrkaZ5To", title: "All About Anglerfish", channel: "SciShow Kids", seconds: 197 },
+  },
   "butterfly": {
     en: { id: "V5RSpMQQOpw", title: "How Does a Caterpillar Become a Butterfly? | Amazing Animals | Spring is Here | SciShow Kids", channel: "SciShow Kids", seconds: 238 },
     zh: { id: "0YvVzovUF80", title: "看見自然EP67：蝴蝶的一生", channel: "看見系列", seconds: 382 },
