@@ -5,7 +5,7 @@ import type { SceneProps } from '../types.ts'
 // A parking tower cut open. A lift shaft runs up the middle, with a parking slot on each side of every
 // floor. `drive-in` drives a car onto the metal tray at the bottom; the driver walks out to the family
 // that waits behind the yellow line. `lift` raises the tray and car up the shaft and slides them into the
-// empty slot, next to a bookshelf and a small Ferris-wheel tower. `save-space` compares a flat car park
+// empty slot, next to a bookshelf and a Ferris-wheel tower whose cars hang level from a chain loop. `save-space` compares a flat car park
 // with a tower on the same land. With reduced motion everything stays still at its end position.
 
 const GROUND = 364
@@ -174,8 +174,11 @@ export default function ParkingTower({ focus }: SceneProps) {
         <g transform="translate(568 176) scale(1.4) translate(-568 -168)">
         <rect x={538} y={112} width={60} height={112} rx={30} fill="none" stroke="#6B7785" strokeWidth="4" />
         {/* The chain loop, and 6 cars on trays that ride round it and stay level, as in a real tower. */}
-        <circle cx={568} cy={142} r={4} fill="#6B7785" />
-        <circle cx={568} cy={194} r={4} fill="#6B7785" />
+        {[142, 194].map((cy) => (
+          <g key={cy}>
+            <circle cx={568} cy={cy} r={4} fill="#6B7785" />
+          </g>
+        ))}
         {PALLETS.map((k) => {
           const pts = Array.from({ length: LOOP_STEPS + 1 }, (_, i) => loopPoint((i + k * (LOOP_STEPS / PALLETS.length)) / LOOP_STEPS))
           const rest = pts[0]!
@@ -184,9 +187,9 @@ export default function ParkingTower({ focus }: SceneProps) {
               animate={lift && !still ? { x: pts.map((q) => q[0]), y: pts.map((q) => q[1]) } : { x: rest[0], y: rest[1] }}
               transition={lift && !still ? { duration: 12, repeat: Infinity, ease: 'linear' } : fade}>
               <circle cx={0} cy={0} r={2.5} fill="#6B7785" />
-              <rect x={-0.75} y={0} width={1.5} height={6} fill="#6B7785" />
-              <rect x={-12} y={6} width={24} height={3} rx={1} fill={HIGHLIGHT} />
-              <g transform="translate(0 6) scale(0.34)"><Car x={0} y={0} color={COLORS[k + 1]} /></g>
+              <rect x={-0.75} y={0} width={1.5} height={12} fill="#6B7785" />
+              <rect x={-12} y={12} width={24} height={3} rx={1} fill={HIGHLIGHT} />
+              <g transform="translate(0 12) scale(0.34)"><Car x={0} y={0} color={COLORS[k + 1]} /></g>
             </motion.g>
           )
         })}
