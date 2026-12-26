@@ -14,6 +14,13 @@ export const RELATED: [string, string][] = [
   ['rocket', 'airplane'], // 都會飛，方法不一樣 Both fly, in different ways
   ['space-station', 'space-food'], // 太空站上怎麼吃飯 Eating on the station
   ['space-station', 'gravity'], // 太空人為什麼會飄 Why astronauts float
+  ['space-sleep', 'sleep'], // 睡覺 Sleep
+  ['space-toilet', 'toilet'], // 地球上的馬桶和太空廁所 A toilet on Earth and one in space
+  ['space-toilet', 'water-body'], // 身體的水，回收再喝 The body's water, recycled
+  ['space-exercise', 'bones'], // 沒有重力骨頭變弱 Bones weaken without gravity
+  ['space-exercise', 'muscles'], // 運動讓肌肉變強 Exercise keeps muscles strong
+  ['space-exercise', 'gravity'], // 重力讓身體用力 Gravity makes the body work
+  ['spacesuit', 'rocket'], // 太空沒有空氣，都自己帶氧氣 Space has no air: both bring their own oxygen
   ['comets', 'dinosaur-extinction'], // 太空岩石撞地球 A space rock hit Earth
   ['solar-eclipse', 'light-shadow'], // 日食是一個大影子 An eclipse is a big shadow
   ['blue-whale', 'krill'], // 藍鯨吃磷蝦 Blue whales eat krill

@@ -24,6 +24,11 @@ export type Fact = {
 export type Topic = {
   id: string
   category: CategoryId
+  /**
+   * The id of the topic this one sits inside (太空睡覺 sits inside 太空站). Such a topic is not on its
+   * shelf or in its shelf's 3D world: it shows as a picture tile on its parent's topic page only.
+   */
+  inside?: string
   title: Text
   /** The key of its scene in src/scenes/registry.ts. */
   scene: string

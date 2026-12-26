@@ -14,6 +14,12 @@ const COMETS_HALLEY_NASA = 'https://science.nasa.gov/solar-system/comets/1p-hall
 const SPACE_FOOD_TORTILLA_NASA = 'https://www.nasa.gov/pdf/146852main_Food_for_Spaceflight_Educator.pdf'
 const SPACE_FOOD_DRINKS_RMG = 'https://www.rmg.co.uk/stories/space-astronomy/what-do-astronauts-eat-space'
 const SPACE_FOOD_TASTE_SMITHSONIAN = 'https://airandspace.si.edu/stories/editorial/whats-menu-recipes-iss'
+const SLEEP_CSA = 'https://www.asc-csa.gc.ca/eng/astronauts/living-in-space/sleeping-in-space.asp'
+const TOILET_NASA_UWMS = 'https://www.nasa.gov/humans-in-space/boldly-go-nasas-new-space-toilet-offers-more-comfort-improved-efficiency-for-deep-space-missions/'
+const TOILET_NASA_WATER = 'https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/'
+const EXERCISE_CSA = 'https://www.asc-csa.gc.ca/eng/astronauts/living-in-space/physical-activity-in-space.asp'
+const SPACESUIT_NASA_K4 = 'https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-a-spacesuit-grades-k-4/'
+const SPACESUIT_NASA_58 = 'https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-a-spacesuit-2/'
 
 export const TOPICS: Topic[] = [
   {
@@ -457,6 +463,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'space-food',
     category: 'space',
+    inside: 'space-station',
     title: { zh: '太空人怎麼吃飯？', en: 'How do astronauts eat?' },
     scene: 'space-food',
     facts: [
@@ -521,6 +528,277 @@ export const TOPICS: Topic[] = [
         { zh: '薄餅比較好看', en: 'Tortillas look nicer' },
       ],
       correct: 0,
+    },
+  },
+  {
+    id: 'space-sleep',
+    category: 'space',
+    inside: 'space-station',
+    title: { zh: '在太空睡覺', en: 'Sleeping in space' },
+    scene: 'space-sleep',
+    facts: [
+      {
+        focus: 'bag',
+        source: SLEEP_CSA,
+        text: {
+          little: { zh: '太空人睡在綁在牆上的睡袋裡。', en: 'Astronauts sleep in sleeping bags tied to the wall.' },
+          middle: {
+            zh: '太空站裡沒有上下，所以睡袋綁在牆上也很舒服。',
+            en: 'There is no up or down on the station. A sleeping bag on the wall is as comfy as one on the floor.',
+          },
+          big: {
+            zh: '太空人可以把睡袋綁在地板、天花板或牆上，因為沒有上下之分。睡袋裡有一塊硬墊子壓著背，讓他們覺得像躺在床墊上。',
+            en: 'Astronauts can tie their sleeping bag to the floor, the ceiling or the wall, since there is no up or down. A stiff cushion in the bag presses on their back, like a mattress on Earth.',
+          },
+        },
+      },
+      {
+        focus: 'room',
+        source: SLEEP_CSA,
+        text: {
+          little: { zh: '每個太空人有一間小小的睡覺房間。', en: 'Each astronaut has a tiny bedroom.' },
+          middle: { zh: '太空人的睡覺小房間，大約像電話亭那麼大。', en: 'Each astronaut’s sleep room is about the size of a phone booth.' },
+          big: {
+            zh: '小房間裡有睡袋、枕頭、燈和電腦。睡覺時要靠近通風口，不然呼出的二氧化碳可能會圍在頭旁邊。',
+            en: 'The little room has a sleeping bag, a pillow, a lamp and a laptop. Astronauts sleep near an air vent, or the carbon dioxide they breathe out could gather round their head.',
+          },
+        },
+      },
+      {
+        focus: 'sunrise',
+        source: SLEEP_CSA,
+        text: {
+          little: { zh: '在太空站，每 90 分鐘就看到一次日出。', en: 'On the station, the Sun rises every 90 minutes.' },
+          middle: {
+            zh: '太空站一天有 16 次日出。太空人常戴眼罩和耳塞睡覺。',
+            en: 'The station sees 16 sunrises a day. Astronauts often sleep with an eye mask and earplugs.',
+          },
+          big: {
+            zh: '太空人每天大約有 8 個半小時可以睡覺。日出這麼多次，很難照平常的時間睡。所以太空站用格林威治時間，照固定的時間表作息。',
+            en: 'Astronauts get about eight and a half hours for sleep each day. With so many sunrises, it is hard to keep a normal sleep pattern. So the station keeps one clock, Greenwich Mean Time, for a regular schedule.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'bag',
+      source: SLEEP_CSA,
+      text: {
+        zh: '雖然有 8 個半小時可以睡，很多太空人只睡 6 小時就夠了。有些專家認為，在太空裡肌肉不用那麼用力，身體比較不累。',
+        en: 'Astronauts get eight and a half hours for sleep, but many feel rested after about six. Some experts think the body tires less in space, because muscles do not work as hard.',
+      },
+    },
+    quiz: {
+      question: { zh: '太空人為什麼可以睡在牆上？', en: 'Why can astronauts sleep on the wall?' },
+      answers: [
+        { zh: '因為牆比較軟', en: 'The wall is softer' },
+        { zh: '因為太空站裡沒有上下', en: 'There is no up or down on the station' },
+      ],
+      correct: 1,
+    },
+  },
+  {
+    id: 'space-toilet',
+    category: 'space',
+    inside: 'space-station',
+    title: { zh: '太空廁所', en: 'The space toilet' },
+    scene: 'space-toilet',
+    facts: [
+      {
+        focus: 'air',
+        source: TOILET_NASA_UWMS,
+        text: {
+          little: { zh: '太空廁所用空氣把尿和便便吸走。', en: 'The space toilet sucks pee and poo away with air.' },
+          middle: {
+            zh: '在太空，東西不會往下掉。所以廁所像吸塵器一樣，用空氣把它們吸走。',
+            en: 'In space, nothing falls down. So the toilet uses moving air to pull waste away, like a vacuum cleaner.',
+          },
+          big: {
+            zh: '沒有重力，尿和便便不會自己往下掉。太空廁所用流動的空氣，把它們從身體拉進收集的地方。新的太空馬桶一掀開蓋子，空氣就自動開始流動。',
+            en: 'Without gravity, pee and poo do not fall away by themselves. Space toilets use moving air to pull them away from the body. On the newest toilet, lifting the lid starts the air flow.',
+          },
+        },
+      },
+      {
+        focus: 'water',
+        source: TOILET_NASA_WATER,
+        text: {
+          little: { zh: '尿會被清乾淨，變成可以喝的水。', en: 'Pee is cleaned and turned into drinking water.' },
+          middle: { zh: '太空站把尿和汗水清乾淨，再變成乾淨的飲用水。', en: 'The station cleans pee and sweat and turns them back into drinking water.' },
+          big: {
+            zh: '太空站把尿、汗水和呼出的水氣收集起來，清乾淨再喝。100 公升的水，大約有 98 公升可以一直重複使用。負責的工程師說，這些水比我們在地球上喝的水還乾淨。',
+            en: 'The station collects pee, sweat and the water in breath, and cleans it to drink again. Of every 100 litres of water, about 98 keep going round and round. Engineers say it is cleaner than the water we drink on Earth.',
+          },
+        },
+      },
+      {
+        focus: 'stall',
+        source: TOILET_NASA_UWMS,
+        text: {
+          little: { zh: '太空人抓著把手上廁所，才不會飄走。', en: 'Astronauts hold handles so they do not float away.' },
+          middle: {
+            zh: '太空廁所在一個小隔間裡。有固定腳和手的地方，人才不會飄走。',
+            en: 'The space toilet is in a small stall. Foot holds and handles keep astronauts from floating away.',
+          },
+          big: {
+            zh: '太空廁所在小隔間裡，就像地球上的公共廁所。尿用特別的漏斗和管子收集，便便用座位收集。裝便便的袋子會放進貨運太空船，在大氣層裡燒掉。',
+            en: 'The toilet sits in a stall, like a public toilet on Earth. Pee goes into a funnel and hose, and poo goes into the seat. Bags of poo are packed onto a cargo ship that burns up in Earth’s air.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'water',
+      source: TOILET_NASA_WATER,
+      text: {
+        zh: '以前太空站只能回收 93% 到 94% 的水。後來加了一台機器，從尿剩下的濃鹽水裡再取出水，才達到 98%。',
+        en: 'The station used to recover 93 to 94% of its water. A new machine now takes the last water out of the salty brine left from pee, reaching 98%.',
+      },
+    },
+    quiz: {
+      question: { zh: '在太空廁所，是什麼把尿和便便帶走？', en: 'On a space toilet, what takes the pee and poo away?' },
+      answers: [
+        { zh: '流動的空氣', en: 'Moving air' },
+        { zh: '重力', en: 'Gravity' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'space-exercise',
+    category: 'space',
+    inside: 'space-station',
+    title: { zh: '在太空運動', en: 'Exercise in space' },
+    scene: 'space-exercise',
+    facts: [
+      {
+        focus: 'body',
+        source: EXERCISE_CSA,
+        text: {
+          little: { zh: '在太空不運動，骨頭和肌肉會變弱。', en: 'In space, bones and muscles get weak without exercise.' },
+          middle: {
+            zh: '在地球上，每次動一動，重力都讓肌肉用力。在太空身體不用撐住體重，骨頭和肌肉就會變弱。',
+            en: 'On Earth, gravity makes our muscles work every time we move. In space, they rest too much and get weaker.',
+          },
+          big: {
+            zh: '即使每天運動，太空人的骨質每個月還是會少大約 1%。在地球上，老人家大約一年才少 1%。回到地球後，骨質會慢慢恢復。',
+            en: 'Even with exercise, astronauts lose about 1% of their bone density each month. On Earth, an older person loses about 1% a year. Back on Earth, the bone slowly comes back.',
+          },
+        },
+      },
+      {
+        focus: 'time',
+        source: EXERCISE_CSA,
+        text: {
+          little: { zh: '太空人每天運動大約兩個小時。', en: 'Astronauts exercise about two hours every day.' },
+          middle: { zh: '太空人每天運動大約兩個小時，才能保持強壯。', en: 'Astronauts exercise about two hours a day to stay strong.' },
+          big: {
+            zh: '住在太空站好幾個月的太空人，每天要運動大約兩小時。這樣練習，有些太空人回到地球時，肌肉甚至比出發前還多。',
+            en: 'Astronauts who stay for months exercise about two hours every day. Thanks to this, some come back to Earth with more muscle than when they left.',
+          },
+        },
+      },
+      {
+        focus: 'machines',
+        source: EXERCISE_CSA,
+        text: {
+          little: { zh: '太空人用綁帶把自己綁在跑步機上。', en: 'Astronauts strap themselves to a treadmill to run.' },
+          middle: {
+            zh: '太空站有跑步機、腳踏車和舉重機。跑步時用綁帶拉住身體，才不會飄走。',
+            en: 'The station has a treadmill, a bike and a weight machine. A harness holds runners down so they do not float off.',
+          },
+          big: {
+            zh: '跑步機的綁帶把人往下拉，力量從體重的 60% 慢慢加到 85%。舉重機 ARED 用抽真空的圓筒，做出最多 272 公斤的力。騎腳踏車不用座位，用手抓著把手就好。',
+            en: 'The treadmill harness pulls astronauts down with 60% of their body weight at first, rising to 85%. The ARED weight machine uses vacuum cylinders to push back with up to 272 kilograms. The bike has no seat: they just hold on.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'body',
+      source: EXERCISE_CSA,
+      text: {
+        zh: '在太空裡，心臟不用對抗重力，把血往上送到頭。心臟也會變懶，所以運動也是在鍛鍊心臟。',
+        en: 'In space, the heart does not have to fight gravity to pump blood up to the head. It gets lazy too, so exercise also keeps the heart strong.',
+      },
+    },
+    quiz: {
+      question: { zh: '太空人為什麼每天要運動？', en: 'Why do astronauts exercise every day?' },
+      answers: [
+        { zh: '因為太空站很冷', en: 'The station is cold' },
+        { zh: '讓骨頭和肌肉保持強壯', en: 'To keep bones and muscles strong' },
+      ],
+      correct: 1,
+    },
+  },
+  {
+    id: 'spacesuit',
+    category: 'space',
+    inside: 'space-station',
+    title: { zh: '太空衣', en: 'The spacesuit' },
+    scene: 'spacesuit',
+    facts: [
+      {
+        focus: 'spacecraft',
+        source: SPACESUIT_NASA_58,
+        text: {
+          little: { zh: '太空衣像一艘小小的太空船。', en: 'A spacesuit is like a tiny spaceship.' },
+          middle: {
+            zh: '太空人到太空站外面工作時，要穿太空衣。它就像一個人的小太空船。',
+            en: 'Astronauts wear a spacesuit to work outside the station, on a spacewalk. It is like a one-person spaceship.',
+          },
+          big: {
+            zh: '太空衣其實是一艘給一個人用的太空船。它有好幾個部分：胸前的硬殼、手臂和手套、頭盔，還有包住腿和腳的部分。',
+            en: 'A spacesuit is really a one-person spacecraft. It has several parts: a hard top for the chest, arms with gloves, a helmet, and a part for the legs and feet.',
+          },
+        },
+      },
+      {
+        focus: 'air',
+        source: SPACESUIT_NASA_K4,
+        text: {
+          little: { zh: '太空衣背上的背包裝著氧氣。', en: 'The spacesuit’s backpack holds oxygen to breathe.' },
+          middle: {
+            zh: '太空沒有空氣。背包送氧氣給太空人呼吸，也把呼出的二氧化碳拿走。',
+            en: 'Space has no air. The backpack gives oxygen to breathe and takes away the carbon dioxide breathed out.',
+          },
+          big: {
+            zh: '背包裡有氧氣和一桶水，也提供衣服要用的電。風扇讓氧氣在衣服裡流動。水流過貼身衣服裡的細管子，讓太空人保持涼爽。',
+            en: 'The backpack holds oxygen and a water tank, and supplies electricity for the suit. A fan moves the oxygen through the suit. Water flows through thin tubes in tight clothes underneath, keeping the astronaut cool.',
+          },
+        },
+      },
+      {
+        focus: 'shield',
+        source: SPACESUIT_NASA_58,
+        text: {
+          little: { zh: '太空衣擋住太熱和太冷。', en: 'A spacesuit keeps out the heat and the cold.' },
+          middle: {
+            zh: '太空衣擋住很熱和很冷的溫度。頭盔的金色面罩擋住刺眼的陽光。',
+            en: 'A spacesuit protects from great heat and cold. A gold visor on the helmet blocks the bright sunlight.',
+          },
+          big: {
+            zh: '太空站外面，曬到太陽時大約有 120 °C。沒有陽光時，可以冷到零下 157 °C。太空衣也擋住比子彈還快的小灰塵。',
+            en: 'Outside the station, it can be about 120 °C in sunlight. Out of the sunlight, it can be as cold as minus 157 °C. The suit also stops tiny bits of dust that fly faster than a bullet.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'air',
+      source: SPACESUIT_NASA_58,
+      text: {
+        zh: '太空衣背上還有一個叫 SAFER 的小噴射器。萬一太空人和太空站分開、飄走了，可以用它飛回來。',
+        en: 'On the back of the suit is SAFER, with small thruster jets. If an astronaut came loose from the station, they could use it to fly back.',
+      },
+    },
+    quiz: {
+      question: { zh: '太空衣背上的背包裝著什麼？', en: 'What does the spacesuit’s backpack hold?' },
+      answers: [
+        { zh: '點心', en: 'Snacks' },
+        { zh: '氧氣', en: 'Oxygen' },
+      ],
+      correct: 1,
     },
   },
   {

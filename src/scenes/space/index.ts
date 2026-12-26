@@ -8,6 +8,10 @@ import Stars from './Stars.tsx'
 import TheMoon from './TheMoon.tsx'
 import Comets from './Comets.tsx'
 import SpaceFood from './SpaceFood.tsx'
+import SpaceSleep from './SpaceSleep.tsx'
+import SpaceToilet from './SpaceToilet.tsx'
+import SpaceExercise from './SpaceExercise.tsx'
+import Spacesuit from './Spacesuit.tsx'
 import SaturnRings from './SaturnRings.tsx'
 import SolarEclipse from './SolarEclipse.tsx'
 
@@ -36,6 +40,26 @@ export const SCENES: Record<string, Scene> = {
     flat: SpaceFood,
     focus: ['tortilla', 'drinks', 'taste'],
     label: '太空站裡吃飯的太空人 An astronaut eating on the space station',
+  },
+  'space-sleep': {
+    flat: SpaceSleep,
+    focus: ['bag', 'room', 'sunrise'],
+    label: '太空站裡睡在睡袋裡的太空人 An astronaut asleep in a sleeping bag on the space station',
+  },
+  'space-toilet': {
+    flat: SpaceToilet,
+    focus: ['air', 'water', 'stall'],
+    label: '太空站裡的廁所和淨水機 The toilet and the water machine on the space station',
+  },
+  'space-exercise': {
+    flat: SpaceExercise,
+    focus: ['body', 'time', 'machines'],
+    label: '太空站健身房裡在跑步機上跑步的太空人 An astronaut running on a treadmill in the space station\'s gym',
+  },
+  spacesuit: {
+    flat: Spacesuit,
+    focus: ['spacecraft', 'air', 'shield'],
+    label: '太空漫步時穿著太空衣的太空人 An astronaut in a spacesuit on a spacewalk',
   },
   'saturn-rings': { flat: SaturnRings, focus: ['ice', 'thin', 'others'], label: '土星和它的光環 Saturn and its rings' },
   'solar-eclipse': {

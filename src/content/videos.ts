@@ -281,6 +281,19 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
   "space-food": {
     en: { id: "AZx0RIV0wss", title: "Chris Hadfield's Space Kitchen", channel: "Canadian Space Agency", seconds: 147 },
   },
+  // 2026-12-26: the four topics inside the space station. Lengths are from the CSA's own pages for the same videos.
+  "space-sleep": {
+    en: { id: "UyFYgeE32f0", title: "Sleeping in Space", channel: "Canadian Space Agency", seconds: 163 },
+  },
+  "space-toilet": {
+    en: { id: "0RZ9y4mCJm4", title: "The Space station water recycling system presented by David Saint-Jacques", channel: "Canadian Space Agency", seconds: 40 },
+  },
+  "space-exercise": {
+    en: { id: "YL_7SATIW-Q", title: "Physical activity in space", channel: "Canadian Space Agency", seconds: 124 },
+  },
+  "spacesuit": {
+    en: { id: "s-w3HSqzHro", title: "David Saint-Jacques explains how a spacesuit works", channel: "Canadian Space Agency", seconds: 113 },
+  },
   "sound-on-mars": {
     en: { id: "GHenFGnixzU", title: "NASA's Perseverance Rover Captures the Sounds of Mars", channel: "NASA Jet Propulsion Laboratory", seconds: 196 },
   },

@@ -1,12 +1,14 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
-import { CATEGORIES, factsFor, topicsIn, type Level, type Topic } from './content/index.ts'
+import { CATEGORIES, factsFor, findTopic, topicsIn, topicsInside, type Level, type Topic } from './content/index.ts'
 import LevelPicker from './LevelPicker.tsx'
 import { answerOrder } from './content/quizOrder.ts'
 import { relatedTo } from './content/related.ts'
 import { VIDEOS } from './content/videos.ts'
 import { SCENES } from './scenes/registry.ts'
+import { tileName } from './scenes/worldNames.ts'
 import { musicOn, setMusicOn, startMusic, stopMusic, TUNES } from './music.ts'
 import { canSay, hush, onClips, say } from './speech.ts'
+import Tile from './Tile.tsx'
 import VideoCard from './VideoCard.tsx'
 import { PRAISE, RETRY } from './voice/lines.ts'
 
@@ -95,7 +97,13 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
     return hush
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [topic.id, level, clipsIn])
-  const siblings = topicsIn(topic.category)
+  // A topic inside another (太空睡覺 inside 太空站) goes back to that topic, and its next topic is
+  // the next one inside it. A topic with topics inside shows them as picture tiles under the quiz.
+  const parent = topic.inside ? findTopic(topic.inside) : undefined
+  const back = parent ? { href: `#${parent.id}`, name: tileName(parent) } : { href: `#${category.id}`, name: category.name }
+  const siblings = parent ? topicsInside(parent.id) : topicsIn(topic.category)
+  const inside = topicsInside(topic.id)
+  const here = tileName(topic)
   const nextTopic = siblings[(siblings.indexOf(topic) + 1) % siblings.length]
   const related = relatedTo(topic.id)
   const quizName = topic.quiz.tip ? '安全小提醒 Safety tip' : '小測驗 Quick quiz'
@@ -103,7 +111,7 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
   return (
     <main className="topic">
       <div className="topic-bar">
-        <a className="back" href={`#${category.id}`}>← {category.name.zh} {category.name.en}</a>
+        <a className="back" href={back.href}>← {back.name.zh} {back.name.en}</a>
         {hasTune && (
           <button type="button" className="music" aria-pressed={music} onClick={toggleMusic}>
             {music ? '♪ 聲音 開 Sound on' : '♪ 聲音 關 Sound off'}
@@ -200,6 +208,16 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
           )}
           {nextTopic !== topic && !right && (
             <a className="next-topic" href={`#${nextTopic.id}`}>下一個主題 Next topic：{nextTopic.title.zh} →</a>
+          )}
+          {inside.length > 0 && (
+            <nav className="inside" aria-label={`${here.zh}裡面 Inside the ${here.en.toLowerCase()}`}>
+              <p className="quiz-title">{here.zh}裡面 <span>Inside the {here.en.toLowerCase()}</span></p>
+              <div className="tiles inside-tiles">
+                {inside.map((t) => (
+                  <Tile key={t.id} id={t.id} name={tileName(t)} level={level} topic style={{ background: category.tint, color: category.color }} />
+                ))}
+              </div>
+            </nav>
           )}
           {VIDEOS[topic.id] && <VideoCard videos={VIDEOS[topic.id]} />}
         </div>
