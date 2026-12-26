@@ -641,8 +641,8 @@ export const TOPICS: Topic[] = [
             en: 'The space toilet is in a small stall. Foot holds and handles keep astronauts from floating away.',
           },
           big: {
-            zh: '太空廁所在小隔間裡，就像地球上的公共廁所。尿用特別的漏斗和管子收集，便便用座位收集。裝便便的袋子會放進貨運太空船，在大氣層裡燒掉。',
-            en: 'The toilet sits in a stall, like a public toilet on Earth. Pee goes into a funnel and hose, and poo goes into the seat. Bags of poo are packed onto a cargo ship that burns up in Earth’s air.',
+            zh: '太空廁所在小隔間裡，就像地球上的公共廁所。尿用特別的漏斗和管子收集，便便用座位收集。大部分裝便便的袋子會放進貨運太空船，在大氣層裡燒掉。',
+            en: 'The toilet sits in a stall, like a public toilet on Earth. Pee goes into a funnel and hose, and poo goes into the seat. Most bags of poo are packed onto a cargo ship that burns up in Earth’s air.',
           },
         },
       },
@@ -678,7 +678,7 @@ export const TOPICS: Topic[] = [
           little: { zh: '在太空不運動，骨頭和肌肉會變弱。', en: 'In space, bones and muscles get weak without exercise.' },
           middle: {
             zh: '在地球上，每次動一動，重力都讓肌肉用力。在太空身體不用撐住體重，骨頭和肌肉就會變弱。',
-            en: 'On Earth, gravity makes our muscles work every time we move. In space, they rest too much and get weaker.',
+            en: 'On Earth, gravity makes our muscles work every time we move. In space, the body does not hold up its weight, so bones and muscles get weaker.',
           },
           big: {
             zh: '即使每天運動，太空人的骨質每個月還是會少大約 1%。在地球上，老人家大約一年才少 1%。回到地球後，骨質會慢慢恢復。',
@@ -763,8 +763,8 @@ export const TOPICS: Topic[] = [
             en: 'Space has no air. The backpack gives oxygen to breathe and takes away the carbon dioxide breathed out.',
           },
           big: {
-            zh: '背包裡有氧氣和一桶水，也提供衣服要用的電。風扇讓氧氣在衣服裡流動。水流過貼身衣服裡的細管子，讓太空人保持涼爽。',
-            en: 'The backpack holds oxygen and a water tank, and supplies electricity for the suit. A fan moves the oxygen through the suit. Water flows through thin tubes in tight clothes underneath, keeping the astronaut cool.',
+            zh: '背包裡有氧氣和一桶水，也提供衣服要用的電。風扇讓氧氣在衣服裡流動。水流過裡面那件衣服裡的細管子，讓太空人保持涼爽。',
+            en: 'The backpack holds oxygen and a water tank, and supplies electricity for the suit. A fan moves the oxygen through the suit. Water flows through thin tubes in the clothes worn underneath, keeping the astronaut cool.',
           },
         },
       },
@@ -774,8 +774,8 @@ export const TOPICS: Topic[] = [
         text: {
           little: { zh: '太空衣擋住太熱和太冷。', en: 'A spacesuit keeps out the heat and the cold.' },
           middle: {
-            zh: '太空衣擋住很熱和很冷的溫度。頭盔的金色面罩擋住刺眼的陽光。',
-            en: 'A spacesuit protects from great heat and cold. A gold visor on the helmet blocks the bright sunlight.',
+            zh: '太空衣擋住很熱和很冷的溫度。頭盔的面罩擋住刺眼的陽光。',
+            en: 'A spacesuit protects from great heat and cold. A visor on the helmet blocks the bright sunlight.',
           },
           big: {
             zh: '太空站外面，曬到太陽時大約有 120 °C。沒有陽光時，可以冷到零下 157 °C。太空衣也擋住比子彈還快的小灰塵。',

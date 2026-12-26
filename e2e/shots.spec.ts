@@ -10,8 +10,11 @@ test('save a picture of every scene', async ({ page }) => {
   for (const c of cats) {
     await page.goto(`/${c}`)
     const topics = await page.locator('nav.tiles a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
-    for (const t of topics) {
+    // A topic page lists the topics inside it (太空站裡面); those are saved too.
+    for (let k = 0; k < topics.length; k++) {
+      const t = topics[k]
       await page.goto(`/${t}`)
+      topics.push(...await page.locator('nav.inside a.tile').evaluateAll((as) => as.map((a) => a.getAttribute('href'))))
       for (let i = 0; i < 3; i++) {
         await page.waitForTimeout(1200)
         await page.locator('.stage').screenshot({ path: `${process.env.SHOTS}/${String(t).slice(1)}-${i}.png` })
