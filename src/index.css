@@ -43,13 +43,16 @@ a { color: var(--blue); }
 .music { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 2px solid currentColor; background: #fff; color: #3F5873; font-weight: 800; font-size: 15px; cursor: pointer; }
 .music[aria-pressed="false"] { color: #7A8796; }
 /* Topic page: one column on small screens (scene, facts, quiz and video). From 960px the facts card
-   sits to the right of the scene, and the quiz and video fill the space under the scene. */
+   sits to the right of the scene, and the quiz and video fill the space under the scene. A topic with
+   topics inside it (太空站) shows their tiles right under the scene. */
 .topic-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
 @media (min-width: 960px) {
   .topic-grid { grid-template-columns: minmax(0, 1fr) minmax(340px, 400px); grid-template-areas: 'stage card' 'more card'; }
   .topic-grid > .stage { grid-area: stage; }
   .topic-grid > .card { grid-area: card; }
   .topic-grid > .more { grid-area: more; }
+  .topic-grid.has-inside { grid-template-areas: 'stage card' 'inside card' 'more card'; }
+  .topic-grid > .inside { grid-area: inside; }
 }
 .more { display: flex; flex-direction: column; gap: 16px; }
 .stage { position: relative; border-radius: 28px; overflow: hidden; background: #14204a; }

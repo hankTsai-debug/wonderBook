@@ -119,7 +119,7 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
         )}
         <LevelPicker level={level} onPick={onLevel} compact />
       </div>
-      <div className="topic-grid">
+      <div className={inside.length > 0 ? 'topic-grid has-inside' : 'topic-grid'}>
         <section className="stage" aria-label="動畫 Animation">
           <Suspense fallback={<p className="loading">3D 載入中… Loading 3D…</p>}>
             <Scene focus={f.focus} />
@@ -165,6 +165,18 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
           </div>
         </section>
 
+        {/* The topics inside this one (太空站裡面) sit right under the scene on a wide screen, and under the facts on a phone (owner's request, 2026-12-27). */}
+        {inside.length > 0 && (
+          <nav className="inside" aria-label={`${here.zh}裡面 Inside the ${here.en.toLowerCase()}`}>
+            <p className="quiz-title">{here.zh}裡面 <span>Inside the {here.en.toLowerCase()}</span></p>
+            <div className="tiles inside-tiles">
+              {inside.map((t) => (
+                <Tile key={t.id} id={t.id} name={tileName(t)} level={level} topic style={{ background: category.tint, color: category.color }} />
+              ))}
+            </div>
+          </nav>
+        )}
+
         <div className="more">
           <section className="quiz" aria-label={quizName} ref={quizRef} tabIndex={-1}>
             <div className="fact-head">
@@ -208,16 +220,6 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
           )}
           {nextTopic !== topic && !right && (
             <a className="next-topic" href={`#${nextTopic.id}`}>下一個主題 Next topic：{nextTopic.title.zh} →</a>
-          )}
-          {inside.length > 0 && (
-            <nav className="inside" aria-label={`${here.zh}裡面 Inside the ${here.en.toLowerCase()}`}>
-              <p className="quiz-title">{here.zh}裡面 <span>Inside the {here.en.toLowerCase()}</span></p>
-              <div className="tiles inside-tiles">
-                {inside.map((t) => (
-                  <Tile key={t.id} id={t.id} name={tileName(t)} level={level} topic style={{ background: category.tint, color: category.color }} />
-                ))}
-              </div>
-            </nav>
           )}
           {VIDEOS[topic.id] && <VideoCard videos={VIDEOS[topic.id]} />}
         </div>
