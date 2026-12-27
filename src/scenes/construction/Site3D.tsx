@@ -6,6 +6,8 @@ import { type Group, Vector3 } from 'three'
 import { NAMES } from '../worldNames.ts'
 import { BubbleLinks, Bubbles, Glints, type Pins, Spot, useHold, type V3 } from '../world3d.tsx'
 import WorldHint from '../WorldHint.tsx'
+import { Bulldozer, ConcreteMixer, DumpTruck, Excavator, PileDriver, RoadRoller } from './models/machines.tsx'
+import { Building, Crane, Fence, Gate, Office, Props, Scaffolding } from './models/site.tsx'
 
 // 蓋房子 shelf page (Hank, 2026-12-27): a building site seen from the sidewalk, outside its fence,
 // because that is where a child watches one from (the safety message of the shelf). Behind a
@@ -14,6 +16,8 @@ import WorldHint from '../WorldHint.tsx'
 // excavator digging, a dump truck tipping its load, a concrete mixer turning its drum, a bulldozer
 // pushing, a pile driver hammering and a road roller on a new road. A hard hat sits on the site
 // office. Things move gently; a finger on the picture stops them.
+// Each machine is built from its real parts (tracks with rollers and pads, cabs with glass, hydraulic
+// cylinders, wheels with hubs) in ./models/, where all parts of one colour are joined into one mesh.
 
 const names = NAMES.construction
 /** Where each thing stands: x along the site, z from the back (the building) to the fence. */
@@ -25,36 +29,6 @@ const AT: Record<string, V3> = {
 const LIFT: Record<string, number> = { crane: 0, 'pile-driver': 1, scaffolding: 1, concrete: 1 }
 /** The crane's jib turns, so its bubble sits above the top of its mast. */
 const ANCHOR: Record<string, V3> = { crane: [0, 18, 0] }
-const YELLOW = '#F2B705'
-const DARK = '#2F3742'
-
-function B({ s, p = [0, 0, 0], c, r = [0, 0, 0] }: { s: V3; p?: V3; c: string; r?: V3 }) {
-  return <mesh position={[p[0], p[1] + s[1] / 2, p[2]]} rotation={r}><boxGeometry args={s} /><meshStandardMaterial color={c} /></mesh>
-}
-/** A wheel lying on its side along z (a truck's), or a drum along z (a roller's). */
-function Wheel({ p, r = 0.6, w = 0.4, c = '#1E2228' }: { p: V3; r?: number; w?: number; c?: string }) {
-  return <mesh position={p} rotation-x={Math.PI / 2}><cylinderGeometry args={[r, r, w, 20]} /><meshStandardMaterial color={c} /></mesh>
-}
-/** A crawler track: a long dark rounded block. */
-function Track({ p, l = 4 }: { p: V3; l?: number }) {
-  return (
-    <group position={p}>
-      <B s={[l, 0.8, 0.8]} c="#2A2E35" />
-      <Wheel p={[-l / 2, 0.4, 0]} r={0.4} w={0.8} c="#2A2E35" />
-      <Wheel p={[l / 2, 0.4, 0]} r={0.4} w={0.8} c="#2A2E35" />
-    </group>
-  )
-}
-/** A truck's cab, facing +x, with its window. */
-function Cab({ p, c = YELLOW }: { p: V3; c?: string }) {
-  return (
-    <group position={p}>
-      <B s={[1.8, 2, 2.2]} c={c} />
-      <B s={[0.05, 0.8, 1.8]} p={[0.92, 1, 0]} c="#9FD3FF" />
-    </group>
-  )
-}
-
 /** The ground: dirt inside the fence, a sidewalk and a road outside it, a new road on the left. */
 function Ground() {
   return (
@@ -69,24 +43,6 @@ function Ground() {
       {/* the sidewalk and the road outside the fence, where the camera stands */}
       <mesh rotation-x={-Math.PI / 2} position={[0, 0.02, 15]}><planeGeometry args={[90, 6]} /><meshStandardMaterial color="#D9D4CC" /></mesh>
       <mesh rotation-x={-Math.PI / 2} position={[0, 0.01, 24]}><planeGeometry args={[90, 12]} /><meshStandardMaterial color="#5A6069" /></mesh>
-    </>
-  )
-}
-
-/** The fence along the front: panels striped yellow and black at the bottom, with a gate and a sign. */
-function Fence() {
-  return (
-    <>
-      {Array.from({ length: 22 }, (_, i) => {
-        const x = -42 + i * 4
-        if (x === -14 || x === -10) return null
-        return (
-          <group key={i} position={[x, 0, 12]}>
-            <B s={[3.9, 2.4, 0.15]} c="#F4F1E8" />
-            {[0, 1, 2, 3].map((k) => <B key={k} s={[0.5, 0.5, 0.17]} p={[-1.5 + k * 1, 0, 0]} r={[0, 0, 0.5]} c={k % 2 ? DARK : YELLOW} />)}
-          </group>
-        )
-      })}
     </>
   )
 }
@@ -123,116 +79,29 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       <directionalLight position={[-20, 30, 25]} intensity={1.5} />
       <Ground />
       <Fence />
-      {/* 工地圍籬: the gate in the fence, shut, with a sign: a hand that says stop and a hard hat */}
-      {s('site-fence', <>
-        <B s={[7.8, 2.6, 0.2]} c={YELLOW} />
-        {[-3, -1, 1, 3].map((x) => <B key={x} s={[0.12, 2.6, 0.22]} p={[x, 0, 0]} c={DARK} />)}
-        <B s={[2.2, 2.2, 0.1]} p={[0, 2.8, 0.1]} c="#FFFFFF" />
-        <mesh position={[0, 3.9, 0.18]}><circleGeometry args={[0.85, 28]} /><meshStandardMaterial color="#D7261E" /></mesh>
-        <B s={[0.7, 0.9, 0.05]} p={[0, 3.45, 0.22]} c="#FFFFFF" />
-      </>)}
-      {/* 混凝土和鋼筋: the building going up, grey floors on columns, rebar sticking out on top */}
-      {s('concrete', <>
-        {[0, 1, 2, 3].map((f) => (
-          <group key={f} position={[0, f * 3.2, 0]}>
-            <B s={[10, 0.5, 7]} p={[0, 2.7, 0]} c="#B9BEC4" />
-            {[[-4.5, -3], [4.5, -3], [-4.5, 3], [4.5, 3], [0, -3], [0, 3]].map(([x, z]) => <B key={`${x}${z}`} s={[0.6, 2.7, 0.6]} p={[x, 0, z]} c="#A9AFB6" />)}
-          </group>
-        ))}
-        {[[-4.5, -3], [4.5, -3], [-4.5, 3], [4.5, 3], [0, -3], [0, 3]].flatMap(([x, z]) => [-0.2, 0.2].map((d) => (
-          <B key={`${x}${z}${d}`} s={[0.08, 1.6, 0.08]} p={[x + d, 13.3, z]} c="#A0522D" />
-        )))}
-      </>)}
-      {/* 施工架: scaffolding on the front of the building: poles, ledgers and planks, a green net */}
-      {s('scaffolding', <>
-        {[-4.6, -1.6, 1.4, 4.4].map((x) => <B key={x} s={[0.12, 13, 0.12]} p={[x, 0, 0]} c="#9AA5B1" />)}
-        {[0, 1, 2, 3, 4].map((k) => (
-          <group key={k}>
-            <B s={[9.2, 0.12, 0.12]} p={[-0.1, k * 3.2, 0]} c="#9AA5B1" />
-            <B s={[9.2, 0.12, 1.2]} p={[-0.1, k * 3.2 + 0.12, -0.6]} c="#C58B4F" />
-          </group>
-        ))}
-        <mesh position={[-0.1, 6.5, 0.1]}><planeGeometry args={[9.2, 13]} /><meshStandardMaterial color="#3F9A4E" transparent opacity={0.25} side={2} /></mesh>
-      </>)}
+      <Props />
+      {/* 工地圍籬: the gate in the fence, shut, with its signs: a hand that says stop, and wear a hard hat */}
+      {s('site-fence', <Gate />)}
+      {/* 混凝土和鋼筋: the building going up: concrete floors on columns, a fresh pour, rebar sticking up */}
+      {s('concrete', <Building />)}
+      {/* 施工架: scaffolding on the front of the building: poles, planks, guard rails, a green net */}
+      {s('scaffolding', <Scaffolding />)}
       {/* 起重機: a tower crane beside the building, its jib turning slowly */}
-      {s('crane', <>
-        <B s={[3, 0.8, 3]} c="#9AA5B1" />
-        <B s={[1.2, 15, 1.2]} p={[0, 0.8, 0]} c={YELLOW} />
-        <group ref={parts.slew} position={[0, 16, 0]}>
-          <B s={[2, 1.6, 1.6]} c="#F2F4F7" />
-          <B s={[16, 0.6, 0.6]} p={[8, 1.4, 0]} c={YELLOW} />
-          <B s={[5, 0.6, 0.6]} p={[-2.5, 1.4, 0]} c={YELLOW} />
-          <B s={[1.4, 1.4, 1.2]} p={[-4.2, 0, 0]} c="#7D858F" />
-          <B s={[0.05, 5, 0.05]} p={[11, -3.6, 0]} c={DARK} />
-          <B s={[2, 0.5, 0.8]} p={[11, -4.2, 0]} c="#A0522D" />
-        </group>
-      </>)}
+      {s('crane', <Crane slew={parts.slew} />)}
       {/* 打樁機: a tall mast, a heavy hammer going up and down on a pile */}
-      {s('pile-driver', <>
-        <Track p={[0, 0, -1]} /><Track p={[0, 0, 1]} />
-        <B s={[3.6, 1.6, 2.4]} p={[0, 0.8, 0]} c={YELLOW} />
-        <B s={[0.5, 12, 0.5]} p={[1.6, 0.8, 0]} c="#D7261E" />
-        <group ref={parts.hammer} position={[2.2, 7, 0]}><B s={[0.9, 1.6, 0.9]} c={DARK} /></group>
-        <B s={[0.5, 4, 0.5]} p={[2.2, 0, 0]} c="#B9BEC4" />
-      </>)}
+      {s('pile-driver', <PileDriver hammer={parts.hammer} />)}
       {/* 挖土機: tracks, a turning body with its cab, and an arm that digs */}
-      {s('excavator', <>
-        <Track p={[0, 0, -1.1]} /><Track p={[0, 0, 1.1]} />
-        <B s={[3.4, 1.4, 2.6]} p={[0, 0.8, 0]} c={YELLOW} />
-        <B s={[1.4, 1.6, 1.4]} p={[-0.6, 2.2, 0.5]} c={YELLOW} />
-        <B s={[0.05, 1, 1.2]} p={[0.11, 2.6, 0.5]} c="#9FD3FF" />
-        <group ref={parts.arm} position={[1.2, 2.2, -0.4]}>
-          <B s={[4.2, 0.5, 0.5]} p={[2, 0, 0]} c={YELLOW} />
-          <group position={[4, 0.2, 0]} rotation-z={-1.4}>
-            <B s={[3, 0.4, 0.4]} p={[1.4, 0, 0]} c={YELLOW} />
-            <B s={[0.9, 0.9, 1.2]} p={[2.9, -0.4, 0]} c={DARK} />
-          </group>
-        </group>
-      </>)}
-      {/* 砂石車: a truck whose bed tips up, pouring out gravel */}
-      {s('dump-truck', <>
-        {[-1.6, 0.4, 2.2].flatMap((x) => [-1.1, 1.1].map((z) => <Wheel key={`${x}${z}`} p={[x, 0.6, z]} />))}
-        <B s={[5.4, 0.4, 2.2]} p={[0, 0.6, 0]} c={DARK} />
-        <Cab p={[2.2, 1, 0]} />
-        <group ref={parts.bed} position={[-2.6, 1, 0]}>
-          <B s={[4, 1.4, 2.4]} p={[2, 0, 0]} c="#D7261E" />
-          <mesh position={[2, 1.4, 0]} scale={[1, 0.4, 1]}><sphereGeometry args={[1.4, 16, 10]} /><meshStandardMaterial color="#8C8C8C" /></mesh>
-        </group>
-      </>)}
+      {s('excavator', <Excavator arm={parts.arm} />)}
+      {/* 砂石車: a truck whose box tips up, pouring out gravel */}
+      {s('dump-truck', <DumpTruck bed={parts.bed} />)}
       {/* 水泥攪拌車: a truck with a big striped drum that keeps turning */}
-      {s('concrete-mixer', <>
-        {[-1.8, 0, 2.2].flatMap((x) => [-1.1, 1.1].map((z) => <Wheel key={`${x}${z}`} p={[x, 0.6, z]} />))}
-        <B s={[5.8, 0.4, 2.2]} p={[0, 0.6, 0]} c={DARK} />
-        <Cab p={[2.3, 1, 0]} c="#F2F4F7" />
-        <group position={[-0.6, 2.6, 0]} rotation-z={0.25}>
-          <group ref={parts.drum} rotation-z={Math.PI / 2}>
-            <mesh><cylinderGeometry args={[1.1, 1.3, 3.6, 24]} /><meshStandardMaterial color="#F2F4F7" /></mesh>
-            {[-1, 0, 1].map((y) => <mesh key={y} position={[0, y, 0]} rotation-x={0.4}><torusGeometry args={[1.25, 0.08, 6, 30]} /><meshStandardMaterial color="#D7261E" /></mesh>)}
-          </group>
-        </group>
-      </>)}
+      {s('concrete-mixer', <ConcreteMixer drum={parts.drum} />)}
       {/* 推土機: tracks and a wide blade in front, pushing dirt back and forth */}
-      {s('bulldozer', <group ref={parts.dozer}>
-        <Track p={[0, 0, -1.1]} /><Track p={[0, 0, 1.1]} />
-        <B s={[3.4, 1.4, 2.6]} p={[0, 0.8, 0]} c={YELLOW} />
-        <B s={[1.4, 1.4, 1.8]} p={[-0.8, 2.2, 0]} c={YELLOW} />
-        <B s={[0.3, 1.6, 3.6]} p={[2.6, 0, 0]} c={DARK} />
-        <mesh position={[3.6, 0.3, 0]} scale={[0.6, 0.35, 1.2]}><sphereGeometry args={[1.2, 14, 10]} /><meshStandardMaterial color="#8E6A44" /></mesh>
-      </group>)}
-      {/* 壓路機: a big steel drum in front and wheels behind, rolling the new road flat */}
-      {s('road-roller', <group ref={parts.roller}>
-        <Wheel p={[1.6, 1, 0]} r={1} w={2.4} c="#9AA5B1" />
-        <Wheel p={[-1.6, 0.7, -1]} r={0.7} w={0.5} /><Wheel p={[-1.6, 0.7, 1]} r={0.7} w={0.5} />
-        <B s={[3, 1.2, 2]} p={[-0.6, 0.9, 0]} c={YELLOW} />
-        <B s={[1.4, 1.4, 1.6]} p={[-1, 2.1, 0]} c="#9FD3FF" />
-      </group>)}
+      {s('bulldozer', <Bulldozer dozer={parts.dozer} />)}
+      {/* 壓路機: a big steel drum in front and tyres behind, rolling the new road flat */}
+      {s('road-roller', <RoadRoller roll={parts.roller} />)}
       {/* 安全帽: the site office (a container) with a giant yellow hard hat on its roof */}
-      {s('hard-hat', <>
-        <B s={[5, 2.6, 2.6]} c="#3F7FD9" />
-        <B s={[1.2, 1.2, 0.05]} p={[-1.2, 0.9, 1.31]} c="#9FD3FF" />
-        <mesh position={[0.6, 2.6, 0]} scale={[1, 0.8, 1]}><sphereGeometry args={[1.2, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color={YELLOW} /></mesh>
-        <mesh position={[0.6, 2.62, 0]}><cylinderGeometry args={[1.6, 1.6, 0.1, 28]} /><meshStandardMaterial color={YELLOW} /></mesh>
-      </>)}
+      {s('hard-hat', <Office />)}
       <Bubbles spots={spots} live={live} pins={pins} lift={LIFT} anchor={ANCHOR} />
     </>
   )
