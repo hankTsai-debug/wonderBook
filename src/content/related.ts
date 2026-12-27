@@ -149,6 +149,47 @@ export const RELATED: [string, string][] = [
   ['bridge', 'rivers'], // 橋跨過河 Bridges cross rivers
   ['bridge', 'railway'], // 火車也要過橋 Trains cross bridges too
   ['crane', 'simple-machines'], // 配重就像槓桿 The counterweight works like a lever
+  // 各種各樣的橋 Kinds of bridges (2026-12-27)
+  ['beam-bridge', 'high-speed-rail'], // 高鐵的橋就是一長串樑橋 The high-speed line rides on a long beam bridge
+  ['beam-bridge', 'earthquake'], // 高架橋要撐過地震 The viaduct must ride out earthquakes
+  ['beam-bridge', 'railway'], // 火車也要過橋 Trains cross bridges too
+  ['arch-bridge', 'rivers'], // 拱橋跨過淡水河 Guandu Bridge crosses the Tamsui River
+  ['arch-bridge', 'gravity'], // 重力把拱往下壓 Gravity presses the arch down
+  ['arch-bridge', 'rocks'], // 石拱是用石頭蓋的 Stone arches are built of rock
+  ['suspension-bridge', 'rivers'], // 碧潭吊橋跨過新店溪 Bitan Bridge crosses the Xindian River
+  ['cable-stayed-bridge', 'crane'], // 起重機幫忙一段段蓋橋 Cranes help build it piece by piece
+  ['truss-bridge', 'railway'], // 很多鐵路橋是桁架橋 Many railway bridges are trusses
+  ['cantilever-bridge', 'crane'], // 起重機的長臂也是懸臂，要靠配重平衡 A crane’s jib is a cantilever, balanced by counterweights
+  ['cantilever-bridge', 'simple-machines'], // 兩邊平衡像槓桿 Balancing like a lever
+  ['movable-bridge', 'simple-machines'], // 配重和槓桿 Counterweights and levers
+  ['movable-bridge', 'crane'], // 起重機也用配重 Cranes use counterweights too
+  ['movable-bridge', 'float-sink'], // 船浮在水上 Ships float
+  // 蓋房子 Building things (2026-12-27)
+  ['excavator', 'dump-truck'], // 挖土機把土裝上砂石車 The excavator loads the dump truck
+  ['excavator', 'bulldozer'], // 都在工地挖土推土 Both move dirt on a site
+  ['excavator', 'water-pressure'], // 油壓和水壓 Oil pressure and water pressure
+  ['excavator', 'garbage-compactor'], // 都靠油壓出力 Both get their push from oil
+  ['dump-truck', 'garbage-truck'], // 車斗都會翹起來倒東西 Both tip their load out
+  ['dump-truck', 'concrete-mixer'], // 都把材料送到工地 Both bring materials to the site
+  ['concrete-mixer', 'concrete'], // 水泥車送來混凝土 The mixer brings the concrete
+  ['concrete', 'bridge'], // 橋也用鋼筋混凝土 Bridges use reinforced concrete
+  ['concrete', 'rocks'], // 混凝土裡有小石頭 Concrete is full of little stones
+  ['concrete', 'tall-building'], // 大樓用鋼筋混凝土 Tall buildings use reinforced concrete
+  ['site-fence', 'traffic-light'], // 走路的安全 Staying safe on foot
+  ['pile-driver', 'tall-building'], // 樁撐住大樓 Piles hold up tall buildings
+  ['pile-driver', 'sound'], // 「碰、碰」的聲音 The bang, bang sound
+  ['bulldozer', 'road-roller'], // 都在整平地面 Both make the ground flat
+  ['road-roller', 'utility-pipes'], // 馬路上面和下面 On top of and under the road
+  // 廚房 Kitchen (2026-12-27)
+  ['heat', 'rice-cooker'], // 水滾的時候停在 100°C Boiling water stays at 100 °C
+  ['heat', 'thermos'], // 保溫瓶擋住熱 A thermos stops heat moving
+  ['fridge', 'thermos'], // 都讓東西保持冰涼 Both keep things cold
+  ['magnets', 'induction-stove'], // 只有磁鐵吸得住的鍋子會熱 Only pots a magnet sticks to get hot
+  ['electricity', 'induction-stove'], // 電流在鍋底變成熱 Currents in the pot turn into heat
+  ['air-pressure', 'pressure-cooker'], // 壓力越大，水越燙才滾 More pressure, hotter boiling water
+  ['rice-cooker', 'pressure-cooker'], // 都用蒸氣煮 Both cook with steam
+  ['microwave', 'air-fryer'], // 兩種不同的加熱方法 Two different ways to heat food
+  ['simple-machines', 'kitchen-knife'], // 刀刃是楔子 A blade is a wedge
 ]
 
 /** The topics linked to `id`, in the order they are listed above. */

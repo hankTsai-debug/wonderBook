@@ -15,6 +15,9 @@ export const NAMES = {
     reservoir: ['水庫', 'Reservoir'], pump: ['抽水馬達', 'Pump'], 'p-trap': ['S形水管', 'S-bend'],
     'garbage-compactor': ['垃圾車車斗', 'Truck back'], railway: ['火車', 'Railway'], 'high-speed-rail': ['高鐵', 'High-speed rail'],
     'tall-building': ['大樓', 'Tall building'], bridge: ['橋', 'Bridge'],
+    // Inside 橋, on its page only:
+    'beam-bridge': ['樑橋', 'Beam bridge'], 'arch-bridge': ['拱橋', 'Arch bridge'], 'suspension-bridge': ['吊橋', 'Suspension bridge'], 'cable-stayed-bridge': ['斜張橋', 'Cable-stayed bridge'],
+    'truss-bridge': ['桁架橋', 'Truss bridge'], 'cantilever-bridge': ['懸臂橋', 'Cantilever bridge'], 'movable-bridge': ['開合橋', 'Movable bridge'],
   }),
   space: names({
     'solar-system': ['太陽和行星', 'Sun and planets'], 'the-moon': ['月亮', 'Moon'], mars: ['火星', 'Mars'], stars: ['星星', 'Stars'],
@@ -70,9 +73,13 @@ export const NAMES = {
   }),
   construction: names({
     crane: ['起重機', 'Crane'],
+    excavator: ['挖土機', 'Excavator'], 'dump-truck': ['砂石車', 'Dump truck'], 'concrete-mixer': ['水泥車', 'Mixer truck'], concrete: ['混凝土', 'Concrete'],
+    'site-fence': ['圍籬', 'Site fence'], bulldozer: ['推土機', 'Bulldozer'], 'pile-driver': ['打樁機', 'Pile driver'], 'road-roller': ['壓路機', 'Road roller'],
   }),
   kitchen: names({
     fridge: ['冰箱', 'Fridge'], microwave: ['微波爐', 'Microwave'],
+    'rice-cooker': ['電鍋', 'Rice cooker'], 'induction-stove': ['電磁爐', 'Induction stove'], thermos: ['保溫瓶', 'Thermos'],
+    'pressure-cooker': ['壓力鍋', 'Pressure cooker'], 'air-fryer': ['氣炸鍋', 'Air fryer'], 'kitchen-knife': ['刀子', 'Knife'],
   }),
 } satisfies Partial<Record<CategoryId, Names>>
 
@@ -85,6 +92,8 @@ const DOT: Record<string, string> = {
   'utility-pipes': '管', 'phone-call': '機', reservoir: '庫', 'garbage-compactor': '斗', railway: '車', 'high-speed-rail': '鐵', 'tall-building': '樓',
   'solar-system': '陽', 'space-station': '站', rocket: '箭', 'space-food': '食', 'saturn-rings': '環',
   'space-sleep': '睡', 'space-toilet': '廁', 'space-exercise': '運', spacesuit: '衣', 'space-clean': '淨', 'space-writing': '寫', 'mars-rover': '車', 'reusable-rocket': '回', 'sound-on-mars': '聲',
+  excavator: '挖', 'dump-truck': '砂', 'concrete-mixer': '泥', concrete: '混', 'site-fence': '圍', bulldozer: '推', 'pile-driver': '樁', 'road-roller': '壓',
+  'rice-cooker': '鍋', 'induction-stove': '磁', thermos: '瓶', 'pressure-cooker': '壓', 'air-fryer': '炸', 'kitchen-knife': '刀',
   'sea-turtle': '龜', shark: '鯊', 'blue-whale': '鯨', clownfish: '丑', dolphin: '豚', seahorse: '馬',
   triceratops: '角', fossils: '石',
   'oceans-continents': '洲', mountains: '山', earthquake: '震',

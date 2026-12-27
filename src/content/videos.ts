@@ -261,6 +261,30 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     en: { id: "lVu11WWrNbQ", title: "How Microwaves Work", channel: "National MagLab", seconds: 233 },
     zh: { id: "eXxT3OB7lUg", title: "公共電視 ─ 「流言追追追」微波爐的加熱原理", channel: "公視戲劇 PTS Drama", seconds: 79 },
   },
+  // 廚房 (2026-12-27): Hank chose the recommended videos.
+  "rice-cooker": {
+    en: { id: "qfhc8tTU9C8", title: "How does a rice cooker work? 🍚", channel: "Exploded View TV", seconds: 96 },
+    zh: { id: "E341hoWUji8", title: "【秒懂潮科技】電鍋內部大揭密！這個開關讓你秒變煮飯高手！", channel: "神腦國際 Senao Taiwan", seconds: 89 },
+  },
+  "induction-stove": {
+    en: { id: "-9Ysj1ZJxGI", title: "How Induction Heats Your Pan", channel: "MinuteFood", seconds: 86 },
+    zh: { id: "gLBOD7XKzrk", title: "電磁感應-電磁爐魔法", channel: "國立科學工藝博物館科學學習中心", seconds: 95 },
+  },
+  "thermos": {
+    en: { id: "0i1bvpu0xW0", title: "How does a Thermos Flask work?", channel: "Fun Kids Learn", seconds: 211 },
+    zh: { id: "uFtDIHup--w", title: "強瘋來習-物理化學05-保溫瓶.mp4", channel: "廖家立", seconds: 320 },
+  },
+  "pressure-cooker": {
+    en: { id: "TWV3FbgPPXo", title: "How does a Pressure Cooker Work? - Science for Kids | Educational Videos by Mocomi Kids", channel: "MocomiKids", seconds: 191 },
+    zh: { id: "262GnG2ervo", title: "科學動畫_壓力鍋", channel: "趣昧一籮筐", seconds: 206 },
+  },
+  "air-fryer": {
+    en: { id: "AASP4P5vRAA", title: "How air fryers REALLY work", channel: "MinuteFood", seconds: 328 },
+  },
+  "kitchen-knife": {
+    en: { id: "LAAwZird80k", title: "What is a Wedge? (With Narration) Simple Machines | Science for Kids | Educational Videos by Mocomi", channel: "MocomiKids", seconds: 84 },
+    zh: { id: "74Hu7SmWBIk", title: "3-8 簡單機械", channel: "均一教育平台 Junyi Academy", seconds: 559 },
+  },
   "traffic-light": {
     en: { id: "nWY7ZcOjGXc", title: "How do traffic lights work? (Are We There Yet: Guide to Roads)", channel: "Fun Kids Learn", seconds: 231 },
     zh: { id: "G9jRsA3Bvao", title: "紅綠燈的秒數是誰決定的？", channel: "這是什麼 - What are these?", seconds: 238 },
@@ -464,9 +488,65 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     en: { id: "oVOnRPefcno", title: "What Makes Bridges So Strong? | Engineering for Kids | STEAM | SciShow Kids", channel: "SciShow Kids", seconds: 225 },
     zh: { id: "VxhJyxYhC0k", title: "【#未來小學堂】橋，是怎麼蓋的？有什麼厲害的地方？｜未來兒童｜未來親子TV", channel: "未來親子TV", seconds: 603 },
   },
+  // 2026-12-27: Hank chose the recommended video in each language. Title and channel from oEmbed; length from the watch page.
+  "beam-bridge": {
+    en: { id: "ryCG34-eWrw", title: "Bridges and Beams for Kids | Beam, Truss, Arch and Suspension | MeerkatSkool", channel: "MeerkatSkool", seconds: 128 },
+    zh: { id: "3DEfI5POAfo", title: "台灣高鐵 350 公里，為什麼七成以上都不是蓋在地上？｜架梁機一跨一跨架上去", channel: "好奇心研究所", seconds: 532 },
+  },
+  "arch-bridge": {
+    en: { id: "Ac6iqzSuTwQ", title: "Arch Bridges", channel: "Builder Bunch", seconds: 73 },
+    zh: { id: "ADBwRLjDZxw", title: "潮汐工法 關渡大橋的傲人絕技", channel: "國家檔案館 National Archives", seconds: 41 },
+  },
+  "suspension-bridge": {
+    en: { id: "WKphjf3VZhA", title: "The Golden Gate Bridge for Kids: Famous Landmarks for Children - FreeSchool", channel: "Free School", seconds: 223 },
+    zh: { id: "yeyVnxXxvmo", title: "現在隨處可見的吊橋可是超精細的工程，初代吊橋幾乎禁不起任何分和氣流？【偉大發明巡禮】", channel: "國家地理 National Geographic TW", seconds: 332 },
+  },
+  "cable-stayed-bridge": {
+    en: { id: "5htfC6q4cyg", title: "Cable-stayed bridges: how they works and how they are built?", channel: "Best Civil", seconds: 61 },
+    zh: { id: "E6u7qTghlzE", title: "【橋梁科學】斜張橋模型｜認識斜張橋的特色與分類｜cable-stayed bridge｜Science Experiments for School｜科學實驗教材", channel: "繁星育成科學實驗室", seconds: 456 },
+  },
+  "truss-bridge": {
+    en: { id: "ghEndv58Mb8", title: "Why Truss Bridges Use Triangles | Science for Kids | Curiosity Cubed Ep. 1", channel: "Curiosity Cubed", seconds: 304 },
+    zh: { id: "1HGWk06xrEw", title: "一分鐘說結構 part 1 不是三角形就叫桁架！", channel: "吏宸物理", seconds: 45 },
+  },
+  "cantilever-bridge": {
+    en: { id: "hfgP7abObZ4", title: "How do Cantilevers Work? Civil Engineering for kids", channel: "Technovation", seconds: 195 },
+    zh: { id: "JCZn0gPNapA", title: "103 08 26 台中捷運懸臂工法", channel: "Sunshine Guo", seconds: 216 },
+  },
+  "movable-bridge": {
+    en: { id: "Bl3akjUfM3U", title: "Tower Bridge London Opening and Closing", channel: "London Toolkit", seconds: 190 },
+    zh: { id: "SP-llGIaPt0", title: "壯觀！40秒看完高雄的大港橋旋轉，用iPhone 13 Pro縮時錄影 Rotation of Kaohsiung Great Harbor Bridge in Taiwan", channel: "柏儒Sean", seconds: 39 },
+  },
   "crane": {
     en: { id: "PAvG2GeNQo8", title: "How do Cranes work? 🏗️ Maddie's Do You Know? 👩", channel: "Maddie's Do You Know?", seconds: 187 },
     zh: { id: "hEFbRMdGvpY", title: "百米高的塔吊，是怎么組裝并工作的？3D動畫帶你一次看懂", channel: "科学早班机", seconds: 209 },
+  },
+  // 蓋房子 (2026-12-27): Hank chose the recommended videos.
+  "excavator": {
+    en: { id: "VUFxICECdBE", title: "Maddie explains how diggers work! | CBeebies", channel: "CBeebies", seconds: 115 },
+    zh: { id: "t5u_61mkEVA", title: "【認識常見的工程車Let’s Learn About Common Construction Vehicles】中英字幕｜台灣發音｜學中文｜挖土機｜傾卸卡車｜攪拌車｜泵送車｜吊車｜堆高機｜壓路機", channel: "鹿鹿TV", seconds: 501 },
+  },
+  "dump-truck": {
+    en: { id: "dI5iJCYTCZA", title: "What Does a Dump Truck Do? 🚧 | John Deere Kids", channel: "John Deere Kids", seconds: 477 },
+  },
+  "concrete-mixer": {
+    en: { id: "SJBKJRVehMA", title: "Concrete Mixer Trucks For Kids | Gecko's Real Vehicles | Construction Trucks For Children", channel: "Toddler Fun Learning", seconds: 365 },
+  },
+  "concrete": {
+    en: { id: "4PND-KnHF-I", title: "How is Concrete made? 🛣 Maddie's Do You Know 👩", channel: "Maddie's Do You Know?", seconds: 346 },
+  },
+  "site-fence": {
+    en: { id: "eLMiX498ZFs", title: "Don't Play on Construction Sites | Safety Tips | Police Cartoon | Kids Cartoon | Sheriff Labrador", channel: "Sheriff Labrador - Kids Cartoon", seconds: 339 },
+    zh: { id: "BlIuQEUhro4", title: "POLI安全小將 | #23.工地安全須知", channel: "Robocar POLI TV", seconds: 318 },
+  },
+  "bulldozer": {
+    en: { id: "GJfclnO6bgQ", title: "What Does a Dozer Do? 🚜 | John Deere Kids", channel: "John Deere Kids", seconds: 317 },
+  },
+  "pile-driver": { // Hank, 2026-12-27: no children's video exists; use the best one anyway
+    en: { id: "OzIZ_BGJqMo", title: "How Does a Diesel Pile Driver Work?", channel: "Proto Craft", seconds: 99 },
+  },
+  "road-roller": {
+    en: { id: "rHymjhn5m94", title: "Road Roller for Children | Truck Tunes for Kids | Twenty Trucks Channel", channel: "twentytrucks", seconds: 187 },
   },
   "eyes": {
     en: { id: "syaQgmxb5i0", title: "How Your Eyes Work", channel: "Nemours KidsHealth", seconds: 309 },

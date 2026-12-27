@@ -116,7 +116,7 @@ test('topics inside the space station show on its page, not on the 宇宙 shelf 
   // A topic with nothing inside shows no such row; every topic inside another is found from its parent.
   await page.goto('/#stars')
   await expect(page.locator('nav.inside')).toHaveCount(0)
-  expect(TOPICS.filter((t) => t.inside).map((t) => t.id).sort()).toEqual([...inside, 'mars-rover', 'reusable-rocket', 'sound-on-mars'].sort())
+  expect(TOPICS.filter((t) => t.inside).map((t) => t.id).sort()).toEqual([...inside, 'mars-rover', 'reusable-rocket', 'sound-on-mars', 'beam-bridge', 'arch-bridge', 'suspension-bridge', 'cable-stayed-bridge', 'truss-bridge', 'cantilever-bridge', 'movable-bridge'].sort())
 })
 
 test('火星車 sits inside 火星, and the rockets that come back inside 火箭, each under its own heading', async ({ page }) => {
@@ -125,6 +125,8 @@ test('火星車 sits inside 火星, and the rockets that come back inside 火箭
   for (const [parent, children, heading, back] of [
     ['mars', ['mars-rover', 'sound-on-mars'], /在火星上 On Mars/, /火星 Mars/],
     ['rocket', ['reusable-rocket'], /更多火箭 More about rockets/, /火箭 Rocket/],
+    // Hank, 2026-12-27: seven kinds of bridges inside 橋.
+    ['bridge', ['beam-bridge', 'arch-bridge', 'suspension-bridge', 'cable-stayed-bridge', 'truss-bridge', 'cantilever-bridge', 'movable-bridge'], /各種各樣的橋 Kinds of bridges/, /橋 Bridge/],
   ] as const) {
     await page.goto(`/#${parent}`)
     const row = page.getByRole('navigation', { name: heading })

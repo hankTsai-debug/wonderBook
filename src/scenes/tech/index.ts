@@ -19,6 +19,13 @@ import Railway from './Railway.tsx'
 import HighSpeedRail from './HighSpeedRail.tsx'
 import TallBuilding from './TallBuilding.tsx'
 import Bridge from './Bridge.tsx'
+import BeamBridge from './bridges/BeamBridge.tsx'
+import ArchBridge from './bridges/ArchBridge.tsx'
+import SuspensionBridge from './bridges/SuspensionBridge.tsx'
+import CableStayedBridge from './bridges/CableStayedBridge.tsx'
+import TrussBridge from './bridges/TrussBridge.tsx'
+import CantileverBridge from './bridges/CantileverBridge.tsx'
+import MovableBridge from './bridges/MovableBridge.tsx'
 
 export const SCENES: Record<string, Scene> = {
   elevator: {
@@ -120,5 +127,40 @@ export const SCENES: Record<string, Scene> = {
     flat: Bridge,
     focus: ['beam', 'arch', 'cables'],
     label: '同一條河上的三種橋，小卡車開過去：樑橋架在兩個橋墩上，上面被擠、下面被拉；拱橋把重量沿著拱推到兩頭；吊橋的鋼索跨過兩座高塔、兩頭固定，路面吊在下面 Three bridges over one river, with a small truck driving across: a beam bridge on two piers, squeezed on top and stretched below; an arch bridge that carries the weight along its curve to the ends; a suspension bridge with cables over two towers, tied down at both ends, and the road hanging below',
+  },
+  'beam-bridge': {
+    flat: BeamBridge,
+    focus: ['pier', 'girder', 'viaduct'],
+    label: '樑橋：河谷上一排橋墩，撐著一段接一段的樑，兩個橋墩之間大約80公尺；樑切開來是I字形或空心的箱型樑；高鐵的彰化高雄高架橋穿過田野，上面有四個車站，列車滑過去 A beam bridge: a row of piers across a valley holds up one beam after another, about 80 m between two piers; a beam cut open is an I-shape or a hollow box girder; the high-speed rail viaduct crosses the fields with four stations on top, and a train glides along',
+  },
+  'arch-bridge': {
+    flat: ArchBridge,
+    focus: ['abutment', 'keystone', 'deck'],
+    label: '拱橋：小溪上的石拱橋，楔形石塊排成半圓，兩頭的橋台把拱頂住，沒有橋台拱腳就會張開；蓋的時候先搭木頭拱架，最後放進最上面的拱心石；淡水河上的關渡大橋有紅色鋼拱，車子從拱中間開過 An arch bridge: a stone arch over a stream, wedge-shaped stones in a half circle, with abutments holding its two ends, and without them the feet spread apart; a wooden centring frame holds the stones while it is built, and the keystone goes in last at the top; Guandu Bridge over the Tamsui River has red steel arches that cars drive through',
+  },
+  'suspension-bridge': {
+    flat: SuspensionBridge,
+    focus: ['cable', 'anchorage', 'tower'],
+    label: '吊橋：海灣上兩座高塔，主纜跨過塔頂、在中間垂下來，路面吊在下面；放大主纜，裡面是27572條細鋼絲；主纜兩頭鑽進岸上的混凝土錨碇，主纜壓著塔；新店溪上的碧潭吊橋有兩座橋塔，只有行人在走 A suspension bridge: two towers over a bay, a main cable over the tower tops that sags between them, and the road hanging below; zoomed in, the main cable holds 27,572 thin wires; both cable ends go into concrete anchorages on the shore, and the cable presses on the towers; Bitan Suspension Bridge over the Xindian River has two towers and only people walking',
+  },
+  'cable-stayed-bridge': {
+    flat: CableStayedBridge,
+    focus: ['tower', 'stay', 'deck'],
+    label: '斜張橋：夕陽下淡水河口的淡江大橋，只有一座約211公尺高的白色橋塔，直直的鋼索從塔拉住路面；鋼索可以排成豎琴式或扇式；蓋橋時路面從塔往兩邊一段段長出去，每段都有一條新鋼索 A cable-stayed bridge: Danjiang Bridge at the mouth of the Tamsui River at sunset, with one white tower about 211 m tall and straight cables from the tower holding the road; the cables can make a harp or a fan; the road is built out from the tower piece by piece, each piece with a new cable',
+  },
+  'truss-bridge': {
+    flat: TrussBridge,
+    focus: ['triangle', 'member', 'deck'],
+    label: '桁架橋：桌上用棍子做的四邊形一推就歪掉，三角形推了也不變形，四邊形加一根斜棍就穩了；鋼桁架橋用很多根鋼條拼成三角形，卡車開過時有的鋼條被壓、有的被拉；路面可以在桁架上面（上承式），也可以在桁架中間（下承式） A truss bridge: on a table, a square of sticks folds when pushed, a triangle keeps its shape, and a diagonal stick makes the square firm; a steel truss bridge is built of straight bars in triangles, and as a truck crosses some bars are pushed and some are pulled; the road can sit on top of the truss (a deck truss) or run through it (a through truss)',
+  },
+  'cantilever-bridge': {
+    flat: CantileverBridge,
+    focus: ['arm', 'center-span', 'pier'],
+    label: '懸臂橋：很深的峽谷上一座紅色鋼橋，像福斯橋；兩座橋墩各往兩邊伸出硬硬的手臂，像跳水板；兩隻手臂一起抬著中間短短的一段橋，火車開過；水裡不用搭支架，兩邊的手臂像蹺蹺板一樣平衡 A cantilever bridge: a red steel bridge over a deep gorge, like the Forth Bridge; stiff arms reach out both ways from each of two piers, like diving boards; two arms hold up a short middle span, and a train crosses; no props stand in the water, and the arms on each side balance like a seesaw',
+  },
+  'movable-bridge': {
+    flat: MovableBridge,
+    focus: ['bascule', 'swing', 'lift'],
+    label: '會打開的橋：倫敦塔橋的兩片路面翹到82度，橋墩裡的配重往下擺，大船開過去；從上面看高雄的大港橋，白色橋面轉開，小船開過；升降橋兩頭有塔，整段路面直直升高，配重往下降，船從下面開過 Bridges that open: Tower Bridge\'s two road halves tip up to 82 degrees while counterweights swing down inside the piers, and a ship passes; Kaohsiung\'s Great Harbour Bridge seen from above, its white deck turning aside for a small boat; a lift bridge with a tower at each end, its whole deck rising straight up while counterweights go down, and a ship passing under',
   },
 }

@@ -206,6 +206,54 @@ const BRIDGE_TYPES_TE = 'https://www.teachengineering.org/activities/cub_brid_le
 // concrete base; the operator climbs ladders inside the mast to the cab; load limit switches warn the
 // operator; the crane builds itself taller by adding sections to its mast.
 
+// 各種各樣的橋 Kinds of bridges: seven topics inside 橋 (Hank approved the text on 2026-12-27).
+// PBS Building Big, beam bridge types. Supports: 樑橋 pier.
+const BEAM_TYPES_PBS = 'https://www.pbs.org/wgbh/buildingbig/bridge/beam_types.html'
+// Wikipedia, Beam bridge. Supports: 樑橋 girder.
+const BEAM_WIKI = 'https://en.wikipedia.org/wiki/Beam_bridge'
+// Wikipedia, Changhua–Kaohsiung Viaduct. Supports: 樑橋 viaduct, 樑橋 deeper.
+const BEAM_VIADUCT_WIKI = 'https://en.wikipedia.org/wiki/Changhua%E2%80%93Kaohsiung_Viaduct'
+// PBS Building Big, arch bridge forces. Supports: 拱橋 abutment.
+const ARCH_FORCES_PBS = 'https://www.pbs.org/wgbh/buildingbig/bridge/arch_forces.html'
+// Wikipedia, Arch bridge. Supports: 拱橋 keystone.
+const ARCH_WIKI = 'https://en.wikipedia.org/wiki/Arch_bridge'
+// 中文維基, 關渡大橋. Supports: 拱橋 deck.
+const ARCH_GUANDU_WIKI = 'https://zh.wikipedia.org/zh-tw/%E9%97%9C%E6%B8%A1%E5%A4%A7%E6%A9%8B'
+// Wikipedia, Zhaozhou Bridge. Supports: 拱橋 deeper.
+const ARCH_ZHAOZHOU_WIKI = 'https://en.wikipedia.org/wiki/Zhaozhou_Bridge'
+// Golden Gate Bridge district, design and construction stats. Supports: 吊橋 cable.
+const SUSPENSION_GGB_STATS = 'https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/'
+// PBS Building Big, suspension bridge forces. Supports: 吊橋 anchorage.
+const SUSPENSION_FORCES_PBS = 'https://www.pbs.org/wgbh/buildingbig/bridge/susp_forces.html'
+// 中文維基, 碧潭吊橋. Supports: 吊橋 tower.
+const SUSPENSION_BITAN_WIKI = 'https://zh.wikipedia.org/zh-tw/%E7%A2%A7%E6%BD%AD%E5%90%8A%E6%A9%8B'
+// Wikipedia, Akashi Kaikyō Bridge. Supports: 吊橋 deeper.
+const SUSPENSION_AKASHI_WIKI = 'https://en.wikipedia.org/wiki/Akashi_Kaiky%C5%8D_Bridge'
+// 中文維基, 淡江大橋 (opened 2026-05-12). Supports: 斜張橋 tower.
+const CABLE_STAYED_DANJIANG_WIKI = 'https://zh.wikipedia.org/zh-tw/%E6%B7%A1%E6%B1%9F%E5%A4%A7%E6%A9%8B'
+// Wikipedia, Cable-stayed bridge. Supports: 斜張橋 stay, 斜張橋 deck.
+const CABLE_STAYED_WIKI = 'https://en.wikipedia.org/wiki/Cable-stayed_bridge'
+// 中文維基, 高屏溪斜張橋. Supports: 斜張橋 deeper.
+const CABLE_STAYED_KAOPING_WIKI = 'https://zh.wikipedia.org/zh-tw/%E9%AB%98%E5%B1%8F%E6%BA%AA%E6%96%9C%E5%BC%B5%E6%A9%8B'
+// PBS Building Big, shapes lab. Supports: 桁架橋 triangle.
+const TRUSS_SHAPES_PBS = 'https://www.pbs.org/wgbh/buildingbig/lab/shapes_text.html'
+// Wikipedia, Truss bridge. Supports: 桁架橋 member, 桁架橋 deck.
+const TRUSS_WIKI = 'https://en.wikipedia.org/wiki/Truss_bridge'
+// 中文維基, 西螺大橋 (closed for repairs from 2025-12-01 to about 2027-01-04). Supports: 桁架橋 deeper.
+const TRUSS_XILUO_WIKI = 'https://zh.wikipedia.org/zh-tw/%E8%A5%BF%E8%9E%BA%E5%A4%A7%E6%A9%8B'
+// PBS Building Big, bridge basics. Supports: 懸臂橋 arm.
+const CANTILEVER_BASICS_PBS = 'https://www.pbs.org/wgbh/buildingbig/bridge/basics.html'
+// Wikipedia, Forth Bridge. Supports: 懸臂橋 center-span, 懸臂橋 deeper.
+const CANTILEVER_FORTH_WIKI = 'https://en.wikipedia.org/wiki/Forth_Bridge'
+// Wikipedia, Cantilever bridge. Supports: 懸臂橋 pier.
+const CANTILEVER_WIKI = 'https://en.wikipedia.org/wiki/Cantilever_bridge'
+// Wikipedia, Tower Bridge. Supports: 開合橋 bascule.
+const MOVABLE_TOWER_WIKI = 'https://en.wikipedia.org/wiki/Tower_Bridge'
+// 中文維基, 大港橋 (Great Harbour Bridge). Supports: 開合橋 swing.
+const MOVABLE_DAGANG_WIKI = 'https://zh.wikipedia.org/zh-tw/%E5%A4%A7%E6%B8%AF%E6%A9%8B'
+// Wikipedia, Moveable bridge. Supports: 開合橋 lift, 開合橋 deeper.
+const MOVABLE_WIKI = 'https://en.wikipedia.org/wiki/Moveable_bridge'
+
 export const TOPICS: Topic[] = [
   {
     id: 'reservoir',
@@ -1384,6 +1432,7 @@ export const TOPICS: Topic[] = [
     id: 'bridge',
     category: 'tech',
     title: { zh: '橋有哪些形狀？', en: 'What shapes can a bridge be?' },
+    insideTitle: { zh: '各種各樣的橋', en: 'Kinds of bridges' },
     scene: 'bridge',
     facts: [
       {
@@ -1445,6 +1494,496 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '吊橋', en: 'A suspension bridge' },
         { zh: '樑橋', en: 'A beam bridge' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'beam-bridge',
+    category: 'tech',
+    inside: 'bridge',
+    title: { zh: '樑橋為什麼有那麼多橋墩？', en: 'Why do beam bridges have so many piers?' },
+    scene: 'beam-bridge',
+    facts: [
+      {
+        focus: 'pier',
+        source: BEAM_TYPES_PBS,
+        text: {
+          little: { zh: '長長的樑橋，要很多橋墩。', en: 'A long beam bridge needs many piers.' },
+          middle: {
+            zh: '一段樑大約只能跨80公尺。要過更遠，就一段接一段蓋下去。',
+            en: 'One beam rarely spans more than about 80 metres. To go farther, builders join many spans in a row.',
+          },
+          big: {
+            zh: '一段樑很少跨過80公尺，因為兩個橋墩中間沒有東西撐著。要跨得更遠，工程師就把很多段樑連起來。這種橋叫做連續樑橋，下面站著一排橋墩。',
+            en: 'A single beam rarely spans more than about 80 metres, because nothing holds it up between piers. To go farther, engineers link many beam spans together. This is called a continuous span, and it stands on a long row of piers.',
+          },
+        },
+      },
+      {
+        focus: 'girder',
+        source: BEAM_WIKI,
+        text: {
+          little: { zh: '樑橋的樑，是用鋼或混凝土做的。', en: 'Beams are made of steel or concrete.' },
+          middle: {
+            zh: '現代的樑橋，大多用鋼或混凝土做。有的樑像大寫的I，有的像一個空心的盒子。',
+            en: 'Modern beam bridges are made of steel, concrete or both. Some beams are shaped like a letter I, others like a hollow box.',
+          },
+          big: {
+            zh: '現代的樑橋，用鋼、混凝土，或兩種一起做。主樑可以做成I字形，也可以做成空心的箱子，叫做箱型樑。混凝土裡常放鋼筋或拉緊的鋼索，讓樑更強。',
+            en: 'Modern beam bridges are built of steel, concrete or both. The main beams can be I-shaped or a hollow box, called a box girder. The concrete often has steel bars or tightened steel cables inside.',
+          },
+        },
+      },
+      {
+        focus: 'viaduct',
+        source: BEAM_VIADUCT_WIKI,
+        text: {
+          little: { zh: '彰化到高雄，高鐵走在一座長橋上。', en: 'One long bridge carries trains from Changhua to Kaohsiung.' },
+          middle: {
+            zh: '高鐵從彰化到高雄，走在一座約157公里長的橋上。這是世界上最長的橋之一。',
+            en: 'From Changhua to Kaohsiung, high-speed trains ride a bridge about 157 km long. It is one of the longest bridges in the world.',
+          },
+          big: {
+            zh: '台灣高鐵的彰化高雄高架橋，大約157公里長。彰化、雲林、嘉義和臺南的高鐵站，都蓋在這座橋上。它從彰化的八卦山，一路蓋到高雄的左營。',
+            en: 'The Changhua–Kaohsiung Viaduct of Taiwan High Speed Rail is about 157 km long. The Changhua, Yunlin, Chiayi and Tainan stations all sit on it. It runs from Baguashan in Changhua to Zuoying in Kaohsiung.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'viaduct',
+      source: BEAM_VIADUCT_WIKI,
+      text: {
+        zh: '臺灣常有地震，所以這座橋設計成能撐過地震。地震來時，橋上的列車可以安全停下來。跨過斷層的橋段，設計成地面錯動了也不會垮。',
+        en: 'Taiwan has many earthquakes, so this bridge is built to resist them. In a quake, trains on it can stop safely. Where it crosses a fault, a crack in the rock, it is built to survive the ground slipping.',
+      },
+    },
+    quiz: {
+      question: { zh: '一段樑大約可以跨多遠？', en: 'About how far can one beam span?' },
+      answers: [
+        { zh: '大約80公尺', en: 'About 80 metres' },
+        { zh: '大約2000公尺', en: 'About 2,000 metres' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'arch-bridge',
+    category: 'tech',
+    inside: 'bridge',
+    title: { zh: '拱橋怎麼站得穩？', en: 'How does an arch bridge stand firm?' },
+    scene: 'arch-bridge',
+    facts: [
+      {
+        focus: 'abutment',
+        source: ARCH_FORCES_PBS,
+        text: {
+          little: { zh: '拱的兩頭，有東西把它頂住。', en: 'Strong ends push back to hold the arch.' },
+          middle: {
+            zh: '拱把重量推向兩頭，兩頭的橋台就用力推回去。這樣拱的腳才不會往外滑開。',
+            en: 'The arch pushes its weight out to its two ends. Supports called abutments push back, so the ends do not spread apart.',
+          },
+          big: {
+            zh: '拱被重量擠壓時，會把力傳到兩頭。兩頭的支撐叫做橋台，會把拱推回去。如果沒有橋台，拱的兩腳就會向外張開。',
+            en: 'When a load squeezes the arch, the force travels to each end. The supports at the ends, called abutments, push back on the arch. Without them, the ends of the arch would spread apart.',
+          },
+        },
+      },
+      {
+        focus: 'keystone',
+        source: ARCH_WIKI,
+        text: {
+          little: { zh: '拱最上面那塊石頭，叫拱心石。', en: 'The top stone of an arch is the keystone.' },
+          middle: {
+            zh: '石拱是用楔形的石塊排成的。正中間最高的那塊，叫做拱心石。',
+            en: 'A stone arch is made of wedge-shaped blocks. The block at the very top is the keystone.',
+          },
+          big: {
+            zh: '蓋石拱前，工人先搭一個臨時的架子，叫做拱架。石塊沿著拱架一塊塊排上去，最上面是拱心石。等灰漿乾了，才把拱架拆掉。',
+            en: 'Builders first put up a temporary frame called centring. They lay the wedge-shaped stones over it, with the keystone at the top. When the mortar has set, they take the frame away.',
+          },
+        },
+      },
+      {
+        focus: 'deck',
+        source: ARCH_GUANDU_WIKI,
+        text: {
+          little: { zh: '關渡大橋有紅色的拱。', en: 'Guandu Bridge has big red arches.' },
+          middle: {
+            zh: '新北的關渡大橋，有紅色的鋼拱。車子從拱的中間開過去。',
+            en: 'Guandu Bridge in New Taipei has red steel arches. Cars drive through the arches, not over them.',
+          },
+          big: {
+            zh: '關渡大橋在1983年通車，跨過淡水河。它最長的一跨有165公尺，紅色鋼拱高高拱在路面上。它連接淡水和八里，全長大約809公尺。',
+            en: 'Guandu Bridge opened in 1983 and crosses the Tamsui River. Its longest span is 165 metres, under red steel arches. It joins Tamsui and Bali, and is about 809 metres long.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'deck',
+      source: ARCH_ZHAOZHOU_WIKI,
+      text: {
+        zh: '中國的趙州橋，是一座大約1400年前蓋的石拱橋。拱的兩肩各開了兩個小拱，讓橋輕了大約15%。大水來時，水也能從小拱流過去。',
+        en: 'Zhaozhou Bridge in China is a stone arch bridge built about 1,400 years ago. Each side has two small arches, which make it about 15 percent lighter. In floods, water can also flow through them.',
+      },
+    },
+    quiz: {
+      question: { zh: '拱最上面那塊石頭叫什麼？', en: 'What is the top stone of an arch called?' },
+      answers: [
+        { zh: '拱心石', en: 'The keystone' },
+        { zh: '橋墩', en: 'The pier' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'suspension-bridge',
+    category: 'tech',
+    inside: 'bridge',
+    title: { zh: '吊橋怎麼掛在空中？', en: 'How does a suspension bridge hang in the air?' },
+    scene: 'suspension-bridge',
+    facts: [
+      {
+        focus: 'cable',
+        source: SUSPENSION_GGB_STATS,
+        text: {
+          little: { zh: '一條大鋼索，是很多細鋼絲綁成的。', en: 'One big cable is made of many thin wires.' },
+          middle: {
+            zh: '金門大橋的一條主纜，大約92公分粗。裡面有兩萬七千多條細鋼絲。',
+            en: 'Each main cable on the Golden Gate Bridge is about 92 cm thick. Inside are more than 27,000 thin steel wires.',
+          },
+          big: {
+            zh: '美國金門大橋有兩條主纜，每條大約92公分粗。一條主纜裡，有27572條細細的鋼絲。兩條主纜的鋼絲加起來，大約有12萬9千公里長。',
+            en: 'The Golden Gate Bridge in the USA has two main cables, each about 92 cm thick. One cable holds 27,572 thin steel wires. All the wire in both cables would stretch about 129,000 km.',
+          },
+        },
+      },
+      {
+        focus: 'anchorage',
+        source: SUSPENSION_FORCES_PBS,
+        text: {
+          little: { zh: '鋼索兩頭，埋在大大的混凝土塊裡。', en: 'Each cable end is held in a huge concrete block.' },
+          middle: {
+            zh: '主纜的兩頭，固定在巨大的混凝土塊裡。這些混凝土塊叫做錨碇。',
+            en: 'Both ends of the main cables are fixed in huge concrete blocks. These blocks are called anchorages.',
+          },
+          big: {
+            zh: '路面的重量拉著主纜，主纜再把重量壓到兩座塔上。塔撐起大部分的重量，塔被往下壓。主纜的兩頭，牢牢固定在叫做錨碇的混凝土塊裡。',
+            en: 'The road’s weight pulls on the cables, and the cables press down on the two towers. The towers hold up most of the weight. The cable ends are locked into solid concrete blocks called anchorages.',
+          },
+        },
+      },
+      {
+        focus: 'tower',
+        source: SUSPENSION_BITAN_WIKI,
+        text: {
+          little: { zh: '新店的碧潭吊橋，只給人走。', en: 'Bitan Suspension Bridge in Xindian is only for walkers.' },
+          middle: {
+            zh: '碧潭吊橋在1937年蓋好，跨過新店溪。它有兩座橋塔，現在只給行人走。',
+            en: 'Bitan Suspension Bridge was finished in 1937 over the Xindian River. It has two towers, and now only people walk on it.',
+          },
+          big: {
+            zh: '新北的碧潭吊橋在1937年完工，跨過新店溪。它有兩座橋塔，橋長大約187公尺，可以站大約一千人。2013年，它成為新北市的市定古蹟。',
+            en: 'Bitan Suspension Bridge in New Taipei was finished in 1937, over the Xindian River. It has two towers, is about 187 metres long and can hold about 1,000 people. In 2013 it became a protected historic site of New Taipei.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'cable',
+      source: SUSPENSION_AKASHI_WIKI,
+      text: {
+        zh: '日本明石海峽大橋的中間一跨，將近2000公尺長。它的主纜鋼絲加起來，大約有30萬公里。這麼長的鋼絲，可以繞地球七圈多。',
+        en: 'The middle span of Japan’s Akashi Kaikyō Bridge is almost 2,000 metres long. All the wire in its main cables adds up to about 300,000 km. That is enough to wrap around Earth more than seven times.',
+      },
+    },
+    quiz: {
+      question: { zh: '吊橋主纜的兩頭固定在哪裡？', en: 'Where are the ends of the main cables fixed?' },
+      answers: [
+        { zh: '巨大的混凝土塊裡', en: 'In huge concrete blocks' },
+        { zh: '河裡的小船上', en: 'On boats in the river' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'cable-stayed-bridge',
+    category: 'tech',
+    inside: 'bridge',
+    title: { zh: '斜張橋怎麼拉住路面？', en: 'How does a cable-stayed bridge hold up its road?' },
+    scene: 'cable-stayed-bridge',
+    facts: [
+      {
+        focus: 'tower',
+        source: CABLE_STAYED_DANJIANG_WIKI,
+        text: {
+          little: { zh: '淡江大橋只有一座高高的塔。', en: 'Danjiang Bridge has just one tall tower.' },
+          middle: {
+            zh: '淡江大橋在2026年通車，跨過淡水河口。它只有一座塔，大約211公尺高。',
+            en: 'Danjiang Bridge opened in 2026 over the mouth of the Tamsui River. It has just one tower, about 211 metres tall.',
+          },
+          big: {
+            zh: '淡江大橋連接淡水和八里，在2026年通車。它只有一座約211公尺高的塔，最長的一跨有450公尺。通車時，它是世界上最長的單塔不對稱斜張橋。',
+            en: 'Danjiang Bridge joins Tamsui and Bali and opened in 2026. Its single tower is about 211 metres tall, and its longest span is 450 metres. When it opened, it was the world’s longest single-tower, lopsided cable-stayed bridge.',
+          },
+        },
+      },
+      {
+        focus: 'stay',
+        source: CABLE_STAYED_WIKI,
+        text: {
+          little: { zh: '鋼索排得像豎琴，或像扇子。', en: 'The cables can look like a harp or a fan.' },
+          middle: {
+            zh: '有的斜張橋鋼索排得平行，像豎琴的弦。有的從塔頂散開，像一把扇子。',
+            en: 'On some bridges the cables run side by side, like harp strings. On others they spread from the tower top, like a fan.',
+          },
+          big: {
+            zh: '斜張橋的鋼索有兩種常見排法。豎琴式的鋼索互相平行，掛在塔的不同高度。扇式的鋼索集中在塔頂附近，塔比較不會被拉彎。',
+            en: 'Cable-stayed bridges have two common cable patterns. In a harp, the cables run parallel and meet the tower at different heights. In a fan, they all meet near the top, which bends the tower less.',
+          },
+        },
+      },
+      {
+        focus: 'deck',
+        source: CABLE_STAYED_WIKI,
+        text: {
+          little: { zh: '路面從塔往兩邊，一段一段長出去。', en: 'The road grows out from the tower, piece by piece.' },
+          middle: {
+            zh: '工人從塔開始，一段一段往外接路面。每接一段，就掛上新的鋼索拉住它。',
+            en: 'Builders start at the tower and add the road piece by piece. Each new piece gets a new cable to hold it.',
+          },
+          big: {
+            zh: '斜張橋可以從塔往外，一段段接出路面。鋼索蓋橋時先撐住新的路面，蓋好後還繼續撐著。它比吊橋硬，車子開過時，路面比較不會彎。',
+            en: 'A cable-stayed bridge can be built outward from its tower, piece by piece. The cables hold each new piece while it is built, and keep holding it after. It is stiffer than a suspension bridge, so the road bends less under traffic.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'tower',
+      source: CABLE_STAYED_KAOPING_WIKI,
+      text: {
+        zh: '高屏溪斜張橋在1999年通車，是國道3號的一段。它的塔像字母A，大約183公尺高。它最長的一跨有330公尺，跨過高屏溪。',
+        en: 'The Kaoping River Cable-Stayed Bridge opened in 1999 on National Freeway 3. Its tower is shaped like the letter A and is about 183 metres tall. Its longest span is 330 metres, over the Kaoping River.',
+      },
+    },
+    quiz: {
+      question: { zh: '斜張橋的鋼索可以排成什麼樣子？', en: 'What shapes can a cable-stayed bridge’s cables make?' },
+      answers: [
+        { zh: '像豎琴或扇子', en: 'Like a harp or a fan' },
+        { zh: '像一團毛線', en: 'Like a ball of wool' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'truss-bridge',
+    category: 'tech',
+    inside: 'bridge',
+    title: { zh: '桁架橋為什麼都是三角形？', en: 'Why are truss bridges full of triangles?' },
+    scene: 'truss-bridge',
+    facts: [
+      {
+        focus: 'triangle',
+        source: TRUSS_SHAPES_PBS,
+        text: {
+          little: { zh: '三角形被壓，也不會變形。', en: 'A triangle keeps its shape when you push it.' },
+          middle: {
+            zh: '四邊形一推就會歪掉。三角形被壓時，邊不會彎，所以很穩。',
+            en: 'A rectangle wobbles and folds when you push it. A triangle’s sides do not bend, so it stays firm.',
+          },
+          big: {
+            zh: '長方形是會晃動、不穩的形狀。三角形的每一邊一次只受一種力，所以不會彎。在長方形裡加一根斜桿，就變成兩個三角形，穩多了。',
+            en: 'A rectangle is a wobbly, unstable shape. Each side of a triangle feels only one force at a time, so it does not bend. Add a diagonal brace to a rectangle, and it stops flopping over.',
+          },
+        },
+      },
+      {
+        focus: 'member',
+        source: TRUSS_WIKI,
+        text: {
+          little: { zh: '桁架橋是用很多根鋼條拼起來的。', en: 'A truss bridge is built from many straight bars.' },
+          middle: {
+            zh: '桁架裡的每根鋼條，不是被拉，就是被壓。這樣用材料很省，橋又很強。',
+            en: 'Each bar in a truss is either pulled or pushed. This uses little material, yet the bridge is strong.',
+          },
+          big: {
+            zh: '桁架是一根根桿子接成的三角形。每根桿子被拉、被壓，或兩種都有。因為很省材料，桁架橋蓋起來比較便宜，以前常拿來給火車過河。',
+            en: 'A truss is made of bars joined into triangles. Each bar is pulled, pushed, or sometimes both. Trusses use material well, so they are cheap to build, and many railway bridges use them.',
+          },
+        },
+      },
+      {
+        focus: 'deck',
+        source: TRUSS_WIKI,
+        text: {
+          little: { zh: '路面可以在桁架上面，也可以在裡面。', en: 'The road can go on top or inside.' },
+          middle: {
+            zh: '有的桁架橋，路面放在桁架上面。有的路面穿過桁架中間，像走進鋼鐵隧道。',
+            en: 'On some truss bridges, the road sits on top of the truss. On others, it runs through the middle, like a steel tunnel.',
+          },
+          big: {
+            zh: '路面放在桁架頂上的，叫上承式桁架。桁架在路面上方和下方都有的，叫下承式桁架。車子開在下承式桁架裡，兩邊和頭上都是三角形。',
+            en: 'When the road sits on top, it is a deck truss. When the truss is both above and below the road, it is a through truss. In a through truss, there are triangles on both sides and overhead.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'deck',
+      source: TRUSS_XILUO_WIKI,
+      text: {
+        zh: '雲林的西螺大橋，是紅色的下承式鋼桁架橋，車子在桁架裡開了很多年。它大約1939公尺長，在1953年通車。剛完工時，它被叫做「遠東第一大橋」。',
+        en: 'Xiluo Bridge in Yunlin is a red steel through truss, and cars drove inside it for many years. It is about 1,939 metres long and opened in 1953. When it was new, people called it the greatest bridge in the Far East.',
+      },
+    },
+    quiz: {
+      question: { zh: '桁架橋為什麼用三角形？', en: 'Why do truss bridges use triangles?' },
+      answers: [
+        { zh: '三角形被壓也不會變形', en: 'Triangles keep their shape' },
+        { zh: '三角形比較好看', en: 'Triangles look prettier' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'cantilever-bridge',
+    category: 'tech',
+    inside: 'bridge',
+    title: { zh: '懸臂橋怎麼伸出手臂？', en: 'How does a cantilever bridge reach out?' },
+    scene: 'cantilever-bridge',
+    facts: [
+      {
+        focus: 'arm',
+        source: CANTILEVER_BASICS_PBS,
+        text: {
+          little: { zh: '懸臂橋的手臂，像跳水板伸出去。', en: 'Its arms stick out like diving boards.' },
+          middle: {
+            zh: '懸臂橋從橋墩兩邊，伸出硬硬的手臂。手臂像跳水板，只有一頭被撐住。',
+            en: 'Stiff arms reach out from both sides of each pier. Like diving boards, they are held at one end only.',
+          },
+          big: {
+            zh: '懸臂橋的手臂從兩座橋墩的兩邊伸出來，叫做懸臂。斜斜的鋼管從橋墩上下撐住手臂。這些手臂像跳水板，只有一頭被撐住。',
+            en: 'On a cantilever bridge, stiff arms reach out from both sides of two piers. Slanted steel tubes from the top and bottom of each pier hold the arms in place. Like diving boards, the arms are held at one end only.',
+          },
+        },
+      },
+      {
+        focus: 'center-span',
+        source: CANTILEVER_FORTH_WIKI,
+        text: {
+          little: { zh: '兩隻手臂一起抬著中間那段橋。', en: 'Two arms hold up the middle piece.' },
+          middle: {
+            zh: '兩邊的懸臂伸向對方。它們一起抬著中間短短的一段橋。',
+            en: 'Arms from two piers reach toward each other. Together they hold up a short middle span.',
+          },
+          big: {
+            zh: '蘇格蘭的福斯橋是一座懸臂鐵路橋，在1890年通車。每個主跨都由兩隻懸臂，抬著中間一段桁架。每個主跨大約520公尺長。',
+            en: 'The Forth Bridge in Scotland is a cantilever railway bridge that opened in 1890. In each main span, two cantilever arms hold a truss in the middle. Each main span is about 520 metres long.',
+          },
+        },
+      },
+      {
+        focus: 'pier',
+        source: CANTILEVER_WIKI,
+        text: {
+          little: { zh: '懸臂橋不用在水裡搭架子。', en: 'Builders need no props in the water below.' },
+          middle: {
+            zh: '每隻懸臂都從橋墩往外蓋，下面不用撐著。所以很深的河谷也能蓋。',
+            en: 'Each arm is built outward from its pier, with nothing holding it up below. So it can cross deep valleys.',
+          },
+          big: {
+            zh: '橋墩兩邊的懸臂互相平衡，像蹺蹺板一樣。蓋的時候從橋墩往外延伸，下面不用臨時支架。所以懸臂橋適合跨過很難蓋的深谷。',
+            en: 'The arms on each side of a pier balance each other, like a seesaw. They are built outward from the pier with no temporary props below. So cantilever bridges suit hard places, like deep gorges.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'center-span',
+      source: CANTILEVER_FORTH_WIKI,
+      text: {
+        zh: '1887年，工程師用三個人示範福斯橋怎麼受力。兩個人坐在椅子上伸出手臂，當作懸臂。日本工程師渡邊嘉一坐在中間，當作中間那段橋。',
+        en: 'In 1887, engineers used three people to show how the Forth Bridge works. Two men sat on chairs, arms out, as the cantilevers. Japanese engineer Kaichi Watanabe sat between them as the middle span.',
+      },
+    },
+    quiz: {
+      question: { zh: '懸臂橋的手臂像什麼？', en: 'What are a cantilever bridge’s arms like?' },
+      answers: [
+        { zh: '跳水板', en: 'Diving boards' },
+        { zh: '彩虹', en: 'Rainbows' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'movable-bridge',
+    category: 'tech',
+    inside: 'bridge',
+    title: { zh: '橋為什麼會打開？', en: 'Why do some bridges open?' },
+    scene: 'movable-bridge',
+    facts: [
+      {
+        focus: 'bascule',
+        source: MOVABLE_TOWER_WIKI,
+        text: {
+          little: { zh: '倫敦塔橋的路面，可以翹起來。', en: 'Tower Bridge’s road can tip up into the air.' },
+          middle: {
+            zh: '倫敦塔橋在1894年開放。兩片路面各自往上翹，讓大船開過去。',
+            en: 'Tower Bridge in London opened in 1894. Its two halves of road tip up so ships can pass.',
+          },
+          big: {
+            zh: '倫敦塔橋的兩片路面，每片超過1000公噸重。它們有配重平衡，所以五分鐘就能升起來。路面可以翹到82度，幾乎直立。',
+            en: 'Each half of Tower Bridge’s road weighs over 1,000 tonnes. Counterweights balance them, so they can rise in five minutes. They tip up to 82 degrees, almost straight up.',
+          },
+        },
+      },
+      {
+        focus: 'swing',
+        source: MOVABLE_DAGANG_WIKI,
+        text: {
+          little: { zh: '高雄的大港橋，會轉開讓船過。', en: 'Great Harbour Bridge in Kaohsiung swings aside for boats.' },
+          middle: {
+            zh: '高雄港的大港橋，在2020年啟用。它的橋面會水平轉開，讓船開過去。',
+            en: 'Great Harbour Bridge at Kaohsiung Port opened in 2020. Its deck turns sideways to let boats through.',
+          },
+          big: {
+            zh: '高雄的大港橋是一座會旋轉的斜張橋，只給行人和腳踏車走。橋面從打開到合起來，大約要3分鐘。它是臺灣第一座會旋轉的行人跨港大橋。',
+            en: 'Great Harbour Bridge in Kaohsiung is a cable-stayed bridge that turns, for people on foot and bikes. Its deck takes about three minutes to swing from open to closed. It is Taiwan’s first turning footbridge across a harbour.',
+          },
+        },
+      },
+      {
+        focus: 'lift',
+        source: MOVABLE_WIKI,
+        text: {
+          little: { zh: '有的橋，整段路面會直直升高。', en: 'Some bridges lift the whole road straight up.' },
+          middle: {
+            zh: '升降橋的兩頭各有一座塔。鋼索和配重，把整段路面直直拉上去。',
+            en: 'A lift bridge has a tower at each end. Cables and counterweights pull the whole deck straight up.',
+          },
+          big: {
+            zh: '垂直升降橋的路面，掛在兩座塔之間的鋼索上。鋼索另一頭有配重，所以拉起路面不用太大力。路面直直升高，船就從下面開過去。',
+            en: 'On a vertical-lift bridge, the deck hangs from cables between two towers. Counterweights on the other ends of the cables make lifting easy. The deck rises straight up, and boats pass underneath.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'bascule',
+      source: MOVABLE_WIKI,
+      text: {
+        zh: '橋可以蓋得很高讓大船過，但要很高的橋墩和很長的引道。做成會動的橋，就不用蓋那麼高，比較省錢。船過去以後，橋再放下來讓車走。',
+        en: 'A bridge could be built high enough for big ships, but it would need tall piers and long ramps. A bridge that moves can stay low, so it costs less. After a ship passes, the bridge closes again for traffic.',
+      },
+    },
+    quiz: {
+      question: { zh: '為什麼有的橋會打開？', en: 'Why do some bridges open?' },
+      answers: [
+        { zh: '讓船從下面開過去', en: 'To let boats pass' },
+        { zh: '讓橋休息一下', en: 'To let the bridge rest' },
       ],
       correct: 0,
     },
