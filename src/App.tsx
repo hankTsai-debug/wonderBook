@@ -151,7 +151,11 @@ function Home({ level, onLevel }: { level: Level; onLevel: (l: Level) => void })
           <Tile key={c.id} id={c.id} name={c.name} level={level} style={{ background: c.tint, color: c.color }} />
         ))}
       </nav>
-      <p className="foot"><a href="https://kidsplayground.tw">← 孩子遊樂場 Kids Playground</a></p>
+      <p className="foot">
+        <a href="https://kidsplayground.tw">← 孩子遊樂場 Kids Playground</a>
+        <a href="https://id.kidsplayground.tw/privacy">隱私權通知 Privacy</a>
+        <a href="https://kidsplayground.tw/parents/#feedback">意見回饋 Feedback</a>
+      </p>
     </main>
   )
 }
