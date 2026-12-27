@@ -7,7 +7,9 @@ import type { SceneProps } from '../../types.ts'
 // down inside each pier; a tall ship comes through towards us; then the road halves come down again.
 // The two road halves glow.
 // `swing`: the Great Harbour Bridge in Kaohsiung, seen from above. Its white deck turns aside on a
-// pivot on the shore, a clock shows about three minutes, a small boat passes, and the deck turns back.
+// pivot pier near the middle of the bridge (both ends rest on the banks when it is closed), so when it
+// is open the deck lies along the harbour and the small boat passes beside it. A clock shows about
+// three minutes, and the deck turns back.
 // The deck glows.
 // `lift`: a lift bridge with a tower at each end. The whole deck rises straight up like an elevator
 // while the counterweights in the towers go down; a ship passes under it. The deck glows.
@@ -214,23 +216,23 @@ export default function MovableBridge({ focus, deeper = false }: SceneProps) {
         <motion.g initial={{ x: still ? 0 : -560, opacity: 1 }}
           animate={swing && !still ? { x: [-560, -560, 420, 420] } : { x: 0 }}
           transition={swing && !still ? { duration: CYCLE, repeat: Infinity, times: [0, 0.28, 0.72, 1], ease: 'linear' } : fade}>
-          <g transform="translate(200 236)">
+          <g transform="translate(200 288)">
             <path d="M-34 -10H18Q38 0 18 10H-34Z" fill="#FFFFFF" stroke={INK} strokeWidth="2" />
             <rect x={-20} y={-5} width={22} height={10} rx={2} fill="#D2694F" />
             <path d="M-50 -6H-38M-54 6H-40" stroke="#BFE0F5" strokeWidth="3" strokeLinecap="round" />
           </g>
         </motion.g>
-        {/* The deck turns on its pivot on the shore. */}
-        <g transform="translate(300 104)">
+        {/* The deck turns on a pivot pier in the middle of the bridge; closed, each end rests on a bank. */}
+        <g transform="translate(300 218)">
           <motion.g initial={{ rotate: turn.animate[0] }} animate={{ rotate: turn.animate }} transition={turn.transition}>
-            <rect x={-12} y={-232} width={24} height={464} fill="transparent" />
-            <rect x={-10} y={0} width={20} height={228} rx={4} fill="#FFFFFF"
+            <rect x={-12} y={-122} width={24} height={244} fill="transparent" />
+            <rect x={-10} y={-118} width={20} height={236} rx={4} fill="#FFFFFF"
               stroke={swing ? HIGHLIGHT : STEEL_EDGE} strokeWidth={swing ? 4 : 2} />
-            <path d="M0 8V220" stroke="#D5DCE4" strokeWidth="2" strokeDasharray="8 6" />
+            <path d="M0 -110V110" stroke="#D5DCE4" strokeWidth="2" strokeDasharray="8 6" />
           </motion.g>
         </g>
-        <circle cx={300} cy={104} r={13} fill="#FFFFFF" stroke={INK} strokeWidth="2.5" />
-        <circle cx={300} cy={104} r={4} fill={INK} />
+        <circle cx={300} cy={218} r={13} fill="#FFFFFF" stroke={INK} strokeWidth="2.5" />
+        <circle cx={300} cy={218} r={4} fill={INK} />
         {/* The clock: about three minutes to turn. */}
         <circle cx={500} cy={56} r={24} fill="#FFFFFF" stroke={INK} strokeWidth="2.5" />
         <motion.path d="M500 56V38" stroke="#D2694F" strokeWidth="3" strokeLinecap="round"
@@ -239,7 +241,7 @@ export default function MovableBridge({ focus, deeper = false }: SceneProps) {
         <Name x={534} y={52} zh="約 3 分鐘" en="About 3 min" anchor="start" />
         <Name x={24} y={40} zh="高雄 大港橋" en="Great Harbour Bridge" anchor="start" />
         <Name x={24} y={76} zh="從上面看" en="Seen from above" anchor="start" fill="#5B6B5A" />
-        <Name x={560} y={290} zh="高雄港" en="Kaohsiung Port" fill="#FFFFFF" />
+        <Name x={560} y={150} zh="高雄港" en="Kaohsiung Port" fill="#FFFFFF" />
       </motion.g>
 
       {/* lift: a lift bridge with two towers. */}
