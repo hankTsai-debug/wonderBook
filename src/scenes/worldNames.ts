@@ -14,7 +14,7 @@ export const NAMES = {
     'parking-tower': ['停車塔', 'Parking tower'], 'utility-pipes': ['地下管線', 'Pipes'], 'subway-tunnel': ['捷運隧道', 'Subway'],
     reservoir: ['水庫', 'Reservoir'], pump: ['抽水馬達', 'Pump'], 'p-trap': ['S形水管', 'S-bend'],
     'garbage-compactor': ['垃圾車車斗', 'Truck back'], railway: ['火車', 'Railway'], 'high-speed-rail': ['高鐵', 'High-speed rail'],
-    'tall-building': ['大樓', 'Tall building'], bridge: ['橋', 'Bridge'], crane: ['起重機', 'Crane'],
+    'tall-building': ['大樓', 'Tall building'], bridge: ['橋', 'Bridge'],
   }),
   space: names({
     'solar-system': ['太陽和行星', 'Sun and planets'], 'the-moon': ['月亮', 'Moon'], mars: ['火星', 'Mars'], stars: ['星星', 'Stars'],
@@ -68,6 +68,9 @@ export const NAMES = {
     gravity: ['重力', 'Gravity'], 'simple-machines': ['槓桿', 'Lever'],
     'float-sink': ['浮和沉', 'Float or sink'], 'water-pressure': ['水壓', 'Water pressure'], 'air-pressure': ['氣壓', 'Air pressure'], heat: ['熱', 'Heat'],
   }),
+  construction: names({
+    crane: ['起重機', 'Crane'],
+  }),
   kitchen: names({
     fridge: ['冰箱', 'Fridge'], microwave: ['微波爐', 'Microwave'],
   }),
@@ -104,7 +107,7 @@ export const TECH_ZONES = [
   { id: 'home', name: ['家裡', 'Home'], ids: ['tap-water', 'p-trap', 'toilet'] },
   { id: 'street', name: ['街上', 'Street'], ids: ['traffic-light', 'garbage-truck', 'garbage-compactor', 'phone-call', 'easycard', 'escalator', 'elevator', 'pump'] },
   { id: 'under', name: ['地下與水', 'Underground'], ids: ['utility-pipes', 'subway-tunnel', 'reservoir'] },
-  { id: 'move', name: ['交通與建築', 'Transport'], ids: ['railway', 'high-speed-rail', 'airplane', 'bridge', 'parking-tower', 'tall-building', 'crane'] },
+  { id: 'move', name: ['交通與建築', 'Transport'], ids: ['railway', 'high-speed-rail', 'airplane', 'bridge', 'parking-tower', 'tall-building'] },
 ] as const
 
 /**

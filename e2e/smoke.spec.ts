@@ -45,7 +45,7 @@ test('the first visit asks the child\'s age once, with a picture for each level,
   await expect(page.locator('nav.tiles')).toHaveCount(0)
   await expect(page.locator('.ask-row button svg')).toHaveCount(3)
   await page.getByRole('button', { name: /小小 Little/ }).click()
-  await expect(page.locator('nav.tiles a')).toHaveCount(10) // 廚房 is the 10th shelf (2026-12-27)
+  await expect(page.locator('nav.tiles a')).toHaveCount(11) // 廚房 and 蓋房子 are the 10th and 11th shelves (2026-12-27)
   await page.reload()
   await expect(page.getByRole('heading', { name: /你幾歲？/ })).toHaveCount(0)
   await expect(page.getByRole('button', { name: /小小 Little/ })).toHaveAttribute('aria-pressed', 'true')
@@ -57,7 +57,7 @@ test('every topic page opens and shows its scene without errors', async ({ page 
   await page.goto('/')
   await page.getByRole('button', { name: /中 Middle/ }).click()
   const categories = await page.locator('nav.tiles a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
-  expect(categories.length).toBe(10)
+  expect(categories.length).toBe(11)
   for (const c of categories) {
     await page.goto(`/${c}`)
     const topics = await page.locator('nav.tiles a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
@@ -417,7 +417,7 @@ test('a 3D world glints every few seconds until a child taps a thing, three thin
   await page.goto('/#tech')
   await open()
   // Wait for a glint whose last thing stands still. It lights a second or more after the glint starts,
-  // after the others, so its gold is measured before, while and after it glows. (Seven things in three
+  // after the others, so its gold is measured before, while and after it glows. (Six things in two
   // runs: a glint lights three things, or two.)
   let lit: string[] = []
   for (const end = Date.now() + 40_000; Date.now() < end;) {
@@ -430,7 +430,7 @@ test('a 3D world glints every few seconds until a child taps a thing, three thin
   expect(lit.length).toBeLessThanOrEqual(3)
   const last = lit.at(-1)!
   // Only the zone's things glint.
-  for (const id of lit) expect(['railway', 'high-speed-rail', 'airplane', 'bridge', 'parking-tower', 'tall-building', 'crane']).toContain(id)
+  for (const id of lit) expect(['railway', 'high-speed-rail', 'airplane', 'bridge', 'parking-tower', 'tall-building']).toContain(id)
   const box = await underBubble(page, last)
   const seen: number[] = []
   for (const end = Date.now() + 4000; Date.now() < end;) { seen.push(await goldIn(page, box)); await page.waitForTimeout(60) }
@@ -681,7 +681,7 @@ test('every home and shelf tile has its picture; at 小小 a speaker on the tile
   await page.goto('/')
   await page.getByRole('button', { name: /小小 Little/ }).click()
   const loaded = () => page.locator('nav.tiles img').evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0))
-  await expect.poll(loaded).toEqual(Array(10).fill(true))
+  await expect.poll(loaded).toEqual(Array(11).fill(true))
   await page.goto('/#tech')
   const tiles = page.locator('nav.tiles .tile')
   await expect(tiles).toHaveCount(topicsIn('tech').length)
@@ -817,6 +817,8 @@ test('on a phone the 生活科技 street is a tour: swipe or ‹ › to the next
   const n = topicsIn('tech').length
   const card = page.locator('.tour-card')
   // No bubbles, no dots, no "turn your phone" line: one thing at a time, left to right, starting at the reservoir.
+  // (水庫 is also first in the content's order, so wait until the left-to-right order is known.)
+  await expect(card).toHaveAttribute('data-ready', '1')
   await expect(card).toContainText(`水庫Reservoir · 1 / ${n}`)
   await expect(page.locator('.street-pin')).toHaveCount(0)
   await expect(page.getByText('Turn sideways')).toBeHidden()
@@ -830,7 +832,7 @@ test('on a phone the 生活科技 street is a tour: swipe or ‹ › to the next
   await expect(card).toContainText(`橋Bridge · 2 / ${n}`)
   await page.getByRole('button', { name: /Previous/ }).click()
   await page.getByRole('button', { name: /Previous/ }).click()
-  await expect(card).toContainText(`起重機Crane · ${n} / ${n}`)
+  await expect(card).toContainText(`大樓Tall building · ${n} / ${n}`) // the last thing on the street (起重機 moved to 蓋房子 on 2026-12-27)
   // A swipe to the left is the next thing; a swipe to the right, the one before; a swipe down is neither.
   const r = (await page.locator('.street3d').boundingBox())!
   const swipe = async (from: number, to: number, dy = 0) => {
@@ -842,14 +844,14 @@ test('on a phone the 生活科技 street is a tour: swipe or ‹ › to the next
   await swipe(300, 120)
   await expect(card).toContainText(`水庫Reservoir · 1 / ${n}`)
   await swipe(120, 300)
-  await expect(card).toContainText(`起重機Crane · ${n} / ${n}`)
+  await expect(card).toContainText(`大樓Tall building · ${n} / ${n}`)
   await swipe(200, 210, 200)
-  await expect(card).toContainText(`起重機Crane · ${n} / ${n}`)
+  await expect(card).toContainText(`大樓Tall building · ${n} / ${n}`)
   // Open opens the topic; back on the street, the tour is still at the same thing.
   await page.getByRole('link', { name: /打開 Open/ }).click()
-  await expect(page.getByRole('heading', { name: /起重機/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /大樓/ })).toBeVisible()
   await page.goBack()
-  await expect(card).toContainText(`起重機Crane · ${n} / ${n}`)
+  await expect(card).toContainText(`大樓Tall building · ${n} / ${n}`)
   // Sideways the world fills the screen, with the card standing on its right.
   await page.setViewportSize({ width: 844, height: 390 })
   await expect(page.locator('.world-frame')).toHaveClass(/big/)

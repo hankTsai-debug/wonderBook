@@ -589,7 +589,7 @@ function World({ live, pins, still, spots, tour, named }: { live: Set<string>; p
             </group>
           </group>
         </group>
-      </>)}
+      </>, false)}
       {!tour && <Bubbles spots={spots} live={live} pins={pins} lift={LIFT} anchor={ANCHOR} follow={FOLLOW} named={named} ceiling={60} />}
     </>
   )
@@ -713,7 +713,7 @@ export default function Street3D({ ids }: { ids: string[] }) {
           <WorldHint text="一指轉一轉，兩指滑動或縮放，點東西或泡泡 One finger turns, two fingers slide or zoom, tap a thing or a bubble" />
         </>}
       </div>
-      {phone && <TourCard at={tour.at} order={tour.order} names={NAMES.tech} />}
+      {phone && <TourCard at={tour.at} order={tour.order} names={NAMES.tech} ready={tour.ready} />}
     </div>
   )
 }

@@ -717,7 +717,8 @@ export function useTour(world: string, ids: string[]) {
   const here = list.includes(at) ? at : list[0] ?? ''
   const go = (id: string) => { setAt(id); sessionStorage.setItem(key, id) }
   const step = (k: number) => go(list[(list.indexOf(here) + k + list.length) % list.length])
-  return { at: here, order: list, setOrder, go, step }
+  // ready: the things' left-to-right order is known (TourCamera tells it once every thing is in place).
+  return { at: here, order: list, setOrder, go, step, ready: order.length > 0 }
 }
 
 /**
@@ -806,11 +807,11 @@ export function TourSteps({ step }: { step: (k: number) => void }) {
 }
 
 /** The card under the world: the name of the thing the camera visits, and a big button that opens it. */
-export function TourCard({ at, order, names }: { at: string; order: string[]; names: Record<string, readonly [string, string]> }) {
+export function TourCard({ at, order, names, ready = true }: { at: string; order: string[]; names: Record<string, readonly [string, string]>; ready?: boolean }) {
   const n = names[at]
   if (!n) return null
   return (
-    <div className="tour-card" aria-live="polite">
+    <div className="tour-card" aria-live="polite" data-ready={ready ? '1' : undefined}>
       <div className="tour-name"><b>{n[0]}</b><span>{n[1]} · {order.indexOf(at) + 1} / {order.length}</span></div>
       <a className="tour-open" href={`#${at}`}>打開 Open ›</a>
     </div>

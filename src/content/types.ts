@@ -51,7 +51,7 @@ export type Topic = {
   quiz: { question: Text; answers: Text[]; correct: number; tip?: true }
 }
 
-export type CategoryId = 'space' | 'ocean' | 'animals' | 'weather' | 'dinosaurs' | 'body' | 'physics' | 'earth' | 'tech' | 'kitchen'
+export type CategoryId = 'space' | 'ocean' | 'animals' | 'weather' | 'dinosaurs' | 'body' | 'physics' | 'earth' | 'tech' | 'kitchen' | 'construction'
 
 export type Category = { id: CategoryId; name: Text; color: string; tint: string }
 
@@ -66,6 +66,7 @@ export const CATEGORIES: Category[] = [
   { id: 'earth', name: { zh: '地球', en: 'Earth' }, color: '#6D4C2F', tint: '#EFE3D6' },
   { id: 'tech', name: { zh: '生活科技', en: 'How things work' }, color: '#3F5873', tint: '#E0E7EF' },
   { id: 'kitchen', name: { zh: '廚房', en: 'Kitchen' }, color: '#A8320F', tint: '#FCE3D8' },
+  { id: 'construction', name: { zh: '蓋房子', en: 'Building things' }, color: '#6E5A00', tint: '#FFF2A8' },
 ]
 
 /** The facts a child at this level steps through: the three, and at 大 the deeper one too. */

@@ -19,7 +19,6 @@ import Railway from './Railway.tsx'
 import HighSpeedRail from './HighSpeedRail.tsx'
 import TallBuilding from './TallBuilding.tsx'
 import Bridge from './Bridge.tsx'
-import Crane from './Crane.tsx'
 
 export const SCENES: Record<string, Scene> = {
   elevator: {
@@ -121,10 +120,5 @@ export const SCENES: Record<string, Scene> = {
     flat: Bridge,
     focus: ['beam', 'arch', 'cables'],
     label: '同一條河上的三種橋，小卡車開過去：樑橋架在兩個橋墩上，上面被擠、下面被拉；拱橋把重量沿著拱推到兩頭；吊橋的鋼索跨過兩座高塔、兩頭固定，路面吊在下面 Three bridges over one river, with a small truck driving across: a beam bridge on two piers, squeezed on top and stretched below; an arch bridge that carries the weight along its curve to the ends; a suspension bridge with cables over two towers, tied down at both ends, and the road hanging below',
-  },
-  crane: {
-    flat: Crane,
-    focus: ['balance', 'hook', 'cab'],
-    label: '正在蓋的大樓旁邊的塔式起重機：塔身站在水泥底座上，右邊長手臂有小車子和吊鉤，吊著一捆鋼樑，左邊短手臂掛著水泥配重，中間是駕駛室，司機從塔身裡的梯子爬上去；左下的泡泡裡有一個蹺蹺板 A tower crane beside a building going up: the mast stands on a concrete base, the long jib on the right has a trolley and a hook carrying a bundle of steel beams, the short counter-jib on the left holds concrete counterweights, and the operator climbs a ladder inside the mast to the cab; a bubble at the bottom left shows a seesaw',
   },
 }
