@@ -45,17 +45,21 @@ const HAMMER_H = 50
 const LIFT = 60
 const STEP = 8
 const HITS = 4
-// `hammer`: one 8-second cycle of four bangs. For each: rest, lift, drop.
+// `hammer`: one 8-second cycle of four bangs. For each: rest, lift, fall, push. The pile waits while
+// the hammer falls, and moves only after the hammer touches it: both then go down one step together.
 const TIMES: number[] = []
 const HAMMER: number[] = []
 const PILE: number[] = []
 const BANG: number[] = []
+const EASE: ('linear' | 'easeIn' | 'easeOut')[] = []
 for (let k = 0; k < HITS; k++) {
   const t = k / HITS
-  TIMES.push(t, t + 0.17, t + 0.2)
-  HAMMER.push(k * STEP, k * STEP - LIFT, (k + 1) * STEP)
-  PILE.push(k * STEP, k * STEP, (k + 1) * STEP)
-  BANG.push(0, 0, 1)
+  TIMES.push(t, t + 0.15, t + 0.19, t + 0.205)
+  HAMMER.push(k * STEP, k * STEP - LIFT, k * STEP, (k + 1) * STEP)
+  PILE.push(k * STEP, k * STEP, k * STEP, (k + 1) * STEP)
+  BANG.push(0, 0, 1, 1)
+  // rest → lift (easeOut), lift → touch (falling: easeIn), touch → one step down (easeOut), then rest.
+  EASE.push('easeOut', 'easeIn', 'easeOut', 'linear')
 }
 TIMES.push(1)
 HAMMER.push(HITS * STEP)
@@ -84,7 +88,7 @@ export default function PileDriver({ focus, deeper = false }: SceneProps) {
   const go = !still
   const banging = hammer && go
   const sliding = (pile || shake) && go
-  const bangT: Transition = { duration: 8, times: TIMES, repeat: Infinity, ease: 'easeIn' }
+  const bangT: Transition = { duration: 8, times: TIMES, repeat: Infinity, ease: EASE }
   const slideT: Transition = { duration: 4, repeat: Infinity, repeatDelay: 0.6, ease: 'linear' }
   // With reduced motion the pile rests part-way down.
   const rest = still ? 24 : 0
