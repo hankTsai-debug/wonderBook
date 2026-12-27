@@ -1,0 +1,12 @@
+# Cloudflare Pages headers (launch check P1-5, 2026-12-27). Only this site's own files may run, plus
+# Cloudflare Web Analytics. The only frame is the YouTube player in privacy-enhanced mode
+# (src/VideoCard.tsx), and no other site may show these pages in a frame. Images and media allow
+# data: and blob: (the silent clip in src/speech.ts, canvas pictures in the 3D worlds). Styles allow
+# inline `style` attributes, which React, Motion and the 3D bubbles set.
+/*
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: microphone=(), camera=(), geolocation=()
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; frame-src https://www.youtube-nocookie.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
