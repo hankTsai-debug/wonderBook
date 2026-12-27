@@ -104,6 +104,7 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
   const siblings = parent ? topicsInside(parent.id) : topicsIn(topic.category)
   const inside = topicsInside(topic.id)
   const here = tileName(topic)
+  const insideTitle = topic.insideTitle ?? { zh: `${here.zh}裡面`, en: `Inside the ${here.en.toLowerCase()}` }
   const nextTopic = siblings[(siblings.indexOf(topic) + 1) % siblings.length]
   const related = relatedTo(topic.id)
   const quizName = topic.quiz.tip ? '安全小提醒 Safety tip' : '小測驗 Quick quiz'
@@ -167,8 +168,8 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
 
         {/* The topics inside this one (太空站裡面) sit right under the scene on a wide screen, and under the facts on a phone (owner's request, 2026-12-27). */}
         {inside.length > 0 && (
-          <nav className="inside" aria-label={`${here.zh}裡面 Inside the ${here.en.toLowerCase()}`}>
-            <p className="quiz-title">{here.zh}裡面 <span>Inside the {here.en.toLowerCase()}</span></p>
+          <nav className="inside" aria-label={`${insideTitle.zh} ${insideTitle.en}`}>
+            <p className="quiz-title">{insideTitle.zh} <span>{insideTitle.en}</span></p>
             <div className="tiles inside-tiles">
               {inside.map((t) => (
                 <Tile key={t.id} id={t.id} name={tileName(t)} level={level} topic style={{ background: category.tint, color: category.color }} />

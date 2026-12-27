@@ -14,6 +14,8 @@ import SpaceExercise from './SpaceExercise.tsx'
 import Spacesuit from './Spacesuit.tsx'
 import SpaceClean from './SpaceClean.tsx'
 import SpaceWriting from './SpaceWriting.tsx'
+import Rovers from './Rovers.tsx'
+import ReusableRocket from './ReusableRocket.tsx'
 import SaturnRings from './SaturnRings.tsx'
 import SolarEclipse from './SolarEclipse.tsx'
 
@@ -72,6 +74,16 @@ export const SCENES: Record<string, Scene> = {
     flat: SpaceWriting,
     focus: ['pen', 'pencil', 'spacepen'],
     label: '太空站裡的原子筆、鉛筆和太空筆 A ballpoint pen, a pencil and a space pen on the space station',
+  },
+  'mars-rover': {
+    flat: Rovers,
+    focus: ['wheels', 'power', 'distance'],
+    label: '火星上的毅力號和機會號 The rovers Perseverance and Opportunity on Mars',
+  },
+  'reusable-rocket': {
+    flat: ReusableRocket,
+    focus: ['landing', 'reuse', 'catch'],
+    label: '降落在船上的火箭，和被發射塔接住的火箭 A rocket landing on a ship, and one caught by its tower',
   },
   'saturn-rings': { flat: SaturnRings, focus: ['ice', 'thin', 'others'], label: '土星和它的光環 Saturn and its rings' },
   'solar-eclipse': {

@@ -26,6 +26,11 @@ const CLEAN_CSA_ORION = 'https://www.asc-csa.gc.ca/eng/multimedia/search/video/1
 const WRITING_SCIAM_2006 = 'https://www.scientificamerican.com/article/fact-or-fiction-nasa-spen/'
 const WRITING_SCIAM_2007 = 'https://www.scientificamerican.com/article/nasa-spent-millions-on-a-pen-able-t/'
 const WRITING_NASA_SPACE_PEN = 'https://www.nasa.gov/technology/tech-transfer-spinoffs/space-pens-pencils-and-how-nasa-takes-notes-in-space/'
+const ROVER_PARTS_NASA = 'https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/'
+const ROVER_OPPORTUNITY_NASA = 'https://science.nasa.gov/mission/mer-opportunity/'
+const ROVER_PERSEVERANCE_NASA = 'https://science.nasa.gov/mission/mars-2020-perseverance/'
+const FALCON9_WIKI = 'https://en.wikipedia.org/wiki/Falcon_9'
+const STARSHIP_CATCH_WIKI = 'https://en.wikipedia.org/wiki/Starship_flight_test_5'
 
 export const TOPICS: Topic[] = [
   {
@@ -152,6 +157,7 @@ export const TOPICS: Topic[] = [
     id: 'mars',
     category: 'space',
     title: { zh: '火星', en: 'Mars' },
+    insideTitle: { zh: '在火星上', en: 'On Mars' },
     scene: 'mars',
     facts: [
       {
@@ -331,6 +337,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'rocket',
     category: 'space',
+    insideTitle: { zh: '更多火箭', en: 'More about rockets' },
     title: { zh: '火箭是什麼？', en: 'What is a rocket?' },
     scene: 'rocket',
     facts: [
@@ -1080,6 +1087,148 @@ export const TOPICS: Topic[] = [
         { zh: '戴日食眼鏡', en: 'With eclipse glasses' },
       ],
       correct: 1,
+    },
+  },
+  // Hank, 2026-12-27: 火星車 sits inside 火星, and SpaceX's rockets that come back inside 火箭; neither is on the
+  // 宇宙 shelf.
+  {
+    id: 'mars-rover',
+    category: 'space',
+    inside: 'mars',
+    title: { zh: '火星車', en: 'Mars rovers' },
+    scene: 'mars-rover',
+    facts: [
+      {
+        focus: 'wheels',
+        source: ROVER_PARTS_NASA,
+        text: {
+          little: { zh: '火星車有六個輪子。', en: 'A Mars rover has six wheels.' },
+          middle: {
+            zh: '毅力號火星車有六個輪子，每個輪子都有自己的馬達。前面和後面的輪子還能轉彎。',
+            en: 'The Perseverance rover has six wheels, and each wheel has its own motor. The front and back wheels can also steer.',
+          },
+          big: {
+            zh: '毅力號有六個鋁做的輪子，每個都有自己的馬達。特別的懸吊系統，讓六個輪子在高低不平的地上都踩得穩。在平地上，它最快每小時也只走大約 152 公尺。',
+            en: 'Perseverance has six aluminium wheels, each with its own motor. A special suspension keeps all six wheels on bumpy ground. On flat ground its top speed is only about 152 metres an hour.',
+          },
+        },
+      },
+      {
+        focus: 'power',
+        source: ROVER_OPPORTUNITY_NASA,
+        text: {
+          little: { zh: '有的火星車用太陽能板發電。', en: 'Some rovers get power from solar panels.' },
+          middle: {
+            zh: '機會號用太陽能板發電。沙塵蓋住板子，電就變少了；有時候風會把沙塵吹掉。',
+            en: 'Opportunity got power from solar panels. Dust covered the panels and cut the power, but sometimes the wind blew them clean.',
+          },
+          big: {
+            zh: '機會號用太陽能板發電，所以沙塵暴一來，電就不夠用。毅力號不需要陽光。它帶著核能電源，把鈽放出的熱變成電，設計上能用大約 14 年。',
+            en: 'Opportunity ran on solar panels, so dust storms left it short of power. Perseverance does not need sunlight. It carries a nuclear power source that turns heat from plutonium into electricity, and it is built to last about 14 years.',
+          },
+        },
+      },
+      {
+        focus: 'distance',
+        source: ROVER_OPPORTUNITY_NASA,
+        text: {
+          little: { zh: '機會號在火星上開了好遠好遠。', en: 'The rover Opportunity drove very far on Mars.' },
+          middle: {
+            zh: '機會號原本只計畫工作大約 90 天。結果它做了 14 年多，開了超過 45 公里。',
+            en: 'Opportunity was planned to work for about 90 days. It kept going for more than 14 years and drove over 45 kilometres.',
+          },
+          big: {
+            zh: '機會號原本只計畫工作大約 90 天，結果撐了 60 倍那麼久。它開了 45 公里多，是第一台在別的星球上開完馬拉松距離的車。2018 年一場大沙塵暴之後，它就再也沒有回音了。',
+            en: "Opportunity was planned to work for about 90 days, but it lasted 60 times longer. It drove more than 45 kilometres, the first to go a marathon's distance on another world. After a huge dust storm in 2018, it never called home again.",
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'distance',
+      source: ROVER_PERSEVERANCE_NASA,
+      text: {
+        zh: '毅力號會用鑽頭從岩石鑽出小石柱，封在管子裡。科學家希望以後把這些管子帶回地球，找找看很久以前有沒有小小的生命。',
+        en: 'Perseverance drills small cores out of rocks and seals them in tubes. Scientists hope to bring the tubes back to Earth one day, to look for signs of tiny life from long ago.',
+      },
+    },
+    quiz: {
+      question: { zh: '機會號為什麼會電不夠用？', en: 'Why did Opportunity run short of power?' },
+      answers: [
+        { zh: '沙塵蓋住了太陽能板', en: 'Dust covered its solar panels' },
+        { zh: '輪子壞掉了', en: 'Its wheels broke' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'reusable-rocket',
+    category: 'space',
+    inside: 'rocket',
+    title: { zh: '會飛回來的火箭', en: 'Rockets that come back' },
+    scene: 'reusable-rocket',
+    facts: [
+      {
+        focus: 'landing',
+        source: FALCON9_WIKI,
+        text: {
+          little: { zh: '這種火箭會飛回來，站著降落。', en: 'This rocket flies back and lands standing up.' },
+          middle: {
+            zh: 'SpaceX 的獵鷹 9 號送完東西後，下半截會飛回來。它伸出四隻腳，站著降落。',
+            en: "SpaceX's Falcon 9 sends its bottom part back after launch. It opens four legs and lands standing up.",
+          },
+          big: {
+            zh: '獵鷹 9 號的第一節分開後，會打開格子狀的小翅膀控制方向，再點火減速。最後它伸出四隻腳，降落在陸地上或海上的無人船上。2015 年 12 月，它第一次降落成功。',
+            en: "After Falcon 9's first stage comes off, it opens grid fins to steer and fires its engines to slow down. Then it opens four legs and lands on the ground or on a drone ship at sea. The first landing worked in December 2015.",
+          },
+        },
+      },
+      {
+        focus: 'reuse',
+        source: FALCON9_WIKI,
+        text: {
+          little: { zh: '同一支火箭可以飛好多次。', en: 'The same rocket can fly many times.' },
+          middle: {
+            zh: '以前的火箭只能用一次。現在有一支獵鷹 9 號的第一節，已經飛了 30 次以上。',
+            en: 'Rockets used to fly only once. Now one Falcon 9 first stage has flown more than 30 times.',
+          },
+          big: {
+            zh: '2017 年 3 月，飛過的第一節火箭第一次再飛上太空。現在飛最多次的那一支，已經飛了 30 多次。不用每次都造新火箭，上太空就便宜多了。',
+            en: 'In March 2017, a used first stage flew to space again for the first time. Now the busiest one has flown more than 30 times. Not building a new rocket every time makes going to space much cheaper.',
+          },
+        },
+      },
+      {
+        focus: 'catch',
+        source: STARSHIP_CATCH_WIKI,
+        text: {
+          little: { zh: '大火箭飛回來，被鐵塔的手臂接住。', en: 'A giant rocket flew back, and a tower caught it.' },
+          middle: {
+            zh: '星艦的超重型推進器更大，而且沒有腳。2024 年，它飛回發射塔，被兩隻像筷子的大手臂接住。',
+            en: "Starship's Super Heavy booster is even bigger, and it has no legs. In 2024 it flew back to its tower and was caught by two arms like chopsticks.",
+          },
+          big: {
+            zh: '2024 年 10 月，星艦的超重型推進器飛回發射場。它在空中幾乎停住，橫著移到發射塔旁邊，讓兩隻叫「筷子」的大手臂接住。所以它不需要降落用的腳。',
+            en: "In October 2024, Starship's Super Heavy booster flew back to its launch site. It nearly hovered, slid sideways to the tower, and two big arms called “chopsticks” caught it. So this booster does not need landing legs.",
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'reuse',
+      source: FALCON9_WIKI,
+      text: {
+        zh: '火箭頂端保護衛星的外殼叫做整流罩。它會打開降落傘，掉進海裡，再被船撈起來，也可以再飛好幾次。',
+        en: 'The nose cone that protects the satellites is called a fairing. It falls back under parachutes into the sea, a ship picks it up, and it can fly again several times.',
+      },
+    },
+    quiz: {
+      question: { zh: '火箭飛回來再用一次，有什麼好處？', en: 'Why bring a rocket back and fly it again?' },
+      answers: [
+        { zh: '上太空變便宜', en: 'It makes going to space cheaper' },
+        { zh: '火箭飛得比較快', en: 'It makes the rocket faster' },
+      ],
+      correct: 0,
     },
   },
 ]

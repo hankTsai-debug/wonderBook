@@ -23,6 +23,8 @@ export const NAMES = {
     // Inside the space station, on its page only:
     'space-sleep': ['在太空睡覺', 'Sleeping'], 'space-toilet': ['太空廁所', 'Space toilet'], 'space-exercise': ['在太空運動', 'Exercise'],
     spacesuit: ['太空衣', 'Spacesuit'], 'space-clean': ['保持乾淨', 'Keeping clean'], 'space-writing': ['在太空寫字', 'Writing'],
+    // Inside 火星 and inside 火箭, on those pages only:
+    'mars-rover': ['火星車', 'Mars rovers'], 'reusable-rocket': ['回收火箭', 'Reusable rockets'],
   }),
   ocean: names({
     'coral-reef': ['珊瑚礁', 'Coral reef'], 'sea-turtle': ['海龜', 'Sea turtle'], shark: ['大白鯊', 'Shark'], octopus: ['章魚', 'Octopus'],
@@ -76,7 +78,7 @@ const DOT: Record<string, string> = {
   microwave: '爐', 'tap-water': '水', toilet: '桶', 'traffic-light': '燈', elevator: '梯', escalator: '扶', easycard: '卡', 'parking-tower': '塔',
   'utility-pipes': '管', 'phone-call': '機', reservoir: '庫', 'garbage-compactor': '斗', railway: '車', 'high-speed-rail': '鐵', 'tall-building': '樓',
   'solar-system': '陽', 'space-station': '站', rocket: '箭', 'space-food': '食', 'saturn-rings': '環',
-  'space-sleep': '睡', 'space-toilet': '廁', 'space-exercise': '運', spacesuit: '衣', 'space-clean': '淨', 'space-writing': '寫',
+  'space-sleep': '睡', 'space-toilet': '廁', 'space-exercise': '運', spacesuit: '衣', 'space-clean': '淨', 'space-writing': '寫', 'mars-rover': '車', 'reusable-rocket': '回',
   'sea-turtle': '龜', shark: '鯊', 'blue-whale': '鯨', clownfish: '丑', dolphin: '豚', seahorse: '馬',
   triceratops: '角', fossils: '石',
   'oceans-continents': '洲', mountains: '山', earthquake: '震',

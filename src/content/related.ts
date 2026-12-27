@@ -24,6 +24,7 @@ export const RELATED: [string, string][] = [
   ['space-clean', 'hair'], // 不用沖水的洗頭 Washing hair with no rinsing
   ['space-writing', 'gravity'], // 沒有重力，墨水不會往下流 Without gravity, ink does not flow down
   ['space-writing', 'air-pressure'], // 加壓的氣體把墨水推出來 Squeezed gas pushes the ink out
+  ['mars-rover', 'sound-on-mars'], // 毅力號上的麥克風 The microphones on Perseverance
   ['comets', 'dinosaur-extinction'], // 太空岩石撞地球 A space rock hit Earth
   ['solar-eclipse', 'light-shadow'], // 日食是一個大影子 An eclipse is a big shadow
   ['blue-whale', 'krill'], // 藍鯨吃磷蝦 Blue whales eat krill

@@ -321,6 +321,13 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
   "space-writing": {
     en: { id: "XecbrPaI3Rw", title: "The Myth of the Space Pen", channel: "National Space Centre", seconds: 112 },
   },
+  "mars-rover": {
+    en: { id: "_hN4XdS7NMY", title: "Mars in a Minute: How Do Rovers Drive on Mars?", channel: "NASA Jet Propulsion Laboratory", seconds: 60 },
+  },
+  "reusable-rocket": {
+    en: { id: "bvim4rsNHkQ", title: "How Not to Land an Orbital Rocket Booster", channel: "SpaceX", seconds: 129 },
+    zh: { id: "HFRCJq0sQW8", title: "火箭回收是怎麼做到的？SpaceX 讓火箭自己飛回來｜兒童科普・親子報報 第 1 期", channel: "賴先生", seconds: 501 },
+  },
   "sound-on-mars": {
     en: { id: "GHenFGnixzU", title: "NASA's Perseverance Rover Captures the Sounds of Mars", channel: "NASA Jet Propulsion Laboratory", seconds: 196 },
   },

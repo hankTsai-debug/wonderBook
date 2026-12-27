@@ -29,6 +29,12 @@ export type Topic = {
    * shelf or in its shelf's 3D world: it shows as a picture tile on its parent's topic page only.
    */
   inside?: string
+  /**
+   * The heading over the tiles of the topics inside this one. Without it: "<tile name>裡面 Inside the <tile
+   * name>" (太空站裡面). 火星 says 在火星上 On Mars, and 火箭 更多火箭 More about rockets: "inside the rocket" would
+   * mean its insides.
+   */
+  insideTitle?: { zh: string; en: string }
   title: Text
   /** The key of its scene in src/scenes/registry.ts. */
   scene: string

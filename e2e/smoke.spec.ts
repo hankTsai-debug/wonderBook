@@ -114,9 +114,26 @@ test('topics inside the space station show on its page, not on the 宇宙 shelf 
   await back.click()
   await expect(page.getByRole('heading', { name: /國際太空站/ })).toBeVisible()
   // A topic with nothing inside shows no such row; every topic inside another is found from its parent.
-  await page.goto('/#mars')
+  await page.goto('/#stars')
   await expect(page.locator('nav.inside')).toHaveCount(0)
-  expect(TOPICS.filter((t) => t.inside).map((t) => t.id).sort()).toEqual([...inside].sort())
+  expect(TOPICS.filter((t) => t.inside).map((t) => t.id).sort()).toEqual([...inside, 'mars-rover', 'reusable-rocket'].sort())
+})
+
+test('火星車 sits inside 火星, and the rockets that come back inside 火箭, each under its own heading', async ({ page }) => {
+  // Hank, 2026-12-27. "Inside the mars" would be wrong, so these parents name their rows themselves.
+  for (const [parent, child, heading, back] of [
+    ['mars', 'mars-rover', /在火星上 On Mars/, /火星 Mars/],
+    ['rocket', 'reusable-rocket', /更多火箭 More about rockets/, /火箭 Rocket/],
+  ] as const) {
+    await page.goto(`/#${parent}`)
+    const row = page.getByRole('navigation', { name: heading })
+    await expect(row.locator('.tile')).toHaveCount(1)
+    await expect(row.locator('.tile')).toHaveAttribute('href', `#${child}`)
+    await row.locator('.tile').click()
+    await expect(page.locator('.topic-bar .back')).toHaveAttribute('href', `#${parent}`)
+    await expect(page.locator('.topic-bar .back')).toHaveText(back)
+    await expect(page.locator('svg.scene').first()).toBeVisible()
+  }
 })
 
 test('a video loads nothing from YouTube until a child taps play', async ({ page }) => {
