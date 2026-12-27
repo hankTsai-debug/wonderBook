@@ -957,3 +957,12 @@ test('the physics shelf opens on a lab world: every experiment has a bubble, bub
   await expect(page.getByRole('heading', { name: /磁鐵/ })).toBeVisible()
   expect(errors).toEqual([])
 })
+
+test('the home page links the privacy notice and the feedback form', async ({ page }) => {
+  await page.goto('/')
+  // The first visit asks the child's age.
+  await page.getByRole('button', { name: /中 Middle/ }).click()
+  const foot = page.locator('.foot')
+  await expect(foot.getByRole('link', { name: '隱私權通知 Privacy' })).toHaveAttribute('href', 'https://id.kidsplayground.tw/privacy')
+  await expect(foot.getByRole('link', { name: '意見回饋 Feedback' })).toHaveAttribute('href', 'https://kidsplayground.tw/parents/#feedback')
+})
