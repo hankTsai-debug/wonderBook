@@ -69,11 +69,27 @@ function craneTop(k: Kit) {
   for (const z of [-0.3, 0, 0.3]) k.box([2.2, 0.22, 0.22], [11, -4.6, z], RUST)
 }
 
+/** An invisible box that catches taps; it draws nothing and has no glow. */
+function HitBox({ size, at }: { size: [number, number, number]; at: [number, number, number] }) {
+  return (
+    <mesh position={at}>
+      <boxGeometry args={size} />
+      <meshBasicMaterial transparent opacity={0} depthWrite={false} colorWrite={false} />
+    </mesh>
+  )
+}
+
 export function Crane({ slew }: { slew: RefObject<Group | null> }) {
   return (
     <>
       <Baked build={craneMast} />
-      <group ref={slew} position={[0, 16, 0]}><Baked build={craneTop} /></group>
+      {/* The mast and jib are thin rods, so invisible boxes round them keep the crane easy to tap. */}
+      <HitBox size={[1.6, 15, 1.6]} at={[0, 8.3, 0]} />
+      <group ref={slew} position={[0, 16, 0]}>
+        <Baked build={craneTop} />
+        <HitBox size={[16.4, 1.8, 1.4]} at={[8.9, 1.1, 0]} />
+        <HitBox size={[6.4, 1.4, 1.4]} at={[-3, 0.6, 0]} />
+      </group>
     </>
   )
 }

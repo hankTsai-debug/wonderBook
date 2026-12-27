@@ -159,7 +159,7 @@ export function track(k: Kit, z: number, L: number, h = 0.85, w = 0.8, frame = I
     k.wheel(R * 0.3, w * 0.72, [end, R, 0], STEEL, 10)
     const n = Math.max(2, Math.round((L - h) / 0.75))
     for (let i = 0; i < n; i++) k.wheel(0.14, w * 0.6, [-end + ((i + 0.5) / n) * end * 2, 0.2, 0], DARK, 10)
-    // the pads: along the top and the bottom, and round both ends
+    // the pads: along the top and the bottom, and round both ends (there each pad lies along the curve)
     const step = 0.3
     const m = Math.floor((end * 2) / step)
     for (let i = 0; i <= m; i++) {
@@ -170,7 +170,7 @@ export function track(k: Kit, z: number, L: number, h = 0.85, w = 0.8, frame = I
     for (const side of [1, -1]) {
       for (let j = 1; j < 5; j++) {
         const a = -Math.PI / 2 + (j / 5) * Math.PI
-        k.cube([0.24, 0.09, w], [side * (end + Math.cos(a) * (R - 0.045)), R + Math.sin(a) * (R - 0.045), 0], RUBBER, [0, 0, side * a])
+        k.cube([0.24, 0.09, w], [side * (end + Math.cos(a) * (R - 0.045)), R + Math.sin(a) * (R - 0.045), 0], RUBBER, [0, 0, side * a + Math.PI / 2])
       }
     }
   })
