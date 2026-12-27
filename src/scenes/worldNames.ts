@@ -8,7 +8,7 @@ const names = (n: Names) => n
 
 export const NAMES = {
   tech: names({
-    fridge: ['冰箱', 'Fridge'], microwave: ['微波爐', 'Microwave'], 'tap-water': ['自來水', 'Tap water'], toilet: ['馬桶', 'Toilet'],
+    'tap-water': ['自來水', 'Tap water'], toilet: ['馬桶', 'Toilet'],
     'traffic-light': ['紅綠燈', 'Traffic light'], 'garbage-truck': ['垃圾車', 'Garbage truck'], elevator: ['電梯', 'Elevator'],
     'phone-call': ['手機', 'Phone call'], escalator: ['手扶梯', 'Escalator'], easycard: ['悠遊卡', 'EasyCard'], airplane: ['飛機', 'Airplane'],
     'parking-tower': ['停車塔', 'Parking tower'], 'utility-pipes': ['地下管線', 'Pipes'], 'subway-tunnel': ['捷運隧道', 'Subway'],
@@ -68,6 +68,9 @@ export const NAMES = {
     gravity: ['重力', 'Gravity'], 'simple-machines': ['槓桿', 'Lever'],
     'float-sink': ['浮和沉', 'Float or sink'], 'water-pressure': ['水壓', 'Water pressure'], 'air-pressure': ['氣壓', 'Air pressure'], heat: ['熱', 'Heat'],
   }),
+  kitchen: names({
+    fridge: ['冰箱', 'Fridge'], microwave: ['微波爐', 'Microwave'],
+  }),
 } satisfies Partial<Record<CategoryId, Names>>
 
 /** The categories whose shelf page opens on a 3D world. */
@@ -98,7 +101,7 @@ export const TOURS = new Set<string>(['tech', 'body'])
  * zone (content.test.ts checks).
  */
 export const TECH_ZONES = [
-  { id: 'home', name: ['家裡', 'Home'], ids: ['fridge', 'microwave', 'tap-water', 'p-trap', 'toilet'] },
+  { id: 'home', name: ['家裡', 'Home'], ids: ['tap-water', 'p-trap', 'toilet'] },
   { id: 'street', name: ['街上', 'Street'], ids: ['traffic-light', 'garbage-truck', 'garbage-compactor', 'phone-call', 'easycard', 'escalator', 'elevator', 'pump'] },
   { id: 'under', name: ['地下與水', 'Underground'], ids: ['utility-pipes', 'subway-tunnel', 'reservoir'] },
   { id: 'move', name: ['交通與建築', 'Transport'], ids: ['railway', 'high-speed-rail', 'airplane', 'bridge', 'parking-tower', 'tall-building', 'crane'] },

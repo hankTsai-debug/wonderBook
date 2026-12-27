@@ -296,7 +296,7 @@ function World({ live, pins, still, spots, tour, named }: { live: Set<string>; p
           <mesh key={`${x}${z}`} position={[x, y + 0.7, z]} castShadow><coneGeometry args={[0.7, 1.8, 20]} /><meshStandardMaterial color="#3F7D46" /></mesh>
         ))}
       </>)}
-      {/* a house cut open: fridge, microwave, tap, toilet */}
+      {/* a house cut open: fridge, microwave, tap, toilet (the fridge and microwave are props: they live on the 廚房 shelf now) */}
       <group position={[-20, 0, -6]}>
         <B s={[18, 0.3, 8.5]} c="#E8D6B8" />
         <B s={[18, 5.4, 0.4]} p={[0, 0, -4.2]} c="#FFFFFF" />
@@ -345,13 +345,13 @@ function World({ live, pins, still, spots, tour, named }: { live: Set<string>; p
         <B s={[0.12, 0.9, 0.12]} p={[0.7, 2.8, 0.8]} c="#9AA5B1" />
         <B s={[0.12, 0.7, 0.12]} p={[0.7, 1.4, 0.8]} c="#9AA5B1" />
         {[['#E6261F', -0.4, 3], ['#FFB400', -0.1, 3.3], ['#0A5CFF', -0.5, 1.8]].map(([c, x, y]) => <mesh key={c} position={[x as number, y as number, 0.76]}><cylinderGeometry args={[0.08, 0.08, 0.04, 16]} /><meshStandardMaterial color={c as string} /></mesh>)}
-      </>)}
+      </>, false)}
       {s('microwave', [-22.8, 2, -9.2], <>
         <B s={[1.6, 0.9, 1]} c="#2F3742" />
         <B s={[0.9, 0.6, 0.05]} p={[-0.2, 0.15, 0.51]} c="#FFCF4D" glow="#FFB400" />
         {[0, 1, 2].map((i) => <B key={i} s={[0.25, 0.1, 0.04]} p={[0.55, 0.6 - i * 0.18, 0.51]} c="#9AA5B1" />)}
         <B s={[0.25, 0.1, 0.04]} p={[0.55, 0.12, 0.51]} c="#00A05A" />
-      </>)}
+      </>, false)}
       {s('tap-water', [-18.4, 2, -9.2], <>
         <B s={[1.4, 0.08, 1]} c="#B8C4D0" />
         <Cyl r={0.07} h={0.9} p={[0, 0, -0.35]} c="#9AA5B1" />

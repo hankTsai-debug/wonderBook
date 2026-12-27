@@ -45,7 +45,7 @@ test('the first visit asks the child\'s age once, with a picture for each level,
   await expect(page.locator('nav.tiles')).toHaveCount(0)
   await expect(page.locator('.ask-row button svg')).toHaveCount(3)
   await page.getByRole('button', { name: /小小 Little/ }).click()
-  await expect(page.locator('nav.tiles a')).toHaveCount(9)
+  await expect(page.locator('nav.tiles a')).toHaveCount(10) // 廚房 is the 10th shelf (2026-12-27)
   await page.reload()
   await expect(page.getByRole('heading', { name: /你幾歲？/ })).toHaveCount(0)
   await expect(page.getByRole('button', { name: /小小 Little/ })).toHaveAttribute('aria-pressed', 'true')
@@ -57,7 +57,7 @@ test('every topic page opens and shows its scene without errors', async ({ page 
   await page.goto('/')
   await page.getByRole('button', { name: /中 Middle/ }).click()
   const categories = await page.locator('nav.tiles a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
-  expect(categories.length).toBe(9)
+  expect(categories.length).toBe(10)
   for (const c of categories) {
     await page.goto(`/${c}`)
     const topics = await page.locator('nav.tiles a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
@@ -138,6 +138,28 @@ test('火星車 sits inside 火星, and the rockets that come back inside 火箭
   await expect(page.locator('nav.tiles .tile[href="#sound"]')).toHaveCount(1)
   await expect(page.locator('nav.tiles .tile[href="#sound-on-mars"]')).toHaveCount(0)
   await expect(page.locator('.street-pin[href="#sound-on-mars"]')).toHaveCount(0)
+})
+
+test('廚房 is a shelf of its own: 冰箱 and 微波爐 live there, and the street keeps them only as props', async ({ page }) => {
+  // Hank, 2026-12-27: a new 廚房 shelf with a 3D kitchen; 冰箱 and 微波爐 moved from 生活科技.
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/')
+  await page.getByRole('button', { name: /小小 Little/ }).click()
+  await expect(page.locator('nav.tiles a[href="#kitchen"]')).toContainText('廚房')
+  await page.goto('/#kitchen')
+  await expect(page.locator('.world-kitchen canvas')).toBeVisible({ timeout: 20_000 })
+  for (const id of topicsIn('kitchen').map((t) => t.id)) {
+    await expect(page.locator(`nav.tiles .tile[href="#${id}"]`), id).toHaveCount(1)
+    await expect(page.locator(`.street-pin[href="#${id}"]`), id).toHaveCount(1)
+  }
+  await page.locator('.street-pin[href="#fridge"]').click()
+  await expect(page.locator('.topic-bar .back')).toHaveAttribute('href', '#kitchen')
+  await page.goto('/#tech')
+  await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
+  for (const id of ['fridge', 'microwave']) {
+    await expect(page.locator(`nav.tiles .tile[href="#${id}"]`), id).toHaveCount(0)
+    await expect(page.locator(`.street-pin[href="#${id}"]`), id).toHaveCount(0)
+  }
 })
 
 test('a video loads nothing from YouTube until a child taps play', async ({ page }) => {
@@ -434,19 +456,19 @@ test('on a computer the 生活科技 street shows dots, and a zone button shows 
   await page.waitForTimeout(1500)
   const shown = () => page.locator('.street-pin').evaluateAll((as) => as
     .filter((a) => (a as HTMLElement).style.visibility !== 'hidden' && !a.classList.contains('edge')).map((a) => a.getAttribute('href')).sort())
-  // The whole street: 23 things, every one a dot.
+  // The whole street: 21 things, every one a dot (冰箱 and 微波爐 moved to the 廚房 shelf on 2026-12-27).
   await expect(page.getByRole('button', { name: /全部/ })).toHaveAttribute('aria-pressed', 'true')
   expect(await shown()).toEqual([])
   await page.getByRole('button', { name: /家裡/ }).click()
   await expect(page.getByRole('button', { name: /家裡/ })).toHaveAttribute('aria-pressed', 'true')
-  await expect.poll(shown).toEqual(['#fridge', '#microwave', '#p-trap', '#tap-water', '#toilet'])
+  await expect.poll(shown).toEqual(['#p-trap', '#tap-water', '#toilet'])
   // Things outside the zone hide, even as dots, so the zone's names stand out.
   const seen = () => page.locator('.street-pin').evaluateAll((as) => as
     .filter((a) => (a as HTMLElement).style.visibility !== 'hidden').map((a) => a.getAttribute('href')).sort())
-  await expect.poll(seen).toEqual(['#fridge', '#microwave', '#p-trap', '#tap-water', '#toilet'])
+  await expect.poll(seen).toEqual(['#p-trap', '#tap-water', '#toilet'])
   // A name opens its topic at once.
-  await page.locator('.street-pin[href="#fridge"]').click()
-  await expect(page.getByRole('heading', { name: /冰箱/ })).toBeVisible()
+  await page.locator('.street-pin[href="#toilet"]').click()
+  await expect(page.getByRole('heading', { name: /馬桶/ })).toBeVisible()
   await page.goBack()
   await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
   await page.getByRole('button', { name: /地下與水/ }).click()
@@ -659,16 +681,16 @@ test('every home and shelf tile has its picture; at 小小 a speaker on the tile
   await page.goto('/')
   await page.getByRole('button', { name: /小小 Little/ }).click()
   const loaded = () => page.locator('nav.tiles img').evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0))
-  await expect.poll(loaded).toEqual(Array(9).fill(true))
+  await expect.poll(loaded).toEqual(Array(10).fill(true))
   await page.goto('/#tech')
   const tiles = page.locator('nav.tiles .tile')
   await expect(tiles).toHaveCount(topicsIn('tech').length)
   for (const img of await page.locator('nav.tiles img').all()) await img.scrollIntoViewIfNeeded()
   await expect.poll(async () => (await loaded()).every(Boolean)).toBe(true)
   // A short name on the tile; the topic page keeps the question.
-  await expect(page.locator('nav.tiles .tile[href="#microwave"] .zh')).toHaveText('微波爐')
+  await expect(page.locator('nav.tiles .tile[href="#tap-water"] .zh')).toHaveText('自來水')
   const before = (await voicePlays(page)).length
-  await page.getByRole('button', { name: /聽 微波爐/ }).click()
+  await page.getByRole('button', { name: /聽 自來水/ }).click()
   await expect.poll(async () => (await voicePlays(page)).length).toBeGreaterThan(before)
   await expect(page).toHaveURL(/#tech$/)
   await page.goto('/')

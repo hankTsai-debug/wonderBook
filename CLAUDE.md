@@ -15,3 +15,10 @@ When you finish a piece of work, ask a subagent to review it before you tell Han
 4. Fix the blockers before you report. List the other findings, and ask Hank which ones to fix.
 
 Small edits (a typo, one line of text or CSS) do not need a review. Say so when you skip one.
+
+## Every HTML page that asks Hank something has a copy-answer section (Hank, 2026-12-27)
+
+Review reports, proposals, and text or video approval pages: add the answer section described in
+`../CLAUDE.md` (pick buttons and a text field per question, an "Other notes" field, answers kept in
+the browser, and a "Copy all answers" button whose text Hank pastes back). For a review report, one
+question per finding (Fix / Skip) and one on deploying.

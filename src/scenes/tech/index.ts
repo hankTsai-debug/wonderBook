@@ -1,7 +1,5 @@
 import type { Scene } from '../types.ts'
-import Microwave from './Microwave.tsx'
 import Elevator from './Elevator.tsx'
-import Fridge from './Fridge.tsx'
 import Airplane from './Airplane.tsx'
 import EasyCard from './EasyCard.tsx'
 import GarbageTruck from './GarbageTruck.tsx'
@@ -24,11 +22,6 @@ import Bridge from './Bridge.tsx'
 import Crane from './Crane.tsx'
 
 export const SCENES: Record<string, Scene> = {
-  microwave: {
-    flat: Microwave,
-    focus: ['waves', 'water', 'safe'],
-    label: '微波爐剖面：旁邊的磁控管、金屬箱子裡的一碗飯和盤子、控制面板，旁邊有放大的水分子、開門就停的小微波爐和不放金屬湯匙的標誌 A microwave oven cut open: the magnetron at the side, a bowl of rice on a plate in the metal box and the control panel, with water molecules up close, a small oven that stops when its door opens and a no-metal-spoon sign',
-  },
   elevator: {
     flat: Elevator,
     focus: ['motor', 'counterweight', 'safety'],
@@ -43,11 +36,6 @@ export const SCENES: Record<string, Scene> = {
     flat: Airplane,
     focus: ['wing', 'engine', 'forces'],
     label: '天空和跑道：機翼把空氣往下推產生升力，飛機在跑道上加速起飛，飛機上的四個力：升力、重量、推力、阻力 The sky over a runway: a wing turns the air down to make lift, a plane speeds down the runway and takes off, and four forces on a plane: lift, weight, thrust and drag',
-  },
-  fridge: {
-    flat: Fridge,
-    focus: ['refrigerant', 'outside', 'food'],
-    label: '冰箱剖面：架子上的牛奶和水果、裡面的藍色冷媒管、底下的壓縮機和背後的散熱管，旁邊有溫度計和細菌 A fridge cut open: milk and fruit on the shelves, a blue refrigerant pipe inside, the compressor at the bottom and the coils at the back, with a thermometer and sleepy germs beside it',
   },
   'garbage-truck': {
     flat: GarbageTruck,

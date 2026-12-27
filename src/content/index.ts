@@ -3,6 +3,7 @@ import { TOPICS as animals } from './animals.ts'
 import { TOPICS as body } from './body.ts'
 import { TOPICS as dinosaurs } from './dinosaurs.ts'
 import { TOPICS as earth } from './earth.ts'
+import { TOPICS as kitchen } from './kitchen.ts'
 import { TOPICS as ocean } from './ocean.ts'
 import { TOPICS as physics } from './physics.ts'
 import { TOPICS as space } from './space.ts'
@@ -12,7 +13,7 @@ import { TOPICS as weather } from './weather.ts'
 
 export * from './types.ts'
 
-export const TOPICS = [...space, ...ocean, ...animals, ...weather, ...dinosaurs, ...body, ...physics, ...earth, ...tech]
+export const TOPICS = [...space, ...ocean, ...animals, ...weather, ...dinosaurs, ...body, ...physics, ...earth, ...tech, ...kitchen]
 
 /** The topics on a shelf, and in its 3D world: not the ones inside another topic. */
 export const topicsIn = (category: CategoryId) => TOPICS.filter((t) => t.category === category && !t.inside)
