@@ -12,6 +12,9 @@ import type { SceneProps } from '../types.ts'
 // `inside` is the end of the day (orange sky): the ladder is lifted out of the hole, a cover slides
 // over the hole, and a padlock clicks onto the digger. On the sidewalk, OUTSIDE the fence, a child
 // holds a grown-up's hand and watches through a clear window in the fence. No child is ever inside.
+// The deeper fact (大 only, focus `fence`) is a close, straight-on view from the sidewalk: the fence is
+// 2 metres tall, a ruler beside it shows 0, 1 and 2 m, and a grown-up on the sidewalk outside is
+// shorter than the fence. Only the ruler glows.
 // Every loop has a real `initial` value, so it starts. With reduced motion nothing moves.
 
 const LABELS: Record<string, string> = {
@@ -19,6 +22,10 @@ const LABELS: Record<string, string> = {
   gate: '大門平常關著 The gate stays shut',
   inside: '工地有深坑和大機器 Deep holes, big machines',
 }
+const DEEPER_LABEL = '圍籬 2 公尺高，比大人高 2 m: taller than grown-ups'
+// The deeper picture is drawn to scale: 90 px is 1 metre, and the fence stands on y = 336.
+const M = 90
+const STREET = 336
 const HIGHLIGHT = '#E8A33A'
 const INK = '#33475B'
 const YELLOW = '#F2B632'
@@ -64,8 +71,60 @@ function Warning({ x, y }: { x: number; y: number }) {
   )
 }
 
-export default function SiteFence({ focus }: SceneProps) {
+/** The deeper fact: the fence seen from the sidewalk, a 2 m ruler, and a grown-up outside. */
+function TallFence({ still }: { still: boolean }) {
+  const top = STREET - 2 * M
+  return (
+    <svg viewBox="0 0 640 420" className="scene" role="img" aria-label="工地圍籬有兩公尺高：從人行道看過去，圍籬旁邊有一把量尺，標著0、1、2公尺；人行道上的大人比圍籬矮，圍籬後面露出正在蓋的大樓 A site fence 2 metres tall: seen from the sidewalk, a ruler beside the fence marks 0, 1 and 2 metres; a grown-up on the sidewalk is shorter than the fence, and a building going up shows behind it">
+      <rect width="640" height="420" fill="#E0E7EF" />
+      {/* The building going up, behind the fence. */}
+      <rect x={470} y={40} width={130} height={140} fill="#C9C2B5" stroke="#9AA7B8" strokeWidth="2" />
+      {[70, 100, 130].map((y) => <path key={y} d={`M470 ${y}H600`} stroke="#9AA7B8" strokeWidth="2" />)}
+      {/* The fence panels, with a green top band and warning signs. */}
+      {Array.from({ length: 8 }, (_, i) => (
+        <g key={i}>
+          <rect x={i * 80 + 1} y={top} width={78} height={2 * M} fill={PANEL} stroke="#9AA7B8" strokeWidth="1.5" />
+          <rect x={i * 80 + 1} y={top} width={78} height={14} fill="#5E9C6A" />
+        </g>
+      ))}
+      <Warning x={80} y={240} />
+      <Warning x={580} y={240} />
+      {/* The sidewalk. */}
+      <rect y={STREET} width="640" height={374 - STREET} fill="#C9C2B5" />
+      <rect y={STREET} width="640" height="4" fill="#9AA0A8" />
+
+      {/* The ruler: 0, 1 and 2 metres. */}
+      <motion.g initial={{ opacity: 0.6 }} animate={still ? { opacity: 1 } : { opacity: [0.6, 1, 0.6] }}
+        transition={still ? { duration: 0 } : { duration: 2, repeat: Infinity, ease: 'easeInOut' }}>
+        <rect x={240} y={top} width={26} height={2 * M} fill="#FFF3D6" stroke={HIGHLIGHT} strokeWidth="5" />
+      </motion.g>
+      {Array.from({ length: 9 }, (_, i) => (
+        <path key={i} d={`M240 ${STREET - i * (M / 4)}H${i % 4 === 0 ? 266 : 252}`} stroke={INK} strokeWidth={i % 4 === 0 ? 3 : 2} />
+      ))}
+      <text x={232} y={STREET - 2} textAnchor="end" fontSize="16" fontWeight="900" fill={INK}>0</text>
+      <text x={232} y={STREET - M + 6} textAnchor="end" fontSize="16" fontWeight="900" fill={INK}>1 m</text>
+      <text x={232} y={top + 6} textAnchor="end" fontSize="16" fontWeight="900" fill={INK}>2 m</text>
+      {/* A line at the top of the fence, out to the ruler. */}
+      <path d={`M266 ${top}H420`} stroke={INK} strokeWidth="2" strokeDasharray="6 6" />
+
+      {/* A grown-up on the sidewalk, outside the fence, shorter than it. */}
+      <g>
+        <rect x={358} y={268} width={12} height={68} rx={5} fill={INK} />
+        <rect x={374} y={268} width={12} height={68} rx={5} fill={INK} />
+        <rect x={350} y={204} width={44} height={70} rx={12} fill="#5AA9E6" />
+        <path d="M352 214L340 266M392 214L404 266" stroke="#F4C9A0" strokeWidth="9" strokeLinecap="round" />
+        <circle cx={372} cy={190} r={14} fill="#F4C9A0" />
+        <path d="M358 186Q372 166 386 186Z" fill="#6E4A2A" />
+      </g>
+      <Name x={414} y={250} zh="大人" en="Grown-up" anchor="start" />
+      <Label text={DEEPER_LABEL} />
+    </svg>
+  )
+}
+
+export default function SiteFence({ focus, deeper = false }: SceneProps) {
   const still = useReducedMotion() ?? false
+  if (focus === 'fence' && deeper) return <TallFence still={still} />
   const fence = focus === 'fence'
   const gate = focus === 'gate'
   const inside = focus === 'inside'

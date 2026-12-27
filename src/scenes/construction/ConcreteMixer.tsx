@@ -10,6 +10,8 @@ import type { SceneProps } from '../types.ts'
 // concrete moves to the closed front end; then the arrow flips, and the concrete moves out at the back.
 // `chute` parks the truck: grey concrete slides down the chute into a wooden form on the ground. A
 // small clock says "90 分鐘 min".
+// On the deeper fact (大 only, focus `drum`) the truck stands still and the drum goes see-through: a
+// grey lump of concrete has hardened inside it, with crack lines. Only the lump glows.
 // Every loop has a real `initial` value, so it starts. With reduced motion nothing moves.
 
 const LABELS: Record<string, string> = {
@@ -17,6 +19,7 @@ const LABELS: Record<string, string> = {
   blade: '筒子裡有螺旋葉片 A spiral blade inside',
   chute: '混凝土順著滑槽流出來 Down the chute it goes',
 }
+const DEEPER_LABEL = '混凝土在筒裡變硬了 It set hard in the drum'
 const HIGHLIGHT = '#E8A33A'
 const INK = '#33475B'
 const YELLOW = '#F2B632'
@@ -50,9 +53,11 @@ function Wheel({ x, turning, still }: { x: number; turning: boolean; still: bool
   )
 }
 
-export default function ConcreteMixer({ focus }: SceneProps) {
+export default function ConcreteMixer({ focus, deeper = false }: SceneProps) {
   const still = useReducedMotion() ?? false
-  const drum = focus === 'drum'
+  const drum = focus === 'drum' && !deeper
+  const stuck = focus === 'drum' && deeper
+  const label = deeper ? DEEPER_LABEL : LABELS[focus]
   const blade = focus === 'blade'
   const chute = focus === 'chute'
   const fade = { duration: still ? 0 : 0.5 }
@@ -98,9 +103,9 @@ export default function ConcreteMixer({ focus }: SceneProps) {
       <Wheel x={454} turning={drum} still={still} />
 
       {/* The drum. */}
-      <path d={DRUM} transform={TILT} fill={blade ? '#F4F6F8' : '#DDE3EA'} />
+      <path d={DRUM} transform={TILT} fill={blade || stuck ? '#F4F6F8' : '#DDE3EA'} />
       <g clipPath="url(#cm-drum)">
-        {!blade && (
+        {!blade && !stuck && (
           <motion.g initial={{ x: 0 }} animate={driving ? { x: [0, -60] } : { x: 0 }} transition={driving ? spin(2.4) : fade}>
             {Array.from({ length: 8 }, (_, i) => (
               <path key={i} d={`M${200 + i * 60} 140L${236 + i * 60} 140L${206 + i * 60} 270L${170 + i * 60} 270Z`} fill={drum ? HIGHLIGHT : '#D2694F'} />
@@ -119,6 +124,19 @@ export default function ConcreteMixer({ focus }: SceneProps) {
                 <path key={i} d={`M${200 + i * 32} 254Q${226 + i * 32} 206 ${208 + i * 32} 160`} fill="none" stroke={HIGHLIGHT} strokeWidth="5" strokeLinecap="round" />
               ))}
             </motion.g>
+          </g>
+        )}
+        {/* The deeper fact: a hard grey lump stuck in the drum, with cracks. */}
+        {stuck && (
+          <g transform={TILT}>
+            {Array.from({ length: 9 }, (_, i) => (
+              <path key={i} d={`M${200 + i * 32} 254Q${226 + i * 32} 206 ${208 + i * 32} 160`} fill="none" stroke="#C9CFD6" strokeWidth="4" strokeLinecap="round" />
+            ))}
+            <motion.path d="M236 252Q228 214 262 202Q300 184 344 196Q392 190 420 212Q440 230 430 250Z" fill="#7A8088"
+              stroke={HIGHLIGHT} strokeLinejoin="round" initial={{ strokeWidth: 3 }}
+              animate={still ? { strokeWidth: 5 } : { strokeWidth: [3, 6, 3] }}
+              transition={still ? fade : { duration: 1.8, repeat: Infinity, ease: 'easeInOut' }} />
+            <path d="M290 200L300 222L290 240M300 222L318 230M372 196L362 216L376 236M362 216L344 220M408 214L398 234" fill="none" stroke="#3E444B" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
           </g>
         )}
       </g>
@@ -181,7 +199,9 @@ export default function ConcreteMixer({ focus }: SceneProps) {
         </g>
       )}
 
-      {LABELS[focus] && <Label text={LABELS[focus]} />}
+      {stuck && <Name x={330} y={120} zh="變硬的混凝土" en="Hardened concrete" />}
+
+      {label && <Label text={label} />}
     </svg>
   )
 }

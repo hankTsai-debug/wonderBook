@@ -9,7 +9,10 @@ import type { SceneProps } from '../../types.ts'
 // through; each bar glows in the parent scene's colours: red-orange for pushed (squeezed), blue for
 // pulled (stretched). The top bars are pushed, the bottom bars are pulled, the slanted bars take turns.
 // `deck`: the same truss in red. The road stays level with the banks while the truss moves: first the
-// truss is under the road (a deck truss), then around it (a through truss). The road glows.
+// truss is under the road (a deck truss), then around it (a through truss). The road glows. With
+// reduced motion the bridge stays a deck truss and a small picture beside it shows a through truss.
+// On the deeper fact (大 only): a fly-over of the long red Xiluo Bridge over the Zhuoshui River, a
+// through truss with the road inside; the truss glows. No cars: it is closed for repairs now.
 // Every loop has a real `initial` value, so it starts. With reduced motion nothing moves.
 
 const LABELS: Record<string, string> = {
@@ -17,6 +20,9 @@ const LABELS: Record<string, string> = {
   member: '每根鋼條被拉或被壓 Each bar is pulled or pushed',
   deck: '路面在上面或在中間 The road on top or inside',
 }
+const DEEPER_LABEL = '西螺大橋是下承式桁架 Xiluo Bridge is a through truss'
+const DEEPER_ARIA = '西螺大橋：雲林濁水溪上紅色的下承式鋼桁架橋，路面在桁架中間，大約1939公尺長，1953年通車 Xiluo Bridge: a long red steel through truss over the Zhuoshui River in Yunlin, with the road inside the truss; it is about 1,939 m long and opened in 1953'
+const RED = '#C8452F'
 const HIGHLIGHT = '#E8A33A'
 const PUSH = '#D2694F'
 const PULL = '#3C8DD8'
@@ -82,8 +88,54 @@ function Truck({ x, y }: { x: number; y: number }) {
   )
 }
 
-export default function TrussBridge({ focus }: SceneProps) {
+/** One through-truss span from x to x + w: the road is the bottom chord, with triangles above it. */
+function throughTruss(x: number, w: number, road: number, top: number, panels: number) {
+  const p = w / panels
+  let d = `M${x} ${road}H${x + w}M${x + p} ${top}H${x + w - p}M${x} ${road}L${x + p} ${top}M${x + w} ${road}L${x + w - p} ${top}`
+  for (let k = 1; k < panels; k++) {
+    d += `M${x + k * p} ${road}V${top}`
+    if (k < panels - 1) d += k % 2 ? `M${x + k * p} ${top}L${x + (k + 1) * p} ${road}` : `M${x + k * p} ${road}L${x + (k + 1) * p} ${top}`
+  }
+  return d
+}
+
+/** The deeper fact: a slow fly-over of the long red Xiluo Bridge, a through truss. */
+function Xiluo({ still }: { still: boolean }) {
+  const fade = { duration: still ? 0 : 0.5 }
+  const road = 232
+  const top = 172
+  const span = 110
+  const spans = Array.from({ length: 8 }, (_, i) => -span + i * span)
+  return (
+    <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={fade}>
+      <rect width="640" height="420" fill="#DCE8F0" />
+      <circle cx={584} cy={50} r={22} fill="#F6D06B" />
+      <path d="M0 196Q120 170 240 188T480 180T640 190V262H0Z" fill="#A9C7A0" />
+      {/* The wide, shallow Zhuoshui River, with sand bars. */}
+      <rect y={258} width="640" height={116} fill="#8FB3C9" />
+      <path d="M40 300Q120 290 200 302T340 300Q300 312 180 312T40 300ZM400 336Q480 326 560 338T640 336V346Q560 350 480 346T400 336Z" fill="#D9CDB0" />
+      <motion.path d="M0 326q40 -5 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0" fill="none" stroke="#C9DEEA" strokeWidth="3"
+        initial={{ x: 0 }} animate={still ? { x: 0 } : { x: [0, -80] }} transition={still ? fade : { duration: 5, repeat: Infinity, ease: 'linear' }} />
+      {/* The bridge slides by, one span at a time, as if we fly along it. */}
+      <motion.g initial={{ x: 0 }} animate={still ? { x: 0 } : { x: [0, -span] }}
+        transition={still ? fade : { duration: 4, repeat: Infinity, ease: 'linear' }}>
+        {spans.map((x) => <rect key={x} x={x - 7} y={road + 6} width={14} height={374 - road - 6} fill="#B9B3A8" />)}
+        {spans.map((x) => <path key={x} d={throughTruss(x + 3, span - 6, road, top, 6)} fill="none" stroke={HIGHLIGHT} strokeWidth="9" strokeLinecap="round" />)}
+        {spans.map((x) => <path key={x} d={throughTruss(x + 3, span - 6, road, top, 6)} fill="none" stroke={RED} strokeWidth="4.5" strokeLinecap="round" />)}
+        <rect x={-span} y={road - 3} width={span * 9} height={8} fill="#9AA7B8" stroke="#6B7785" strokeWidth="1.5" />
+      </motion.g>
+      <Name x={320} y={38} zh="雲林 西螺大橋" en="Xiluo Bridge, Yunlin" />
+      <Name x={320} y={74} zh="約 1,939 公尺・1953 年通車" en="About 1,939 m, opened 1953" fill="#5B6B7A" />
+      <rect x={210} y={104} width={220} height={42} rx={12} fill="#FFF8EE" stroke={HIGHLIGHT} strokeWidth="2.5" />
+      <Name x={320} y={121} zh="下承式：路在桁架中間" en="Through truss: road inside" />
+      <Name x={320} y={284} zh="濁水溪" en="Zhuoshui River" fill="#FFFFFF" />
+    </motion.g>
+  )
+}
+
+export default function TrussBridge({ focus, deeper = false }: SceneProps) {
   const still = useReducedMotion() ?? false
+  const label = deeper ? DEEPER_LABEL : LABELS[focus]
   const member = focus === 'member'
   const deck = focus === 'deck'
   const triangle = !member && !deck
@@ -100,7 +152,7 @@ export default function TrussBridge({ focus }: SceneProps) {
   const moveT: Transition = { duration: 8, repeat: Infinity, times: [0, 0.4, 0.5, 0.9, 1], ease: 'easeInOut' }
   const below = ROAD - TOP
   return (
-    <svg viewBox="0 0 640 420" className="scene" role="img" aria-label="桁架橋：桌上一個用棍子做的四邊形一推就歪掉，三角形推了也不變形，四邊形加一根斜棍就穩了；鋼桁架橋用很多根鋼條拼成三角形，卡車開過時有的鋼條被壓、有的被拉；路面可以在桁架上面（上承式），也可以在桁架中間（下承式） A truss bridge: on a table, a square of sticks folds when pushed, a triangle keeps its shape, and a diagonal stick makes the square firm; a steel truss bridge is built of straight bars in triangles, and as a truck crosses some bars are pushed and some are pulled; the road can sit on top of the truss (a deck truss) or run through it (a through truss)">
+    <svg viewBox="0 0 640 420" className="scene" role="img" aria-label={deeper ? DEEPER_ARIA : "桁架橋：桌上一個用棍子做的四邊形一推就歪掉，三角形推了也不變形，四邊形加一根斜棍就穩了；鋼桁架橋用很多根鋼條拼成三角形，卡車開過時有的鋼條被壓、有的被拉；路面可以在桁架上面（上承式），也可以在桁架中間（下承式） A truss bridge: on a table, a square of sticks folds when pushed, a triangle keeps its shape, and a diagonal stick makes the square firm; a steel truss bridge is built of straight bars in triangles, and as a truck crosses some bars are pushed and some are pulled; the road can sit on top of the truss (a deck truss) or run through it (a through truss)"}>
       <rect width="640" height="420" fill="#E0E7EF" />
       <circle cx={584} cy={50} r={22} fill="#F6D06B" />
 
@@ -203,9 +255,23 @@ export default function TrussBridge({ focus }: SceneProps) {
             <Name x={CENTRE} y={57} zh="下承式：路在中間" en="Through truss: road inside" />
           </motion.g>
         </motion.g>
+        {/* deck, with reduced motion: the bridge stays a deck truss, and this small picture shows a through truss. */}
+        {deck && still && (
+          <g>
+            <rect x={24} y={92} width={200} height={136} rx={12} fill="#FFF8EE" stroke={HIGHLIGHT} strokeWidth="2.5" />
+            <path d={throughTruss(44, 160, 186, 140, 4)} fill="none" stroke={RED} strokeWidth="3.5" strokeLinecap="round" />
+            <rect x={36} y={184} width={176} height={6} fill="#9AA7B8" stroke={HIGHLIGHT} strokeWidth="2" />
+            <rect x={110} y={172} width={26} height={11} rx={3} fill="#3C8DD8" />
+            <circle cx={116} cy={183} r={3} fill={INK} />
+            <circle cx={130} cy={183} r={3} fill={INK} />
+            <Name x={124} y={206} zh="下承式：路在中間" en="Through truss: road inside" />
+          </g>
+        )}
       </motion.g>
 
-      {LABELS[focus] && <Label text={LABELS[focus]} />}
+      {deeper && <Xiluo still={still} />}
+
+      {label && <Label text={label} />}
     </svg>
   )
 }

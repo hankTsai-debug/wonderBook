@@ -166,7 +166,7 @@ export const TOPICS: Topic[] = [
           little: { zh: '小小一推，變成大大的力氣。', en: 'A small push becomes a big push.' },
           middle: {
             zh: '油很難被壓扁，會把推力傳到另一頭。推小活塞，大活塞就能舉起重東西。',
-            en: 'Oil cannot be squashed, so it passes a push along. Push a small piston, and a big piston lifts a heavy load.',
+            en: 'Oil can hardly be squashed, so it passes a push along. Push a small piston, and a big piston lifts a heavy load.',
           },
           big: {
             zh: '油幾乎壓不扁，壓力會傳遍整個管子。在美國太空總署的例子裡，小活塞上放1磅，大活塞就能舉起10磅。大活塞的面積是小活塞的10倍。',
@@ -255,8 +255,8 @@ export const TOPICS: Topic[] = [
             en: 'Trucks in mines are extra big. The biggest one can carry 450 tonnes of rock in one load.',
           },
           big: {
-            zh: '到2013年為止，最大的礦場卡車是BelAZ 75710。它一次能載450公噸。Cat 797F等卡車排在後面，各能載363公噸。',
-            en: 'As of 2013, the biggest haul truck ever built was the BelAZ 75710. It carries 450 tonnes in one load. Trucks like the Cat 797F come next, with 363 tonnes each.',
+            zh: '到2013年為止，最大的礦場卡車是BelAZ 75710。它一次能載450公噸。Cat 797F等卡車排在後面，能載363公噸。',
+            en: 'As of 2013, the biggest haul truck ever built was the BelAZ 75710. It carries 450 tonnes in one load. Trucks like the Cat 797F come next, with 363 tonnes.',
           },
         },
       },
@@ -519,11 +519,11 @@ export const TOPICS: Topic[] = [
         text: {
           little: { zh: '長長的履帶，把重量分散開來。', en: 'Long tracks spread out its weight.' },
           middle: {
-            zh: '履帶從車頭一直鋪到車尾。重量分散開來，壓在地上的力就變小了。',
+            zh: '履帶從車頭一直鋪到車尾。重量分散開來，壓在地上的壓力就變小了。',
             en: 'The tracks run the whole length of the bulldozer. The weight is spread out, so it presses lightly on each part of the ground.',
           },
           big: {
-            zh: '推土機的引擎裝在底盤上，底盤架在兩條履帶上。履帶跟車身一樣長，讓它壓在地上的力很小。這讓推土機能在很多種地面上工作。',
+            zh: '推土機的引擎裝在底盤上，底盤架在兩條履帶上。履帶跟車身一樣長，讓它壓在地上的壓力很小。這讓推土機能在很多種地面上工作。',
             en: "A bulldozer's engine sits on an undercarriage that rides on two tracks. The tracks run its full length, so it presses only lightly on the ground. That lets it work on many kinds of ground.",
           },
         },

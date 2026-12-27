@@ -9,6 +9,9 @@ import type { SceneProps } from '../types.ts'
 // and pushes the box up; a small clock says "25 秒 s".
 // `giant` swaps in a huge mining truck. A small car and a grown-up worker stand well clear in front
 // of it, for scale. The box says "450 公噸 t".
+// On the deeper fact (大 only, focus `lift`) the Cat 797F stands with its box raised all the way, next
+// to the outline of a 5-storey building just as tall; a height line between them says "15.7 公尺 m".
+// Only the height line and the raised box glow.
 // Every loop has a real `initial` value, so it starts. With reduced motion nothing moves.
 
 const LABELS: Record<string, string> = {
@@ -16,6 +19,7 @@ const LABELS: Record<string, string> = {
   lift: '油壓缸把車斗推高 Oil cylinders push it up',
   giant: '最大的礦場卡車 The biggest mine truck',
 }
+const DEEPER_LABEL = '車斗抬高，有 5 層樓高 Box up: 5 storeys tall'
 const HIGHLIGHT = '#E8A33A'
 const INK = '#33475B'
 const YELLOW = '#F2B632'
@@ -55,6 +59,16 @@ const STAGES = ANG.map(stages)
 const SAND_IN = TS.map((t) => (t < 0.2 ? 1 : t < 0.32 ? 1 - (t - 0.2) / 0.12 : t < 0.94 ? 0 : (t - 0.94) / 0.06))
 const PILE = TS.map((t) => (t < 0.22 ? 0 : t < 0.4 ? (t - 0.22) / 0.18 : t < 0.88 ? 1 : Math.max(0, 1 - (t - 0.88) / 0.08)))
 const STREAM = TS.map((t) => (t > 0.22 && t < 0.42 ? 1 : 0))
+// The deeper picture: the Cat 797F, drawn to scale (15.7 m from the ground to the top of the raised box).
+// The box hinges at TH, is 230 long and 70 deep, and is tipped TALL_TIP degrees; TALL_TOP is its highest corner.
+const TH = { x: 590, y: 240 }
+const TALL_TIP = 39.4
+const TALL_R = (TALL_TIP * Math.PI) / 180
+const TALL_TOP = TH.y - 230 * Math.sin(TALL_R) - 70 * Math.cos(TALL_R)
+const TALL_TOP_X = TH.x - 230 * Math.cos(TALL_R) + 70 * Math.sin(TALL_R)
+const STOREY = (GROUND - TALL_TOP) / 5
+// Where the cylinder meets the underside of the raised box, 130 in front of the hinge.
+const TALL_CYL = { x: TH.x - 130 * Math.cos(TALL_R), y: TH.y - 130 * Math.sin(TALL_R) }
 
 function Name({ x, y, zh, en, fill = INK, anchor = 'middle' }: { x: number; y: number; zh: string; en: string; fill?: string; anchor?: 'middle' | 'start' | 'end' }) {
   return (
@@ -90,10 +104,12 @@ function Worker({ x, y }: { x: number; y: number }) {
   )
 }
 
-export default function DumpTruck({ focus }: SceneProps) {
+export default function DumpTruck({ focus, deeper = false }: SceneProps) {
   const still = useReducedMotion() ?? false
   const box = focus === 'box'
-  const lift = focus === 'lift'
+  const lift = focus === 'lift' && !deeper
+  const tall = focus === 'lift' && deeper
+  const label = deeper ? DEEPER_LABEL : LABELS[focus]
   const giant = focus === 'giant'
   const fade = { duration: still ? 0 : 0.5 }
   const moving = (box || lift) && !still
@@ -105,11 +121,11 @@ export default function DumpTruck({ focus }: SceneProps) {
   return (
     <svg viewBox="0 0 640 420" className="scene" role="img" aria-label="砂石車：左邊是駕駛室，右邊是裝滿沙子的大車斗，車斗後面有轉軸，前面下方有油壓缸；還有一台很大的礦場卡車，旁邊站著一位工人和一台小汽車 A dump truck: the cab on the left and a big box full of sand on the right, hinged at the back, with an oil cylinder under the front; and a huge mining truck with a worker and a small car beside it">
       <rect width="640" height="420" fill="#E0E7EF" />
-      {!giant && <circle cx={600} cy={40} r={20} fill="#F6D06B" />}
+      {!giant && !tall && <circle cx={600} cy={40} r={20} fill="#F6D06B" />}
       <rect y={GROUND} width="640" height={374 - GROUND} fill="#B08A64" />
       <rect y={GROUND - 4} width="640" height="6" fill="#C9C2B5" />
 
-      {!giant && (
+      {!giant && !tall && (
         <g>
           {/* The sand pile behind the truck, and the sand pouring out. */}
           <motion.path d="M500 336Q540 296 584 300Q616 304 632 336Z" fill={SAND}
@@ -211,7 +227,46 @@ export default function DumpTruck({ focus }: SceneProps) {
         </motion.g>
       )}
 
-      {LABELS[focus] && <Label text={LABELS[focus]} />}
+      {/* The deeper picture: the Cat 797F with its box raised all the way, beside a 5-storey building. */}
+      {tall && (
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={fade}>
+          {/* The building outline, five storeys, with windows. */}
+          <rect x={40} y={TALL_TOP} width={140} height={GROUND - TALL_TOP} fill="#F4F6F8" stroke={INK} strokeWidth="3" />
+          {[1, 2, 3, 4].map((n) => <path key={n} d={`M40 ${TALL_TOP + n * STOREY}H180`} stroke="#9AA7B8" strokeWidth="2" />)}
+          {[0, 1, 2, 3, 4].map((n) => [62, 98, 134].map((x) => (
+            <rect key={`${n}-${x}`} x={x} y={TALL_TOP + n * STOREY + STOREY * 0.28} width={24} height={STOREY * 0.44} rx={2} fill="#9CC8E8" />
+          )))}
+          <Name x={110} y={TALL_TOP - 24} zh="5 層樓" en="5 storeys" />
+          {/* The same height, from the roof to the top of the box. */}
+          <path d={`M180 ${TALL_TOP}H${TALL_TOP_X}`} stroke={INK} strokeWidth="2" strokeDasharray="6 6" />
+          <motion.g initial={{ opacity: 0.55 }} animate={still ? { opacity: 1 } : { opacity: [0.55, 1, 0.55] }}
+            transition={still ? fade : { duration: 2, repeat: Infinity, ease: 'easeInOut' }}>
+            <path d={`M214 ${TALL_TOP + 4}V${GROUND - 4}`} stroke={HIGHLIGHT} strokeWidth="5" />
+            <path d={`M204 ${TALL_TOP + 16}L214 ${TALL_TOP}L224 ${TALL_TOP + 16}ZM204 ${GROUND - 16}L214 ${GROUND}L224 ${GROUND - 16}Z`} fill={HIGHLIGHT} />
+          </motion.g>
+          <text x={230} y={196} fontSize="26" fontWeight="900" fill={INK}>15.7</text>
+          <text x={230} y={218} fontSize="15" fontWeight="800" fill={INK}>公尺 m</text>
+
+          {/* The truck: frame, deck and cab at the front, two big wheels. */}
+          <rect x={332} y={248} width={272} height={20} rx={4} fill="#4A5562" />
+          <rect x={330} y={214} width={92} height={36} rx={6} fill={YELLOW} stroke={DARK_YELLOW} strokeWidth="2" />
+          <rect x={348} y={182} width={58} height={34} rx={5} fill={YELLOW} stroke={DARK_YELLOW} strokeWidth="2" />
+          <path d="M356 188H398V206H356Z" fill="#9CC8E8" />
+          {/* The two-stage cylinder, pushed all the way out. */}
+          <path d={`M432 254L${(432 + TALL_CYL.x) / 2} ${(254 + TALL_CYL.y) / 2}`} stroke="#6B7785" strokeWidth="14" strokeLinecap="round" />
+          <path d={`M${(432 + TALL_CYL.x) / 2} ${(254 + TALL_CYL.y) / 2}L${TALL_CYL.x} ${TALL_CYL.y}`} stroke="#C7CED6" strokeWidth="8" strokeLinecap="round" />
+          <g transform={`rotate(${TALL_TIP} ${TH.x} ${TH.y})`}>
+            <path d={`M${TH.x - 230} ${TH.y - 70}H${TH.x}V${TH.y}H${TH.x - 216}Z`} fill={YELLOW} stroke={HIGHLIGHT} strokeWidth="5" strokeLinejoin="round" />
+            {[60, 120, 180].map((d) => <path key={d} d={`M${TH.x - d} ${TH.y - 66}V${TH.y - 4}`} stroke={DARK_YELLOW} strokeWidth="3" />)}
+          </g>
+          <circle cx={TH.x} cy={TH.y} r={7} fill="#4A5562" />
+          <Wheel x={384} y={298} r={38} />
+          <Wheel x={540} y={298} r={38} />
+          <text x={462} y={360} textAnchor="middle" fontSize="15" fontWeight="900" fill="#FFFFFF">Cat 797F</text>
+        </motion.g>
+      )}
+
+      {label && <Label text={label} />}
     </svg>
   )
 }

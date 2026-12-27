@@ -1935,8 +1935,8 @@ export const TOPICS: Topic[] = [
             en: 'Tower Bridge in London opened in 1894. Its two halves of road tip up so ships can pass.',
           },
           big: {
-            zh: '倫敦塔橋的兩片路面，每片超過1000公噸重。它們有配重平衡，所以五分鐘就能升起來。路面可以翹到82度，幾乎直立。',
-            en: 'Each half of Tower Bridge’s road weighs over 1,000 tonnes. Counterweights balance them, so they can rise in five minutes. They tip up to 82 degrees, almost straight up.',
+            zh: '倫敦塔橋的兩片路面，每片大約1000公噸重。它們有配重平衡，所以五分鐘就能升起來。路面可以翹到82度，幾乎直立。',
+            en: 'Each half of Tower Bridge’s road weighs about 1,000 tonnes. Counterweights balance them, so they can rise in five minutes. They tip up to 82 degrees, almost straight up.',
           },
         },
       },

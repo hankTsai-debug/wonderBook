@@ -11,6 +11,9 @@ import type { SceneProps } from '../../types.ts'
 // The deck glows.
 // `lift`: a lift bridge with a tower at each end. The whole deck rises straight up like an elevator
 // while the counterweights in the towers go down; a ship passes under it. The deck glows.
+// On the deeper fact (大 only), a split picture: on the left a very tall fixed bridge, with tall piers,
+// long ramps and a tall pile of coins; on the right a low bridge that opens for the ship, with a small
+// pile of coins. The low bridge's road halves glow.
 // Every loop has a real `initial` value, so it starts. With reduced motion the bridges stand open.
 
 const LABELS: Record<string, string> = {
@@ -18,6 +21,8 @@ const LABELS: Record<string, string> = {
   swing: '大港橋轉開讓船過 Great Harbour Bridge swings aside',
   lift: '整段路面直直升高 The whole deck lifts straight up',
 }
+const DEEPER_LABEL = '會打開的橋比較省錢 Opening bridges cost less'
+const DEEPER_ARIA = '兩座橋比一比：左邊是很高的固定橋，要很高的橋墩和很長的引道，旁邊的錢幣堆得很高；右邊是會打開的低橋，路面翹起來讓船過，錢幣只有一小堆 Two bridges side by side: on the left a very tall fixed bridge, with tall piers, long ramps and a tall pile of coins; on the right a low bridge that opens its road for the ship, with only a small pile of coins'
 const HIGHLIGHT = '#E8A33A'
 const INK = '#33475B'
 const STEEL = '#9AA7B8'
@@ -66,11 +71,76 @@ function Coming({ on, still, a, b }: { on: boolean; still: boolean; a: number; b
   )
 }
 
-export default function MovableBridge({ focus }: SceneProps) {
+/** A pile of n coins standing on (x, y). */
+function Coins({ x, y, n }: { x: number; y: number; n: number }) {
+  return (
+    <g>
+      {Array.from({ length: n }, (_, i) => (
+        <g key={i}>
+          <rect x={x - 16} y={y - 9 * (i + 1)} width={32} height={6} fill="#E0A82E" />
+          <ellipse cx={x} cy={y - 9 * (i + 1)} rx={16} ry={4} fill="#F6CD5A" stroke="#B9851B" strokeWidth="1.2" />
+        </g>
+      ))}
+    </g>
+  )
+}
+
+/** The deeper fact: a tall fixed bridge costs more than a low bridge that opens. */
+function Cost({ still }: { still: boolean }) {
+  const fade = { duration: still ? 0 : 0.5 }
+  const water = 280
+  const low = 262
+  const tall = 110
+  // The low bridge opens, waits for the ship, and closes, like the others; with reduced motion it stands open.
+  const leaf = (open: number) => still
+    ? { animate: { rotate: open }, transition: fade as Transition }
+    : { animate: { rotate: [0, 0, open, open, 0, 0] }, transition: { duration: CYCLE, repeat: Infinity, times: [0, 0.05, 0.25, 0.75, 0.92, 1], ease: 'easeInOut' } as Transition }
+  return (
+    <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={fade}>
+      <rect width="640" height="420" fill="#E0E7EF" />
+      <rect y={water} width="640" height={374 - water} fill="#6FA8C8" />
+
+      {/* Left: a tall fixed bridge, high enough for the ship, with tall piers and long ramps. */}
+      <path d={`M0 ${water - 6}H30V374H0ZM290 ${water - 6}H316V374H290Z`} fill="#8CCB6A" />
+      <g transform={`translate(166 ${water + 56}) scale(0.9)`}><Ship /></g>
+      {[110, 222].map((x) => <rect key={x} x={x - 7} y={tall + 8} width={14} height={374 - tall - 8} fill="#B9B3A8" />)}
+      {[[66, 168], [52, 208], [38, 246], [266, 168], [280, 208], [294, 246]].map(([x, y]) => (
+        <rect key={`${x}`} x={x - 3} y={y} width={6} height={water - 6 - y} fill="#B9B3A8" />
+      ))}
+      <path d={`M24 ${water - 6}L96 ${tall}H236L308 ${water - 6}`} fill="none" stroke={STEEL} strokeWidth="9" strokeLinejoin="round" />
+      <Coins x={40} y={176} n={10} />
+      <Name x={40} y={66} zh="比較貴" en="Costs more" />
+      <Name x={176} y={24} zh="很高的固定橋" en="A tall fixed bridge" />
+      <Name x={180} y={62} zh="高橋墩、長引道" en="Tall piers, long ramps" fill="#5B6B7A" />
+
+      <path d="M320 10V374" stroke={INK} strokeWidth="2.5" strokeDasharray="8 6" />
+
+      {/* Right: a low bridge that opens for the ship. */}
+      <path d={`M324 ${low + 8}H400V374H324ZM560 ${low + 8}H640V374H560Z`} fill="#8CCB6A" />
+      <g transform="translate(160 0)"><Coming on still={still} a={0.27} b={0.7} /></g>
+      <rect x={324} y={low} width={76} height={10} fill={STEEL} stroke={STEEL_EDGE} strokeWidth="2" />
+      <rect x={560} y={low} width={80} height={10} fill={STEEL} stroke={STEEL_EDGE} strokeWidth="2" />
+      {([[400, 1, -82], [560, -1, 82]] as const).map(([px, d, open]) => (
+        <g key={px} transform={`translate(${px} ${low + 5})`}>
+          <motion.g initial={{ rotate: still ? open : 0 }} {...leaf(open)}>
+            <rect x={-84} y={-34} width={168} height={68} fill="transparent" />
+            <rect x={d > 0 ? 0 : -80} y={-5} width={80} height={10} fill={STEEL} stroke={HIGHLIGHT} strokeWidth="4" />
+          </motion.g>
+        </g>
+      ))}
+      <Coins x={606} y={low} n={3} />
+      <Name x={606} y={198} zh="比較省錢" en="Costs less" />
+      <Name x={480} y={24} zh="會打開的低橋" en="A low bridge that opens" />
+    </motion.g>
+  )
+}
+
+export default function MovableBridge({ focus, deeper = false }: SceneProps) {
   const still = useReducedMotion() ?? false
   const swing = focus === 'swing'
   const lift = focus === 'lift'
   const bascule = !swing && !lift
+  const label = deeper ? DEEPER_LABEL : LABELS[focus]
   const fade = { duration: still ? 0 : 0.5 }
   // Each bridge opens, stays open while the ship passes, and closes, in a 10-second loop.
   const openT: Transition = { duration: CYCLE, repeat: Infinity, times: [0, 0.05, 0.25, 0.75, 0.92, 1], ease: 'easeInOut' }
@@ -84,7 +154,7 @@ export default function MovableBridge({ focus }: SceneProps) {
   const rise = opening(lift, 0, -110)
   const sink = opening(lift, 0, 110)
   return (
-    <svg viewBox="0 0 640 420" className="scene" role="img" aria-label="會打開的橋：倫敦塔橋的兩片路面翹起來，橋墩裡的配重往下擺，大船開過去；從上面看高雄的大港橋，白色橋面轉開，小船開過；升降橋兩頭有塔，整段路面直直升高，配重往下降，船從下面開過 Bridges that open: Tower Bridge's two road halves tip up while counterweights swing down inside the piers, and a ship passes; Kaohsiung's Great Harbour Bridge seen from above, its white deck turning aside for a small boat; a lift bridge with a tower at each end, its whole deck rising straight up while counterweights go down, and a ship passing under">
+    <svg viewBox="0 0 640 420" className="scene" role="img" aria-label={deeper ? DEEPER_ARIA : "會打開的橋：倫敦塔橋的兩片路面翹起來，橋墩裡的配重往下擺，大船開過去；從上面看高雄的大港橋，白色橋面轉開，小船開過；升降橋兩頭有塔，整段路面直直升高，配重往下降，船從下面開過 Bridges that open: Tower Bridge's two road halves tip up while counterweights swing down inside the piers, and a ship passes; Kaohsiung's Great Harbour Bridge seen from above, its white deck turning aside for a small boat; a lift bridge with a tower at each end, its whole deck rising straight up while counterweights go down, and a ship passing under"}>
       <rect width="640" height="420" fill="#E0E7EF" />
 
       {/* bascule: Tower Bridge. */}
@@ -214,7 +284,9 @@ export default function MovableBridge({ focus }: SceneProps) {
         <Name x={140} y={120} zh="配重" en="Counterweight" anchor="end" />
       </motion.g>
 
-      {LABELS[focus] && <Label text={LABELS[focus]} />}
+      {deeper && <Cost still={still} />}
+
+      {label && <Label text={label} />}
     </svg>
   )
 }

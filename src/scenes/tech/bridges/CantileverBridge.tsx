@@ -10,6 +10,10 @@ import type { SceneProps } from '../../types.ts'
 // `center-span`: the middle span rises up between the two arm tips and glows; then a train crosses.
 // `pier`: no props stand in the water below; the piers glow, and the arms on each pier tip gently like
 // a seesaw and settle, balanced.
+// On the deeper fact (大 only): the 1887 "human cantilever". Two men sit on chairs with their arms out,
+// held by sticks to the chairs, as the two cantilevers; bricks at their outer hands are the weights.
+// Kaichi Watanabe sits on a board between their inner hands, as the middle span; the board glows.
+// The board and Watanabe fade in and out in an 8-second loop.
 // Every loop has a real `initial` value, so it starts. With reduced motion nothing moves.
 
 const LABELS: Record<string, string> = {
@@ -17,6 +21,9 @@ const LABELS: Record<string, string> = {
   'center-span': '兩隻手臂抬著中間那段 Two arms hold up the middle',
   pier: '下面不用撐，兩邊互相平衡 No props: the arms balance',
 }
+const DEEPER_LABEL = '1887 年的「人體懸臂」 The 1887 human cantilever'
+const DEEPER_ARIA = '1887年的人體懸臂：兩個人坐在椅子上伸出手臂，用木棍撐在椅子上，當作兩隻懸臂；日本工程師渡邊嘉一坐在他們中間的木板上，當作中間那段橋 The 1887 human cantilever: two men sit on chairs with their arms out, braced by sticks against the chairs, as the two cantilevers; Japanese engineer Kaichi Watanabe sits on a board between them as the middle span'
+const SKIN = '#F2C9A0'
 const HIGHLIGHT = '#E8A33A'
 const INK = '#33475B'
 const RED = '#B5452F'
@@ -80,8 +87,63 @@ function Train() {
   )
 }
 
-export default function CantileverBridge({ focus }: SceneProps) {
+/** One man on a chair at x, arms out; sticks from his hands rest on the chair, bricks hang at the outer hand. */
+function Sitter({ x, outer }: { x: number; outer: -1 | 1 }) {
+  const hand = 80
+  return (
+    <g>
+      {/* The chair. */}
+      <rect x={x - 26} y={262} width={52} height={7} rx={2} fill="#A66F3A" />
+      <path d={`M${x - 22} 269V330M${x + 22} 269V330`} stroke="#8A5A2B" strokeWidth="5" />
+      {/* The sticks: from each hand down to the foot of the chair. */}
+      {[-1, 1].map((s) => <path key={s} d={`M${x + s * hand} 196L${x + s * 22} 326`} stroke="#C98E4A" strokeWidth="5" strokeLinecap="round" />)}
+      {/* The man. */}
+      <path d={`M${x - 10} 266V328M${x + 10} 266V328`} stroke="#3F4A5A" strokeWidth="9" strokeLinecap="round" />
+      <rect x={x - 15} y={182} width={30} height={84} rx={10} fill="#3F4A5A" />
+      <path d={`M${x - 14} 192L${x - hand} 196M${x + 14} 192L${x + hand} 196`} stroke="#3F4A5A" strokeWidth="8" strokeLinecap="round" />
+      {[-1, 1].map((s) => <circle key={s} cx={x + s * hand} cy={196} r={6} fill={SKIN} />)}
+      <circle cx={x} cy={166} r={13} fill={SKIN} stroke={INK} strokeWidth="1.5" />
+      <path d={`M${x - 13} 162Q${x} 146 ${x + 13} 162`} fill="#3A2A1E" />
+      {/* The weight at the outer hand: a rope and a pile of bricks. */}
+      <path d={`M${x + outer * hand} 200V292`} stroke={INK} strokeWidth="2" />
+      {[0, 1, 2].map((i) => <rect key={i} x={x + outer * hand - 16} y={292 + i * 12} width={32} height={11} rx={1} fill="#B5452F" stroke="#7E2E1E" strokeWidth="1" />)}
+    </g>
+  )
+}
+
+/** The deeper fact: the 1887 human cantilever, with Kaichi Watanabe as the middle span. */
+function HumanCantilever({ still }: { still: boolean }) {
+  const fade = { duration: still ? 0 : 0.5 }
+  return (
+    <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={fade}>
+      <rect width="640" height="420" fill="#EDE6D8" />
+      <rect y={328} width="640" height={46} fill="#CBBBA0" />
+      <Sitter x={190} outer={-1} />
+      <Sitter x={450} outer={1} />
+      {/* The middle span: a board held by the two inner hands, with Watanabe sitting on it. It appears in place. */}
+      <motion.g initial={{ opacity: still ? 1 : 0 }}
+        animate={still ? { opacity: 1 } : { opacity: [0, 0, 1, 1, 0] }}
+        transition={still ? fade : { duration: 8, repeat: Infinity, times: [0, 0.08, 0.2, 0.92, 1] }}>
+        <path d="M312 204V240M328 204V240" stroke="#5B6B7A" strokeWidth="8" strokeLinecap="round" />
+        <rect x={264} y={196} width={112} height={9} rx={2} fill="#D9B27A" stroke={HIGHLIGHT} strokeWidth="4" />
+        <rect x={306} y={150} width={28} height={48} rx={9} fill="#5B6B7A" />
+        <circle cx={320} cy={137} r={12} fill={SKIN} stroke={INK} strokeWidth="1.5" />
+        <path d="M308 133Q320 118 332 133" fill="#1E1A18" />
+      </motion.g>
+      <Name x={320} y={34} zh="1887 年・福斯橋的示範" en="1887: how the Forth Bridge works" />
+      <Name x={320} y={94} zh="渡邊嘉一" en="Kaichi Watanabe" />
+      <Name x={190} y={118} zh="懸臂" en="Cantilever" />
+      <Name x={450} y={118} zh="懸臂" en="Cantilever" />
+      <Name x={320} y={268} zh="中間那段" en="Centre span" />
+      <Name x={110} y={344} zh="配重" en="Weight" />
+      <Name x={530} y={344} zh="配重" en="Weight" />
+    </motion.g>
+  )
+}
+
+export default function CantileverBridge({ focus, deeper = false }: SceneProps) {
   const still = useReducedMotion() ?? false
+  const label = deeper ? DEEPER_LABEL : LABELS[focus]
   const span = focus === 'center-span'
   const pier = focus === 'pier'
   const arm = !span && !pier
@@ -99,7 +161,7 @@ export default function CantileverBridge({ focus }: SceneProps) {
     return { animate: { scaleX: 1, rotate: 0 }, transition: fade }
   }
   return (
-    <svg viewBox="0 0 640 420" className="scene" role="img" aria-label="懸臂橋：很深的峽谷上一座紅色鋼橋，像福斯橋；兩座橋墩各往兩邊伸出硬硬的手臂，像跳水板；兩隻手臂一起抬著中間短短的一段橋，火車開過；水裡不用搭支架，兩邊的手臂像蹺蹺板一樣平衡 A cantilever bridge: a red steel bridge over a deep gorge, like the Forth Bridge; stiff arms reach out both ways from each of two piers, like diving boards; two arms hold up a short middle span, and a train crosses; no props stand in the water, and the arms on each side balance like a seesaw">
+    <svg viewBox="0 0 640 420" className="scene" role="img" aria-label={deeper ? DEEPER_ARIA : "懸臂橋：很深的峽谷上一座紅色鋼橋，像福斯橋；兩座橋墩各往兩邊伸出硬硬的手臂，像跳水板；兩隻手臂一起抬著中間短短的一段橋，火車開過；水裡不用搭支架，兩邊的手臂像蹺蹺板一樣平衡 A cantilever bridge: a red steel bridge over a deep gorge, like the Forth Bridge; stiff arms reach out both ways from each of two piers, like diving boards; two arms hold up a short middle span, and a train crosses; no props stand in the water, and the arms on each side balance like a seesaw"}>
       <rect width="640" height="420" fill="#E0E7EF" />
       <circle cx={584} cy={50} r={22} fill="#F6D06B" />
 
@@ -165,7 +227,9 @@ export default function CantileverBridge({ focus }: SceneProps) {
         <Name x={PIERS[1] + 24} y={300} zh="橋墩" en="Pier" anchor="start" />
       </motion.g>
 
-      {LABELS[focus] && <Label text={LABELS[focus]} />}
+      {deeper && <HumanCantilever still={still} />}
+
+      {label && <Label text={label} />}
     </svg>
   )
 }

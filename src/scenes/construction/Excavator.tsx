@@ -9,6 +9,9 @@ import type { SceneProps } from '../types.ts'
 // out, and the boom and bucket lift out of the dirt and come back down.
 // `oil` lights the cylinder and opens a bubble: a thin piston and a fat piston joined by orange oil.
 // The thin one goes down a lot, and the fat one lifts a rock a little ("1" and "10").
+// On the deeper fact (大 only, focus `oil`) the bubble grows tick marks instead: the thin piston goes
+// down 10 ticks ("10 英寸 in") while the fat one rises 1 tick ("1 英寸 in"). Only the bubble glows. With
+// reduced motion it holds the end: the thin piston 10 ticks down, the fat one 1 tick up.
 // `turn` lights the turntable and the tracks: the top half swings round (a squash fakes the turn),
 // then the track treads roll and the machine creeps forward a little.
 // Every loop has a real `initial` value, so it starts. With reduced motion nothing moves.
@@ -18,6 +21,7 @@ const LABELS: Record<string, string> = {
   oil: '小小推，大大舉 Small push, big lift',
   turn: '上半身會轉圈 The top can turn round',
 }
+const DEEPER_LABEL = '推 10 英寸，舉 1 英寸 Push 10 in, lift 1 in'
 const HIGHLIGHT = '#E8A33A'
 const INK = '#33475B'
 const YELLOW = '#F2B632'
@@ -53,16 +57,18 @@ function Name({ x, y, zh, en, fill = INK, anchor = 'middle' }: { x: number; y: n
   )
 }
 
-export default function Excavator({ focus }: SceneProps) {
+export default function Excavator({ focus, deeper = false }: SceneProps) {
   const still = useReducedMotion() ?? false
   const arm = focus === 'arm'
-  const oil = focus === 'oil'
+  const oil = focus === 'oil' && !deeper
+  const ticks = focus === 'oil' && deeper
+  const label = deeper ? DEEPER_LABEL : LABELS[focus]
   const turn = focus === 'turn'
   const fade = { duration: still ? 0 : 0.5 }
   const loop = (duration: number, delay = 0): Transition => ({ duration, delay, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' })
   const lifting = arm && !still
   const swing = turn && !still
-  const pressing = oil && !still
+  const pressing = (oil || ticks) && !still
   // With reduced motion, `arm` holds the boom up; otherwise it rests at angle 0.
   const pose = arm ? STEPS - 1 : 0
   const boomT: Transition = lifting ? { duration: 2.6, repeat: Infinity, repeatType: 'reverse', ease: 'linear' } : fade
@@ -182,7 +188,38 @@ export default function Excavator({ focus }: SceneProps) {
         </motion.g>
       )}
 
-      {LABELS[focus] && <Label text={LABELS[focus]} />}
+      {/* The deeper bubble: the same two pistons, with tick marks. The thin one goes down 10 ticks, the fat one up 1. */}
+      {ticks && (
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={fade}>
+          <rect x={20} y={16} width={232} height={214} rx={18} fill="#FFFFFF" stroke={HIGHLIGHT} strokeWidth="4" />
+          <Name x={78} y={38} zh="往下 10 英寸" en="Down 10 in" anchor="start" />
+          <Name x={240} y={104} zh="上升 1 英寸" en="Up 1 in" anchor="end" />
+          {/* Ticks: ten steps by the thin tube, one step by the fat tube. */}
+          {Array.from({ length: 11 }, (_, i) => (
+            <path key={i} d={`M72 ${73 + i * 10}H${i % 5 === 0 ? 86 : 80}`} stroke={INK} strokeWidth="2" />
+          ))}
+          <path d="M236 166H248M236 176H248" stroke={INK} strokeWidth="2" />
+          {/* Tubes and oil. */}
+          <path d="M54 56V214H232V140M128 140V200H68V56" fill="none" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+          <rect x={56} y={200} width={174} height={12} fill={OIL} />
+          <motion.rect x={56} width={10} fill={OIL} initial={{ y: still ? 176 : 76, height: still ? 24 : 124 }}
+            animate={pressing ? { y: [76, 176], height: [124, 24] } : { y: 176, height: 24 }} transition={pressing ? loop(3) : fade} />
+          <motion.rect x={130} width={100} fill={OIL} initial={{ y: still ? 172 : 182, height: still ? 28 : 18 }}
+            animate={pressing ? { y: [182, 172], height: [18, 28] } : { y: 172, height: 28 }} transition={pressing ? loop(3) : fade} />
+          {/* The thin piston and its push. */}
+          <motion.g initial={{ y: still ? 100 : 0 }} animate={pressing ? { y: [0, 100] } : { y: 100 }} transition={pressing ? loop(3) : fade}>
+            <rect x={54} y={70} width={14} height={6} rx={2} fill={STEEL} />
+            <path d="M61 52V68M55 60L61 70L67 60" fill="none" stroke={INK} strokeWidth="3" />
+          </motion.g>
+          {/* The fat piston lifting a rock. */}
+          <motion.g initial={{ y: still ? -10 : 0 }} animate={pressing ? { y: [0, -10] } : { y: -10 }} transition={pressing ? loop(3) : fade}>
+            <rect x={128} y={176} width={104} height={6} rx={2} fill={STEEL} />
+            <path d="M136 176Q140 146 180 144Q220 146 224 176Z" fill="#9AA7B8" />
+          </motion.g>
+        </motion.g>
+      )}
+
+      {label && <Label text={label} />}
     </svg>
   )
 }

@@ -27,6 +27,9 @@ const CLEAN_CSA_ORION = 'https://www.asc-csa.gc.ca/eng/multimedia/search/video/1
 const WRITING_SCIAM_2006 = 'https://www.scientificamerican.com/article/fact-or-fiction-nasa-spen/'
 const WRITING_SCIAM_2007 = 'https://www.scientificamerican.com/article/nasa-spent-millions-on-a-pen-able-t/'
 const WRITING_NASA_SPACE_PEN = 'https://www.nasa.gov/technology/tech-transfer-spinoffs/space-pens-pencils-and-how-nasa-takes-notes-in-space/'
+// NASA's Perseverance rover components page: the six wheels, and the nuclear power source with its 14-year life.
+// The 火星車 power fact cites it; that fact's Opportunity half (solar panels, dust, wind) comes from
+// ROVER_OPPORTUNITY_NASA, which the distance fact cites (review N7, 2026-12-27).
 const ROVER_PARTS_NASA = 'https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/'
 const ROVER_OPPORTUNITY_NASA = 'https://science.nasa.gov/mission/mer-opportunity/'
 const ROVER_PERSEVERANCE_NASA = 'https://science.nasa.gov/mission/mars-2020-perseverance/'

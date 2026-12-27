@@ -11,6 +11,9 @@ import type { SceneProps } from '../types.ts'
 // aside. Three small piles on the right: wood, concrete and steel.
 // `shake` swaps the hammer for a vibrating head: two weights spin in opposite directions, wavy lines
 // shake round the pile, and the pile slides smoothly down.
+// On the deeper fact (大 only, focus `hammer`) a bubble opens the hammer: a diesel hammer. The weight
+// falls and squeezes the air, fuel sprays in, an orange puff bursts at the bottom, and the weight
+// bounces back up. Three steps beside it light up in turn. Only the bubble glows.
 // Every loop has a real `initial` value, so it starts. With reduced motion nothing moves.
 
 const LABELS: Record<string, string> = {
@@ -18,6 +21,17 @@ const LABELS: Record<string, string> = {
   pile: '樁是打進地裡的長柱子 A pile is a long post',
   shake: '把樁抖進地裡 Shaking it into the ground',
 }
+const DEEPER_LABEL = '柴油一燒，鎚子彈上去 Fuel burns, weight bounces up'
+// The deeper bubble: the weight's top is at RAM_UP, or at RAM_DOWN just above the strike block at 196.
+const RAM_UP = 70
+const RAM_DOWN = 140
+// One 2.4-second diesel cycle: fall (0–0.4), strike and burn (0.4–0.5), bounce up (0.5–0.75), wait.
+const DIESEL_T = [0, 0.4, 0.5, 0.75, 1]
+const STEPS = [
+  { y: 82, zh: '1 落下，壓緊空氣', en: 'Falls, squeezes air', on: [0, 0.02, 0.3, 0.32, 1], v: [0, 1, 1, 0, 0] },
+  { y: 128, zh: '2 噴進柴油', en: 'Fuel sprays in', on: [0, 0.3, 0.32, 0.44, 0.46, 1], v: [0, 0, 1, 1, 0, 0] },
+  { y: 174, zh: '3 燒起來，彈上去', en: 'Burns, bounces up', on: [0, 0.44, 0.46, 0.8, 0.82, 1], v: [0, 0, 1, 1, 0, 0] },
+]
 const HIGHLIGHT = '#E8A33A'
 const INK = '#33475B'
 const YELLOW = '#F2B632'
@@ -59,9 +73,11 @@ function Name({ x, y, zh, en, fill = INK, anchor = 'middle' }: { x: number; y: n
   )
 }
 
-export default function PileDriver({ focus }: SceneProps) {
+export default function PileDriver({ focus, deeper = false }: SceneProps) {
   const still = useReducedMotion() ?? false
-  const hammer = focus === 'hammer'
+  const hammer = focus === 'hammer' && !deeper
+  const diesel = focus === 'hammer' && deeper
+  const label = deeper ? DEEPER_LABEL : LABELS[focus]
   const pile = focus === 'pile'
   const shake = focus === 'shake'
   const fade = { duration: still ? 0 : 0.5 }
@@ -169,7 +185,47 @@ export default function PileDriver({ focus }: SceneProps) {
         </motion.g>
       )}
 
-      {LABELS[focus] && <Label text={LABELS[focus]} />}
+      {/* The deeper bubble: inside a diesel hammer. */}
+      {diesel && (
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={fade}>
+          <path d={`M362 ${100 + rest}L396 40M362 ${150 + rest}L396 228`} stroke={INK} strokeWidth="2" />
+          <rect x={396} y={14} width={232} height={222} rx={18} fill="#FFFFFF" stroke={HIGHLIGHT} strokeWidth="4" />
+          <Name x={512} y={36} zh="柴油打樁鎚裡面" en="Inside a diesel hammer" />
+          {/* The steps, lit one after another. */}
+          {STEPS.map((st) => (
+            <g key={st.y}>
+              <motion.rect x={478} y={st.y - 15} width={146} height={36} rx={8} fill="#FFE2B8"
+                initial={{ opacity: 0 }} animate={go ? { opacity: st.v } : { opacity: 0 }}
+                transition={go ? { duration: 2.4, times: st.on, repeat: Infinity } : fade} />
+              <Name x={484} y={st.y} zh={st.zh} en={st.en} anchor="start" />
+            </g>
+          ))}
+          {/* The cylinder, the strike block at the bottom, and the top of the pile below it. */}
+          <rect x={416} y={60} width={54} height={154} rx={4} fill="#F4F6F8" stroke={INK} strokeWidth="3" />
+          <rect x={431} y={214} width={24} height={20} fill="#A9A29A" stroke="#6B7785" strokeWidth="2" />
+          {/* The air under the weight: it gets squeezed as the weight falls. */}
+          <motion.rect x={419} width={48} fill="#CFE6F5" initial={{ y: (still ? RAM_DOWN : RAM_UP) + 50, height: 196 - (still ? RAM_DOWN : RAM_UP) - 50 }}
+            animate={go ? { y: [RAM_UP + 50, RAM_DOWN + 50, RAM_DOWN + 50, RAM_UP + 50, RAM_UP + 50], height: [76, 6, 6, 76, 76] } : { y: RAM_DOWN + 50, height: 6 }}
+            transition={go ? { duration: 2.4, times: DIESEL_T, repeat: Infinity, ease: ['easeIn', 'linear', 'easeOut', 'linear'] } : fade} />
+          <rect x={419} y={196} width={48} height={16} fill="#4A5562" />
+          {/* The fuel nozzle and its spray. */}
+          <rect x={470} y={184} width={8} height={10} fill="#4A5562" />
+          <motion.path d="M468 190L454 184M468 190L452 191M468 190L454 197" stroke="#C98E12" strokeWidth="3" strokeLinecap="round"
+            initial={{ opacity: still ? 1 : 0 }} animate={go ? { opacity: [0, 0, 1, 0, 0] } : { opacity: 1 }}
+            transition={go ? { duration: 2.4, times: [0, 0.3, 0.36, 0.44, 1], repeat: Infinity } : fade} />
+          {/* The weight. */}
+          <motion.rect x={422} width={42} height={50} rx={4} fill="#6B7785" stroke={INK} strokeWidth="2" initial={{ y: still ? RAM_DOWN : RAM_UP }}
+            animate={go ? { y: [RAM_UP, RAM_DOWN, RAM_DOWN, RAM_UP, RAM_UP] } : { y: RAM_DOWN }}
+            transition={go ? { duration: 2.4, times: DIESEL_T, repeat: Infinity, ease: ['easeIn', 'linear', 'easeOut', 'linear'] } : fade} />
+          {/* The orange puff where the fuel burns. */}
+          <motion.path d="M443 178L450 186L462 184L456 194L462 202L450 200L443 208L436 200L424 202L430 194L424 184L436 186Z"
+            fill="#FF8A3D" stroke="#E2701E" strokeWidth="2" strokeLinejoin="round"
+            initial={{ opacity: still ? 1 : 0 }} animate={go ? { opacity: [0, 0, 1, 0, 0] } : { opacity: 1 }}
+            transition={go ? { duration: 2.4, times: [0, 0.42, 0.46, 0.62, 1], repeat: Infinity } : fade} />
+        </motion.g>
+      )}
+
+      {label && <Label text={label} />}
     </svg>
   )
 }

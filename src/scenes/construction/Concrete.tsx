@@ -9,6 +9,9 @@ import type { SceneProps } from '../types.ts'
 // between them, while a calendar turns from year 1 to year 4.
 // `rebar`: two beams on supports, each pushed down by an arrow. The plain beam cracks at its bottom
 // edge; the beam with red steel bars inside holds.
+// On the deeper fact (大 only, focus `harden`) a new slab is split in two. The left half lies under a
+// plastic sheet, a sprinkler keeps it wet, and it stays dark: its strength bar is full. The right half
+// dries pale in the sun: its bar is only half full. Only the wet half and its bar glow.
 // Every loop has a real `initial` value, so it starts. With reduced motion nothing moves.
 
 const LABELS: Record<string, string> = {
@@ -16,6 +19,7 @@ const LABELS: Record<string, string> = {
   harden: '水泥像膠水黏住石頭 Cement glues the stones',
   rebar: '鋼筋讓它更堅固 Steel bars make it stronger',
 }
+const DEEPER_LABEL = '保持濕濕的，最堅固 Kept moist, it grows strongest'
 const HIGHLIGHT = '#E8A33A'
 const INK = '#33475B'
 const CEMENT = '#A9A29A'
@@ -41,10 +45,12 @@ const STAR = 'M500 252L510 274L534 276L516 292L522 316L500 303L478 316L484 292L4
 const STONES = [[180, 110, 34, 26], [268, 96, 30, 22], [330, 150, 28, 30], [200, 190, 36, 28], [290, 210, 34, 26], [150, 250, 26, 20], [240, 266, 30, 20], [340, 250, 22, 20]]
 const GLUE = [[226, 128], [300, 128], [250, 160], [312, 186], [178, 222], [246, 228], [316, 236], [204, 262], [146, 172]]
 
-export default function Concrete({ focus }: SceneProps) {
+export default function Concrete({ focus, deeper = false }: SceneProps) {
   const still = useReducedMotion() ?? false
   const mix = focus === 'mix'
-  const harden = focus === 'harden'
+  const harden = focus === 'harden' && !deeper
+  const moist = focus === 'harden' && deeper
+  const label = deeper ? DEEPER_LABEL : LABELS[focus]
   const rebar = focus === 'rebar'
   const fade = { duration: still ? 0 : 0.5 }
   const go = !still
@@ -174,7 +180,45 @@ export default function Concrete({ focus }: SceneProps) {
         </g>
       )}
 
-      {LABELS[focus] && <Label text={LABELS[focus]} />}
+      {/* The deeper fact: one slab, half kept wet under a sheet, half left to dry. */}
+      {moist && (
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={fade}>
+          <circle cx={600} cy={40} r={20} fill="#F6D06B" />
+          {/* The strength bars. */}
+          <Name x={190} y={66} zh="保持濕濕的：最堅固" en="Kept moist: strongest" />
+          <rect x={100} y={100} width={180} height={22} rx={11} fill="#FFFFFF" stroke={HIGHLIGHT} strokeWidth="4" />
+          <motion.rect x={104} y={104} height={14} rx={7} fill="#3E9B5B" initial={{ width: still ? 172 : 0 }}
+            animate={go ? { width: [0, 172, 172] } : { width: 172 }}
+            transition={go ? { duration: 4, times: [0, 0.6, 1], repeat: Infinity, ease: 'easeOut' } : fade} />
+          <Name x={450} y={66} zh="乾在空氣裡：一半" en="Dried in air: half" />
+          <rect x={360} y={100} width={180} height={22} rx={11} fill="#FFFFFF" stroke={INK} strokeWidth="3" />
+          <motion.rect x={364} y={104} height={14} rx={7} fill="#C98E12" initial={{ width: still ? 86 : 0 }}
+            animate={go ? { width: [0, 86, 86] } : { width: 86 }}
+            transition={go ? { duration: 4, times: [0, 0.6, 1], repeat: Infinity, ease: 'easeOut' } : fade} />
+          {/* The slab: a top face and a front edge, split in two halves. */}
+          <path d="M80 250H320L310 300H60Z" fill="#5F666E" />
+          <path d="M320 250H600L580 300H310Z" fill="#CDD1D5" />
+          <rect x={60} y={300} width={250} height={36} fill="#4F555C" />
+          <rect x={310} y={300} width={270} height={36} fill="#B8BDC2" />
+          <path d="M80 250H320L310 300V336H60V300Z" fill="none" stroke={HIGHLIGHT} strokeWidth="4" strokeLinejoin="round" />
+          {/* The plastic sheet over the left half, with wrinkles. */}
+          <path d="M74 244H326L314 304H52Z" fill="#CFE6F5" opacity={0.55} stroke="#7D8FA6" strokeWidth="2" />
+          <path d="M120 252L108 298M190 252L182 298M260 252L254 298" stroke="#FFFFFF" strokeWidth="3" opacity={0.8} />
+          {/* The sprinkler and its water drops. */}
+          <path d="M40 336V206" stroke="#6B7785" strokeWidth="5" />
+          <rect x={32} y={196} width={16} height={12} rx={3} fill="#4A5562" />
+          {[0, 0.5, 1].map((d, i) => (
+            <motion.path key={d} d="M0 -7Q6 1 0 5Q-6 1 0 -7Z" fill="#5AA9E6"
+              initial={{ x: still ? 110 + i * 60 : 50, y: still ? 226 : 200, opacity: 1 }}
+              animate={go ? { x: [50, 110 + i * 60], y: [200, 240], opacity: [1, 0.2] } : { x: 110 + i * 60, y: 226, opacity: 1 }}
+              transition={go ? { duration: 1.4, delay: d, repeat: Infinity, ease: 'easeIn' } : fade} />
+          ))}
+          <Name x={190} y={164} zh="灑水、蓋塑膠布" en="Water and a plastic sheet" />
+          <Name x={450} y={164} zh="沒有蓋" en="Not covered" />
+        </motion.g>
+      )}
+
+      {label && <Label text={label} />}
     </svg>
   )
 }

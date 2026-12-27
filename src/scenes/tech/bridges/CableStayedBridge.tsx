@@ -9,6 +9,9 @@ import type { SceneProps } from '../../types.ts'
 // `stay`: the cables glow and switch between a harp (parallel cables) and a fan (all near the top).
 // `deck`: building time-lapse: road pieces grow out from the tower one by one on both sides, each held
 // by a new cable that snaps tight. The road glows.
+// On the deeper fact (大 only) the picture cuts to the Kaoping River Cable-Stayed Bridge: an A-shaped
+// tower (it glows) with a height bar "about 183 m", and its longest span of 330 m over the river.
+// With reduced motion, `stay` shows the fan on the bridge and a small harp beside it, so both show.
 // Every loop has a real `initial` value, so it starts. With reduced motion nothing moves.
 
 const LABELS: Record<string, string> = {
@@ -16,6 +19,8 @@ const LABELS: Record<string, string> = {
   stay: '鋼索像豎琴或扇子 Cables like a harp or a fan',
   deck: '路面一段一段長出去 The deck grows piece by piece',
 }
+const DEEPER_LABEL = '高屏溪斜張橋 A 字塔 Kaoping’s A-shaped tower'
+const DEEPER_ARIA = '高屏溪斜張橋：國道3號的斜張橋，1999年通車，橋塔像字母A，大約183公尺高，最長的一跨330公尺跨過高屏溪 The Kaoping River Cable-Stayed Bridge on National Freeway 3, opened in 1999: its tower is shaped like the letter A, about 183 m tall, and its longest span of 330 m crosses the Kaoping River'
 const HIGHLIGHT = '#E8A33A'
 const INK = '#33475B'
 const STEEL = '#9AA7B8'
@@ -45,8 +50,63 @@ function Name({ x, y, zh, en, fill = INK, anchor = 'middle' }: { x: number; y: n
   )
 }
 
-export default function CableStayedBridge({ focus }: SceneProps) {
+/** The deeper fact: the Kaoping River bridge, with its A-shaped tower and its 330 m span. */
+function Kaoping({ still }: { still: boolean }) {
+  const fade = { duration: still ? 0 : 0.5 }
+  const ax = 200
+  const apex = 70
+  const road = 262
+  const foot = 356
+  // The two legs of the A meet at the top; at height y they are this far from the middle.
+  const half = (y: number) => ((y - apex) / (foot - apex)) * 42
+  const right = [262, 304, 346, 388, 430, 472, 514, 556, 598]
+  const left = [56, 92, 128, 164]
+  return (
+    <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={fade}>
+      <rect width="640" height="420" fill="#D6E8F5" />
+      <circle cx={584} cy={150} r={20} fill="#F6D06B" />
+      <rect y={road + 18} width="640" height={374 - road - 18} fill="#6FA8C8" />
+      <motion.path d="M0 340q40 -6 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0" fill="none" stroke="#BFE0F5" strokeWidth="3"
+        initial={{ x: 0 }} animate={still ? { x: 0 } : { x: [0, -80] }} transition={still ? fade : { duration: 5, repeat: Infinity, ease: 'linear' }} />
+      <path d={`M0 ${road + 10}H34L46 374H0Z`} fill="#7DB862" />
+      <path d={`M640 ${road + 10}H612L600 374H640Z`} fill="#7DB862" />
+      {/* The far pier at the end of the long span. */}
+      <rect x={592} y={road + 8} width={16} height={374 - road - 8} fill="#B9B3A8" />
+      {/* The cables, all from near the top of the A. */}
+      {right.map((x, i) => <path key={x} d={`M${ax} ${apex + 6 + (right.length - 1 - i) * 4}L${x} ${road}`} stroke="#6B7785" strokeWidth="2" />)}
+      {left.map((x, i) => <path key={x} d={`M${ax} ${apex + 6 + i * 6}L${x} ${road}`} stroke="#6B7785" strokeWidth="2" />)}
+      {/* The longest span, marked under the road, behind the tower's legs. */}
+      <path d={`M${ax} ${road + 36}H600M${ax} ${road + 30}V${road + 42}M600 ${road + 30}V${road + 42}`} stroke="#FFFFFF" strokeWidth="2.5" />
+      {/* The A-shaped tower: two legs that meet at the top, and a cross beam under the road. */}
+      <path d={`M${ax - half(foot) - 7} ${foot}L${ax - 5} ${apex}H${ax + 5}L${ax + half(foot) + 7} ${foot}H${ax + half(foot) - 7}L${ax} ${apex + 22}L${ax - half(foot) + 7} ${foot}Z`}
+        fill="#F2EFE8" stroke={HIGHLIGHT} strokeWidth="4" strokeLinejoin="round" />
+      <rect x={ax - half(road + 22) - 4} y={road + 18} width={2 * half(road + 22) + 8} height={8} fill="#E3DACA" stroke="#B5AC98" strokeWidth="1.5" />
+      <rect x={0} y={road} width={640} height={10} fill={STEEL} stroke={STEEL_EDGE} strokeWidth="2" />
+      {/* Cars drive across. */}
+      {[0, 1].map((i) => (
+        <motion.g key={i} initial={{ x: still ? 330 + i * 160 : -60 }}
+          animate={still ? { x: 330 + i * 160 } : { x: [-60, 700] }}
+          transition={still ? fade : { duration: 7, repeat: Infinity, delay: i * 3.5, ease: 'linear' }}>
+          <rect x={-16} y={road - 12} width={32} height={10} rx={4} fill={i ? '#F2B632' : '#FFFFFF'} stroke={INK} strokeWidth="1" />
+          <rect x={-9} y={road - 18} width={16} height={8} rx={3} fill={i ? '#F2B632' : '#FFFFFF'} stroke={INK} strokeWidth="1" />
+          <circle cx={-9} cy={road - 2} r={3.5} fill={INK} />
+          <circle cx={9} cy={road - 2} r={3.5} fill={INK} />
+        </motion.g>
+      ))}
+      {/* The height bar beside the tower. */}
+      <path d={`M24 ${apex}V${road + 18}M16 ${apex}H32M16 ${road + 18}H32`} stroke={INK} strokeWidth="2.5" />
+      <Name x={36} y={apex + 40} zh="約 183 公尺" en="About 183 m" anchor="start" />
+      <Name x={ax + 30} y={apex - 2} zh="A 字形橋塔" en="A-shaped tower" anchor="start" />
+      <Name x={400} y={road + 58} zh="最長一跨 330 公尺" en="Longest span 330 m" fill="#FFFFFF" />
+      <Name x={470} y={34} zh="高屏溪斜張橋" en="Kaoping River Bridge" />
+      <Name x={470} y={70} zh="國道 3 號・1999 年通車" en="Freeway 3, opened 1999" fill="#5B6B7A" />
+    </motion.g>
+  )
+}
+
+export default function CableStayedBridge({ focus, deeper = false }: SceneProps) {
   const still = useReducedMotion() ?? false
+  const label = deeper ? DEEPER_LABEL : LABELS[focus]
   const stayOn = focus === 'stay'
   const deck = focus === 'deck'
   const tower = !stayOn && !deck
@@ -71,7 +131,7 @@ export default function CableStayedBridge({ focus }: SceneProps) {
     : { animate: { pathLength: 1 }, transition: fade }
   const cables = [...RIGHT.map((x, i) => [x, i] as const), ...LEFT.map((x, i) => [x, i] as const)]
   return (
-    <svg viewBox="0 0 640 420" className="scene" role="img" aria-label="斜張橋：夕陽下淡水河口的淡江大橋，只有一座高高的白色橋塔，左邊短、右邊長，直直的鋼索從塔拉住路面；鋼索可以排成豎琴式或扇式；蓋橋時路面從塔往兩邊一段段長出去 A cable-stayed bridge: Danjiang Bridge at the mouth of the Tamsui River at sunset, with one tall white tower, a short side and a long side, and straight cables from the tower holding the road; the cables can make a harp or a fan; the road is built out from the tower piece by piece">
+    <svg viewBox="0 0 640 420" className="scene" role="img" aria-label={deeper ? DEEPER_ARIA : "斜張橋：夕陽下淡水河口的淡江大橋，只有一座高高的白色橋塔，左邊短、右邊長，直直的鋼索從塔拉住路面；鋼索可以排成豎琴式或扇式；蓋橋時路面從塔往兩邊一段段長出去 A cable-stayed bridge: Danjiang Bridge at the mouth of the Tamsui River at sunset, with one tall white tower, a short side and a long side, and straight cables from the tower holding the road; the cables can make a harp or a fan; the road is built out from the tower piece by piece"}>
       <defs>
         <linearGradient id="csb-sky" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#F2B88A" />
@@ -168,8 +228,20 @@ export default function CableStayedBridge({ focus }: SceneProps) {
           <Name x={470} y={104} zh="扇式" en="Fan" />
         </motion.g>
       </motion.g>
+      {/* stay, with reduced motion: the bridge shows the fan, and this small picture shows the harp. */}
+      {stayOn && still && (
+        <g>
+          <rect x={12} y={14} width={116} height={110} rx={12} fill="#FFF8EE" stroke={HIGHLIGHT} strokeWidth="2.5" />
+          <rect x={34} y={26} width={6} height={64} fill="#F7F5F0" stroke="#B5AC98" strokeWidth="1.5" />
+          <rect x={22} y={88} width={96} height={5} fill={STEEL} stroke={STEEL_EDGE} strokeWidth="1" />
+          {[32, 44, 56, 68].map((y) => <path key={y} d={`M40 ${y}L${40 + (88 - y) * 1.25} 88`} stroke={HIGHLIGHT} strokeWidth="2" />)}
+          <Name x={70} y={106} zh="豎琴式" en="Harp" />
+        </g>
+      )}
 
-      {LABELS[focus] && <Label text={LABELS[focus]} />}
+      {deeper && <Kaoping still={still} />}
+
+      {label && <Label text={label} />}
     </svg>
   )
 }

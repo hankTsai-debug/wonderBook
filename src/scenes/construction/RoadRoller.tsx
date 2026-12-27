@@ -9,7 +9,11 @@ import type { SceneProps } from '../types.ts'
 // `shake` cuts the front drum open: an off-centre weight spins inside, wavy lines show the shaking,
 // and a zoom circle shows loose stones jiggling into a tighter fit.
 // `air` opens a zoom circle on the new asphalt with white air bubbles. A drum rolls over and the
-// bubbles squeeze out, while a counter of years goes up.
+// bubbles squeeze out. A card says what the air costs: above 7% air, each 1% more takes about a year
+// off the road's life (no other numbers: the text and its source give only this one).
+// On the deeper fact (大 only, focus `drum`) a bubble zooms in on the front drum: a water spray bar
+// sprays the drum, and a scraper bar scrapes off bits of asphalt that stick. Only the bar, the scraper
+// and the zoom ring glow.
 // Every loop has a real `initial` value, so it starts. With reduced motion nothing moves.
 
 const LABELS: Record<string, string> = {
@@ -17,6 +21,10 @@ const LABELS: Record<string, string> = {
   shake: '滾筒一邊滾一邊抖 The drum shakes as it rolls',
   air: '壓掉空氣，路更耐用 Less air, longer-lasting road',
 }
+const DEEPER_LABEL = '噴水又刮掉，柏油不黏 Spray and scrape: no sticking'
+// The deeper bubble: a close-up of the front drum's top, centred at ZC with radius ZR.
+const ZC = { x: 440, y: 230 }
+const ZR = 140
 const HIGHLIGHT = '#E8A33A'
 const INK = '#33475B'
 const YELLOW = '#F2B632'
@@ -60,9 +68,11 @@ function Drum({ c, open, lit, go }: { c: { x: number; y: number }; open: boolean
   )
 }
 
-export default function RoadRoller({ focus }: SceneProps) {
+export default function RoadRoller({ focus, deeper = false }: SceneProps) {
   const still = useReducedMotion() ?? false
-  const drum = focus === 'drum'
+  const drum = focus === 'drum' && !deeper
+  const clean = focus === 'drum' && deeper
+  const label = deeper ? DEEPER_LABEL : LABELS[focus]
   const shake = focus === 'shake'
   const air = focus === 'air'
   const fade = { duration: still ? 0 : 0.5 }
@@ -75,7 +85,7 @@ export default function RoadRoller({ focus }: SceneProps) {
       <defs>
         <clipPath id="rr-ahead"><rect x={FRONT.x} y={300} width={640 - FRONT.x} height={40} /></clipPath>
         <clipPath id="rr-zoom"><circle cx={128} cy={120} r={84} /></clipPath>
-        <clipPath id="rr-years"><rect x={482} y={70} width={128} height={44} /></clipPath>
+        <clipPath id="rr-close"><rect x={404} y={14} width={224} height={176} rx={18} /></clipPath>
       </defs>
       <rect width="640" height="420" fill="#E0E7EF" />
       {!air && <circle cx={600} cy={40} r={20} fill="#F6D06B" />}
@@ -159,24 +169,60 @@ export default function RoadRoller({ focus }: SceneProps) {
         </motion.g>
       )}
 
-      {/* `air`: how many years the road lasts goes up. */}
+      {/* `air`: what extra air costs, as the text and its source say it: above 7%, each 1% more takes about a year off. */}
       {air && (
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={fade}>
-          <rect x={480} y={34} width={132} height={88} rx={12} fill="#FFFFFF" stroke={INK} strokeWidth="3" />
-          <text x={546} y={56} textAnchor="middle" fontSize="13" fontWeight="800" fill={INK}>多用 Extra</text>
-          <g clipPath="url(#rr-years)">
-            <motion.g initial={{ y: still ? -120 : 0 }}
-              animate={go ? { y: [0, 0, -40, -40, -80, -80, -120, -120] } : { y: -120 }}
-              transition={go ? { duration: 8, times: [0, 0.2, 0.25, 0.45, 0.5, 0.7, 0.75, 1], repeat: Infinity, ease: 'easeInOut' } : fade}>
-              {[1, 2, 3, 4].map((n, i) => (
-                <text key={n} x={546} y={100 + i * 40} textAnchor="middle" fontSize="24" fontWeight="900" fill={INK}>+{n} 年 {n === 1 ? 'yr' : 'yrs'}</text>
-              ))}
-            </motion.g>
+          <rect x={448} y={24} width={176} height={112} rx={12} fill="#FFFFFF" stroke={INK} strokeWidth="3" />
+          <g textAnchor="middle" fontWeight="800" fill={INK}>
+            <text x={536} y={44} fontSize="12">超過 7% 以後 Above 7% air</text>
+            <text x={536} y={68} fontSize="16" fontWeight="900">空氣每多 1%</text>
+            <text x={536} y={90} fontSize="16" fontWeight="900">馬路少用約 1 年</text>
+            <text x={536} y={110} fontSize="12">Each 1% more air:</text>
+            <text x={536} y={126} fontSize="12">about 1 year less</text>
           </g>
         </motion.g>
       )}
 
-      {LABELS[focus] && <Label text={LABELS[focus]} />}
+      {/* The deeper fact: a close-up of the front drum, its water spray bar and its scraper. */}
+      {clean && (
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={fade}>
+          <circle cx={FRONT.x + 40} cy={FRONT.y - 22} r={24} fill="none" stroke={HIGHLIGHT} strokeWidth="4" />
+          <path d={`M${FRONT.x + 26} ${FRONT.y - 42}L430 190M${FRONT.x + 62} ${FRONT.y - 34}L600 190`} stroke={HIGHLIGHT} strokeWidth="2" />
+          <rect x={404} y={14} width={224} height={176} rx={18} fill="#E0E7EF" />
+          <g clipPath="url(#rr-close)">
+            <circle cx={ZC.x} cy={ZC.y} r={ZR} fill="#8A96A3" stroke="#4A5562" strokeWidth="4" />
+            {/* Marks on the drum turn as it rolls. */}
+            <motion.g initial={{ rotate: 0 }} animate={go ? { rotate: [0, 20] } : { rotate: 0 }}
+              transition={go ? { duration: 0.9, repeat: Infinity, ease: 'linear' } : fade}
+              style={{ transformBox: 'view-box', originX: `${ZC.x}px`, originY: `${ZC.y}px` }}>
+              {Array.from({ length: 18 }, (_, i) => {
+                const a = (i * 20 * Math.PI) / 180
+                return <path key={i} d={`M${ZC.x + (ZR - 4) * Math.cos(a)} ${ZC.y + (ZR - 4) * Math.sin(a)}L${ZC.x + (ZR - 16) * Math.cos(a)} ${ZC.y + (ZR - 16) * Math.sin(a)}`} stroke="#6B7785" strokeWidth="3" />
+              })}
+            </motion.g>
+            {/* The water spray bar above the drum, and its drops. */}
+            <rect x={462} y={44} width={64} height={12} rx={6} fill="#FFFFFF" stroke={HIGHLIGHT} strokeWidth="4" />
+            {[472, 494, 516].map((x, i) => (
+              <motion.path key={x} d="M0 -6Q5 1 0 4Q-5 1 0 -6Z" fill="#5AA9E6"
+                initial={{ x, y: still ? 80 : 62, opacity: 1 }}
+                animate={go ? { x, y: [62, 96], opacity: [1, 0.3] } : { x, y: 80, opacity: 1 }}
+                transition={go ? { duration: 0.8, delay: i * 0.25, repeat: Infinity, ease: 'easeIn' } : fade} />
+            ))}
+            {/* The scraper bar pressing on the drum, and asphalt bits dropping off it. */}
+            <path d="M614 126L562 154" stroke={HIGHLIGHT} strokeWidth="10" strokeLinecap="round" />
+            {[0, 0.6].map((d) => (
+              <motion.circle key={d} r={4} fill={ASPHALT} initial={{ cx: still ? 576 : 566, cy: still ? 172 : 160 }}
+                animate={go ? { cx: [566, 582], cy: [160, 192] } : { cx: 576, cy: 172 }}
+                transition={go ? { duration: 1.2, delay: d, repeat: Infinity, ease: 'easeIn' } : fade} />
+            ))}
+          </g>
+          <rect x={404} y={14} width={224} height={176} rx={18} fill="none" stroke={HIGHLIGHT} strokeWidth="4" />
+          <Name x={536} y={36} zh="噴水管" en="Water bar" anchor="start" />
+          <Name x={618} y={98} zh="刮板" en="Scraper" anchor="end" />
+        </motion.g>
+      )}
+
+      {label && <Label text={label} />}
     </svg>
   )
 }

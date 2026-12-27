@@ -254,7 +254,7 @@ export const TOPICS: Topic[] = [
           middle: { zh: '玻璃面板下面有一圈銅線。電流流過，就做出一直變來變去的磁場。', en: 'Under the glass top sits a coil of copper wire. Electricity in it makes a magnetic field that keeps flipping.' },
           big: {
             zh: '面板下的銅線圈，通上很快來回變化的電流。它的磁場每秒來回兩萬次以上。線圈本身幾乎不會發熱。',
-            en: 'A fast back-and-forth current flows in the copper coil under the top. Its magnetic field flips more than 20,000 times a second. The coil itself hardly gets hot.',
+            en: 'A fast back-and-forth current flows in the copper coil under the top. Its magnetic field goes back and forth more than 20,000 times a second. The coil itself hardly gets hot.',
           },
         },
       },

@@ -9,6 +9,8 @@ import type { SceneProps } from '../../types.ts'
 // `keystone`: the building site: a wooden frame (centring) stands under the arch, the stones drop in
 // from both sides, the keystone goes in last at the top with a little bounce, and the frame drops away.
 // `deck`: the red steel arches of Guandu Bridge over the Tamsui River; cars drive through the arches.
+// On the deeper fact (大 only): Zhaozhou Bridge in China, a flat stone arch about 1,400 years old, with two
+// small arches on each shoulder. The small arches glow; a flood rises and its water flows through them.
 // Every loop has a real `initial` value, so it starts. With reduced motion nothing moves.
 
 const LABELS: Record<string, string> = {
@@ -16,6 +18,8 @@ const LABELS: Record<string, string> = {
   keystone: '最上面是拱心石 The top stone is the keystone',
   deck: '關渡大橋的紅色鋼拱 Guandu Bridge’s red arches',
 }
+const DEEPER_LABEL = '趙州橋的四個小拱 Zhaozhou Bridge’s four small arches'
+const DEEPER_ARIA = '趙州橋：中國一座大約1400年前蓋的石拱橋，大拱的兩肩各有兩個小拱，讓橋輕了大約15%；大水來時，水也從小拱流過去 Zhaozhou Bridge: a stone arch bridge in China built about 1,400 years ago, with two small arches on each side of the big arch that make it about 15 percent lighter; in a flood, water flows through them too'
 const HIGHLIGHT = '#E8A33A'
 const PUSH = '#D2694F'
 const PULL = '#3C8DD8'
@@ -70,8 +74,69 @@ function Truck({ x, y }: { x: number; y: number }) {
   )
 }
 
-export default function ArchBridge({ focus }: SceneProps) {
+/** The deeper fact: Zhaozhou Bridge, a flat stone arch with two small arches on each shoulder. */
+function Zhaozhou({ still }: { still: boolean }) {
+  const fade = { duration: still ? 0 : 0.5 }
+  // The big arch: its inner curve is part of a circle round (320, 520), 290 wide; the stone ring is 24 thick.
+  const ext = (x: number) => 520 - Math.sqrt(314 * 314 - (x - 320) * (x - 320))
+  // The small arches: [middle x, radius]. Each one sits on the big arch, with a round top.
+  const small = [[152, 22], [208, 15], [432, 15], [488, 22]] as const
+  // Each small arch leans a little with the slope of the big arch under it.
+  const hole = ([cx, r]: readonly [number, number]) => {
+    const lean = 0.6 * Math.atan((cx - 320) / Math.sqrt(314 * 314 - (cx - 320) * (cx - 320)))
+    const [dx, dy] = [r * Math.cos(lean), r * Math.sin(lean)]
+    const y = ext(cx) - 4
+    return `M${cx - dx} ${y - dy}A${r} ${r} 0 0 1 ${cx + dx} ${y + dy}Z`
+  }
+  const stone = `M30 205Q320 168 610 205V232L545 330H530A290 290 0 0 0 110 330H95L30 232Z ${small.map(hole).join(' ')}`
+  // The flood: the river rises, flows through the small arches, and goes down again, every 10 seconds.
+  const flood = still ? { y: -118 } : { y: [0, 0, -118, -118, 0] }
+  const floodT = still ? fade : { duration: 10, repeat: Infinity, times: [0, 0.15, 0.4, 0.8, 0.95], ease: 'easeInOut' as const }
+  return (
+    <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={fade}>
+      <rect width="640" height="420" fill="#E6E2D6" />
+      <circle cx={584} cy={50} r={22} fill="#F6D06B" />
+      {/* The river, behind the bridge, so it shows only through the arches. */}
+      <clipPath id="ab-river"><rect width="640" height="374" /></clipPath>
+      <g clipPath="url(#ab-river)">
+        <motion.g initial={{ y: 0 }} animate={flood} transition={floodT}>
+          <rect x={60} y={330} width={520} height={200} fill="#7FA9C4" />
+          {[[358, 0], [336, 1]].map(([y, i]) => (
+            <motion.path key={y} d={`M60 ${y}${Array.from({ length: 13 }, () => 'm24 -5l8 5l-8 5m16 -5').join('')}`} fill="none" stroke="#DDEEF8" strokeWidth="2.5" strokeLinecap="round"
+              initial={{ x: 0 }} animate={still ? { x: 0 } : { x: [0, 40] }}
+              transition={still ? fade : { duration: 1.2 + i * 0.3, repeat: Infinity, ease: 'linear' }} />
+          ))}
+        </motion.g>
+      </g>
+      <path d="M0 214H70L120 374H0Z" fill="#9DBF7E" />
+      <path d="M640 214H570L520 374H640Z" fill="#9DBF7E" />
+      {/* The bridge: stone with the big arch and four small arches cut out. */}
+      <path d={stone} fill={STONE} stroke={STONE_EDGE} strokeWidth="2" fillRule="evenodd" />
+      {/* The joints between the stones of the big arch. */}
+      {Array.from({ length: 15 }, (_, k) => {
+        const end = Math.atan2(190, 210)
+        const a = Math.PI - end - ((k + 1) * (Math.PI - 2 * end)) / 16
+        return <path key={k} d={`M${320 + 290 * Math.cos(a)} ${520 - 290 * Math.sin(a)}L${320 + 314 * Math.cos(a)} ${520 - 314 * Math.sin(a)}`} stroke={STONE_EDGE} strokeWidth="1.5" />
+      })}
+      <path d="M110 330A290 290 0 0 1 530 330M87 310A314 314 0 0 1 553 310" fill="none" stroke={STONE_EDGE} strokeWidth="2" />
+      {small.map((a) => <path key={a[0]} d={hole(a)} fill="none" stroke={HIGHLIGHT} strokeWidth="4" strokeLinejoin="round" />)}
+
+      <Name x={320} y={38} zh="中國 趙州橋" en="Zhaozhou Bridge, China" />
+      <Name x={320} y={74} zh="大約 1,400 年前蓋的" en="Built about 1,400 years ago" fill="#5B6B7A" />
+      <Name x={178} y={132} zh="小拱" en="Small arches" />
+      <Name x={462} y={132} zh="小拱" en="Small arches" />
+      <Name x={320} y={132} zh="輕了約 15%" en="About 15% lighter" fill="#8A5A2B" />
+      <motion.g initial={{ opacity: still ? 1 : 0 }} animate={still ? { opacity: 1 } : { opacity: [0, 0, 1, 1, 0] }}
+        transition={still ? fade : { duration: 10, repeat: Infinity, times: [0, 0.35, 0.42, 0.8, 0.88] }}>
+        <Name x={320} y={290} zh="大水也從小拱流過" en="Floods flow through them too" fill="#FFFFFF" />
+      </motion.g>
+    </motion.g>
+  )
+}
+
+export default function ArchBridge({ focus, deeper = false }: SceneProps) {
   const still = useReducedMotion() ?? false
+  const label = deeper ? DEEPER_LABEL : LABELS[focus]
   const keystone = focus === 'keystone'
   const deck = focus === 'deck'
   const abutment = !keystone && !deck
@@ -87,7 +152,7 @@ export default function ArchBridge({ focus }: SceneProps) {
     ? { animate: { y: [-36, -36, 0, 0, 0], opacity: [0, 0, 1, 1, 0] }, transition: { duration: BUILD, repeat: Infinity, times: [0, t, t + 0.05, 0.93, 1], ease: 'easeOut' } as Transition }
     : { animate: { y: 0, opacity: 1 }, transition: fade }
   return (
-    <svg viewBox="0 0 640 420" className="scene" role="img" aria-label="拱橋：小溪上的石拱橋，楔形的石塊排成半圓，最上面是拱心石，兩頭的橋台把拱頂住；蓋的時候先搭木頭拱架；還有淡水河上紅色鋼拱的關渡大橋，車子從拱中間開過 An arch bridge: a stone arch over a stream, wedge-shaped stones in a half circle with the keystone at the top, and abutments holding its two ends; a wooden frame called centring holds the stones while it is built; and Guandu Bridge over the Tamsui River, with red steel arches that cars drive through">
+    <svg viewBox="0 0 640 420" className="scene" role="img" aria-label={deeper ? DEEPER_ARIA : "拱橋：小溪上的石拱橋，楔形的石塊排成半圓，最上面是拱心石，兩頭的橋台把拱頂住；蓋的時候先搭木頭拱架；還有淡水河上紅色鋼拱的關渡大橋，車子從拱中間開過 An arch bridge: a stone arch over a stream, wedge-shaped stones in a half circle with the keystone at the top, and abutments holding its two ends; a wooden frame called centring holds the stones while it is built; and Guandu Bridge over the Tamsui River, with red steel arches that cars drive through"}>
       <rect width="640" height="420" fill="#E0E7EF" />
       <circle cx={584} cy={50} r={22} fill="#F6D06B" />
 
@@ -223,7 +288,9 @@ export default function ArchBridge({ focus }: SceneProps) {
         <Name x={540} y={330} zh="淡水河" en="Tamsui River" fill="#FFFFFF" />
       </motion.g>
 
-      {LABELS[focus] && <Label text={LABELS[focus]} />}
+      {deeper && <Zhaozhou still={still} />}
+
+      {label && <Label text={label} />}
     </svg>
   )
 }

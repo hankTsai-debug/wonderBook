@@ -11,6 +11,8 @@ import type { SceneProps } from '../../types.ts'
 // cable) and orange arrows press down on the tower tops.
 // `tower`: Bitan Suspension Bridge over the Xindian River: two towers, a light walkway, and people
 // walking across, no cars. The towers glow.
+// On the deeper fact (大 only): Japan's Akashi Kaikyō Bridge, with a middle span of almost 2,000 m. One
+// glowing wire runs from its cable up to a small Earth and wraps round it more than seven times.
 // Every loop has a real `initial` value, so it starts. With reduced motion nothing moves.
 
 const LABELS: Record<string, string> = {
@@ -18,6 +20,8 @@ const LABELS: Record<string, string> = {
   anchorage: '主纜兩頭固定在錨碇 Cable ends sit in anchorages',
   tower: '碧潭吊橋有兩座橋塔 Bitan Bridge has two towers',
 }
+const DEEPER_LABEL = '鋼絲可以繞地球七圈多 Its wire wraps Earth 7+ times'
+const DEEPER_ARIA = '日本的明石海峽大橋，中間一跨將近2000公尺；它主纜的鋼絲加起來大約30萬公里，可以繞地球七圈多 Japan’s Akashi Kaikyō Bridge, with a middle span of almost 2,000 m; all the wire in its main cables adds up to about 300,000 km, enough to wrap around Earth more than seven times'
 const HIGHLIGHT = '#E8A33A'
 const PUSH = '#D2694F'
 const PULL = '#3C8DD8'
@@ -73,8 +77,68 @@ function Walker({ color }: { color: string }) {
   )
 }
 
-export default function SuspensionBridge({ focus }: SceneProps) {
+/** The deeper fact: the Akashi Kaikyō Bridge, and its wire wrapped round a small Earth. */
+function Akashi({ still }: { still: boolean }) {
+  const fade = { duration: still ? 0 : 0.5 }
+  const road = 270
+  const towers = [110, 390]
+  const top = 150
+  const sag = 360
+  const earth = [500, 140] as const
+  // The wire goes round Earth seven times, then part of an eighth: "more than seven times".
+  const rings = [0, 1, 2, 3, 4, 5, 6, 7]
+  const ringAt = (k: number) => 0.12 + k * 0.08
+  const cableAt = (x: number) => {
+    const t = (x - towers[0]) / (towers[1] - towers[0])
+    return (1 - t) * (1 - t) * top + 2 * (1 - t) * t * sag + t * t * top
+  }
+  return (
+    <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={fade}>
+      <rect width="640" height="420" fill="#D8E6F2" />
+      <rect y={road + 14} width="640" height={374 - road - 14} fill="#4F8FBF" />
+      <motion.path d="M0 340q40 -6 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0" fill="none" stroke="#BFE0F5" strokeWidth="3"
+        initial={{ x: 0 }} animate={still ? { x: 0 } : { x: [0, -80] }} transition={still ? fade : { duration: 5, repeat: Infinity, ease: 'linear' }} />
+      <path d={`M0 ${road + 6}H14L22 374H0Z`} fill="#7DB862" />
+      <path d={`M640 ${road + 6}H488L478 374H640Z`} fill="#7DB862" />
+      {/* The bridge: two tall towers and a long middle span. */}
+      {towers.map((x) => <rect key={x} x={x - 6} y={top - 4} width={12} height={374 - top + 4} fill="#F2EFE8" stroke="#B5AC98" strokeWidth="1.5" />)}
+      {Array.from({ length: 13 }, (_, i) => towers[0] + 20 * (i + 1)).map((x) => (
+        <path key={x} d={`M${x} ${cableAt(x)}V${road}`} stroke={STEEL_EDGE} strokeWidth="1.5" />
+      ))}
+      <path d={`M12 ${road}L${towers[0]} ${top}Q250 ${sag} ${towers[1]} ${top}L486 ${road}`} fill="none" stroke={HIGHLIGHT} strokeWidth="4" />
+      <rect x={0} y={road} width={500} height={8} fill="#9AA7B8" stroke={STEEL_EDGE} strokeWidth="1.5" />
+      <path d={`M${towers[0]} ${road + 26}H${towers[1]}M${towers[0]} ${road + 20}V${road + 32}M${towers[1]} ${road + 20}V${road + 32}`} stroke="#FFFFFF" strokeWidth="2.5" />
+      <Name x={250} y={road + 50} zh="中間一跨 將近 2,000 公尺" en="Middle span: almost 2,000 m" fill="#FFFFFF" />
+      <Name x={250} y={100} zh="明石海峽大橋" en="Akashi Kaikyō Bridge" />
+
+      {/* Earth, and the wire from the bridge wrapping round it. */}
+      <circle cx={earth[0]} cy={earth[1]} r={42} fill="#3C8DD8" />
+      <path d={`M${earth[0] - 26} ${earth[1] - 24}q14 -8 22 4t-6 18q-14 4 -18 -6zM${earth[0] + 6} ${earth[1] + 8}q16 -6 22 6t-10 18q-12 -2 -12 -24z`} fill="#7DB862" />
+      <path d={`M${towers[1]} ${top}Q412 96 ${earth[0] - 40} ${earth[1] - 30}`} fill="none" stroke={HIGHLIGHT} strokeWidth="2.5" />
+      {/* Each turn is a band across the ball, from the top down, like thread wound on a ball. */}
+      {rings.map((k) => {
+        const dy = -30 + k * 8.6
+        const rx = Math.sqrt(42 * 42 - dy * dy) + 5
+        const part = k === 7 ? 0.35 : 1
+        return (
+          <motion.ellipse key={k} cx={earth[0]} cy={earth[1] + dy} rx={rx} ry={5} fill="none" stroke={HIGHLIGHT} strokeWidth="2.5"
+            initial={{ pathLength: still ? part : 0 }}
+            animate={still ? { pathLength: part } : { pathLength: [0, 0, part, part, 0] }}
+            transition={still ? fade : { duration: 10, repeat: Infinity, times: [0, ringAt(k), ringAt(k) + 0.07, 0.94, 1], ease: 'linear' }} />
+        )
+      })}
+      <Name x={540} y={214} zh="繞地球七圈多" en="Over 7 times round Earth" />
+
+      <rect x={16} y={14} width={210} height={62} rx={14} fill="#FFF8EE" stroke={INK} strokeWidth="3" />
+      <text x={121} y={40} textAnchor="middle" fill={INK} fontSize="14" fontWeight="800">鋼絲加起來 All the wire</text>
+      <text x={121} y={66} textAnchor="middle" fill="#2A1A00" fontSize="20" fontWeight="900">約 30 萬公里 km</text>
+    </motion.g>
+  )
+}
+
+export default function SuspensionBridge({ focus, deeper = false }: SceneProps) {
   const still = useReducedMotion() ?? false
+  const label = deeper ? DEEPER_LABEL : LABELS[focus]
   const tower = focus === 'tower'
   const anchorage = focus === 'anchorage'
   const cable = !tower && !anchorage
@@ -95,7 +159,7 @@ export default function SuspensionBridge({ focus }: SceneProps) {
   const splitT: Transition = { duration: 5, repeat: Infinity, times: [0, 0.1, 0.25, 0.9, 1] }
   const hangers = [220, 250, 280, 310, 340, 370, 400, 430]
   return (
-    <svg viewBox="0 0 640 420" className="scene" role="img" aria-label="吊橋：海灣上兩座高塔，主纜跨過塔頂、在中間垂下來，路面用細鋼索吊在主纜下；主纜兩頭鑽進岸上的混凝土錨碇；一條主纜裡有很多細鋼絲；還有新店溪上的碧潭吊橋，有兩座橋塔，只有行人在走 A suspension bridge: two towers over a bay, a main cable over the tower tops that sags between them, and the road hanging from thin cables; both ends of the main cable go into concrete anchorages on the shore; one main cable holds many thin wires; and Bitan Suspension Bridge over the Xindian River, with two towers and only people walking">
+    <svg viewBox="0 0 640 420" className="scene" role="img" aria-label={deeper ? DEEPER_ARIA : "吊橋：海灣上兩座高塔，主纜跨過塔頂、在中間垂下來，路面用細鋼索吊在主纜下；主纜兩頭鑽進岸上的混凝土錨碇；一條主纜裡有很多細鋼絲；還有新店溪上的碧潭吊橋，有兩座橋塔，只有行人在走 A suspension bridge: two towers over a bay, a main cable over the tower tops that sags between them, and the road hanging from thin cables; both ends of the main cable go into concrete anchorages on the shore; one main cable holds many thin wires; and Bitan Suspension Bridge over the Xindian River, with two towers and only people walking"}>
       <rect width="640" height="420" fill="#E0E7EF" />
       <circle cx={584} cy={44} r={22} fill="#F6D06B" />
 
@@ -216,7 +280,9 @@ export default function SuspensionBridge({ focus }: SceneProps) {
         <Name x={320} y={320} zh="新店溪" en="Xindian River" fill="#FFFFFF" />
       </motion.g>
 
-      {LABELS[focus] && <Label text={LABELS[focus]} />}
+      {deeper && <Akashi still={still} />}
+
+      {label && <Label text={label} />}
     </svg>
   )
 }
