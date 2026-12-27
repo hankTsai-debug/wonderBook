@@ -6,14 +6,15 @@ import type { SceneProps } from '../types.ts'
 // bumps on six wheels (three show). `wheels` lights its wheels, which rise and fall with the bumps on
 // the rocker-bogie arms, and shows its slow top speed; `power` shows Opportunity with its solar panels
 // going dusty and blown clean, and Perseverance's nuclear power unit glowing at its back; `distance`
-// draws Opportunity's long trail with a counter up to 45 km, and Perseverance drilling a rock core into
-// a tube (the deeper fact). Things move unless the device asks for reduced motion.
+// draws Opportunity's long dotted trail ending at Opportunity itself, with a 45 km counter; on the deeper
+// fact (大 only) Perseverance drills a rock core into a tube instead. Things move unless the device asks for reduced motion.
 
 const LABELS: Record<string, string> = {
   wheels: '六個輪子，每個都有馬達 Six wheels, each with a motor',
   power: '太陽能板和核能電源 Solar panels and nuclear power',
   distance: '機會號開了 45 公里 Opportunity drove 45 km',
 }
+const DEEPER_LABEL = '鑽出石柱，封進管子 A rock core sealed in a tube'
 
 const GLOW = '#FFB020'
 
@@ -28,14 +29,15 @@ function Wheel({ x, y, glow }: { x: number; y: number; glow: boolean }) {
   )
 }
 
-export default function Rovers({ focus }: SceneProps) {
+export default function Rovers({ focus, deeper = false }: SceneProps) {
   const still = useReducedMotion() ?? false
-  const label = LABELS[focus]
+  const label = deeper ? DEEPER_LABEL : LABELS[focus]
   const loop = (duration: number, delay = 0) =>
     still ? { duration: 0 } : { duration, repeat: Infinity, delay, ease: 'easeInOut' as const }
   const wheels = focus === 'wheels'
   const power = focus === 'power'
-  const distance = focus === 'distance'
+  const distance = focus === 'distance' && !deeper
+  const tube = focus === 'distance' && deeper
   // The three wheels ride over bumps: each rises in turn, front to back.
   const bump = wheels && !still ? { y: [0, -10, 0, 0, 0] } : { y: 0 }
   return (
@@ -54,11 +56,27 @@ export default function Rovers({ focus }: SceneProps) {
         <ellipse key={`${x}`} cx={x} cy={y} rx={r} ry={r * 0.6} fill="#8E4A2E" />
       ))}
 
-      {/* distance: Opportunity's long trail across the plain, with a counter. */}
+      {/* distance: Opportunity's long dotted trail across the plain, ending at Opportunity, with a counter.
+          The dots are drawn whole and a mask uncovers them, because animating pathLength would make the line solid. */}
       {distance && (
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-          <motion.path d="M24,236 C90,226 150,246 210,232 S290,220 300,228" stroke="#7A3A22" strokeWidth="5" strokeDasharray="3 7" fill="none"
-            initial={{ pathLength: still ? 1 : 0 }} animate={{ pathLength: 1 }} transition={still ? { duration: 0 } : { duration: 4, repeat: Infinity, repeatDelay: 1 }} />
+          <mask id="rv-trail">
+            <motion.path d="M24,236 C70,226 110,246 145,236 S170,228 176,232" stroke="#FFFFFF" strokeWidth="14" fill="none"
+              initial={{ pathLength: still ? 1 : 0 }} animate={{ pathLength: 1 }} transition={still ? { duration: 0 } : { duration: 4, repeat: Infinity, repeatDelay: 1 }} />
+          </mask>
+          <g mask="url(#rv-trail)">
+            <path d="M24,236 C70,226 110,246 145,236 S170,228 176,232" stroke={GLOW} strokeWidth="10" strokeOpacity="0.45" strokeLinecap="round" fill="none" />
+            <path d="M24,236 C70,226 110,246 145,236 S170,228 176,232" stroke="#7A3A22" strokeWidth="4" strokeDasharray="4 8" strokeLinecap="round" fill="none" />
+          </g>
+          {/* Opportunity, small and far, at the end of its trail. */}
+          <g transform="translate(200 222) scale(0.4)">
+            <rect x="-70" y="-6" width="140" height="12" rx="3" fill="#24407A" />
+            <rect x="-26" y="6" width="52" height="22" rx="4" fill="#D8D4CF" />
+            <line x1="0" y1="-6" x2="0" y2="-34" stroke="#8A8580" strokeWidth="4" />
+            <rect x="-8" y="-44" width="16" height="10" rx="2" fill="#D8D4CF" />
+            {[-20, 0, 20].map((x) => <circle key={x} cx={x} cy="34" r="7" fill="#3F3A38" />)}
+          </g>
+          <text x="190" y="182" textAnchor="middle" fill="#2A1A00" fontSize="14">機會號 Opportunity</text>
           <rect x="24" y="24" width="190" height="62" rx="14" fill="#FFF8EE" stroke="#7A3A22" strokeWidth="3" />
           <text x="119" y="50" textAnchor="middle" fill="#7A3A22" fontSize="15">機會號 Opportunity</text>
           <text x="119" y="76" textAnchor="middle" fill="#2A1A00" fontSize="22" fontWeight="900">45 公里 km</text>
@@ -106,7 +124,7 @@ export default function Rovers({ focus }: SceneProps) {
         <path d="M80,-40 L118,-12 L132,22" stroke="#8A8580" strokeWidth="6" fill="none" strokeLinejoin="round" />
         <rect x="124" y="20" width="16" height="14" rx="3" fill="#6E6763" />
         <ellipse cx="140" cy="44" rx="26" ry="12" fill="#8E4A2E" />
-        {distance && (
+        {tube && (
           <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
             <motion.rect x="128" width="6" height="16" fill="#C9C4BE"
               initial={{ y: 30 }} animate={still ? { y: 34 } : { y: [30, 36, 30] }} transition={loop(0.4)} />

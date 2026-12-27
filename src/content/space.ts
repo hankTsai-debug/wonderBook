@@ -1116,7 +1116,7 @@ export const TOPICS: Topic[] = [
       },
       {
         focus: 'power',
-        source: ROVER_OPPORTUNITY_NASA,
+        source: ROVER_PARTS_NASA,
         text: {
           little: { zh: '有的火星車用太陽能板發電。', en: 'Some rovers get power from solar panels.' },
           middle: {
@@ -1124,8 +1124,8 @@ export const TOPICS: Topic[] = [
             en: 'Opportunity got power from solar panels. Dust covered the panels and cut the power, but sometimes the wind blew them clean.',
           },
           big: {
-            zh: '機會號用太陽能板發電，所以沙塵暴一來，電就不夠用。毅力號不需要陽光。它帶著核能電源，把鈽放出的熱變成電，設計上能用大約 14 年。',
-            en: 'Opportunity ran on solar panels, so dust storms left it short of power. Perseverance does not need sunlight. It carries a nuclear power source that turns heat from plutonium into electricity, and it is built to last about 14 years.',
+            zh: '機會號用太陽能板發電，所以沙塵暴一來，電就不夠用。毅力號不需要陽光，它帶著核能電源，把鈽放出的熱變成電。這個電源設計上能用大約 14 年。',
+            en: 'Opportunity ran on solar panels, so dust storms left it short of power. Perseverance does not need sunlight, because it carries a nuclear power source that turns heat from plutonium into electricity. This power source is built to last about 14 years.',
           },
         },
       },

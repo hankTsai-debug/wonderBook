@@ -123,7 +123,7 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
       <div className={inside.length > 0 ? 'topic-grid has-inside' : 'topic-grid'}>
         <section className="stage" aria-label="動畫 Animation">
           <Suspense fallback={<p className="loading">3D 載入中… Loading 3D…</p>}>
-            <Scene focus={f.focus} />
+            <Scene focus={f.focus} deeper={f === topic.deeper} />
           </Suspense>
           {Deep && (
             <div className="switch" role="group" aria-label="畫面 View">

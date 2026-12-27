@@ -3,6 +3,9 @@ import type { ComponentType } from 'react'
 export type SceneProps = {
   /** The part of the scene the current fact is about. */
   focus: string
+  /** True while the fact on screen is the topic's deeper one, which only 大 Big shows. A scene may draw the
+   * deeper fact's extra parts only then. */
+  deeper?: boolean
 }
 
 export type Scene = {

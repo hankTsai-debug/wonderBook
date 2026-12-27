@@ -5,7 +5,7 @@ import type { SceneProps } from '../types.ts'
 // Rockets that come back, by the sea at dusk. `landing` brings a Falcon 9 first stage down onto a
 // drone ship: grid fins out at the top, an engine burn to slow down, and four legs opening just before
 // it touches. `reuse` shows the landed booster, sooty from many flights, with a flight counter, and the
-// two fairing halves floating down under parachutes to a boat (the deeper fact). `catch` shows the
+// two fairing halves floating down under parachutes to a boat (the deeper fact, 大 only, where only they glow). `catch` shows the
 // much bigger Super Heavy booster sliding sideways to its tower, where two "chopstick" arms close on
 // it. Things move unless the device asks for reduced motion.
 
@@ -14,6 +14,7 @@ const LABELS: Record<string, string> = {
   reuse: '同一支火箭飛了 30 次以上 One booster, 30+ flights',
   catch: '筷子手臂接住火箭 Chopstick arms catch the booster',
 }
+const DEEPER_LABEL = '整流罩也撿回來再用 Fairings come back too'
 
 const GLOW = '#FFB020'
 
@@ -44,9 +45,9 @@ function Booster({ legs, fins, sooty, glow, still }: { legs: boolean | 'late'; f
   )
 }
 
-export default function ReusableRocket({ focus }: SceneProps) {
+export default function ReusableRocket({ focus, deeper = false }: SceneProps) {
   const still = useReducedMotion() ?? false
-  const label = LABELS[focus]
+  const label = deeper ? DEEPER_LABEL : LABELS[focus]
   const landing = focus === 'landing'
   const reuse = focus === 'reuse'
   const catching = focus === 'catch'
@@ -107,25 +108,28 @@ export default function ReusableRocket({ focus }: SceneProps) {
       {reuse && (
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
           <g transform="translate(450 312)">
-            <Booster legs fins sooty glow still={still} />
+            <Booster legs fins sooty glow={!deeper} still={still} />
           </g>
           <rect x="496" y="120" width="124" height="58" rx="12" fill="#FFF8EE" stroke="#2E3440" strokeWidth="3" />
           <text x="558" y="144" textAnchor="middle" fill="#2E3440" fontSize="14">飛了 Flights</text>
           <text x="558" y="170" textAnchor="middle" fill="#2A1A00" fontSize="22" fontWeight="900">30+</text>
+          {/* The fairings and their boat belong to the deeper fact, so they show only then (大 Big). */}
+          {deeper && (<>
           {[-1, 1].map((s) => (
             <motion.g key={s} initial={{ y: still ? 120 : -40 }} animate={still ? { y: 120 } : { y: [-40, 210] }}
               transition={still ? { duration: 0 } : { duration: 7, repeat: Infinity, delay: s > 0 ? 1 : 0, ease: 'linear' }}>
-              <g transform={`translate(${250 + s * 40} 40)`}>
+              <g transform={`translate(${290 + s * 40} 40)`}>
                 <path d="M-22,0 Q0,-26 22,0 Z" fill="#FFFFFF" stroke="#C9CDD4" strokeWidth="2" />
                 <path d="M-20,0 L-6,30 M20,0 L6,30" stroke="#C9CDD4" strokeWidth="1.5" />
                 <path d={s < 0 ? 'M-6,30 Q-14,52 -6,66 L6,66 L6,30 Z' : 'M6,30 Q14,52 6,66 L-6,66 L-6,30 Z'} fill="#F4F4F2" stroke={GLOW} strokeWidth="3" />
               </g>
             </motion.g>
           ))}
-          <text x="330" y="304" textAnchor="middle" fill="#FFFFFF" fontSize="15">整流罩 Fairing</text>
+          <text x="290" y="304" textAnchor="middle" fill="#FFFFFF" fontSize="15">整流罩 Fairing</text>
           {/* The boat that picks the fairing halves out of the sea. */}
-          <path d="M210,330 L290,330 L280,344 L220,344 Z" fill="#E86A3A" />
-          <rect x="238" y="318" width="24" height="12" fill="#F4F4F2" />
+          <path d="M250,330 L330,330 L320,344 L260,344 Z" fill="#E86A3A" />
+          <rect x="278" y="318" width="24" height="12" fill="#F4F4F2" />
+          </>)}
         </motion.g>
       )}
 
@@ -143,10 +147,10 @@ export default function ReusableRocket({ focus }: SceneProps) {
               </g>
             ))}
             <rect x="-22" y="276" width="44" height="10" fill="#4A4F59" />
+            <text x="34" y="24" fill="#FFFFFF" fontSize="15">超重型推進器 Super Heavy</text>
           </g>
         </motion.g>
       )}
-      {catching && <text x="632" y="32" textAnchor="end" fill="#FFFFFF" fontSize="15">超重型推進器 Super Heavy</text>}
 
       {label && <Label text={label} />}
     </svg>
