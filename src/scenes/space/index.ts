@@ -1,4 +1,5 @@
 import { lazy } from 'react'
+import SoundOnMars from './SoundOnMars.tsx'
 import type { Scene } from '../types.ts'
 import Mars from './Mars.tsx'
 import Rocket from './Rocket.tsx'
@@ -90,5 +91,10 @@ export const SCENES: Record<string, Scene> = {
     flat: SolarEclipse,
     focus: ['line-up', 'same-size', 'safe'],
     label: '太陽、月亮和地球排成一直線 The Sun, the Moon and Earth in a line',
+  },
+  'sound-on-mars': {
+    flat: SoundOnMars,
+    focus: ['mics', 'quiet', 'slow'],
+    label: '火星上的探測車和麥克風、兩個說話的太空人、地球和火星上的聲音賽跑 A rover with microphones on Mars, two astronauts talking, and a sound race on Earth and on Mars',
   },
 }

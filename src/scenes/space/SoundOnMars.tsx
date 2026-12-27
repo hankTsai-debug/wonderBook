@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react'
 import type { SceneProps } from '../types.ts'
-import Label from './Label.tsx'
+import Label from '../physics/Label.tsx'
 
 // A dusty Mars landscape. `mics` lights up the rover's two microphones while wind blows past,
 // `quiet` makes one astronaut's voice small and faint so the friend walks closer, and `slow` races a

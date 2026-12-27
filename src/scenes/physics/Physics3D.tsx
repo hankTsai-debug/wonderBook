@@ -9,16 +9,15 @@ import WorldHint from '../WorldHint.tsx'
 
 // 物理 shelf page: a bright science room. A long lab bench runs across it, and on the bench stands
 // one small experiment for each topic: a magnet lifting nails, a battery lighting a bulb, a torch
-// throwing a ball's shadow on the wall, a drum sending out rings of sound, a rover on a patch of
-// Mars, an apple falling from a little tree, a seesaw, a tank where a boat floats and a stone
+// throwing a ball's shadow on the wall, a drum sending out rings of sound, an apple falling from a little tree, a seesaw, a tank where a boat floats and a stone
 // sinks, a bottle whose lowest hole squirts furthest, a balloon, and a pot on a hot plate beside a
 // melting ice cube. Everything moves gently; while a finger or the mouse is on the picture it stops,
 // so a small child can tap a bubble.
 
 const names = NAMES.physics
 /** Where each experiment stands along the bench, left to right. */
-const ORDER = ['magnets', 'electricity', 'light-shadow', 'sound', 'sound-on-mars', 'gravity', 'simple-machines', 'float-sink', 'water-pressure', 'air-pressure', 'heat'] as const
-const X = Object.fromEntries(ORDER.map((id, i) => [id, -28 + i * 5.6])) as Record<(typeof ORDER)[number], number>
+const ORDER = ['magnets', 'electricity', 'light-shadow', 'sound', 'gravity', 'simple-machines', 'float-sink', 'water-pressure', 'air-pressure', 'heat'] as const
+const X = Object.fromEntries(ORDER.map((id, i) => [id, -25.2 + i * 5.6])) as Record<(typeof ORDER)[number], number>
 const LIFT: Record<string, number> = { gravity: 0.6, 'light-shadow': 0.6, 'water-pressure': 0.6 }
 /** The top of the bench, the back wall and the floor. */
 const TOP = 0
@@ -83,7 +82,7 @@ function Room() {
 
 type Parts = {
   nails: RefObject<(Group | null)[]>; bulb: RefObject<MeshStandardMaterial | null>; ball: RefObject<Group | null>; shadow: RefObject<Mesh | null>
-  rings: RefObject<(Mesh | null)[]>; rover: RefObject<Group | null>; apple: RefObject<Group | null>; plank: RefObject<Group | null>
+  rings: RefObject<(Mesh | null)[]>; apple: RefObject<Group | null>; plank: RefObject<Group | null>
   boat: RefObject<Group | null>; drops: RefObject<(Mesh | null)[]>; balloon: RefObject<Group | null>; steam: RefObject<(Mesh | null)[]>; ice: RefObject<Group | null>
 }
 
@@ -193,27 +192,6 @@ function Drum({ rings }: Pick<Parts, 'rings'>) {
           <meshBasicMaterial color="#5B4BB0" transparent opacity={0.6} />
         </mesh>
       ))}
-    </group>
-  )
-}
-
-/** 在火星上說話: a patch of red Mars ground with a little rover that has a microphone on its mast. */
-function MarsRover({ rover }: Pick<Parts, 'rover'>) {
-  return (
-    <group>
-      <mesh position={[0, 0.1, 0]}><cylinderGeometry args={[2.5, 2.6, 0.2, 28]} /><meshStandardMaterial color="#C1502E" roughness={1} /></mesh>
-      {[[-1.5, 0.8], [1.6, -0.9], [0.4, 1.6]].map(([x, z]) => <mesh key={x} position={[x, 0.3, z]} scale={[1, 0.6, 1]}><dodecahedronGeometry args={[0.25]} /><meshStandardMaterial color="#8E3B22" /></mesh>)}
-      <group ref={rover} position={[0, 0.2, 0]}>
-        <mesh position={[0, 0.75, 0]}><boxGeometry args={[1.6, 0.45, 1]} /><meshStandardMaterial color="#F2F4F7" /></mesh>
-        <mesh position={[0, 1.02, 0]}><boxGeometry args={[1.8, 0.08, 1.2]} /><meshStandardMaterial color="#2F4A7A" /></mesh>
-        {[-0.6, 0, 0.6].flatMap((x) => [0.6, -0.6].map((z) => (
-          <mesh key={`${x}${z}`} position={[x, 0.3, z]} rotation-x={Math.PI / 2}><cylinderGeometry args={[0.28, 0.28, 0.22, 16]} /><meshStandardMaterial color="#3A3A3A" /></mesh>
-        )))}
-        <Rod p={[0.55, 1.6, 0]} h={1.2} r={0.06} c="#C7CED8" />
-        <mesh position={[0.55, 2.25, 0]}><boxGeometry args={[0.5, 0.3, 0.35]} /><meshStandardMaterial color="#F2F4F7" /></mesh>
-        {/* the microphone: a small round head on the mast */}
-        <mesh position={[0.9, 2.25, 0]}><sphereGeometry args={[0.13, 14, 10]} /><meshStandardMaterial color="#2F3B4C" /></mesh>
-      </group>
     </group>
   )
 }
@@ -337,7 +315,7 @@ function Stove({ steam, ice }: Pick<Parts, 'steam' | 'ice'>) {
 function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; still: boolean; held: RefObject<boolean> }) {
   const spots = useRef<Record<string, Group | null>>({})
   const parts: Parts = {
-    nails: useRef([]), bulb: useRef(null), ball: useRef(null), shadow: useRef(null), rings: useRef([]), rover: useRef(null),
+    nails: useRef([]), bulb: useRef(null), ball: useRef(null), shadow: useRef(null), rings: useRef([]),
     apple: useRef(null), plank: useRef(null), boat: useRef(null), drops: useRef([]), balloon: useRef(null), steam: useRef([]), ice: useRef(null),
   }
   const time = useRef(3)
@@ -361,10 +339,6 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       r.rotation.x = Math.PI / 2
       ;(r.material as MeshStandardMaterial).opacity = 0.7 * (1 - k)
     })
-    if (parts.rover.current) {
-      parts.rover.current.position.x = m * Math.sin(t * 0.35) * 0.9
-      parts.rover.current.rotation.y = m * Math.cos(t * 0.35) * 0.25
-    }
     // The apple falls faster and faster, like anything dropped, then waits on the bench and is back.
     if (parts.apple.current) {
       const k = still ? 0 : (t * 0.45) % 1
@@ -421,7 +395,6 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       {s('electricity', <Circuit bulb={parts.bulb} />)}
       {s('light-shadow', <Torch ball={parts.ball} shadow={parts.shadow} />)}
       {s('sound', <Drum rings={parts.rings} />)}
-      {s('sound-on-mars', <MarsRover rover={parts.rover} />)}
       {s('gravity', <AppleTree apple={parts.apple} />)}
       {s('simple-machines', <Seesaw plank={parts.plank} />)}
       {s('float-sink', <Tank boat={parts.boat} />)}

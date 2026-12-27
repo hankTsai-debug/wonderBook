@@ -9,7 +9,6 @@ export const RELATED: [string, string][] = [
   ['solar-system', 'stars'], // 太陽也是一顆星星 The Sun is a star
   ['the-moon', 'solar-eclipse'], // 月亮擋住太陽 The Moon blocks the Sun
   ['the-moon', 'gravity'], // 月亮被重力拉著 Gravity holds the Moon
-  ['mars', 'sound-on-mars'], // 火星上的聲音 Sound on Mars
   ['rocket', 'space-station'], // 火箭把人送上太空站 Rockets carry people to the station
   ['rocket', 'airplane'], // 都會飛，方法不一樣 Both fly, in different ways
   ['space-station', 'gravity'], // 太空人為什麼會飄 Why astronauts float
