@@ -83,6 +83,10 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     en: { id: "k0u67Wk_hJ0", title: "Baby Emperor Penguins Emerge from Their Shells | Nature on PBS", channel: "Nature on PBS", seconds: 152 },
     zh: { id: "0NslDD_U7Wo", title: "🐧 皇帝企鵝的 5 個驚人冷知識  #皇帝企鵝 #國家地理雜誌", channel: "國家地理雜誌 National Geographic Magazine", seconds: 87 },
   },
+  "fish-tank": {
+    en: { id: "J1KoHyyS0ao", title: "How does a Fish Tank work? 🐟 Maddie's Do You Know 👩", channel: "Maddie's Do You Know?", seconds: 302 },
+    zh: { id: "Tdf5jH1sXok", title: "【生物小知識】魚為什麼可以在水裡呼吸？｜小行星樂樂TV", channel: "樂樂TV", seconds: 130 },
+  },
   "frog": {
     en: { id: "F3ElGMVU6SY", title: "Life Cycle Of A Frog! - The Dr. Binocs Show | Best Learning Videos For Kids | Peekaboo Kidz", channel: "Peekaboo Kidz", seconds: 250 },
     zh: { id: "YS16LEs18Yk", title: "跟蝌蚪大軍一起在水中搖擺！《國家地理》雜誌", channel: "國家地理雜誌 National Geographic Magazine", seconds: 101 },
