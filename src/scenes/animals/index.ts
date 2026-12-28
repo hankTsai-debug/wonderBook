@@ -2,6 +2,7 @@ import type { Scene } from '../types.ts'
 import BlackBear from './BlackBear.tsx'
 import Butterfly from './Butterfly.tsx'
 import Elephant from './Elephant.tsx'
+import FishTank from './FishTank.tsx'
 import FlyEyes from './FlyEyes.tsx'
 import Frog from './Frog.tsx'
 import Giraffe from './Giraffe.tsx'
@@ -22,5 +23,6 @@ export const SCENES: Record<string, Scene> = {
   'leopard-cat': { flat: LeopardCat, focus: ['look', 'night', 'help'], label: '淺山森林和農田邊的石虎 A leopard cat by a hill forest and a farm' },
   giraffe: { flat: Giraffe, focus: ['neck', 'tongue', 'calf'], label: '非洲草原上的長頸鹿 A giraffe on the African savanna' },
   'weddell-seal': { flat: WeddellSeal, focus: ['home', 'holes', 'dive'], label: '南極海冰上下的威德爾海豹 A Weddell seal above and below the Antarctic sea ice' },
+  'fish-tank': { flat: FishTank, focus: ['bubbler', 'plant', 'rocks'], label: '家裡的魚缸：冒泡器、水草、石頭和過濾器 A home fish tank with a bubbler, a water plant, rocks and a filter' },
   krill: { flat: Krill, focus: ['body', 'swarm', 'food'], label: '南極海冰下面的磷蝦 Antarctic krill under the sea ice' },
 }

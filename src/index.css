@@ -343,3 +343,23 @@ html.world-big, html.world-big body { overflow: hidden; }
 .tile-say { position: absolute; top: 4px; right: 4px; width: 52px; height: 52px; border-radius: 50%; border: 3px solid #fff; background: #ffb020; color: #3a2400;
   display: grid; place-items: center; cursor: pointer; box-shadow: 0 2px 6px #0003; }
 .tile-say:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* A page of picture cards (src/CardsPage.tsx): a banner, then the cards, two or three across on a
+   wide screen. A card opened from a link has a gold ring. */
+.card-pages { margin-top: 14px; }
+.cards-title { margin: 0 0 14px; font-size: clamp(28px, 5vw, 36px); font-weight: 900; line-height: 1.15; }
+.cards-title > span:last-child { font-size: 0.6em; color: var(--muted); }
+.cards-stage { max-width: 760px; border-radius: 28px; overflow: hidden; margin-bottom: 20px; }
+.friends-banner { display: block; width: 100%; height: auto; }
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.friend { background: var(--card); border: 2px solid var(--line); border-radius: 24px; padding: 14px; display: flex; flex-direction: column; gap: 8px;
+  scroll-margin: 16px; }
+.friend p { margin: 0; }
+.friend h2 { margin: 0; font-size: 26px; font-weight: 900; }
+.friend h2 span { font-size: 17px; color: var(--muted); }
+.friend .fact-zh { font-size: 20px; }
+.friend .fact-en { font-size: 16px; }
+.friend-pic { display: block; width: 100%; height: auto; border-radius: 16px; }
+.friend.picked { border-color: #FFB400; box-shadow: 0 0 0 4px #FFE08A; animation: picked 1.2s ease-in-out 3; }
+@keyframes picked { 50% { box-shadow: 0 0 0 10px #FFE08A; } }
+@media (prefers-reduced-motion: reduce) { .friend.picked { animation: none; } }

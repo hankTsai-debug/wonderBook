@@ -966,3 +966,103 @@ test('the home page links the privacy notice and the feedback form', async ({ pa
   await expect(foot.getByRole('link', { name: '隱私權通知 Privacy' })).toHaveAttribute('href', 'https://id.kidsplayground.tw/privacy')
   await expect(foot.getByRole('link', { name: '意見回饋 Feedback' })).toHaveAttribute('href', 'https://kidsplayground.tw/parents/#feedback')
 })
+
+// 魚缸 (Hank's text of 2026-12-28): a topic on how a tank keeps fish alive, and a page of picture cards,
+// 魚缸裡的朋友, that My Little Places links to one card at a time: #fish-tank-friends/<shop item id>.
+const FRIENDS = ['goldfish', 'guppy', 'angelfish', 'pufferfish', 'betta', 'shrimp', 'water-snail', 'crab', 'water-plant']
+
+test('the animals shelf lists 魚缸裡的朋友 after its topics, and the fish tank in the park opens its topic', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/')
+  await page.getByRole('button', { name: /中 Middle/ }).click()
+  // The topic has a thing in the 3D park, with a bubble that opens it.
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/#animals')
+  await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
+  await mouseOnWorld(page)
+  await openFromWorld(page, 'fish-tank')
+  await expect(page.getByRole('heading', { name: /魚缸怎麼讓魚活下來？/ })).toBeVisible()
+  await expect(page.locator('.stage svg.scene')).toBeVisible()
+  // On a phone the tiles list the topic, then the page of cards in its own row.
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByRole('link', { name: /← 動物/ }).click()
+  await expect(page.locator('nav.tiles a.tile[href="#fish-tank"] .zh')).toHaveText('魚缸')
+  const tile = page.getByRole('navigation', { name: /動物卡片 Animals cards/ }).locator('a.tile')
+  await expect(tile).toHaveCount(1)
+  await expect(tile).toHaveAttribute('href', '#fish-tank-friends')
+  await expect(tile.locator('.zh')).toHaveText('魚缸裡的朋友')
+  await tile.scrollIntoViewIfNeeded()
+  await expect.poll(() => tile.locator('img').evaluate((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0)).toBe(true)
+  await tile.click()
+  await expect(page.getByRole('heading', { name: /魚缸裡的朋友/ })).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('the fish-tank topic shows a 4th fact at 大, about clean water', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: /大 Big/ }).click()
+  await page.goto('/#fish-tank')
+  await expect(page.locator('.fact-dots button')).toHaveCount(4)
+  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: /下一個 Next/ }).click()
+  await expect(page.getByText(/每星期要換掉大約 10% 到 25% 的水/)).toBeVisible()
+  await expect(page.locator('.stage svg.scene text', { hasText: '10–25%' })).toBeVisible()
+})
+
+test('魚缸裡的朋友 shows nine cards at the child\'s level, each with a picture, a source and a speaker', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/')
+  await page.getByRole('button', { name: /小小 Little/ }).click()
+  await page.goto('/#fish-tank-friends')
+  const cards = page.locator('article.friend')
+  await expect(cards).toHaveCount(FRIENDS.length)
+  expect(await cards.evaluateAll((as) => as.map((a) => a.id))).toEqual(FRIENDS.map((id) => `card-${id}`))
+  await expect(page.locator('article.friend.picked')).toHaveCount(0)
+  const snail = page.locator('#card-water-snail')
+  await expect(snail.getByRole('heading')).toHaveText('螺 Water snail')
+  await expect(snail.locator('svg.friend-pic')).toBeVisible()
+  await expect(snail.getByText('螺的舌頭上有好幾千顆小牙齒。')).toBeVisible()
+  await expect(snail.getByRole('link', { name: /Source/ })).toHaveAttribute('href', /^https:\/\//)
+  // Every card's text has its voice clips.
+  await expect(page.locator('article.friend .listen')).toHaveCount(FRIENDS.length)
+  // The level picker changes every card; the pufferfish's poison line is at 大 only.
+  const puffer = page.locator('#card-pufferfish')
+  await expect(puffer).not.toContainText('有毒')
+  await page.getByRole('button', { name: /大 Big/ }).click()
+  await expect(snail.getByText(/叫做「齒舌」/)).toBeVisible()
+  await expect(puffer).toContainText('幾乎所有河豚身上都有毒，所以千萬不要自己抓來吃。')
+  // See also: the tank topic and four sea animals.
+  const also = page.getByRole('navigation', { name: /也看看 See also/ }).locator('a')
+  expect(await also.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(['#fish-tank', '#clownfish', '#seahorse', '#sea-turtle', '#coral-reef'])
+  await page.getByRole('link', { name: /← 動物/ }).click()
+  await expect(page).toHaveURL(/#animals$/)
+  expect(errors).toEqual([])
+})
+
+test('a link to one card opens 魚缸裡的朋友 at that card, rings it, and a new link moves to the next card', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/#fish-tank-friends/crab')
+  const crab = page.locator('#card-crab')
+  await expect(crab).toHaveClass(/picked/)
+  await expect(crab).toHaveAttribute('aria-current', 'true')
+  await expect(crab).toBeInViewport()
+  await expect(page.locator('article.friend.picked')).toHaveCount(1)
+  // A link opened before a level was picked uses 中.
+  await expect(crab.getByText(/有些螃蟹有鰓也有肺/)).toBeVisible()
+  // Another app's next link, in the same tab.
+  await page.evaluate(() => { location.hash = 'fish-tank-friends/goldfish' })
+  const goldfish = page.locator('#card-goldfish')
+  await expect(goldfish).toHaveClass(/picked/)
+  await expect(goldfish).toBeInViewport()
+  await expect(crab).not.toHaveClass(/picked/)
+  // An unknown card still opens the page; a bare page link rings nothing.
+  await page.goto('/#fish-tank-friends/unicorn')
+  await expect(page.getByRole('heading', { name: /魚缸裡的朋友/ })).toBeVisible()
+  await expect(page.locator('article.friend.picked')).toHaveCount(0)
+  // The topic keeps its own route.
+  await page.goto('/#fish-tank')
+  await expect(page.getByRole('heading', { name: /魚缸怎麼讓魚活下來？/ })).toBeVisible()
+  expect(errors).toEqual([])
+})

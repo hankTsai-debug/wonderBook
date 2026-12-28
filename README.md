@@ -5,7 +5,7 @@ An animated encyclopedia for children aged 4–12, in Chinese and English. Part 
 
 Live: https://wonder-book-kids.pages.dev
 
-Nine categories, 105 topics: 人體 Body has sixteen; 天氣 Weather has twelve; 動物 Animals has eleven; 宇宙 Space has ten;
+Nine categories, 105 topics: 人體 Body has sixteen; 天氣 Weather has twelve; 動物 Animals has eleven (twelve with 魚缸, 2026-12-28); 宇宙 Space has ten;
 恐龍 Dinosaurs has six; 海洋 Ocean has five; 物理 Physics and 地球 Earth have eleven each; 生活科技 How things
 work has twenty-three (Hank's choices, 2026-12-17 to 2026-12-21). Eleven topics started as questions from the "What If"
 YouTube channel, rewritten calmly from NASA, NIH and museum sources; that channel's videos are not used. Only 太陽和行星 has a 3D scene too, to compare the two kinds of
@@ -31,6 +31,11 @@ comes back, so YouTube shows no next videos (`src/VideoCard.tsx`).
 
 - React + Vite + TypeScript.
 - Routes: `#<category>` opens a category, `#<topic>` opens a topic, no hash is the home page.
+- Card pages: a shelf can also list a page of short picture cards after its topics (`src/content/cards.ts`,
+  `src/CardsPage.tsx`). 動物 has 魚缸裡的朋友 Fish-tank friends: one card per fish-tank shop item of My Little
+  Places, with the shop item's id. `#fish-tank-friends` opens the page; `#fish-tank-friends/<card id>`
+  (for example `#fish-tank-friends/goldfish`) opens it at that card and rings it in gold. My Little Places
+  links its fact cards there, so keep the card ids.
 - Flat scenes: SVG animated with [Motion](https://motion.dev), one file per topic in
   `src/scenes/<category>/`, listed in that folder's `index.ts` and merged in `src/scenes/registry.ts`.
 - 3D scenes: three.js through `@react-three/fiber` (`src/scenes/space/SolarSystem3D.tsx`, and the 生活科技

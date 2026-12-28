@@ -18,6 +18,11 @@ const PENGUIN_AAD = 'https://www.antarctica.gov.au/about-antarctica/animals/peng
 // Taipei Zoo's answer sheet for 臺灣黑熊: largest land carnivore, and its numbers show forest health.
 const BEAR_ZOO_SHEET = 'https://www-ws.gov.taipei/001/Upload/432/relfile/57289/8446574/c8733302-1d55-4910-820a-6f5bb71df965.pdf'
 const KRILL = 'https://www.antarctica.gov.au/about-antarctica/animals/krill/'
+// 魚缸 (Hank approved the text on 2026-12-28): pond aeration from Clemson Extension, photosynthesis from
+// UF IFAS, and the helpful bacteria and water changes from RSPCA Australia's knowledge base.
+const TANK_AIR = 'https://www.clemson.edu/extension/water/stormwater-ponds/problem-solving/aeration-circulation.html'
+const TANK_PLANTS = 'https://plants.ifas.ufl.edu/overview-of-florida-waters/water-quality/photosynthesis/'
+const TANK_WATER = 'https://kb.rspca.org.au/knowledge-base/why-is-water-quality-important-when-setting-up-a-fish-aquarium/'
 
 export const TOPICS: Topic[] = [
   {
@@ -646,6 +651,59 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '紅棕色', en: 'Reddish-brown' },
         { zh: '紫色', en: 'Purple' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'fish-tank',
+    category: 'animals',
+    title: { zh: '魚缸怎麼讓魚活下來？', en: 'How does a fish tank keep fish alive?' },
+    scene: 'fish-tank',
+    facts: [
+      {
+        focus: 'bubbler',
+        source: TANK_AIR,
+        text: {
+          little: { zh: '魚需要水裡的氧氣才能活。', en: 'Fish need oxygen in the water to live.' },
+          middle: { zh: '水裡的氧氣，大多是從水面上的空氣來的。冒泡器的泡泡，會把水推到水面。', en: 'Most oxygen in the water comes from the air above it. A bubbler’s bubbles push water up to the top.' },
+          big: { zh: '池塘和魚缸裡的氧氣，主要來自水面上的空氣。冒泡器的泡泡往上冒，會推著底下的水流到水面。水到了水面，就能吸進更多氧氣。', en: 'In ponds and tanks, most oxygen comes from the air above the water. Rising bubbles push water from the bottom up to the top. There, the water picks up more oxygen.' },
+        },
+      },
+      {
+        focus: 'plant',
+        source: TANK_PLANTS,
+        text: {
+          little: { zh: '水草在有光的時候，會做出氧氣。', en: 'In the light, water plants make oxygen.' },
+          middle: { zh: '水草用光、水和二氧化碳來長大。這時候，它會把氧氣放進水裡。', en: 'Water plants use light, water and carbon dioxide to grow. As they do, they give off oxygen into the water.' },
+          big: { zh: '水草在有光的時候行光合作用，用二氧化碳和水長大，同時放出氧氣。到了晚上沒有光，水草也會用掉水裡的氧氣。', en: 'In light, water plants use carbon dioxide and water to grow, and give off oxygen. This is photosynthesis. At night, with no light, plants use up some oxygen too.' },
+        },
+      },
+      {
+        focus: 'rocks',
+        source: TANK_WATER,
+        text: {
+          little: { zh: '石頭上住著看不見的好細菌。', en: 'Tiny helpful bacteria live on the rocks.' },
+          middle: { zh: '魚的便便會變成有毒的東西。石頭上的好細菌，會把它變得比較沒有毒。', en: 'Fish poo turns into something poisonous. Helpful bacteria on the rocks make it much less harmful.' },
+          big: { zh: '魚的便便會變成很毒的「氨」。好細菌住在石頭、沙子和過濾器上，分兩步把氨變成毒性小很多的「硝酸鹽」。', en: 'Fish waste turns into ammonia, which is very toxic. Helpful bacteria on the rocks, gravel and filter change it in two steps into nitrate, which is much less toxic.' },
+        },
+      },
+    ],
+    // The scene shows this one as clean water coming in through the filter (SceneProps.deeper).
+    deeper: {
+      focus: 'rocks',
+      source: TANK_WATER,
+      text: {
+        zh: '好細菌也清不完所有的髒東西。所以每星期要換掉大約 10% 到 25% 的水，也不要一次放進很多魚。',
+        en: 'Bacteria cannot clean up everything. So each week, change about 10 to 25% of the tank water, and never add lots of fish at once.',
+      },
+    },
+    quiz: {
+      question: { zh: '魚的便便，是誰讓它變得比較沒有毒？', en: 'Who makes fish poo less harmful?' },
+      answers: [
+        { zh: '石頭上的好細菌', en: 'Helpful bacteria on the rocks' },
+        { zh: '冒泡器的泡泡', en: 'The bubbler’s bubbles' },
+        { zh: '魚缸的玻璃', en: 'The tank’s glass' },
       ],
       correct: 0,
     },

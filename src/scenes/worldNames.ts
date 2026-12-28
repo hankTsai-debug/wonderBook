@@ -64,7 +64,7 @@ export const NAMES = {
     butterfly: ['蝴蝶', 'Butterfly'], honeybee: ['蜜蜂', 'Honeybee'], elephant: ['亞洲象', 'Elephant'], penguin: ['皇帝企鵝', 'Penguin'],
     frog: ['青蛙', 'Frog'], 'fly-eyes': ['蒼蠅', 'Fly'],
     'black-bear': ['臺灣黑熊', 'Black bear'], 'leopard-cat': ['石虎', 'Leopard cat'], giraffe: ['長頸鹿', 'Giraffe'],
-    'weddell-seal': ['威德爾海豹', 'Seal'], krill: ['磷蝦', 'Krill'],
+    'weddell-seal': ['威德爾海豹', 'Seal'], krill: ['磷蝦', 'Krill'], 'fish-tank': ['魚缸', 'Fish tank'],
   }),
   physics: names({
     magnets: ['磁鐵', 'Magnets'], electricity: ['電', 'Electricity'], 'light-shadow': ['光和影子', 'Light and shadow'], sound: ['聲音', 'Sound'],
@@ -100,7 +100,7 @@ const DOT: Record<string, string> = {
   tornado: '捲', seasons: '季', 'raindrop-shape': '滴', 'cloud-types': '種',
   brain: '腦', hair: '髮', 'skin-color': '色', stronger: '壯', nails: '甲', scab: '痂', fart: '屁', 'water-body': '水', sweat: '汗',
   hiccups: '嗝', growing: '高', fingerprints: '紋', numb: '麻',
-  elephant: '象', penguin: '企', 'black-bear': '熊', 'leopard-cat': '虎', giraffe: '鹿', 'weddell-seal': '海', krill: '蝦',
+  elephant: '象', penguin: '企', 'black-bear': '熊', 'leopard-cat': '虎', giraffe: '鹿', 'weddell-seal': '海', krill: '蝦', 'fish-tank': '缸',
 }
 export const dotOf = (id: string, name: string) => DOT[id] ?? [...name][0]
 

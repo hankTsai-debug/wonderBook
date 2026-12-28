@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Takes a still picture of every topic's scene and every shelf's 3D world, for the tiles on the
+// Takes a still picture of every topic's scene, every page of cards and every shelf's 3D world, for the tiles on the
 // home and shelf pages (a child who can't read yet finds a topic by its picture). Run it after a
 // scene changes. It needs a dev server and Chrome, and macOS `sips` to shrink the pictures:
 //
@@ -56,6 +56,13 @@ for (const shelf of shelves) {
     await page.locator('.stage').waitFor({ timeout: 30_000 })
     const inside = await page.locator('nav.inside a.tile').evaluateAll((as) => as.map((a) => a.getAttribute('href').slice(1)))
     for (const id of inside) if (!topics.includes(id)) topics.push(id)
+  }
+  // A page of picture cards (魚缸裡的朋友) shows its banner on its tile.
+  await page.goto(`${base}#${shelf}`)
+  const cardPages = await page.locator('nav.card-pages a.tile').evaluateAll((as) => as.map((a) => a.getAttribute('href').slice(1)))
+  for (const id of cardPages) {
+    await page.goto(`${base}#${id}`)
+    await shoot(id, page.locator('.cards-stage'), 900)
   }
 }
 await browser.close()

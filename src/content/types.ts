@@ -51,6 +51,30 @@ export type Topic = {
   quiz: { question: Text; answers: Text[]; correct: number; tip?: true }
 }
 
+/**
+ * A page of short picture cards on a shelf, for things that each have one fact and no scene
+ * (魚缸裡的朋友 Fish-tank friends, Hank's choice of 2026-12-28). It sits on its shelf after the topic
+ * tiles. Each card shows its one fact at the child's reading level, like a topic's fact.
+ */
+export type CardPage = {
+  /** Its route: `#<id>` opens the page, `#<id>/<card id>` opens it at that card (see App.tsx). */
+  id: string
+  category: CategoryId
+  title: Text
+  cards: Card[]
+  /** Topic ids shown as "也看看 See also" under the cards. */
+  seeAlso: string[]
+}
+
+export type Card = {
+  /** Unique on its page; part of the card's link. */
+  id: string
+  name: Text
+  /** A page that supports every level of the fact. */
+  source: string
+  text: Record<Level, Text>
+}
+
 export type CategoryId = 'space' | 'ocean' | 'animals' | 'weather' | 'dinosaurs' | 'body' | 'physics' | 'earth' | 'tech' | 'kitchen' | 'construction'
 
 export type Category = { id: CategoryId; name: Text; color: string; tint: string }

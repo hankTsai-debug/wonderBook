@@ -1,5 +1,5 @@
 // Every sentence the app reads aloud, for making voice clips (scripts/gen-voice.mjs).
-import { CATEGORIES, LEVELS, TOPICS } from '../content/index.ts'
+import { CARD_PAGES, CATEGORIES, LEVELS, TOPICS } from '../content/index.ts'
 import { tileName } from '../scenes/worldNames.ts'
 import { type Lang, sentences } from './key.ts'
 
@@ -18,6 +18,10 @@ export function spokenLines(lang: Lang): string[] {
     texts.push(topic.title[lang], tileName(topic)[lang], topic.quiz.question[lang], ...topic.quiz.answers.map((a) => a[lang]))
     for (const fact of topic.facts) for (const level of LEVELS) texts.push(fact.text[level][lang])
     if (topic.deeper) texts.push(topic.deeper.text[lang])
+  }
+  for (const page of CARD_PAGES) {
+    texts.push(page.title[lang])
+    for (const card of page.cards) texts.push(card.name[lang], ...LEVELS.map((level) => card.text[level][lang]))
   }
   return [...new Set(texts.flatMap(sentences))]
 }

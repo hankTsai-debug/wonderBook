@@ -13,6 +13,7 @@ import type { CategoryId } from './types.ts'
 import { TOPICS as weather } from './weather.ts'
 
 export * from './types.ts'
+export { CARD_PAGES, cardPagesIn, cardRoute, findCardPage } from './cards.ts'
 
 export const TOPICS = [...space, ...ocean, ...animals, ...weather, ...dinosaurs, ...body, ...physics, ...earth, ...tech, ...kitchen, ...construction]
 

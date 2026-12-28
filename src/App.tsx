@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { CATEGORIES, findTopic, LEVEL_NAMES, LEVELS, topicsIn, type Category, type Level } from './content/index.ts'
+import { cardPagesIn, cardRoute, CATEGORIES, findTopic, LEVEL_NAMES, LEVELS, topicsIn, type Category, type Level } from './content/index.ts'
+import CardsPage from './CardsPage.tsx'
 import { hasLevel, loadLevel, saveLevel } from './level.ts'
 import LevelPicker from './LevelPicker.tsx'
 import Tile from './Tile.tsx'
@@ -35,7 +36,10 @@ function hasWebGL() {
   }
 }
 
-// Routes: no hash is home, #<category id> lists its topics, #<topic id> opens a topic.
+// Routes: no hash is home, #<category id> lists its topics, #<topic id> opens a topic, and
+// #<card page id> opens a page of picture cards (#fish-tank-friends). #<card page id>/<card id> opens
+// that page at one card, for links from other apps: #fish-tank-friends/goldfish. Ids never hold a
+// `/`, so a card link never matches a topic or a category.
 
 const readHash = () => decodeURIComponent(location.hash.slice(1))
 
@@ -65,6 +69,8 @@ export default function App() {
 
   const topic = findTopic(hash)
   if (topic) return <TopicPage key={topic.id} topic={topic} level={level} onLevel={pick} />
+  const cards = cardRoute(hash)
+  if (cards) return <CardsPage key={cards.page.id} page={cards.page} card={cards.card} level={level} onLevel={pick} />
   const category = CATEGORIES.find((c) => c.id === hash)
   if (category) return <CategoryPage category={category} level={level} />
   if (!asked) return <Welcome onPick={pick} />
@@ -220,6 +226,16 @@ function CategoryPage({ category, level }: { category: Category; level: Level })
           <Tile key={t.id} id={t.id} name={tileName(t)} level={level} topic style={{ background: category.tint, color: category.color }} />
         ))}
       </nav>
+      {/* Pages of picture cards (魚缸裡的朋友) come after the topics, as tiles like theirs. */}
+      {cardPagesIn(category.id).length > 0 && (
+        <nav className="card-pages" aria-label={`${category.name.zh}卡片 ${category.name.en} cards`}>
+          <div className="tiles">
+            {cardPagesIn(category.id).map((p) => (
+              <Tile key={p.id} id={p.id} name={p.title} level={level} topic style={{ background: category.tint, color: category.color }} />
+            ))}
+          </div>
+        </nav>
+      )}
     </main>
   )
 }

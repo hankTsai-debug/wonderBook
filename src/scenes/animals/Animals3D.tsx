@@ -15,11 +15,12 @@ import WorldHint from '../WorldHint.tsx'
 // African savanna a giraffe eats acacia leaves beside her calf. Across a strip of cold sea, where a
 // swarm of krill swims, lies an ice shelf of its own (penguins live far away, round Antarctica): an
 // emperor penguin dad keeps an egg warm on his feet beside the chicks, and a Weddell seal rests by its
-// breathing hole. Insects and krill are drawn much bigger than life, so a child can see them. While a
+// breathing hole. Insects and krill are drawn much bigger than life, so a child can see them. By the
+// pond, a home fish tank stands on a little wooden table, with bubbles rising in it. While a
 // finger or the mouse is on the picture, everything stops.
 
 const names = NAMES.animals
-const LIFT: Record<string, number> = { 'fly-eyes': 0.4, frog: 0.5, elephant: 0.5, penguin: 0.5, 'leopard-cat': 0.5, 'weddell-seal': 0.6, giraffe: 0.3 }
+const LIFT: Record<string, number> = { 'fish-tank': 0.4, 'fly-eyes': 0.4, frog: 0.5, elephant: 0.5, penguin: 0.5, 'leopard-cat': 0.5, 'weddell-seal': 0.6, giraffe: 0.3 }
 // The butterfly and the bees fly about; their bubbles sit on the plant and the hive they fly round.
 // The bear's bubble sits over the mother, not the tree; the krill swim under the water.
 const ANCHOR: Record<string, V3> = { butterfly: [0, 4.4, 0], honeybee: [0, 3.4, 0], 'black-bear': [0, 3.6, 0.3], krill: [0, 0.9, 0] }
@@ -79,7 +80,7 @@ function stones(points: [number, number][], r: number, seed: number): Place[] {
 
 /** Where the animals stand, so grass and stones keep clear of them. */
 const KEEP: Keep[] = [[-18.8, 0, 1.8], [-15, -5, 2.6], [-10.2, 3.6, 1.4], [-8.4, 1.2, 1.8], [4.2, -1.5, 3.4], [7.4, 0.7, 1.8], [10, -2, 1.8],
-  [11.5, -2.6, 1.2], [4.6, 6, 2.2], [7.6, 4.6, 2.2], [17, -1, 2.4], [21.4, -2.2, 1.6], [-20, -10, 1.6], [-9, -11, 1.6], [-14, -12, 1.6], [2, -7, 2.4]]
+  [11.5, -2.6, 1.2], [4.6, 6, 2.2], [7.6, 4.6, 2.2], [17, -1, 2.4], [21.4, -2.2, 1.6], [-20, -10, 1.6], [-9, -11, 1.6], [-14, -12, 1.6], [2, -7, 2.4], [-2.4, 6.2, 2]]
 const POND: Keep[] = Array.from({ length: 12 }, (_, i): Keep => [-5.5 + Math.cos((i / 12) * Math.PI * 2) * 3.4, Math.sin((i / 12) * Math.PI * 2) * 2.4, 3.1])
 const MEADOW_GRASS = blades(spread(70, 11, -23.6, -12.4, -19, 7.5, KEEP), 0.55, 3)
 const MEADOW_GRASS2 = blades(spread(50, 91, -23.6, -12.4, -19, 7.5, KEEP), 0.45, 9)
@@ -629,6 +630,8 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
   const calfNeck = useRef<Group>(null)
   const sealHead = useRef<Group>(null)
   const krill = useRef<(Group | null)[]>([])
+  const tankBubbles = useRef<(Mesh | null)[]>([])
+  const tankFish = useRef<Group>(null)
   const time = useRef(2)
 
   useFrame((_, dt) => {
@@ -694,6 +697,16 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       g.position.set(Math.cos(a) * r, -0.85 - (i % 4) * 0.12 + Math.sin(t * 2 + i) * 0.04, -2.6 + (i / 40) * 6 + Math.sin(a) * 0.35)
       g.rotation.y = -a - Math.PI / 2
     })
+    // In the fish tank, bubbles rise from the air stone and a goldfish swims to and fro.
+    tankBubbles.current.forEach((m, i) => {
+      if (!m) return
+      const k = still ? i / 6 : (t * 0.5 + i / 6) % 1
+      m.position.set(0.55 + (i % 2) * 0.05, 1.05 + k * 1.0, 0)
+    })
+    if (tankFish.current) {
+      tankFish.current.position.x = still ? 0 : Math.sin(t * 0.5) * 0.45
+      tankFish.current.rotation.y = still ? 0 : (Math.cos(t * 0.5) >= 0 ? 0 : Math.PI)
+    }
   })
 
   const s = (id: string, where: V3, children: ReactNode) => (
@@ -887,6 +900,22 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
             </group>
           ))}
         </group>
+      </group>)}
+
+      {/* a home fish tank on a little wooden table by the pond: gravel, a water plant, a goldfish and bubbles */}
+      {s('fish-tank', [-2.4, 0, 6.2], <group rotation-y={-0.25} scale={1.25}>
+        <B s={[2.2, 0.8, 1.1]} p={[0, 0, 0]} c="#A0703F" />
+        <B s={[2.0, 0.12, 0.95]} p={[0, 0.8, 0]} c="#CDBB98" />
+        <mesh position={[0, 1.42, 0]}><boxGeometry args={[1.96, 1.1, 0.92]} /><meshStandardMaterial color="#6FC3EA" transparent opacity={0.55} depthWrite={false} /></mesh>
+        <mesh position={[0, 1.5, 0]}><boxGeometry args={[2.04, 1.4, 1.0]} /><meshStandardMaterial color="#DDF3FF" transparent opacity={0.18} depthWrite={false} roughness={0.1} /></mesh>
+        <B s={[2.1, 0.1, 1.06]} p={[0, 2.2, 0]} c="#3B4252" />
+        {[-0.6, -0.45, -0.3].map((x, i) => <Rod key={x} p={[x, 1.35 + (i % 2) * 0.1, -0.1 + i * 0.1]} h={0.9 + (i % 2) * 0.2} r={0.04} c="#3E9A44" rz={(i - 1) * 0.15} />)}
+        <group ref={tankFish} position={[0, 1.45, 0.1]}>
+          <Egg s={[0.22, 0.14, 0.08]} c="#FF8A1F" />
+          <Point p={[-0.26, 0, 0]} h={0.16} r={0.1} c="#FFB347" rz={-Math.PI / 2} />
+        </group>
+        {Array.from({ length: 6 }, (_, i) => <mesh key={i} ref={(m) => { tankBubbles.current[i] = m }}><sphereGeometry args={[0.045, 10, 8]} /><meshStandardMaterial color="#FFFFFF" transparent opacity={0.8} /></mesh>)}
+        <B s={[0.16, 0.08, 0.1]} p={[0.55, 0.92, 0]} c="#8C96A0" />
       </group>)}
 
       {/* Asian forest: bamboo, ferns, broad-leaved trees, a shady tree and a mud pool */}
