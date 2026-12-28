@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { TOPICS, type Text } from './index.ts'
+import { US } from './textRules.ts'
 
 // House style for the children's text (Hank's batch 2 clean-up, 2026-12-21):
 // - Chinese uses 臺 (臺灣, 臺北), except in official names: 台灣高鐵 and 台北101.
@@ -14,7 +15,6 @@ const texts = (): { where: string; t: Text }[] => TOPICS.flatMap((topic) => [
   ...topic.quiz.answers.map((t, i) => ({ where: `${topic.id} answer ${i + 1}`, t })),
 ])
 
-const US = /\b(meters?|kilometers?|centimeters?|millimeters?|colors?|colored|colorful|vapor|centers?|gray|aluminum|neighbors?|favorite|behavior|harbor|fiber|liters?|flavor)\b/i
 
 describe('house style', () => {
   it('writes 臺灣 and 臺北 with 臺, except in official names', () => {

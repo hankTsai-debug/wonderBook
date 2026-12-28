@@ -19,6 +19,11 @@ const cardParts = (c: CardPage['cards'][number], level: Level) => [
 
 export const cardElementId = (cardId: string) => `card-${cardId}`
 
+// The card already read aloud in this history entry, kept in history.state (which Back and reload restore).
+const READ_KEY = 'wonderBookCardRead'
+const readHere = (): unknown => (history.state as Record<string, unknown> | null)?.[READ_KEY]
+const markRead = (cardId: string) => history.replaceState({ ...(history.state as object | null), [READ_KEY]: cardId }, '')
+
 export default function CardsPage({ page, card, level, onLevel }: { page: CardPage; card?: string; level: Level; onLevel: (l: Level) => void }) {
   const category = CATEGORIES.find((c) => c.id === page.category)!
   const [, setClipsLoaded] = useState(0)
@@ -31,20 +36,33 @@ export default function CardsPage({ page, card, level, onLevel }: { page: CardPa
       hush()
     }
   }, [])
-  // A link to one card brings it into view. App.tsx scrolls to the top on every new link first.
+  // A link to one card brings it into view and gives it the keyboard focus, so Tab goes on from it.
+  // App.tsx scrolls to the top on every new link first.
   useEffect(() => {
     if (!card) return
+    const el = document.getElementById(cardElementId(card))
+    if (!el) return
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-    document.getElementById(cardElementId(card))?.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' })
+    el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' })
+    el.focus({ preventScroll: true })
   }, [card])
-  // At 小小 (4–6) the linked card is read aloud as it opens, as a topic's fact is.
+  // At 小小 (4–6) the linked card is read aloud as it opens, as a topic's fact is: once per link
+  // followed. The history entry remembers that it was read, so going Back (or reloading) to it is quiet.
   const linked = page.cards.find((c) => c.id === card)
   const linkedIn = linked ? canSay(cardParts(linked, level)) : false
   useEffect(() => {
     setNudge(false)
-    if (level !== 'little' || !linked || !linkedIn) return
-    say(cardParts(linked, level), () => setNudge(true))
-    return hush
+    if (level !== 'little' || !linked || !linkedIn || readHere() === linked.id) return
+    // Started a moment later, so React's dev mode (which runs an effect, cleans it up and runs it
+    // again) still reads it once.
+    const start = setTimeout(() => {
+      markRead(linked.id)
+      say(cardParts(linked, level), () => setNudge(true))
+    })
+    return () => {
+      clearTimeout(start)
+      hush()
+    }
   }, [linked, level, linkedIn])
   const seeAlso = page.seeAlso.map(findTopic).filter((t) => t !== undefined)
 
@@ -64,7 +82,7 @@ export default function CardsPage({ page, card, level, onLevel }: { page: CardPa
           const parts = cardParts(c, level)
           const on = c.id === card
           return (
-            <article key={c.id} id={cardElementId(c.id)} className={on ? 'friend picked' : 'friend'} aria-labelledby={`${cardElementId(c.id)}-name`}
+            <article key={c.id} id={cardElementId(c.id)} tabIndex={-1} className={on ? 'friend picked' : 'friend'} aria-labelledby={`${cardElementId(c.id)}-name`}
               aria-current={on ? 'true' : undefined}>
               <FriendPicture id={c.id} />
               <div className="fact-head">

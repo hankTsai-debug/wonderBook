@@ -1,22 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { LEVELS, TOPICS, type Level } from './content/index.ts'
+import { enSentences, enWords, LIMITS, zhLength, zhSentences } from './content/textRules.ts'
 
 // A rough check that each level reads at its age. It counts sentences and sentence length only.
 // It cannot judge whether a word is too hard: a person still reads every level.
 // No open, grade-by-grade Chinese character list was found yet (see the research page), so there is
 // no character check.
 
-const LIMITS: Record<Level, { sentences: number; zhChars: number; enWords: number }> = {
-  little: { sentences: 1, zhChars: 16, enWords: 10 },
-  middle: { sentences: 2, zhChars: 24, enWords: 16 },
-  big: { sentences: 3, zhChars: 32, enWords: 24 },
-}
-
-const zhSentences = (s: string) => s.split(/[。！？]/).map((x) => x.trim()).filter(Boolean)
-// A full stop inside a number ("1.3") is not a sentence end, so only split before a space or the end.
-const enSentences = (s: string) => s.split(/[.!?](?:\s|$)/).map((x) => x.trim()).filter(Boolean)
-const zhLength = (s: string) => s.replace(/[\s，、「」（）()]/g, '').length
-const enWords = (s: string) => s.split(/\s+/).filter(Boolean).length
 
 describe('reading levels', () => {
   for (const topic of TOPICS) {

@@ -5,9 +5,11 @@ An animated encyclopedia for children aged 4–12, in Chinese and English. Part 
 
 Live: https://wonder-book-kids.pages.dev
 
-Nine categories, 105 topics: 人體 Body has sixteen; 天氣 Weather has twelve; 動物 Animals has eleven (twelve with 魚缸, 2026-12-28); 宇宙 Space has ten;
-恐龍 Dinosaurs has six; 海洋 Ocean has five; 物理 Physics and 地球 Earth have eleven each; 生活科技 How things
-work has twenty-three (Hank's choices, 2026-12-17 to 2026-12-21). Eleven topics started as questions from the "What If"
+Eleven categories, 165 topics (Hank's choices, 2026-12-17 to 2026-12-28; `src/content.test.ts` keeps the
+counts): 人體 Body has thirty-seven; 宇宙 Space has nineteen (nine on the shelf, ten inside 太空站, 火星 and
+火箭); 生活科技 How things work has twenty-seven (twenty on the shelf, seven inside 橋); 天氣 Weather has sixteen;
+動物 Animals has twelve; 地球 Earth has eleven; 海洋 Ocean and 物理 Physics have ten each; 蓋房子 Building things
+has nine; 廚房 Kitchen has eight; 恐龍 Dinosaurs has six. 動物 also has a page of nine picture cards, 魚缸裡的朋友. Eleven topics started as questions from the "What If"
 YouTube channel, rewritten calmly from NASA, NIH and museum sources; that channel's videos are not used. Only 太陽和行星 has a 3D scene too, to compare the two kinds of
 animation. The 生活科技 shelf page opens on a 3D street: each thing on it is a topic, and a child taps the thing
 or its bubble to open it. The tile list stays under the street. Under the road, cut open like a cake, are

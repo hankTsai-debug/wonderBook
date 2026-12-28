@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import type { SceneProps } from '../types.ts'
 
 // A home fish tank seen from the side, on a wooden stand, with a lamp on top and a filter in the
@@ -47,6 +48,25 @@ function Glow({ cx, cy, rx, ry, on, still }: { cx: number; cy: number; rx: numbe
   return (
     <motion.ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="#FFE066" initial={false}
       animate={{ opacity: on ? 0.4 : 0 }} transition={{ duration: still ? 0 : 0.5 }} />
+  )
+}
+
+/**
+ * The label at the top, on a pale backing as wide as its words: at night (the plant fact) the wall
+ * behind it turns navy, and dark text on navy could not be read.
+ */
+function Label({ text }: { text: string }) {
+  const ref = useRef<SVGTextElement>(null)
+  const [w, setW] = useState(0)
+  useLayoutEffect(() => {
+    // jsdom has no layout, so getBBox may be missing there.
+    setW(ref.current?.getBBox?.().width ?? 0)
+  }, [text])
+  return (
+    <g>
+      {w > 0 && <rect x={320 - w / 2 - 12} y={16} width={w + 24} height={30} rx={15} fill="#FFF8EC" />}
+      <text ref={ref} x="320" y="38" textAnchor="middle" className="label dark">{text}</text>
+    </g>
   )
 }
 
@@ -173,7 +193,7 @@ export default function FishTank({ focus, deeper = false }: SceneProps) {
         transition={plant && !still ? { duration: 9, times: day.times, repeat: Infinity } : { duration: 0.4 }} />
       <rect x={TANK.x} y={TANK.y} width={TANK.w} height={TANK.h} fill="none" stroke="#5A7A8A" strokeWidth="6" rx="4" />
       <path d={`M${TANK.x + 14} ${TANK.y + 14}v60`} stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" opacity="0.6" />
-      {label && <text x="320" y="38" textAnchor="middle" className="label dark">{label}</text>}
+      {label && <Label text={label} />}
     </svg>
   )
 }

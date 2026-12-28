@@ -1,23 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { CARD_PAGES, cardPagesIn, cardRoute, CATEGORIES, findTopic, LEVELS, TOPICS } from './index.ts'
+import { enSentences, enWords, LIMITS, US, zhLength, zhSentences } from './textRules.ts'
 
 // Pages of picture cards (魚缸裡的朋友 Fish-tank friends, Hank's text of 2026-12-28).
 
 // My Little Places links each of its fish-tank shop items to the card with the same id. These ids
 // must not change: that app's links depend on them.
 const SHOP_IDS = ['goldfish', 'guppy', 'angelfish', 'pufferfish', 'betta', 'shrimp', 'water-snail', 'crab', 'water-plant']
-
-// The same rough reading-level limits as src/readability.test.ts.
-const LIMITS = {
-  little: { sentences: 1, zhChars: 16, enWords: 10 },
-  middle: { sentences: 2, zhChars: 24, enWords: 16 },
-  big: { sentences: 3, zhChars: 32, enWords: 24 },
-}
-const zhSentences = (s: string) => s.split(/[。！？]/).map((x) => x.trim()).filter(Boolean)
-const enSentences = (s: string) => s.split(/[.!?](?:\s|$)/).map((x) => x.trim()).filter(Boolean)
-const zhLength = (s: string) => s.replace(/[\s，、「」（）()]/g, '').length
-const enWords = (s: string) => s.split(/\s+/).filter(Boolean).length
-const US = /\b(meters?|kilometers?|centimeters?|millimeters?|colors?|colored|colorful|vapor|centers?|gray|aluminum|neighbors?|favorite|behavior|harbor|fiber|liters?|flavor)\b/i
 
 describe('card pages', () => {
   it('gives every page an id no topic or category has, with no `/` in it', () => {

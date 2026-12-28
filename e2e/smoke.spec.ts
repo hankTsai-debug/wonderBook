@@ -1049,6 +1049,8 @@ test('a link to one card opens 魚缸裡的朋友 at that card, rings it, and a 
   await expect(crab).toHaveAttribute('aria-current', 'true')
   await expect(crab).toBeInViewport()
   await expect(page.locator('article.friend.picked')).toHaveCount(1)
+  // The card also gets the keyboard focus, so Tab goes on from it.
+  await expect(crab).toBeFocused()
   // A link opened before a level was picked uses 中.
   await expect(crab.getByText(/有些螃蟹有鰓也有肺/)).toBeVisible()
   // Another app's next link, in the same tab.
@@ -1056,6 +1058,7 @@ test('a link to one card opens 魚缸裡的朋友 at that card, rings it, and a 
   const goldfish = page.locator('#card-goldfish')
   await expect(goldfish).toHaveClass(/picked/)
   await expect(goldfish).toBeInViewport()
+  await expect(goldfish).toBeFocused()
   await expect(crab).not.toHaveClass(/picked/)
   // An unknown card still opens the page; a bare page link rings nothing.
   await page.goto('/#fish-tank-friends/unicorn')
@@ -1065,4 +1068,28 @@ test('a link to one card opens 魚缸裡的朋友 at that card, rings it, and a 
   await page.goto('/#fish-tank')
   await expect(page.getByRole('heading', { name: /魚缸怎麼讓魚活下來？/ })).toBeVisible()
   expect(errors).toEqual([])
+})
+
+test('at 小小 a card link is read aloud once: going Back or Forward to it is quiet', async ({ page }) => {
+  const clips: string[] = []
+  page.on('request', (r) => { if (/\/voice\/\w+\.mp3$/.test(r.url())) clips.push(r.url()) })
+  await page.goto('/')
+  await page.getByRole('button', { name: /小小 Little/ }).click()
+  await page.evaluate(() => { location.hash = 'fish-tank-friends/crab' })
+  await expect(page.locator('#card-crab')).toHaveClass(/picked/)
+  await expect.poll(() => clips.length).toBeGreaterThan(0)
+  await page.evaluate(() => { location.hash = 'fish-tank-friends/goldfish' })
+  await expect(page.locator('#card-goldfish')).toHaveClass(/picked/)
+  await expect.poll(() => clips.length).toBeGreaterThan(1)
+  const heard = clips.length
+  // Back to the crab, then Forward to the goldfish: both were read already.
+  await page.goBack()
+  await expect(page.locator('#card-crab')).toHaveClass(/picked/)
+  await page.goForward()
+  await expect(page.locator('#card-goldfish')).toHaveClass(/picked/)
+  await page.waitForTimeout(1500)
+  expect(clips.length).toBe(heard)
+  // A link followed again is a new visit, and is read again.
+  await page.evaluate(() => { location.hash = 'fish-tank-friends/crab' })
+  await expect.poll(() => clips.length).toBeGreaterThan(heard)
 })
