@@ -374,7 +374,8 @@ test('in the body world, after a click turns the camera, the names follow what i
 
 test('a finger has no hover: a tap shows no white name bubble and lights no bubble', async ({ browser }) => {
   // An iPad: big enough for bubbles, with touch.
-  const context = await browser.newContext({ baseURL: 'http://localhost:5317', viewport: { width: 820, height: 1180 }, hasTouch: true, isMobile: true })
+  // The project's baseURL, so the test follows the port set in playwright.config.ts.
+  const context = await browser.newContext({ baseURL: test.info().project.use.baseURL, viewport: { width: 820, height: 1180 }, hasTouch: true, isMobile: true })
   const page = await context.newPage()
   await page.addInitScript(() => { sessionStorage.setItem('glint:body', '1'); sessionStorage.setItem('glint:space', '1') })
   await page.goto('/#body')
