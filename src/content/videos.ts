@@ -456,6 +456,19 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
   "krill": {
     en: { id: "QruXk_u5eDs", title: "Life of Krill", channel: "@AusAntarctic", seconds: 116 },
   },
+  // 2026-12-29: chosen from title, channel and description (oEmbed 200, family-safe, embeddable).
+  "giant-panda": {
+    en: { id: "yxY6Rju7YZ0", title: "Life Of Panda - The Dr. Binocs Show | Best Learning Videos For Kids | Peekaboo Kidz", channel: "Peekaboo Kidz", seconds: 307 },
+    zh: { id: "nlmcaTLFlvY", title: "101動物教室：大貓熊兩三事《國家地理》雜誌", channel: "國家地理雜誌 National Geographic Magazine", seconds: 267 },
+  },
+  "red-kangaroo": {
+    en: { id: "4s0Ewd3pG4s", title: "Why Do Kangaroos Have Pouches? | Animal Science for Kids", channel: "SciShow Kids", seconds: 224 },
+    zh: { id: "vmLbbCRJjfQ", title: "袋鼠知多少？《國家地理》雜誌", channel: "國家地理雜誌 National Geographic Magazine", seconds: 192 },
+  },
+  // Koala zh: the 國家地理 video was dropped in review (2026-12-29): it ends with a forest fire and an injured koala.
+  "koala": {
+    en: { id: "vB6QfskliAg", title: "Baby Koalas at the San Diego Zoo", channel: "San Diego Zoo Kids", seconds: 74 },
+  },
   "stomach": {
     en: { id: "VwrsL-lCZYo", title: "How the Digestive System Works", channel: "Nemours KidsHealth", seconds: 308 },
     zh: { id: "bkBqAsejofg", title: "2024年9月號成長版【自然大發現】消化", channel: "巧虎TV（台灣巧連智官方頻道）", seconds: 252 },

@@ -5,8 +5,9 @@ import { type ReactNode, type RefObject, useEffect, useMemo, useRef } from 'reac
 import { AdditiveBlending, BufferAttribute, Color, Euler, ExtrudeGeometry, type Group, type InstancedMesh, Matrix4, type Mesh, Object3D, PlaneGeometry, type PointsMaterial, Quaternion, Shape, SphereGeometry, Vector3 } from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { NAMES } from '../worldNames.ts'
-import { BubbleLinks, Bubbles, Egg, Eye, FROND, type Pins, Point, Rod, Spot, useHold, type V3, Glints } from '../world3d.tsx'
+import { BubbleLinks, Bubbles, Egg, Eye, FROND, type Pins, Point, Rod, Shine, Spot, useHold, type V3, Glints } from '../world3d.tsx'
 import WorldHint from '../WorldHint.tsx'
+import { Chick, Krill, Penguin, Seal } from './polar3d.tsx'
 
 // 海洋 shelf page: the sea cut open like a fish tank, from a sunny reef by an island down to the dark
 // deep. Each animal is a topic: the coral reef with a clownfish in its anemone, a sea turtle, a
@@ -14,8 +15,14 @@ import WorldHint from '../WorldHint.tsx'
 // seabed, a blue whale and an anglerfish with its glowing lure in the deep. Scenery that is not a topic
 // fills the sea (Hank's O1, 2026-12-26): a kelp forest, rocks and patches of darker sand, a school of
 // small fish that turns together, a few loose fish, waves on the surface, a seabird, and specks of
-// living light in the deep. The animals swim slowly; while a finger or the mouse is on the picture they
-// stop, so a small child can tap a bubble. The water gets darker the deeper it goes.
+// living light in the deep. A red-and-white ball rides the waves (海浪). At the right end, far from the
+// warm island, the top of the sea is an Antarctic corner (Hank, 2026-12-29): the water there turns a
+// paler, colder blue (the only sign that it is cold and far away), sea ice floats on the surface by an
+// iceberg, and snow falls. On the ice an emperor penguin dad keeps an egg on his feet beside two chicks,
+// a Weddell seal rests by its breathing hole while a friend pops up in it, and a swarm of krill, drawn
+// much bigger than life, swims under the ice. The anglerfish keeps the deep below. The animals swim
+// slowly; while a finger or the mouse is on the picture they stop, so a small child can tap a bubble.
+// The water gets darker the deeper it goes.
 
 const names = NAMES.ocean
 
@@ -36,10 +43,36 @@ const FOLLOW = new Set(['sea-turtle', 'shark', 'blue-whale', 'dolphin', 'jellyfi
 const LIFT: Record<string, number> = {
   'coral-reef': 0.6, 'sea-turtle': 0.5, shark: 0.5, octopus: 0.4, 'blue-whale': 0.6,
   jellyfish: 0.5, clownfish: 0.5, dolphin: 0.6, seahorse: 0.4, anglerfish: 0.5, waves: 0.6,
+  penguin: 0.5, 'weddell-seal': 0.6,
 }
+// The krill swim about under the ice; their bubble points at the top of the swarm.
+const ANCHOR: Record<string, V3> = { krill: [0, 0.6, 0] }
 const DEEP = -26
 // Where the 海浪 ball floats on the surface: between the island and the dolphin's leaps.
 const BUOY: V3 = [-6, 0, 3]
+// The Antarctic corner: the cold water fades in from COLD_FROM to COLD_FULL, and the sea ice floats at ICE.
+const COLD_FROM = 16
+const COLD_FULL = 24
+const ICE: V3 = [26.5, 0.35, 0]
+
+/** The cold corner's paler water: a see-through sheet laid over a wall, clearest near the surface and
+ * fading out downwards (to COLD_DOWN) and, on a wall along the sea, towards the warm side. */
+const COLD_DOWN = -15
+function coldWater(w: number, x0: number, along: boolean, most: number) {
+  const g = new PlaneGeometry(w, -COLD_DOWN, 8, 6)
+  const pos = g.getAttribute('position'), c = new Color('#D9F3FF')
+  const col: number[] = []
+  for (let i = 0; i < pos.count; i++) {
+    const x = x0 + pos.getX(i) + w / 2, y = pos.getY(i) + COLD_DOWN / 2
+    const sideways = along ? Math.min(1, Math.max(0, (x - COLD_FROM) / (COLD_FULL - COLD_FROM))) : 1
+    col.push(c.r, c.g, c.b, most * sideways * (1 - y / COLD_DOWN))
+  }
+  g.setAttribute('color', new BufferAttribute(new Float32Array(col), 4))
+  return g
+}
+const COLD_BACK = coldWater(34 - COLD_FROM, COLD_FROM, true, 0.75)
+const COLD_SIDE = coldWater(14, 0, false, 0.75)
+const COLD_FRONT = coldWater(34 - COLD_FROM, COLD_FROM, true, 0.22)
 
 /** A wall of water, light blue at the top and dark blue at the bottom. */
 function WaterWall({ w, at, ry = 0 }: { w: number; at: V3; ry?: number }) {
@@ -346,6 +379,11 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
   const bird = useRef<Group>(null)
   const birdWings = useRef<(Group | null)[]>([])
   const specks = useRef<PointsMaterial>(null)
+  const flippers2 = useRef<(Group | null)[]>([])
+  const chicks = useRef<(Group | null)[]>([])
+  const sealHead = useRef<Group>(null)
+  const krill = useRef<(Group | null)[]>([])
+  const snow = useRef<(Mesh | null)[]>([])
   const dummy = useMemo(() => new Object3D(), [])
   const time = useRef(6)
 
@@ -427,6 +465,24 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       buoy.current.position.set(BUOY[0] + Math.sin(k) * 0.12, 0.15 + (still ? 0 : Math.sin(BUOY[0] * 0.5 + t * 1.4) * 0.12 + Math.sin(BUOY[2] * 0.9 + t) * 0.06), BUOY[2])
     }
     if (specks.current) specks.current.opacity = still ? 0.6 : 0.45 + Math.sin(t * 1.5) * 0.25
+    // The Antarctic corner: the penguin dad lifts his flippers, the chicks wobble, the seal's friend
+    // bobs up in the breathing hole, the krill swim round together under the ice, and snow falls.
+    flippers2.current.forEach((g, i) => { if (g) g.rotation.z = (i ? -1 : 1) * (still ? 0 : Math.max(0, Math.sin(t * 0.9)) * 0.4) })
+    chicks.current.forEach((g, i) => { if (g) g.rotation.z = still ? 0 : Math.sin(t * 2 + i * 1.7) * 0.08 })
+    if (sealHead.current) sealHead.current.position.y = still ? 0 : Math.max(0, Math.sin(t * 0.9)) * 0.35 - 0.2
+    krill.current.forEach((g, i) => {
+      if (!g) return
+      const a = t * 0.5 + (i % 10) * 0.63
+      const r = 1.2 + (i % 4) * 0.45
+      g.position.set(Math.cos(a) * r * 1.5, -(i % 5) * 0.3 + Math.sin(t * 2 + i) * 0.06, Math.sin(a) * r * 0.8)
+      g.rotation.y = -a - Math.PI / 2
+    })
+    snow.current.forEach((m, i) => {
+      if (!m) return
+      const k = (t * 0.1 + i * 0.071) % 1
+      m.position.set(21 + ((i * 37) % 13) + Math.sin(t + i) * 0.3, 9 - k * 9, -6 + ((i * 53) % 12))
+      m.visible = !still
+    })
   })
 
   const s = (id: string, where: V3, children: ReactNode) => (
@@ -600,10 +656,57 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
         <mesh position={[-0.2, 1.9, 0]} scale={[0.9, 1.6, 0.6]}><sphereGeometry args={[1, 10, 8]} /><meshBasicMaterial transparent opacity={0} depthWrite={false} /></mesh>
       </>)}
 
+      {/* the Antarctic corner: paler, colder water on the walls, sea ice, an iceberg and falling snow */}
+      <mesh geometry={COLD_BACK} position={[(34 + COLD_FROM) / 2, COLD_DOWN / 2, -6.95]}><meshBasicMaterial vertexColors transparent depthWrite={false} /></mesh>
+      <mesh geometry={COLD_SIDE} position={[33.95, COLD_DOWN / 2, 0]} rotation-y={-Math.PI / 2}><meshBasicMaterial vertexColors transparent depthWrite={false} /></mesh>
+      <mesh geometry={COLD_FRONT} position={[(34 + COLD_FROM) / 2, COLD_DOWN / 2, 6.95]}><meshBasicMaterial vertexColors transparent depthWrite={false} /></mesh>
+      <group position={ICE}>
+        <mesh position={[0, -0.5, 0]} scale={[6.6, 1, 4.6]}><cylinderGeometry args={[1, 0.9, 1, 9]} /><meshStandardMaterial color="#F6FCFF" emissive="#A9D4EC" emissiveIntensity={0.45} flatShading /></mesh>
+        <mesh position={[0, -1.05, 0]} scale={[6.1, 0.3, 4.2]}><cylinderGeometry args={[0.9, 0.7, 1, 9]} /><meshStandardMaterial color="#BFE2F4" flatShading /></mesh>
+        {[[-1, -2.8, 1.2], [5, -2.2, 1], [1.2, 3.2, 0.8]].map(([x, z, k], i) => (
+          <mesh key={`d${x}`} position={[x, 0, z]} rotation-y={i} scale={[1.4 * k, 0.4 * k, k]}><sphereGeometry args={[1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
+        ))}
+      </group>
+      {/* an iceberg at the back: most of it is under the water */}
+      <group position={[32, 0, -4.8]}>
+        <mesh position={[0, 1.3, 0]} rotation-y={0.4}><cylinderGeometry args={[1.3, 2, 2.6, 6]} /><meshStandardMaterial color="#E4F4FF" flatShading /></mesh>
+        <mesh position={[0.3, 3.2, 0]} rotation-y={0.9}><coneGeometry args={[1.3, 1.4, 6]} /><meshStandardMaterial color="#F2FAFF" flatShading /></mesh>
+        <mesh position={[0, -2.6, 0]} rotation-y={0.2}><cylinderGeometry args={[2.2, 1.1, 5.2, 6]} /><meshStandardMaterial color="#A9D8EF" flatShading /></mesh>
+      </group>
+      {Array.from({ length: 30 }, (_, i) => <mesh key={`snow${i}`} ref={(m) => { snow.current[i] = m }}><sphereGeometry args={[0.08, 8, 6]} /><meshBasicMaterial color="#FFFFFF" /></mesh>)}
+
+      {/* an emperor penguin dad with the egg on his feet, a mum, and two chicks huddled close */}
+      {s('penguin', [ICE[0] + 3.6, ICE[1], -0.4], <group scale={1.15}>
+        <group rotation-y={-0.2}><Penguin flippers={flippers2} egg /></group>
+        <group position={[-1.6, 0, -1]} rotation-y={0.4}><Penguin k={0.95} /></group>
+        {[[1.4, 0.8], [2.2, 0.1]].map(([x, z], i) => (
+          <group key={i} ref={(g) => { chicks.current[i] = g }} position={[x, 0, z]} rotation-y={-0.4 - i * 0.2}><Chick /></group>
+        ))}
+      </group>)}
+
+      {/* a Weddell seal rests by its breathing hole in the ice; a friend pops up through it for air */}
+      {s('weddell-seal', [ICE[0] - 4.6, ICE[1], 1.2], <group scale={1.3}>
+        <Seal />
+        <mesh rotation-x={-Math.PI / 2} position={[0.2, 0.02, 1.6]}><circleGeometry args={[0.6, 32]} /><meshStandardMaterial color="#1F5F98" /></mesh>
+        <mesh rotation-x={-Math.PI / 2} position={[0.2, 0.015, 1.6]}><ringGeometry args={[0.6, 0.75, 32]} /><meshStandardMaterial color="#CFE6F5" /></mesh>
+        <group ref={sealHead} position={[0.2, 0, 1.6]}>
+          <mesh position={[0, 0.18, 0]}><sphereGeometry args={[0.3, 20, 16]} /><meshStandardMaterial color="#5E6773" /></mesh>
+          <Egg s={[0.12, 0.1, 0.14]} p={[0.06, 0.14, 0.24]} c="#8A929C" />
+          {[1, -1].map((side) => <mesh key={side} position={[side * 0.12, 0.27, 0.22]}><sphereGeometry args={[0.05, 14, 10]} /><meshStandardMaterial color="#111111" roughness={0.15} /></mesh>)}
+          {[1, -1].map((side) => <Shine key={`s${side}`} p={[side * 0.12 + 0.012, 0.29, 0.265]} r={0.013} />)}
+          {[1, -1].map((side) => [-0.02, 0.02].map((d) => <Rod key={`w${side}${d}`} p={[side * 0.14, 0.13 + d, 0.33]} h={0.2} r={0.004} c="#E6E9ED" rz={Math.PI / 2} ry={side * -0.4} />))}
+        </group>
+      </group>)}
+
+      {/* a swarm of Antarctic krill under the ice: the penguins' and seals' food */}
+      {s('krill', [ICE[0], -4.6, 1], <>
+        {Array.from({ length: 50 }, (_, i) => <group key={i} ref={(g) => { krill.current[i] = g }} scale={2}><Krill /></group>)}
+      </>)}
+
       {/* the anglerfish waits in the dark deep with its glowing lure */}
       {s('anglerfish', [28.5, -21.4, 1.5], <group rotation-y={Math.PI} scale={1.5}><Angler lure={lure} /></group>)}
 
-      <Bubbles spots={spots} live={live} pins={pins} lift={LIFT} follow={FOLLOW} />
+      <Bubbles spots={spots} live={live} pins={pins} lift={LIFT} anchor={ANCHOR} follow={FOLLOW} />
     </>
   )
 }

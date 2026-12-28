@@ -9,6 +9,12 @@ const WAVES_OCEAN_EXPLORER = 'https://oceanexplorer.noaa.gov/facts/waves.html'
 // The safety tip's answer comes from the NWS: "Only swim at a beach with lifeguards."
 export const RIP_CURRENT_NWS = 'https://www.weather.gov/safety/ripcurrent'
 
+// 皇帝企鵝, 威德爾海豹 and 磷蝦 moved here from 動物 (Hank, 2026-12-29), with their sources unchanged.
+const PENGUIN = 'https://kids.nationalgeographic.com/animals/birds/facts/emperor-penguin'
+const WEDDELL_SEAL = 'https://www.antarctica.gov.au/about-antarctica/animals/seals/weddell-seal/'
+const PENGUIN_AAD = 'https://www.antarctica.gov.au/about-antarctica/animals/penguins/emperor-penguin/'
+const KRILL = 'https://www.antarctica.gov.au/about-antarctica/animals/krill/'
+
 export const TOPICS: Topic[] = [
   {
     id: 'blue-whale',
@@ -680,6 +686,168 @@ export const TOPICS: Topic[] = [
       ],
       correct: 0,
       tip: true,
+    },
+  },
+  {
+    id: 'penguin',
+    category: 'ocean',
+    title: { zh: '皇帝企鵝', en: 'The emperor penguin' },
+    scene: 'penguin',
+    facts: [
+      {
+        focus: 'home',
+        source: PENGUIN,
+        text: {
+          little: { zh: '皇帝企鵝是不會飛的鳥。', en: 'Emperor penguins are birds that cannot fly.' },
+          middle: { zh: '皇帝企鵝是不會飛的鳥。牠們一輩子都住在南極的冰上和海裡。', en: 'Emperor penguins are birds that cannot fly. They spend their whole lives on Antarctic ice and in its waters.' },
+          big: {
+            zh: '皇帝企鵝是不會飛的鳥，一輩子都住在南極的冰上和海裡。牠們最重大約 40 公斤。',
+            en: 'Emperor penguins are flightless birds that spend their whole lives on Antarctic ice and in its waters. They can weigh up to about 40 kilograms (88 pounds).',
+          },
+        },
+      },
+      {
+        focus: 'egg',
+        source: PENGUIN,
+        text: {
+          little: { zh: '企鵝爸爸把蛋放在腳上。', en: 'The penguin dad keeps the egg on his feet.' },
+          middle: { zh: '企鵝媽媽只生一顆蛋，就離開去海裡。爸爸把蛋放在腳上，保持溫暖。', en: 'The mother lays just one egg, then leaves for the sea. The father keeps it warm on his feet.' },
+          big: {
+            zh: '企鵝媽媽只生一顆蛋，然後就離開。爸爸把蛋放在腳上，用溫暖的育兒袋蓋住。牠在寒風和暴風雪中站了大約 65 天。',
+            en: 'The mother lays one egg, then leaves. The father balances it on his feet under a warm, feathered pouch. He stands for about 65 days through icy winds and storms.',
+          },
+        },
+      },
+      {
+        focus: 'chicks',
+        source: PENGUIN,
+        text: {
+          little: { zh: '小企鵝會聚在一起。', en: 'Penguin chicks stay together in groups.' },
+          middle: { zh: '爸媽去海裡抓魚時，小企鵝會聚成一群。這群小企鵝叫做「托兒所」。', en: 'When parents go fishing, the chicks wait together in a group. The group is called a crèche.' },
+          big: {
+            zh: '爸媽去抓魚時，小企鵝會聚成一群，叫做「托兒所」。到了 12 月，南極的冰開始裂開，海水離得更近。這時小企鵝已經長大，可以自己下海抓魚。',
+            en: 'While parents fish, chicks gather in groups called crèches. By December, the Antarctic ice starts to break up and open water comes closer. Then the chicks are old enough to swim and fish for themselves.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'egg',
+      source: PENGUIN_AAD,
+      text: {
+        zh: '爸爸孵蛋時會擠在一起取暖，很冷時每平方公尺能擠進 10 隻。擠在一起最多能少流失一半的熱，中間最暖可到 24 度。牠們會輪流從吹風的外圍，走到溫暖的中間。',
+        en: 'While keeping their eggs warm in very cold weather, the fathers huddle, up to 10 penguins in every square metre. Huddling cuts heat loss by up to half, and the inside can reach 24 °C. They take turns moving from the windy edge to the warm centre.',
+      },
+    },
+    quiz: {
+      question: { zh: '誰把企鵝蛋放在腳上保暖？', en: 'Which parent keeps the egg warm on its feet?' },
+      answers: [
+        { zh: '企鵝媽媽', en: 'The mother' },
+        { zh: '企鵝爸爸', en: 'The father' },
+      ],
+      correct: 1,
+    },
+  },
+  {
+    id: 'weddell-seal',
+    category: 'ocean',
+    title: { zh: '威德爾海豹', en: 'The Weddell seal' },
+    scene: 'weddell-seal',
+    facts: [
+      {
+        focus: 'home',
+        source: WEDDELL_SEAL,
+        text: {
+          little: { zh: '威德爾海豹住在南極的海冰下。', en: 'Weddell seals live under the Antarctic sea ice.' },
+          middle: { zh: '威德爾海豹是住在最南邊的哺乳動物。牠們大部分時間待在海冰下面。', en: 'Weddell seals are the mammals that live farthest south. They spend much of their time under the sea ice.' },
+          big: { zh: '威德爾海豹是住在最南邊的哺乳動物。大人大約 3 公尺長，重 400 到 500 公斤。牠們會爬上冰面休息，也在冰上生寶寶。', en: 'Weddell seals are the mammals that live farthest south. Adults are about 3 metres long and weigh 400 to 500 kilograms. They climb onto the ice to rest and to have their pups.' },
+        },
+      },
+      {
+        focus: 'holes',
+        source: WEDDELL_SEAL,
+        text: {
+          little: { zh: '海豹用牙齒在冰上磨出洞。', en: 'Seals use their teeth to scrape holes in the ice.' },
+          middle: { zh: '海豹要呼吸空氣，可是冬天海面會結冰。牠用牙齒把冰磨開，留一個呼吸洞。', en: 'Seals breathe air, but the sea freezes over in winter. A Weddell seal scrapes the ice with its teeth to keep a breathing hole open.' },
+          big: { zh: '冬天時，冰上的裂縫都結冰了。威德爾海豹用前面的牙齒把新冰磨開，保持呼吸洞。磨久了，牙齒會越來越短。', en: 'In winter, the cracks in the ice freeze over. Weddell seals scrape the new ice with their front teeth to keep breathing holes open. Over time, this wears their teeth down.' },
+        },
+      },
+      {
+        focus: 'dive',
+        source: WEDDELL_SEAL,
+        text: {
+          little: { zh: '海豹可以在水裡待很久。', en: 'Weddell seals can stay underwater a long time.' },
+          middle: { zh: '威德爾海豹很會潛水。牠可以在水下待 45 分鐘。', en: 'Weddell seals are great divers. They can stay underwater for up to 45 minutes.' },
+          big: { zh: '威德爾海豹可以在水下待 45 分鐘，潛到 720 公尺深。牠們吃魚、魷魚和章魚。在黑暗的冬天，牠們還是找得到呼吸洞！', en: 'Weddell seals can stay underwater for up to 45 minutes and dive 720 metres deep. They eat fish, squid and octopus. Even in the dark winter, they find their way back to their breathing holes!' },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'home',
+      source: WEDDELL_SEAL,
+      text: {
+        zh: '威德爾海豹寶寶出生時重 25 到 30 公斤。媽媽照顧牠 6 個星期，牠就長到 110 到 140 公斤。寶寶才 1 週大，就開始學游泳了。',
+        en: 'A Weddell seal pup weighs 25 to 30 kilograms at birth. After 6 weeks of its mother\'s care, it has grown to 110 to 140 kilograms. Pups start learning to swim at just one week old.',
+      },
+    },
+    quiz: {
+      question: { zh: '威德爾海豹用什麼把冰打開？', en: 'What does a Weddell seal use to open the ice?' },
+      answers: [
+        { zh: '牙齒', en: 'Its teeth' },
+        { zh: '尾巴', en: 'Its tail' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'krill',
+    category: 'ocean',
+    title: { zh: '南極磷蝦', en: 'Antarctic krill' },
+    scene: 'krill',
+    facts: [
+      {
+        focus: 'body',
+        source: KRILL,
+        text: {
+          little: { zh: '磷蝦是小小的、像蝦子的動物。', en: 'Krill are tiny animals that look like shrimp.' },
+          middle: { zh: '南極磷蝦大約 6 公分長，看起來像小蝦子。牠的身體幾乎是透明的，帶一點紅色。', en: 'Antarctic krill are about 6 centimetres long and look like small prawns. Their bodies are almost see-through, with a red tinge.' },
+          big: { zh: '南極磷蝦大約 6 公分長，看起來像小蝦子。身體幾乎透明，帶一點紅色，還有大大的黑眼睛。吃了很多海裡的小植物後，肚子常常是綠色的！', en: 'Antarctic krill are about 6 centimetres long and look like small prawns. They are almost see-through, with a red tinge and large black eyes. After eating lots of tiny ocean plants, their gut often looks green!' },
+        },
+      },
+      {
+        focus: 'swarm',
+        source: KRILL,
+        text: {
+          little: { zh: '磷蝦會一大群一起游。', en: 'Krill swim together in huge groups.' },
+          middle: { zh: '磷蝦會聚成很大的一群。多到可以把海水染成紅棕色！', en: 'Krill gather in huge swarms. There can be so many that they turn the sea reddish-brown!' },
+          big: { zh: '南極磷蝦會聚成很大的一群。在一立方公尺的海水裡，最多可以有 3 萬隻！南極海裡的磷蝦，加起來大約重 4 億公噸。', en: 'Antarctic krill gather in huge swarms. One cubic metre of sea can hold up to 30,000 of them! Together, the krill in the Southern Ocean weigh about 400 million tonnes.' },
+        },
+      },
+      {
+        focus: 'food',
+        source: KRILL,
+        text: {
+          little: { zh: '很多南極動物都吃磷蝦。', en: 'Many Antarctic animals eat krill.' },
+          middle: { zh: '磷蝦吃海裡很小的植物。海豹、鯨魚和海鳥，都要靠磷蝦生活。', en: 'Krill eat tiny ocean plants. Seals, whales and seabirds all depend on krill.' },
+          big: { zh: '磷蝦吃海裡很小的植物，冬天也吃海冰下面的藻類。南極大部分的大型動物，像海豹、鯨魚、海鳥和魷魚，都要靠磷蝦生活。所以磷蝦是南極很重要的食物。', en: 'Krill eat tiny ocean plants, and in winter they eat algae under the sea ice. Most large Antarctic animals, like seals, whales, seabirds and squid, depend on krill. That makes krill a key food in Antarctica.' },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'food',
+      source: KRILL,
+      text: {
+        zh: '南極的冬天食物很少，但磷蝦能撐大約 200 天不吃東西。牠們會一次次脫殼讓身體變小，把自己身體裡的蛋白質當成燃料。',
+        en: 'In the Antarctic winter, food is scarce, but krill can survive about 200 days without eating. They moult and shrink their bodies, using their own body protein as fuel.',
+      },
+    },
+    quiz: {
+      question: { zh: '一大群磷蝦可以把海水變成什麼顏色？', en: 'What colour can a huge krill swarm turn the sea?' },
+      answers: [
+        { zh: '紅棕色', en: 'Reddish-brown' },
+        { zh: '紫色', en: 'Purple' },
+      ],
+      correct: 0,
     },
   },
 ]

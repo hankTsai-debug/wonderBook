@@ -3,7 +3,6 @@ import type { Topic } from './types.ts'
 const MONARCH = 'https://kids.nationalgeographic.com/animals/invertebrates/facts/monarch-butterfly'
 const HONEYBEE = 'https://kids.nationalgeographic.com/animals/invertebrates/facts/honeybee'
 const ELEPHANT = 'https://nationalzoo.si.edu/animals/asian-elephant'
-const PENGUIN = 'https://kids.nationalgeographic.com/animals/birds/facts/emperor-penguin'
 const FROG = 'https://www.nps.gov/upde/learn/nature/frogs-and-toads.htm'
 const FLY_EYES_ABER = 'https://www.aber.ac.uk/en/news/archive/2025/09/title-284247-en.html'
 const FLY_EYES_AIP = 'https://publishing.aip.org/publications/latest-content/pesky-insect-inspires-practical-technology/'
@@ -13,16 +12,28 @@ const BEAR = 'https://zoo.kcg.gov.tw/zh-tw/animal/17/'
 const LEOPARD_CAT = 'https://www.moa.gov.tw/ws.php?id=2508352'
 const LEOPARD_CAT_ZOO = 'https://www-ws.gov.taipei/001/Upload/432/relfile/57289/8446574/208fb4a9-91a5-4692-ac3b-4fe1edeb1936.pdf'
 const GIRAFFE = 'https://animals.sandiegozoo.org/animals/giraffe'
-const WEDDELL_SEAL = 'https://www.antarctica.gov.au/about-antarctica/animals/seals/weddell-seal/'
-const PENGUIN_AAD = 'https://www.antarctica.gov.au/about-antarctica/animals/penguins/emperor-penguin/'
 // Taipei Zoo's answer sheet for 臺灣黑熊: largest land carnivore, and its numbers show forest health.
 const BEAR_ZOO_SHEET = 'https://www-ws.gov.taipei/001/Upload/432/relfile/57289/8446574/c8733302-1d55-4910-820a-6f5bb71df965.pdf'
-const KRILL = 'https://www.antarctica.gov.au/about-antarctica/animals/krill/'
 // 魚缸 (Hank approved the text on 2026-12-28): pond aeration from Clemson Extension, photosynthesis from
 // UF IFAS, and the helpful bacteria and water changes from RSPCA Australia's knowledge base.
 const TANK_AIR = 'https://www.clemson.edu/extension/water/stormwater-ponds/problem-solving/aeration-circulation.html'
 const TANK_PLANTS = 'https://plants.ifas.ufl.edu/overview-of-florida-waters/water-quality/photosynthesis/'
 const TANK_WATER = 'https://kb.rspca.org.au/knowledge-base/why-is-water-quality-important-when-setting-up-a-fish-aquarium/'
+// 大貓熊, 紅袋鼠 and 無尾熊 (Hank, 2026-12-29). Every claim was checked on its page on 2026-12-29.
+// Smithsonian's National Zoo, giant panda.
+const PANDA = 'https://nationalzoo.si.edu/animals/giant-panda'
+// 臺北市立動物園 press release 〈大貓熊寶寶-乳名圓仔〉, 2013-07-10 (102-07-10). Taiwan link.
+const PANDA_TAIPEI = 'https://www.zoo.gov.taipei/News_Content.aspx?n=BD065B2FA7782989&sms=72544237BBE4C5F6&s=C4394C76364D2A5C'
+// UNSW newsroom, 2014-07: on the Biology Letters study (Colorado Boulder, Simon Fraser, UNSW's Terry Dawson).
+const KANGAROO_TAIL = 'https://www.unsw.edu.au/newsroom/news/2014/07/kangaroos-use-tail-as-fifth-leg'
+// Australian Museum, red kangaroo.
+const KANGAROO_AM = 'https://australian.museum/learn/animals/mammals/red-kangaroo/'
+// San Diego Zoo Wildlife Alliance, kangaroo and wallaby.
+const KANGAROO_SDZ = 'https://animals.sandiegozoo.org/animals/kangaroo-and-wallaby'
+// San Diego Zoo Wildlife Alliance, koala.
+const KOALA = 'https://animals.sandiegozoo.org/animals/koala'
+// 臺北市立動物園 press release 〈無尾熊VS大貓熊-圓仔成長迅速〉, 2013-07-23 (102-07-23). Taiwan link.
+const KOALA_TAIPEI = 'https://www.zoo.gov.taipei/News_Content.aspx?n=BD065B2FA7782989&sms=72544237BBE4C5F6&s=4CF9F3DE68CC61DA'
 
 export const TOPICS: Topic[] = [
   {
@@ -209,66 +220,6 @@ export const TOPICS: Topic[] = [
         { zh: '趕走小鳥', en: 'To scare away birds' },
       ],
       correct: 0,
-    },
-  },
-  {
-    id: 'penguin',
-    category: 'animals',
-    title: { zh: '皇帝企鵝', en: 'The emperor penguin' },
-    scene: 'penguin',
-    facts: [
-      {
-        focus: 'home',
-        source: PENGUIN,
-        text: {
-          little: { zh: '皇帝企鵝是不會飛的鳥。', en: 'Emperor penguins are birds that cannot fly.' },
-          middle: { zh: '皇帝企鵝是不會飛的鳥。牠們一輩子都住在南極的冰上和海裡。', en: 'Emperor penguins are birds that cannot fly. They spend their whole lives on Antarctic ice and in its waters.' },
-          big: {
-            zh: '皇帝企鵝是不會飛的鳥，一輩子都住在南極的冰上和海裡。牠們最重大約 40 公斤。',
-            en: 'Emperor penguins are flightless birds that spend their whole lives on Antarctic ice and in its waters. They can weigh up to about 40 kilograms (88 pounds).',
-          },
-        },
-      },
-      {
-        focus: 'egg',
-        source: PENGUIN,
-        text: {
-          little: { zh: '企鵝爸爸把蛋放在腳上。', en: 'The penguin dad keeps the egg on his feet.' },
-          middle: { zh: '企鵝媽媽只生一顆蛋，就離開去海裡。爸爸把蛋放在腳上，保持溫暖。', en: 'The mother lays just one egg, then leaves for the sea. The father keeps it warm on his feet.' },
-          big: {
-            zh: '企鵝媽媽只生一顆蛋，然後就離開。爸爸把蛋放在腳上，用溫暖的育兒袋蓋住。牠在寒風和暴風雪中站了大約 65 天。',
-            en: 'The mother lays one egg, then leaves. The father balances it on his feet under a warm, feathered pouch. He stands for about 65 days through icy winds and storms.',
-          },
-        },
-      },
-      {
-        focus: 'chicks',
-        source: PENGUIN,
-        text: {
-          little: { zh: '小企鵝會聚在一起。', en: 'Penguin chicks stay together in groups.' },
-          middle: { zh: '爸媽去海裡抓魚時，小企鵝會聚成一群。這群小企鵝叫做「托兒所」。', en: 'When parents go fishing, the chicks wait together in a group. The group is called a crèche.' },
-          big: {
-            zh: '爸媽去抓魚時，小企鵝會聚成一群，叫做「托兒所」。到了 12 月，南極的冰開始裂開，海水離得更近。這時小企鵝已經長大，可以自己下海抓魚。',
-            en: 'While parents fish, chicks gather in groups called crèches. By December, the Antarctic ice starts to break up and open water comes closer. Then the chicks are old enough to swim and fish for themselves.',
-          },
-        },
-      },
-    ],
-    deeper: {
-      focus: 'egg',
-      source: PENGUIN_AAD,
-      text: {
-        zh: '爸爸孵蛋時會擠在一起取暖，很冷時每平方公尺能擠進 10 隻。擠在一起最多能少流失一半的熱，中間最暖可到 24 度。牠們會輪流從吹風的外圍，走到溫暖的中間。',
-        en: 'While keeping their eggs warm in very cold weather, the fathers huddle, up to 10 penguins in every square metre. Huddling cuts heat loss by up to half, and the inside can reach 24 °C. They take turns moving from the windy edge to the warm centre.',
-      },
-    },
-    quiz: {
-      question: { zh: '誰把企鵝蛋放在腳上保暖？', en: 'Which parent keeps the egg warm on its feet?' },
-      answers: [
-        { zh: '企鵝媽媽', en: 'The mother' },
-        { zh: '企鵝爸爸', en: 'The father' },
-      ],
-      correct: 1,
     },
   },
   {
@@ -554,108 +505,6 @@ export const TOPICS: Topic[] = [
     },
   },
   {
-    id: 'weddell-seal',
-    category: 'animals',
-    title: { zh: '威德爾海豹', en: 'The Weddell seal' },
-    scene: 'weddell-seal',
-    facts: [
-      {
-        focus: 'home',
-        source: WEDDELL_SEAL,
-        text: {
-          little: { zh: '威德爾海豹住在南極的海冰下。', en: 'Weddell seals live under the Antarctic sea ice.' },
-          middle: { zh: '威德爾海豹是住在最南邊的哺乳動物。牠們大部分時間待在海冰下面。', en: 'Weddell seals are the mammals that live farthest south. They spend much of their time under the sea ice.' },
-          big: { zh: '威德爾海豹是住在最南邊的哺乳動物。大人大約 3 公尺長，重 400 到 500 公斤。牠們會爬上冰面休息，也在冰上生寶寶。', en: 'Weddell seals are the mammals that live farthest south. Adults are about 3 metres long and weigh 400 to 500 kilograms. They climb onto the ice to rest and to have their pups.' },
-        },
-      },
-      {
-        focus: 'holes',
-        source: WEDDELL_SEAL,
-        text: {
-          little: { zh: '海豹用牙齒在冰上磨出洞。', en: 'Seals use their teeth to scrape holes in the ice.' },
-          middle: { zh: '海豹要呼吸空氣，可是冬天海面會結冰。牠用牙齒把冰磨開，留一個呼吸洞。', en: 'Seals breathe air, but the sea freezes over in winter. A Weddell seal scrapes the ice with its teeth to keep a breathing hole open.' },
-          big: { zh: '冬天時，冰上的裂縫都結冰了。威德爾海豹用前面的牙齒把新冰磨開，保持呼吸洞。磨久了，牙齒會越來越短。', en: 'In winter, the cracks in the ice freeze over. Weddell seals scrape the new ice with their front teeth to keep breathing holes open. Over time, this wears their teeth down.' },
-        },
-      },
-      {
-        focus: 'dive',
-        source: WEDDELL_SEAL,
-        text: {
-          little: { zh: '海豹可以在水裡待很久。', en: 'Weddell seals can stay underwater a long time.' },
-          middle: { zh: '威德爾海豹很會潛水。牠可以在水下待 45 分鐘。', en: 'Weddell seals are great divers. They can stay underwater for up to 45 minutes.' },
-          big: { zh: '威德爾海豹可以在水下待 45 分鐘，潛到 720 公尺深。牠們吃魚、魷魚和章魚。在黑暗的冬天，牠們還是找得到呼吸洞！', en: 'Weddell seals can stay underwater for up to 45 minutes and dive 720 metres deep. They eat fish, squid and octopus. Even in the dark winter, they find their way back to their breathing holes!' },
-        },
-      },
-    ],
-    deeper: {
-      focus: 'home',
-      source: WEDDELL_SEAL,
-      text: {
-        zh: '威德爾海豹寶寶出生時重 25 到 30 公斤。媽媽照顧牠 6 個星期，牠就長到 110 到 140 公斤。寶寶才 1 週大，就開始學游泳了。',
-        en: 'A Weddell seal pup weighs 25 to 30 kilograms at birth. After 6 weeks of its mother\'s care, it has grown to 110 to 140 kilograms. Pups start learning to swim at just one week old.',
-      },
-    },
-    quiz: {
-      question: { zh: '威德爾海豹用什麼把冰打開？', en: 'What does a Weddell seal use to open the ice?' },
-      answers: [
-        { zh: '牙齒', en: 'Its teeth' },
-        { zh: '尾巴', en: 'Its tail' },
-      ],
-      correct: 0,
-    },
-  },
-  {
-    id: 'krill',
-    category: 'animals',
-    title: { zh: '南極磷蝦', en: 'Antarctic krill' },
-    scene: 'krill',
-    facts: [
-      {
-        focus: 'body',
-        source: KRILL,
-        text: {
-          little: { zh: '磷蝦是小小的、像蝦子的動物。', en: 'Krill are tiny animals that look like shrimp.' },
-          middle: { zh: '南極磷蝦大約 6 公分長，看起來像小蝦子。牠的身體幾乎是透明的，帶一點紅色。', en: 'Antarctic krill are about 6 centimetres long and look like small prawns. Their bodies are almost see-through, with a red tinge.' },
-          big: { zh: '南極磷蝦大約 6 公分長，看起來像小蝦子。身體幾乎透明，帶一點紅色，還有大大的黑眼睛。吃了很多海裡的小植物後，肚子常常是綠色的！', en: 'Antarctic krill are about 6 centimetres long and look like small prawns. They are almost see-through, with a red tinge and large black eyes. After eating lots of tiny ocean plants, their gut often looks green!' },
-        },
-      },
-      {
-        focus: 'swarm',
-        source: KRILL,
-        text: {
-          little: { zh: '磷蝦會一大群一起游。', en: 'Krill swim together in huge groups.' },
-          middle: { zh: '磷蝦會聚成很大的一群。多到可以把海水染成紅棕色！', en: 'Krill gather in huge swarms. There can be so many that they turn the sea reddish-brown!' },
-          big: { zh: '南極磷蝦會聚成很大的一群。在一立方公尺的海水裡，最多可以有 3 萬隻！南極海裡的磷蝦，加起來大約重 4 億公噸。', en: 'Antarctic krill gather in huge swarms. One cubic metre of sea can hold up to 30,000 of them! Together, the krill in the Southern Ocean weigh about 400 million tonnes.' },
-        },
-      },
-      {
-        focus: 'food',
-        source: KRILL,
-        text: {
-          little: { zh: '很多南極動物都吃磷蝦。', en: 'Many Antarctic animals eat krill.' },
-          middle: { zh: '磷蝦吃海裡很小的植物。海豹、鯨魚和海鳥，都要靠磷蝦生活。', en: 'Krill eat tiny ocean plants. Seals, whales and seabirds all depend on krill.' },
-          big: { zh: '磷蝦吃海裡很小的植物，冬天也吃海冰下面的藻類。南極大部分的大型動物，像海豹、鯨魚、海鳥和魷魚，都要靠磷蝦生活。所以磷蝦是南極很重要的食物。', en: 'Krill eat tiny ocean plants, and in winter they eat algae under the sea ice. Most large Antarctic animals, like seals, whales, seabirds and squid, depend on krill. That makes krill a key food in Antarctica.' },
-        },
-      },
-    ],
-    deeper: {
-      focus: 'food',
-      source: KRILL,
-      text: {
-        zh: '南極的冬天食物很少，但磷蝦能撐大約 200 天不吃東西。牠們會一次次脫殼讓身體變小，把自己身體裡的蛋白質當成燃料。',
-        en: 'In the Antarctic winter, food is scarce, but krill can survive about 200 days without eating. They moult and shrink their bodies, using their own body protein as fuel.',
-      },
-    },
-    quiz: {
-      question: { zh: '一大群磷蝦可以把海水變成什麼顏色？', en: 'What colour can a huge krill swarm turn the sea?' },
-      answers: [
-        { zh: '紅棕色', en: 'Reddish-brown' },
-        { zh: '紫色', en: 'Purple' },
-      ],
-      correct: 0,
-    },
-  },
-  {
     id: 'fish-tank',
     category: 'animals',
     title: { zh: '魚缸怎麼讓魚活下來？', en: 'How does a fish tank keep fish alive?' },
@@ -704,6 +553,254 @@ export const TOPICS: Topic[] = [
         { zh: '石頭上的好細菌', en: 'Helpful bacteria on the rocks' },
         { zh: '冒泡器的泡泡', en: 'The bubbler’s bubbles' },
         { zh: '魚缸的玻璃', en: 'The tank’s glass' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'giant-panda',
+    category: 'animals',
+    title: { zh: '大貓熊', en: 'The giant panda' },
+    scene: 'giant-panda',
+    facts: [
+      {
+        // PANDA: "To make up for the inefficient digestion, a panda needs to consume a comparatively large
+        // amount of food — from 70 to 100 pounds of bamboo each day — to get all its nutrients."
+        // "To obtain this much food means that a panda must spend 10 to 16 hours a day foraging and eating."
+        // "The rest of its time is spent mostly sleeping and resting."
+        // 70–100 lb = 31.8–45.4 kg, written "about 32 to 45 kilograms".
+        focus: 'bamboo',
+        source: PANDA,
+        text: {
+          little: { zh: '貓熊每天花很久的時間吃竹子。', en: 'Pandas spend a long time eating bamboo every day.' },
+          middle: {
+            zh: '貓熊一天要花 10 到 16 小時，找竹子、吃竹子。其他時間，牠大多在睡覺和休息。',
+            en: 'A panda spends 10 to 16 hours a day finding and eating bamboo. Most of the rest of the time, it sleeps and rests.',
+          },
+          big: {
+            zh: '貓熊一天要吃大約 32 到 45 公斤的竹子，才能得到足夠的養分。所以牠一天要花 10 到 16 小時，找竹子、吃竹子。其他時間，牠大多在睡覺和休息。',
+            en: 'A panda must eat about 32 to 45 kilograms of bamboo a day to get enough nutrients. So it spends 10 to 16 hours a day finding and eating it. Most of the rest of the time, it sleeps and rests.',
+          },
+        },
+      },
+      {
+        // PANDA: "A panda usually eats while sitting upright, in a pose that resembles how humans sit on the floor."
+        // "This posture leaves the front paws free to grasp bamboo stems with the help of a "pseudo thumb,"
+        // formed by an elongated and enlarged wrist bone covered with a fleshy pad of skin."
+        // "pseudo thumb" is written 假拇指 / "false thumb" at every level (one term).
+        focus: 'paw',
+        source: PANDA,
+        text: {
+          little: { zh: '貓熊用「假拇指」抓住竹子。', en: 'A panda holds bamboo with a false thumb.' },
+          middle: {
+            zh: '貓熊吃東西時，常像人一樣坐在地上。牠的前掌用「假拇指」抓住竹子。',
+            en: 'A panda usually sits up to eat, like a person on the floor. Its front paws hold bamboo with a false thumb.',
+          },
+          big: {
+            zh: '貓熊通常坐得直直的吃東西，就像人坐在地板上。這樣前掌就空出來，可以抓竹子。牠的「假拇指」是一塊又長又大的手腕骨頭，外面包著軟軟的肉墊。',
+            en: 'A panda usually sits upright to eat, like a person sitting on the floor. That leaves its front paws free to grip bamboo. Its false thumb is a long, big wrist bone covered with a soft pad of skin.',
+          },
+        },
+      },
+      {
+        // PANDA_TAIPEI: 「剛出生的大貓熊寶寶身上有稀疏的白色體毛，眼睛未開，平均體重只有120-150公克」
+        // 「「圓仔」出生體重183.4公克」 (183.4 > 150, so "a little more than most" is arithmetic on the page's numbers.)
+        // Little's "very small" rests on 「只有120-150公克」.
+        focus: 'cub',
+        source: PANDA_TAIPEI,
+        text: {
+          little: { zh: '貓熊寶寶剛出生時好小好小。', en: 'A newborn panda cub is very, very small.' },
+          middle: {
+            zh: '剛出生的貓熊寶寶，眼睛還沒張開。牠身上只有稀疏的白毛。',
+            en: 'A newborn panda cub has its eyes closed. It has only a little thin white fur.',
+          },
+          big: {
+            zh: '剛出生的貓熊寶寶，平均只有 120 到 150 公克重，眼睛還沒張開。牠身上只有稀疏的白色細毛。臺北市立動物園的圓仔，出生時重 183.4 公克，比一般寶寶重一些。',
+            en: 'A newborn panda cub weighs only 120 to 150 grams on average, and its eyes are closed. It has only a little thin white fur. Yuan Zai, born at Taipei Zoo, weighed 183.4 grams, a little more than most.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      // PANDA: "A giant panda's digestive system is more similar to that of a carnivore than an herbivore,
+      // and so much of what is eaten is passed as waste." "To make up for the inefficient digestion, a panda
+      // needs to consume a comparatively large amount of food".
+      focus: 'bamboo',
+      source: PANDA,
+      text: {
+        zh: '貓熊的消化系統，比較像吃肉的動物，不像吃植物的動物。所以牠吃下去的竹子，很多都沒有被吸收，就變成便便排出來。為了補回來，牠只好吃很多很多竹子。',
+        en: "A panda's gut works more like a meat eater's than a plant eater's. So much of the bamboo it eats comes out again as poo. To make up for it, a panda has to eat a lot.",
+      },
+    },
+    quiz: {
+      question: { zh: '貓熊用什麼抓住竹子？', en: 'What does a panda use to hold bamboo?' },
+      answers: [
+        { zh: '「假拇指」', en: 'A false thumb' },
+        { zh: '尾巴', en: 'Its tail' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'red-kangaroo',
+    category: 'animals',
+    title: { zh: '紅袋鼠', en: 'The red kangaroo' },
+    scene: 'red-kangaroo',
+    facts: [
+      {
+        // KANGAROO_TAIL: "their tail becomes a powerful fifth leg" "when they are grazing on all fours – which is
+        // most of the time" "they move both hind feet forward as a pair" "using their tails and front limbs together
+        // to support their bodies" "the tails of red kangaroos provide as much propulsive force as their front and
+        // hind legs combined" "if they're going to walk more than 5 metres, they get up and hop instead".
+        focus: 'tail',
+        source: KANGAROO_TAIL,
+        text: {
+          little: { zh: '袋鼠的尾巴像第五隻腳。', en: "A kangaroo's tail is like a fifth leg." },
+          middle: {
+            zh: '袋鼠吃草時，用尾巴和前腳撐住身體。兩隻後腳再一起往前移。',
+            en: 'When a kangaroo grazes, its tail and front legs hold its body up. Then both back feet move forward together.',
+          },
+          big: {
+            zh: '紅袋鼠四腳著地吃草時，尾巴就變成有力的第五隻腳。尾巴推動身體的力量，和前腳、後腳加起來一樣大。要走超過 5 公尺，牠就站起來改用跳的。',
+            en: 'When a red kangaroo grazes on all fours, its tail becomes a strong fifth leg. The tail pushes as hard as its front and back legs together. To go more than 5 metres, it gets up and hops instead.',
+          },
+        },
+      },
+      {
+        // KANGAROO_AM: "Females have one baby at a time, which at birth is the size of a jellybean."
+        // "The infant immediately climbs into its mother's pouch" "The young Joey will permanently leave the pouch
+        // at around 235 days old".
+        focus: 'pouch',
+        source: KANGAROO_AM,
+        text: {
+          little: { zh: '袋鼠寶寶住在媽媽的育兒袋裡。', en: "A baby kangaroo lives in its mum's pouch." },
+          middle: {
+            zh: '紅袋鼠寶寶出生時，只有一顆雷根糖那麼大。牠一出生，就馬上爬進媽媽的育兒袋。',
+            en: "A newborn red kangaroo is the size of a jelly bean. It climbs straight into its mum's pouch.",
+          },
+          big: {
+            zh: '紅袋鼠媽媽一次只生一隻寶寶，剛出生時只有一顆雷根糖那麼大。寶寶一出生，就馬上爬進媽媽的育兒袋。大約 235 天大時，牠才會永遠離開育兒袋。',
+            en: 'A red kangaroo mother has one baby at a time, and at birth it is the size of a jelly bean. The baby climbs straight into her pouch. At about 235 days old, it leaves the pouch for good.',
+          },
+        },
+      },
+      {
+        // KANGAROO_SDZ: "The largest is the red kangaroo" "The larger kangaroos can cover over 23 feet (7 meters) per
+        // hop when cruising at top speed" "The red kangaroo is the fastest jumper in mammal land, bouncing up to
+        // almost 35 miles (56 kilometers) per hour."
+        focus: 'legs',
+        source: KANGAROO_SDZ,
+        text: {
+          little: { zh: '紅袋鼠跳得又快又遠！', en: 'Red kangaroos hop fast and far!' },
+          middle: {
+            zh: '紅袋鼠是最大的袋鼠。牠跳最快的時候，一跳可以超過 7 公尺。',
+            en: 'The red kangaroo is the largest kangaroo. At top speed, one hop can cover over 7 metres.',
+          },
+          big: {
+            zh: '紅袋鼠是最大的袋鼠，也是哺乳動物裡跳得最快的。牠最快每小時可以跳將近 56 公里。全速前進時，一跳可以超過 7 公尺。',
+            en: 'The red kangaroo is the largest kangaroo and the fastest hopper of all mammals. It can bounce along at almost 56 kilometres an hour. At top speed, one hop can cover over 7 metres.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      // KANGAROO_AM: "The Red Kangaroo is an iconic Australian animal of the arid zone and is the largest living
+      // marsupial in the world." "Male Red Kangaroos are double the body weight of females and can weigh up to 92kg
+      // while the females can weigh up to 39kg." "a body length of up to 1.4m and tail up to 1m".
+      focus: 'tail',
+      source: KANGAROO_AM,
+      text: {
+        zh: '紅袋鼠是世界上現存最大的有袋動物。公袋鼠最重可達 92 公斤，母袋鼠最重大約 39 公斤。牠的尾巴最長可以到 1 公尺。',
+        en: 'The red kangaroo is the largest living marsupial in the world. Males can weigh up to 92 kilograms, and females up to 39 kilograms. Its tail can be up to 1 metre long.',
+      },
+    },
+    quiz: {
+      question: { zh: '袋鼠的什麼像第五隻腳？', en: 'Which part of a kangaroo is like a fifth leg?' },
+      answers: [
+        { zh: '尾巴', en: 'Its tail' },
+        { zh: '耳朵', en: 'Its ears' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'koala',
+    category: 'animals',
+    title: { zh: '無尾熊', en: 'The koala' },
+    scene: 'koala',
+    facts: [
+      {
+        // KOALA: "Koalas eat only eucalypt leaves." "there are more than 600 different kinds of eucalypt trees"
+        // "Koalas prefer the leaves of about three dozen varieties." "To conserve energy, koalas sleep 18 to 22 hours
+        // a day." "They don't get many calories from their diet, but they conserve energy by moving occasionally and
+        // by sleeping as much as 20 hours each day." "They need to sleep a lot to give them time to digest their food."
+        focus: 'leaves',
+        source: KOALA,
+        text: {
+          little: { zh: '無尾熊只吃尤加利樹的葉子。', en: 'Koalas eat only eucalyptus leaves.' },
+          middle: {
+            zh: '無尾熊只吃尤加利樹的葉子。牠一天要睡 18 到 22 個小時。',
+            en: 'Koalas eat only eucalyptus leaves. They sleep 18 to 22 hours a day.',
+          },
+          big: {
+            zh: '尤加利樹有 600 多種，無尾熊最愛其中三十多種的葉子。這種葉子給的能量很少，所以無尾熊很少動。牠一天睡 18 到 22 小時，節省力氣，也有時間消化。',
+            en: 'There are more than 600 kinds of eucalyptus, and koalas prefer about three dozen of them. The leaves give few calories, so koalas move only now and then. They sleep 18 to 22 hours a day to save energy and digest.',
+          },
+        },
+      },
+      {
+        // KOALA: "When it is born, it is only about the size of a large jelly bean and is not yet fully developed."
+        // "The joey attaches to one of two nipples in this warm, safe place where it drinks milk and grows during the
+        // next six months." "After it grows too large for the pouch, the joey climbs onto its mother's back and holds
+        // on with strong hands and feet."
+        focus: 'joey',
+        source: KOALA,
+        text: {
+          little: { zh: '無尾熊寶寶會趴在媽媽背上。', en: "A baby koala rides on its mum's back." },
+          middle: {
+            zh: '無尾熊寶寶先在媽媽的育兒袋裡喝奶長大。等育兒袋裝不下了，牠就爬到媽媽背上。',
+            en: "A baby koala first drinks milk and grows in its mum's pouch. When it gets too big, it climbs onto her back.",
+          },
+          big: {
+            zh: '無尾熊寶寶出生時，只有一顆大雷根糖那麼大。牠在育兒袋裡喝奶，長了大約六個月。等育兒袋裝不下了，牠就爬到媽媽背上，用手腳緊緊抓住。',
+            en: "A newborn koala is only about the size of a large jelly bean. It drinks milk and grows in the pouch for about six months. When it is too big for the pouch, it climbs onto its mother's back and holds on tight.",
+          },
+        },
+      },
+      {
+        // KOALA: "But koalas are not bears. They are members of a group of pouched mammals called marsupials."
+        // "Marsupials include kangaroos, wallabies, wallaroos, wombats, possums, and opossums."
+        focus: 'pouch',
+        source: KOALA,
+        text: {
+          little: { zh: '無尾熊不是熊喔！', en: 'A koala is not a bear!' },
+          middle: {
+            zh: '無尾熊不是熊。牠是有育兒袋的哺乳動物，叫做有袋動物。',
+            en: 'Koalas are not bears. They are pouched mammals called marsupials.',
+          },
+          big: {
+            zh: '無尾熊不是熊，牠是有育兒袋的哺乳動物。這一類動物，叫做有袋動物。袋鼠和袋熊也是有袋動物喔！',
+            en: 'A koala is not a bear but a mammal with a pouch. Animals like this are called marsupials. Kangaroos and wombats are marsupials too!',
+          },
+        },
+      },
+    ],
+    deeper: {
+      // KOALA_TAIPEI: 「新生幼仔大約長19公厘，體重約0.5公克」
+      // 「無尾熊幼仔在育兒袋中的生活，最初13週都保持這種外表，這段時期仍然緊含著乳頭。」
+      // (Same page also says 「是無尾熊媽媽體重的千分之十七」; left out: it does not fit 0.5 g.)
+      focus: 'joey',
+      source: KOALA_TAIPEI,
+      text: {
+        zh: '無尾熊寶寶剛出生時，身長大約只有 19 公厘，體重大約 0.5 公克。在育兒袋裡的頭 13 週，牠一直緊緊含著媽媽的乳頭。',
+        en: "A newborn koala is only about 19 millimetres long and weighs about 0.5 grams. For its first 13 weeks in the pouch, it stays attached to its mother's nipple.",
+      },
+    },
+    quiz: {
+      question: { zh: '無尾熊是熊嗎？', en: 'Is a koala a bear?' },
+      answers: [
+        { zh: '不是，牠是有袋動物', en: 'No, it is a marsupial' },
+        { zh: '是，牠是熊', en: 'Yes, it is a bear' },
       ],
       correct: 0,
     },

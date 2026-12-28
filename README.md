@@ -5,10 +5,10 @@ An animated encyclopedia for children aged 4–12, in Chinese and English. Part 
 
 Live: https://wonder-book-kids.pages.dev
 
-Eleven categories, 165 topics (Hank's choices, 2026-12-17 to 2026-12-28; `src/content.test.ts` keeps the
-counts): 人體 Body has thirty-seven; 宇宙 Space has nineteen (nine on the shelf, ten inside 太空站, 火星 and
+Eleven categories, 170 topics (Hank's choices, 2026-12-17 to 2026-12-29; `src/content.test.ts` keeps the
+counts): 人體 Body has thirty-seven; 宇宙 Space has twenty (ten on the shelf, ten inside 太空站, 火星 and
 火箭); 生活科技 How things work has twenty-seven (twenty on the shelf, seven inside 橋); 天氣 Weather has sixteen;
-動物 Animals has twelve; 地球 Earth has eleven; 海洋 Ocean and 物理 Physics have ten each; 蓋房子 Building things
+海洋 Ocean has fourteen; 動物 Animals has twelve; 地球 Earth has eleven; 物理 Physics has ten; 蓋房子 Building things
 has nine; 廚房 Kitchen has eight; 恐龍 Dinosaurs has six. 動物 also has a page of nine picture cards, 魚缸裡的朋友. Eleven topics started as questions from the "What If"
 YouTube channel, rewritten calmly from NASA, NIH and museum sources; that channel's videos are not used. Only 太陽和行星 has a 3D scene too, to compare the two kinds of
 animation. The 生活科技 shelf page opens on a 3D street: each thing on it is a topic, and a child taps the thing
@@ -17,14 +17,15 @@ the pipes, a utility tunnel and the MRT. A suspension bridge carries the road ov
 reservoir. Where the road ends, an apartment building going up is cut open to show its steel skeleton, with
 its piles in the cut ground down to the rock, and a tower crane beside it turns its jib and lifts steel beams. The 宇宙 shelf opens on a solar system (not to scale): the planets
 go round slowly and stop while a finger or the mouse is on the picture, so a child can tap a bubble. The 海洋
-shelf opens on the sea cut open like a fish tank, from a reef by an island down to the dark deep. The 恐龍
+shelf opens on the sea cut open like a fish tank, from a reef by an island down to the dark deep, with an
+Antarctic corner of paler, colder water at the far end: sea ice with penguins and a seal, and krill below. The 恐龍
 shelf opens on a valley long ago, with a fossil in the rock cut open below. The 地球 shelf
 opens on a turning globe with a slice cut out to show the layers inside; its land shapes are Natural
 Earth's (public domain, from the `world-atlas` package). The 天氣 shelf opens on a town by the sea under a big sky, day
 on one side and night on the other. The 人體 shelf opens on a see-through kid in a bedroom, with a tooth cut
 in half, a big blinking eye, a bed, an ear and an arm on stands, a loop of blood, a cut-open block of skin, a hair growing from its root, a cut-open fingertip with its nail, five friends
 with different skin tones, and a play corner. The 動物 shelf opens on an animal park with a meadow, a pond, an Asian
-forest, an African savanna, a cold sea with krill, and ice with penguins and seals; its insects are drawn much bigger than life. Topics with a real sound (垃圾車 plays 給愛麗絲, the walk signal's 布穀,
+forest with a giant panda among the bamboo, an African savanna, and Australia's red earth with a kangaroo and a koala; its insects are drawn much bigger than life. Topics with a real sound (垃圾車 plays 給愛麗絲, the walk signal's 布穀,
 the EasyCard 嗶) play it softly once when the page opens; `src/music.ts` makes the notes, so there are no
 recordings, and a 聲音 button turns it off. When a video ends, the player closes and our own thumbnail
 comes back, so YouTube shows no next videos (`src/VideoCard.tsx`).

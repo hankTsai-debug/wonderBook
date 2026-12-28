@@ -664,6 +664,11 @@ export function Eye({ p, r, side }: { p: V3; r: number; side: number }) {
   )
 }
 
+/** The little white shine in an eye, which makes it look alive. */
+export function Shine({ p, r }: { p: V3; r: number }) {
+  return <mesh position={p}><sphereGeometry args={[r, 12, 8]} /><meshBasicMaterial color="#FFFFFF" /></mesh>
+}
+
 /** A fern frond: a long leaf with toothed edges, like a comb. */
 export const FROND = (() => {
   const f = new Shape()

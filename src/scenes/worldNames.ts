@@ -35,6 +35,8 @@ export const NAMES = {
     'blue-whale': ['藍鯨', 'Blue whale'], jellyfish: ['水母', 'Jellyfish'], clownfish: ['小丑魚', 'Clownfish'], dolphin: ['海豚', 'Dolphin'],
     seahorse: ['海馬', 'Seahorse'], anglerfish: ['深海鮟鱇魚', 'Deep-sea anglerfish'],
     waves: ['海浪', 'Waves'],
+    // In the Antarctic corner at the right end of the sea (moved from 動物, 2026-12-29):
+    penguin: ['皇帝企鵝', 'Penguin'], 'weddell-seal': ['威德爾海豹', 'Seal'], krill: ['磷蝦', 'Krill'],
   }),
   dinosaurs: names({
     't-rex': ['暴龍', 'T-rex'], triceratops: ['三角龍', 'Triceratops'], fossils: ['化石', 'Fossil'], 'birds-are-dinosaurs': ['鳥是恐龍', 'Birds are dinosaurs'],
@@ -63,10 +65,11 @@ export const NAMES = {
     numb: ['手腳麻', 'Pins and needles'],
   }),
   animals: names({
-    butterfly: ['蝴蝶', 'Butterfly'], honeybee: ['蜜蜂', 'Honeybee'], elephant: ['亞洲象', 'Elephant'], penguin: ['皇帝企鵝', 'Penguin'],
+    butterfly: ['蝴蝶', 'Butterfly'], honeybee: ['蜜蜂', 'Honeybee'], elephant: ['亞洲象', 'Elephant'],
     frog: ['青蛙', 'Frog'], 'fly-eyes': ['蒼蠅', 'Fly'],
     'black-bear': ['臺灣黑熊', 'Black bear'], 'leopard-cat': ['石虎', 'Leopard cat'], giraffe: ['長頸鹿', 'Giraffe'],
-    'weddell-seal': ['威德爾海豹', 'Seal'], krill: ['磷蝦', 'Krill'], 'fish-tank': ['魚缸', 'Fish tank'],
+    'fish-tank': ['魚缸', 'Fish tank'],
+    'giant-panda': ['大貓熊', 'Giant panda'], 'red-kangaroo': ['紅袋鼠', 'Kangaroo'], koala: ['無尾熊', 'Koala'],
   }),
   physics: names({
     magnets: ['磁鐵', 'Magnets'], electricity: ['電', 'Electricity'], 'light-shadow': ['光和影子', 'Light and shadow'], sound: ['聲音', 'Sound'],
@@ -96,13 +99,13 @@ const DOT: Record<string, string> = {
   'space-sleep': '睡', 'space-toilet': '廁', 'space-exercise': '運', spacesuit: '衣', 'space-clean': '淨', 'space-writing': '寫', 'mars-rover': '車', 'reusable-rocket': '回', 'sound-on-mars': '聲',
   excavator: '挖', 'dump-truck': '砂', 'concrete-mixer': '泥', concrete: '混', 'site-fence': '圍', bulldozer: '推', 'pile-driver': '樁', 'road-roller': '壓',
   'rice-cooker': '鍋', 'induction-stove': '磁', thermos: '瓶', 'pressure-cooker': '壓', 'air-fryer': '炸', 'kitchen-knife': '刀',
-  'sea-turtle': '龜', shark: '鯊', 'blue-whale': '鯨', clownfish: '丑', dolphin: '豚', seahorse: '馬', waves: '浪',
+  'sea-turtle': '龜', shark: '鯊', 'blue-whale': '鯨', clownfish: '丑', dolphin: '豚', seahorse: '馬', waves: '浪', penguin: '企', 'weddell-seal': '豹', krill: '蝦',
   triceratops: '角', fossils: '石',
   'oceans-continents': '洲', mountains: '山', earthquake: '震',
   tornado: '捲', seasons: '季', 'raindrop-shape': '滴', 'cloud-types': '種',
   brain: '腦', hair: '髮', 'skin-color': '色', stronger: '壯', nails: '甲', scab: '痂', fart: '屁', 'water-body': '水', sweat: '汗',
   hiccups: '嗝', growing: '高', fingerprints: '紋', numb: '麻',
-  elephant: '象', penguin: '企', 'black-bear': '熊', 'leopard-cat': '虎', giraffe: '鹿', 'weddell-seal': '海', krill: '蝦', 'fish-tank': '缸',
+  elephant: '象', 'black-bear': '熊', 'leopard-cat': '虎', giraffe: '鹿', 'fish-tank': '缸', 'giant-panda': '貓', 'red-kangaroo': '袋', koala: '尾',
 }
 export const dotOf = (id: string, name: string) => DOT[id] ?? [...name][0]
 
