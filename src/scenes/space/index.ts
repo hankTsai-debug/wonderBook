@@ -19,6 +19,7 @@ import Rovers from './Rovers.tsx'
 import ReusableRocket from './ReusableRocket.tsx'
 import SaturnRings from './SaturnRings.tsx'
 import SolarEclipse from './SolarEclipse.tsx'
+import SpaceTelescopes from './SpaceTelescopes.tsx'
 
 export const SCENES: Record<string, Scene> = {
   'solar-system': {
@@ -96,5 +97,10 @@ export const SCENES: Record<string, Scene> = {
     flat: SoundOnMars,
     focus: ['mics', 'quiet', 'slow'],
     label: '火星上的探測車和麥克風、兩個說話的太空人、地球和火星上的聲音賽跑 A rover with microphones on Mars, two astronauts talking, and a sound race on Earth and on Mars',
+  },
+  'space-telescopes': {
+    flat: SpaceTelescopes,
+    focus: ['air', 'mirror', 'shield'],
+    label: '哈伯在地球上空，韋伯在更遠的太空 Hubble above Earth, Webb much farther away',
   },
 }

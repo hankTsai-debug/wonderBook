@@ -325,6 +325,14 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     en: { id: "02wrLS-ue1Q", title: "Comets and Asteroids!", channel: "SciShow Kids", seconds: 241 },
     zh: { id: "e-ndAUcAXVY", title: "動畫-彗星(搭配CH5)", channel: "龍騰普高地球科學", seconds: 120 },
   },
+  "space-telescopes": {
+    en: { id: "MqrcuWOKeno", title: "How Hubble Works | Spaced Out | Nat Geo Kids", channel: "Nat Geo Kids", seconds: 215 },
+    zh: { id: "Fmufx6knLuI", title: "［地球科學課］宇宙之眼韋伯太空望遠鏡", channel: "有夠好。就是要讓你懂", seconds: 279 },
+  },
+  "waves": {
+    en: { id: "V2yO8biphSo", title: "What Are Waves? | Science at the Beach! | SciShow Kids", channel: "SciShow Kids", seconds: 316 },
+    zh: { id: "glfQW7fIveA", title: "海浪成因", channel: "臺灣南區氣象中心", seconds: 88 },
+  },
   "space-food": {
     en: { id: "AZx0RIV0wss", title: "Chris Hadfield's Space Kitchen", channel: "Canadian Space Agency", seconds: 147 },
   },

@@ -25,7 +25,11 @@ export const RELATED: [string, string][] = [
   ['space-writing', 'air-pressure'], // 加壓的氣體把墨水推出來 Squeezed gas pushes the ink out
   ['mars-rover', 'sound-on-mars'], // 毅力號上的麥克風 The microphones on Perseverance
   ['comets', 'dinosaur-extinction'], // 太空岩石撞地球 A space rock hit Earth
+  ['space-telescopes', 'stars'], // 望遠鏡看星星 Telescopes look at stars
+  ['space-telescopes', 'saturn-rings'], // 望遠鏡看得到土星光環 A telescope shows Saturn's rings
   ['solar-eclipse', 'light-shadow'], // 日食是一個大影子 An eclipse is a big shadow
+  ['waves', 'sound'], // 聲音也是一種波 Sound travels in waves too
+  ['waves', 'oceans-continents'], // 海浪跑過大洋 Swells cross the oceans
   ['blue-whale', 'krill'], // 藍鯨吃磷蝦 Blue whales eat krill
   ['coral-reef', 'sea-turtle'], // 海龜住在珊瑚礁 Turtles visit reefs
   ['coral-reef', 'octopus'], // 章魚躲在礁石裡 Octopuses hide in reefs

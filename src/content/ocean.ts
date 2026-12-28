@@ -1,5 +1,14 @@
 import type { Topic } from './types.ts'
 
+// 海浪 Waves (Hank, 2026-12-29). NOAA JetStream: wind makes waves; their size depends on wind strength,
+// duration and fetch; swells travel thousands of miles unchanged in height. NOAA Ocean Exploration: waves
+// are energy passing through water, which moves in circles; a shallow bottom slows the wave's lower part,
+// the crest rises and comes crashing down.
+const WAVES_JETSTREAM = 'https://www.noaa.gov/jetstream/ocean/waves'
+const WAVES_OCEAN_EXPLORER = 'https://oceanexplorer.noaa.gov/facts/waves.html'
+// The safety tip's answer comes from the NWS: "Only swim at a beach with lifeguards."
+export const RIP_CURRENT_NWS = 'https://www.weather.gov/safety/ripcurrent'
+
 export const TOPICS: Topic[] = [
   {
     id: 'blue-whale',
@@ -599,6 +608,78 @@ export const TOPICS: Topic[] = [
         { zh: '幫牠看路', en: 'To light its way' },
       ],
       correct: 0,
+    },
+  },
+  {
+    id: 'waves',
+    category: 'ocean',
+    title: { zh: '海浪是怎麼來的？', en: 'Where do waves come from?' },
+    scene: 'waves',
+    facts: [
+      {
+        focus: 'wind',
+        source: WAVES_JETSTREAM,
+        text: {
+          little: { zh: '風吹過海面，吹出了海浪。', en: 'Wind blowing over the sea makes waves.' },
+          middle: {
+            zh: '風吹過海面，會吹出海浪。風越強、吹得越久，浪就越大。',
+            en: 'Wind blowing over the sea makes waves. The stronger the wind and the longer it blows, the bigger the waves.',
+          },
+          big: {
+            zh: '風吹過海面，會吹出海浪。浪有多大，要看三件事：風有多強、吹了多久、吹過多長的海面。風越強、吹得越久、吹過的海面越長，浪就越大。',
+            en: 'Wind blowing over the sea makes waves. Their size depends on three things: how strong the wind is, how long it blows, and how far it blows across the water.',
+          },
+        },
+      },
+      {
+        focus: 'energy',
+        source: WAVES_OCEAN_EXPLORER,
+        text: {
+          little: { zh: '浪往前走，水差不多留在原地。', en: 'A wave moves on, but the water stays.' },
+          middle: {
+            zh: '海浪是能量穿過海水。浮在海上的球，只會轉一個小圈圈，回到差不多的地方。',
+            en: 'A wave is energy passing through the water. A floating ball just goes round in a small circle and stays near its place.',
+          },
+          big: {
+            zh: '海浪其實是能量穿過海水，讓水繞著小圈圈轉。水自己沒有跑遠。海浪帶著跑過大海的，只有能量。',
+            en: 'Waves are really energy passing through the water, making it turn in small circles. The water itself does not travel far. The only thing waves carry across the sea is energy.',
+          },
+        },
+      },
+      {
+        focus: 'break',
+        source: WAVES_OCEAN_EXPLORER,
+        text: {
+          little: { zh: '浪到了岸邊，會倒下來。', en: 'Near the beach, a wave tips over.' },
+          middle: {
+            zh: '靠近岸邊，海底變淺了。浪越變越高，最後倒下來。',
+            en: 'Near the shore, the sea floor gets shallow. The wave grows taller and taller, then comes crashing down.',
+          },
+          big: {
+            zh: '靠近岸邊，海底變淺，浪的下半部被拖慢、擠在一起，浪頭就被推得更高。最後浪頭站不穩，倒了下來。',
+            en: 'Near the shore, the shallow sea floor slows the bottom of the wave and squeezes it, so the top is pushed higher. At last the top cannot stay up, and it comes crashing down.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'energy',
+      source: WAVES_JETSTREAM,
+      text: {
+        zh: '有些海浪離開起風的地方以後，還會一直往前走，叫做湧浪。湧浪可以跑好幾千公里，高度幾乎不變。',
+        en: 'Some waves keep going long after they leave the windy place where they began. These waves are called swells. Swells can travel thousands of kilometres and stay almost as tall.',
+      },
+    },
+    // A safety tip, not a quiz: the facts don't teach it. The answer comes from RIP_CURRENT_NWS; CWA's 巨浪 Q&A
+    // (https://www.cwa.gov.tw/V8/assets/pdf/LargeSurf_QA_zhtw.pdf) warns people off reefs and breakwaters in big waves.
+    quiz: {
+      question: { zh: '在海邊玩水，要在哪裡玩？', en: 'Where should you play in the sea?' },
+      answers: [
+        { zh: '有救生員看著的地方', en: 'Where a lifeguard is watching' },
+        { zh: '浪很大的岩石上', en: 'On rocks with big waves' },
+      ],
+      correct: 0,
+      tip: true,
     },
   },
 ]

@@ -32,12 +32,14 @@ function kelpLeaves(h: number) {
 }
 const KELP_H = [4.5, 6, 5, 6.5, 5.5]
 const KELP = KELP_H.map(kelpLeaves)
-const FOLLOW = new Set(['sea-turtle', 'shark', 'blue-whale', 'dolphin', 'jellyfish'])
+const FOLLOW = new Set(['sea-turtle', 'shark', 'blue-whale', 'dolphin', 'jellyfish', 'waves'])
 const LIFT: Record<string, number> = {
   'coral-reef': 0.6, 'sea-turtle': 0.5, shark: 0.5, octopus: 0.4, 'blue-whale': 0.6,
-  jellyfish: 0.5, clownfish: 0.5, dolphin: 0.6, seahorse: 0.4, anglerfish: 0.5,
+  jellyfish: 0.5, clownfish: 0.5, dolphin: 0.6, seahorse: 0.4, anglerfish: 0.5, waves: 0.6,
 }
 const DEEP = -26
+// Where the 海浪 ball floats on the surface: between the island and the dolphin's leaps.
+const BUOY: V3 = [-6, 0, 3]
 
 /** A wall of water, light blue at the top and dark blue at the bottom. */
 function WaterWall({ w, at, ry = 0 }: { w: number; at: V3; ry?: number }) {
@@ -330,6 +332,7 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
   const weed = useRef<(Group | null)[]>([])
   const air = useRef<(Mesh | null)[]>([])
   const dolphin = useRef<Group>(null)
+  const buoy = useRef<Group>(null)
   const jelly = useRef<Group>(null)
   const bell = useRef<Group>(null)
   const jellyArms = useRef<(Group | null)[]>([])
@@ -418,6 +421,11 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
     const pos = WAVES.getAttribute('position')
     for (let i = 0; i < pos.count; i++) pos.setY(i, still ? 0 : Math.sin(pos.getX(i) * 0.5 + t * 1.4) * 0.12 + Math.sin(pos.getZ(i) * 0.9 + t) * 0.06)
     pos.needsUpdate = true
+    // 海浪: a red-and-white ball rides the waves round a small circle and stays where it is.
+    if (buoy.current) {
+      const k = still ? 0 : t * 1.4
+      buoy.current.position.set(BUOY[0] + Math.sin(k) * 0.12, 0.15 + (still ? 0 : Math.sin(BUOY[0] * 0.5 + t * 1.4) * 0.12 + Math.sin(BUOY[2] * 0.9 + t) * 0.06), BUOY[2])
+    }
     if (specks.current) specks.current.opacity = still ? 0.6 : 0.45 + Math.sin(t * 1.5) * 0.25
   })
 
@@ -562,6 +570,12 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
         <group ref={whale}><Whale fluke={fluke} /></group>
       ))}
 
+      {s('waves', [0, 0, 0], (
+        <group ref={buoy}>
+          <mesh><sphereGeometry args={[0.45, 32, 20]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
+          <mesh><sphereGeometry args={[0.46, 32, 20, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#E6261F" /></mesh>
+        </group>
+      ))}
       {s('dolphin', [0, 0, 2], (
         <group ref={dolphin}><DolphinBody /></group>
       ))}

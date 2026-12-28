@@ -8,8 +8,8 @@ import { BubbleLinks, Bubbles, type Pins, Point, Rod, Spot, useHold, type V3, Gl
 import WorldHint from '../WorldHint.tsx'
 
 // 宇宙 shelf page: a solar system in 3D, not to scale. Each thing is a topic: the Sun, Mars,
-// Saturn, the Moon, the space station, a rocket, a comet, a far star and the Moon's shadow
-// (eclipse). The topics inside the station (space food, sleeping, ...) are on the station's page, not
+// Saturn, the Moon, the space station, a rocket, a comet, a far star, the Moon's shadow
+// (eclipse) and the Webb space telescope. The topics inside the station (space food, sleeping, ...) are on the station's page, not
 // here. The planets go round slowly; while a finger or the mouse
 // is on the picture everything stops, so a small child can tap a bubble.
 
@@ -23,7 +23,8 @@ const PLANETS: [string, number, number, number, number][] = [
 const EARTH = 2, MARS = 3, SATURN = 5
 const SPEED = 0.1
 // Bubbles of things that go round follow them; the Sun and the far star stand still.
-const FOLLOW = new Set(['mars', 'saturn-rings', 'the-moon', 'space-station', 'rocket', 'comets', 'solar-eclipse'])
+const FOLLOW = new Set(['mars', 'saturn-rings', 'the-moon', 'space-station', 'rocket', 'comets', 'solar-eclipse', 'space-telescopes'])
+// Webb's bubble follows it, like Mars's (Hank's F2-A, 2026-12-29): a fixed place would sit on the Sun.
 const LIFT: Record<string, number> = { 'solar-system': 1.2, stars: 1 }
 // Four small things go round the small Earth. Their bubbles sit in a fixed ring round the Earth (px
 // from its middle, to each bubble's arrow), and a thin line joins each bubble to its thing, so the
@@ -164,6 +165,7 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
   const rocket = useRef<Group>(null)
   const shadow = useRef<Group>(null)
   const comet = useRef<Group>(null)
+  const webb = useRef<Group>(null)
   const star = useRef<Mesh>(null)
   // Time runs only while nobody is touching the picture; with reduced motion it stands still.
   const time = useRef(14)
@@ -191,6 +193,12 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       shadow.current.quaternion.setFromUnitVectors(up.current, dir)
     }
     station.current?.position.set(...at(2.7, t * 0.62))
+    // Webb stays on the Earth's far side from the Sun, outside the Moon's path.
+    if (e && webb.current) {
+      webb.current.position.copy(v.current.copy(e).normalize().multiplyScalar(6.4))
+      // its sunshield faces the Sun, so the gold mirror looks away from it, tipped up towards the camera
+      webb.current.lookAt(0, 0, 0)
+    }
     // A rocket lifts off from the top of the Earth, flies up and away, then starts again.
     if (rocket.current) {
       const k = still ? 0.45 : (t * 0.18) % 1
@@ -269,6 +277,17 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
             )))}
             {[-0.3, 0.3].map((x) => <mesh key={x} position={[x, 0.15, 0]}><boxGeometry args={[0.12, 0.25, 0.01]} /><meshStandardMaterial color="#F2F5F8" /></mesh>)}
           </group>
+        ))}
+        {s('space-telescopes', [0, 0, 0], (
+          <group ref={webb}><group scale={2} rotation-x={-Math.PI / 2 + 0.6}>
+            {/* Webb: a flat silver-purple sunshield, and a gold mirror of hexagons standing on it */}
+            <mesh rotation-x={-Math.PI / 2} scale={[1, 0.62, 1]}><circleGeometry args={[0.75, 6]} /><meshStandardMaterial color="#C7B8E8" side={2} /></mesh>
+            <group position={[0, 0.42, -0.1]} rotation-x={-0.35}>
+              {[[0, 0], [0.19, 0.11], [-0.19, 0.11], [0.19, -0.11], [-0.19, -0.11], [0, 0.22], [0, -0.22]].map(([x, y]) => (
+                <mesh key={`${x}${y}`} position={[x, y, 0]} rotation-x={Math.PI / 2}><cylinderGeometry args={[0.11, 0.11, 0.03, 6]} /><meshStandardMaterial color="#F2C14E" emissive="#B8860B" emissiveIntensity={0.3} metalness={0.4} roughness={0.35} /></mesh>
+              ))}
+            </group>
+          </group></group>
         ))}
         {s('rocket', [0, 0, 0], (
           <group ref={rocket}>

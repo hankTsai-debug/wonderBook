@@ -480,7 +480,7 @@ test('on a computer the 生活科技 street shows dots, and a zone button shows 
   await expect.poll(shown).toEqual([])
 })
 
-test('in space, the names round the Earth hold their places and never cover the Moon or the station', async ({ page }) => {
+test('in space, the names round the Earth hold their places and never cover the Moon, the station or Webb', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/#space')
   await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
@@ -493,7 +493,11 @@ test('in space, the names round the Earth hold their places and never cover the 
       const r = document.querySelector(`.street-pin[href="#${id}"]`)!.getBoundingClientRect()
       const dot = document.querySelector(`.street-lines g[data-id="${id}"] circle`)!.getBoundingClientRect()
       return { id, x: r.x + r.width / 2, y: r.y, box: { l: r.left, r: r.right, t: r.top, b: r.bottom }, at: { x: dot.x + dot.width / 2, y: dot.y + dot.height / 2 } }
-    })
+    }).concat((() => {
+      // Webb's name follows it (no thin line): Webb is just below the point of its name.
+      const r = document.querySelector('.street-pin[href="#space-telescopes"]')!.getBoundingClientRect()
+      return [{ id: 'space-telescopes', x: r.x + r.width / 2, y: r.y, box: { l: 0, r: 0, t: 0, b: 0 }, at: { x: r.x + r.width / 2, y: r.bottom + 12 } }]
+    })())
   })
   let was = await read()
   for (let i = 0; i < 40; i++) {
@@ -503,8 +507,9 @@ test('in space, the names round the Earth hold their places and never cover the 
       const o = was.find((w) => w.id === n.id)!
       // A name glides with the Earth, a little at a time; it never jumps.
       expect(Math.hypot(n.x - o.x, n.y - o.y), `${n.id} moved`).toBeLessThan(30)
-      // No name covers the Moon or the station.
-      for (const thing of now.filter((t) => t.id === 'the-moon' || t.id === 'space-station')) {
+      // No name covers the Moon, the station or Webb.
+      for (const thing of now.filter((t) => t.id === 'the-moon' || t.id === 'space-station' || t.id === 'space-telescopes')) {
+        if (thing.id === n.id) continue
         const inside = thing.at.x > n.box.l && thing.at.x < n.box.r && thing.at.y > n.box.t && thing.at.y < n.box.b
         expect(inside, `${n.id} covers ${thing.id}`).toBe(false)
       }

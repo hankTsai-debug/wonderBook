@@ -23,6 +23,7 @@ export const NAMES = {
     'solar-system': ['太陽和行星', 'Sun and planets'], 'the-moon': ['月亮', 'Moon'], mars: ['火星', 'Mars'], stars: ['星星', 'Stars'],
     'space-station': ['太空站', 'Space station'], rocket: ['火箭', 'Rocket'], comets: ['彗星', 'Comet'], 'space-food': ['太空食物', 'Space food'],
     'saturn-rings': ['土星光環', "Saturn's rings"], 'solar-eclipse': ['日食', 'Eclipse'],
+    'space-telescopes': ['太空望遠鏡', 'Space telescopes'],
     // Inside the space station, on its page only:
     'space-sleep': ['在太空睡覺', 'Sleeping'], 'space-toilet': ['太空廁所', 'Space toilet'], 'space-exercise': ['在太空運動', 'Exercise'],
     spacesuit: ['太空衣', 'Spacesuit'], 'space-clean': ['保持乾淨', 'Keeping clean'], 'space-writing': ['在太空寫字', 'Writing'],
@@ -33,6 +34,7 @@ export const NAMES = {
     'coral-reef': ['珊瑚礁', 'Coral reef'], 'sea-turtle': ['海龜', 'Sea turtle'], shark: ['大白鯊', 'Shark'], octopus: ['章魚', 'Octopus'],
     'blue-whale': ['藍鯨', 'Blue whale'], jellyfish: ['水母', 'Jellyfish'], clownfish: ['小丑魚', 'Clownfish'], dolphin: ['海豚', 'Dolphin'],
     seahorse: ['海馬', 'Seahorse'], anglerfish: ['深海鮟鱇魚', 'Deep-sea anglerfish'],
+    waves: ['海浪', 'Waves'],
   }),
   dinosaurs: names({
     't-rex': ['暴龍', 'T-rex'], triceratops: ['三角龍', 'Triceratops'], fossils: ['化石', 'Fossil'], 'birds-are-dinosaurs': ['鳥是恐龍', 'Birds are dinosaurs'],
@@ -90,11 +92,11 @@ export const NAMES = {
 const DOT: Record<string, string> = {
   microwave: '爐', 'tap-water': '水', toilet: '桶', 'traffic-light': '燈', elevator: '梯', escalator: '扶', easycard: '卡', 'parking-tower': '塔',
   'utility-pipes': '管', 'phone-call': '機', reservoir: '庫', 'garbage-compactor': '斗', railway: '車', 'high-speed-rail': '鐵', 'tall-building': '樓',
-  'solar-system': '陽', 'space-station': '站', rocket: '箭', 'space-food': '食', 'saturn-rings': '環',
+  'solar-system': '陽', 'space-station': '站', rocket: '箭', 'space-food': '食', 'saturn-rings': '環', 'space-telescopes': '鏡',
   'space-sleep': '睡', 'space-toilet': '廁', 'space-exercise': '運', spacesuit: '衣', 'space-clean': '淨', 'space-writing': '寫', 'mars-rover': '車', 'reusable-rocket': '回', 'sound-on-mars': '聲',
   excavator: '挖', 'dump-truck': '砂', 'concrete-mixer': '泥', concrete: '混', 'site-fence': '圍', bulldozer: '推', 'pile-driver': '樁', 'road-roller': '壓',
   'rice-cooker': '鍋', 'induction-stove': '磁', thermos: '瓶', 'pressure-cooker': '壓', 'air-fryer': '炸', 'kitchen-knife': '刀',
-  'sea-turtle': '龜', shark: '鯊', 'blue-whale': '鯨', clownfish: '丑', dolphin: '豚', seahorse: '馬',
+  'sea-turtle': '龜', shark: '鯊', 'blue-whale': '鯨', clownfish: '丑', dolphin: '豚', seahorse: '馬', waves: '浪',
   triceratops: '角', fossils: '石',
   'oceans-continents': '洲', mountains: '山', earthquake: '震',
   tornado: '捲', seasons: '季', 'raindrop-shape': '滴', 'cloud-types': '種',

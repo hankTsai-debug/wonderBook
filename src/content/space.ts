@@ -36,6 +36,12 @@ const ROVER_PERSEVERANCE_NASA = 'https://science.nasa.gov/mission/mars-2020-pers
 const FALCON9_WIKI = 'https://en.wikipedia.org/wiki/Falcon_9'
 const STARSHIP_CATCH_WIKI = 'https://en.wikipedia.org/wiki/Starship_flight_test_5'
 
+// 太空望遠鏡 Space telescopes (2026-12-29). Each fact cites the one page that says every level of it.
+const SCOPE_WHY_NASA = 'https://science.nasa.gov/mission/hubble/overview/why-have-a-telescope-in-space/'
+const SCOPE_WEBB_FACTS_NASA = 'https://science.nasa.gov/mission/webb/fact-sheet/'
+const SCOPE_WEBB_SPACE_PLACE = 'https://spaceplace.nasa.gov/james-webb-space-telescope/en/'
+const SCOPE_BACK_IN_TIME_NASA = 'https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-does-webb-see-back-in-time/'
+
 export const TOPICS: Topic[] = [
   {
     id: 'solar-system',
@@ -1095,6 +1101,75 @@ export const TOPICS: Topic[] = [
   },
   // Hank, 2026-12-27: 火星車 sits inside 火星, and SpaceX's rockets that come back inside 火箭; neither is on the
   // 宇宙 shelf.
+  {
+    id: 'space-telescopes',
+    category: 'space',
+    title: { zh: '為什麼要把望遠鏡送上太空？', en: 'Why do we send telescopes into space?' },
+    scene: 'space-telescopes',
+    facts: [
+      {
+        focus: 'air',
+        source: SCOPE_WHY_NASA,
+        text: {
+          little: { zh: '太空望遠鏡在空氣上面，看星星更清楚。', en: 'Above the air, a space telescope sees stars clearly.' },
+          middle: {
+            zh: '地球的空氣一直在流動，讓星星看起來一閃一閃、有點模糊。哈伯太空望遠鏡在空氣上面，看到的星光很穩定。',
+            en: 'Earth\'s air keeps moving, so stars twinkle and look a little blurry. The Hubble Space Telescope is above the air, so the starlight it sees is steady.',
+          },
+          big: {
+            zh: '地球的空氣一直在流動，讓地上望遠鏡拍的照片變模糊，也讓星星一閃一閃。空氣還會擋住一些光，像紫外線。哈伯太空望遠鏡在空氣上面，看到的星光很穩定，也收得到紫外線。',
+            en: 'Earth\'s moving air blurs the pictures taken by telescopes on the ground, and makes stars twinkle. The air also blocks some kinds of light, such as ultraviolet. The Hubble Space Telescope is above the air, so its starlight is steady, and ultraviolet light reaches it too.',
+          },
+        },
+      },
+      {
+        focus: 'mirror',
+        source: SCOPE_WEBB_FACTS_NASA,
+        text: {
+          little: { zh: '韋伯望遠鏡有一面很大的金色鏡子。', en: 'The Webb Space Telescope has a very big gold mirror.' },
+          middle: {
+            zh: '韋伯的大鏡子是 18 塊鏡子拼起來的。它太大了，裝不進火箭，所以先摺起來，到太空再打開。',
+            en: 'Webb\'s big mirror is made of 18 pieces. It was too big for the rocket, so it was folded and opened in space.',
+          },
+          big: {
+            zh: '韋伯的主鏡大約 6.5 公尺寬，由 18 塊鍍金的鏡子拼成。它太大了，只好像摺紙一樣摺起來放進火箭，到了太空再打開。韋伯在 2021 年的聖誕節發射。',
+            en: 'Webb\'s main mirror is about 6.5 metres across, made of 18 gold-coated pieces. It was too big for the rocket, so it was folded like origami and opened in space. Webb was launched on Christmas Day, 2021.',
+          },
+        },
+      },
+      {
+        focus: 'shield',
+        source: SCOPE_WEBB_SPACE_PLACE,
+        text: {
+          little: { zh: '韋伯的遮陽罩大約跟網球場一樣大。', en: 'Webb\'s sunshield is about as big as a tennis court.' },
+          middle: {
+            zh: '韋伯看的是紅外線，紅外線照在身上，我們會覺得熱熱的。遮陽罩擋住太陽，保護韋伯的鏡子和相機。',
+            en: 'Webb looks for infrared light, which we can feel as heat. Its sunshield blocks the Sun to protect Webb\'s mirrors and cameras.',
+          },
+          big: {
+            zh: '韋伯看的是紅外線，紅外線照在身上會覺得熱，韋伯的相機對太陽的熱很敏感。所以它有一個像網球場那麼大的遮陽罩。遮陽罩向著太陽的那一面，和背著太陽的那一面，溫度相差超過攝氏 300 度。',
+            en: 'Webb looks for infrared light, which we can feel as heat, and its cameras are sensitive to the Sun\'s heat. So it has a sunshield about the size of a tennis court. The side facing the Sun is more than 300 °C warmer than the shady side.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'mirror',
+      source: SCOPE_BACK_IN_TIME_NASA,
+      text: {
+        zh: '光要花時間，才能跑到我們這裡。很遠的星系發出的光，跑了幾十億年才到。所以韋伯看到的，是這些星系很久很久以前的樣子。',
+        en: 'Light takes time to travel across space to us. Light from very far galaxies has travelled for billions of years. So Webb sees those galaxies as they were long, long ago.',
+      },
+    },
+    quiz: {
+      question: { zh: '為什麼要把望遠鏡送上太空？', en: 'Why do we send telescopes into space?' },
+      answers: [
+        { zh: '空氣會讓星星看起來模糊', en: 'The air makes stars look blurry' },
+        { zh: '望遠鏡在太空不會壞', en: 'Telescopes never break in space' },
+      ],
+      correct: 0,
+    },
+  },
   {
     id: 'mars-rover',
     category: 'space',

@@ -26,6 +26,9 @@ const HEALTHY_EATING = 'https://www.nemours.org/kidshealth/parents/articles/habi
 // that pushes the nail forward; the pale half-moon is the lunula; fingernails grow about 3 mm a month, toenails slower.
 const NAIL_GROWTH = 'https://www.informedhealth.org/structure-of-the-nails.html'
 // KidsHealth "Hand Washing": scrub "under the nails where germs like to hang out", lather for about 20 seconds.
+// AAD "Manicure and pedicure safety": nails yellowed from polish return to normal colour over several weeks;
+// most removers contain chemicals that dry the nails, so moisturise after removing polish.
+const NAIL_POLISH_AAD = 'https://www.aad.org/public/everyday-care/nail-care-secrets/basics/pedicures/manicure-pedicure-safety'
 const HAND_WASHING = 'https://www.nemours.org/kidshealth/parents/articles/hand-washing.html'
 // KidsHealth "Your Child's Eyes": light enters through the pupil, the lens focuses it on the retina at the back
 // of the eye, the retina turns it into nerve signals, and the optic nerve carries them to the brain. The retina
@@ -1126,12 +1129,13 @@ export const TOPICS: Topic[] = [
         },
       },
     ],
+    // Hank, 2026-12-29: the deeper fact is about nail polish now (it was pink nails and summer growth).
     deeper: {
-      focus: 'plate',
-      source: HAIR_SKIN_NAILS,
+      focus: 'care',
+      source: NAIL_POLISH_AAD,
       text: {
-        zh: '指甲看起來粉粉的，是因為指甲下面有許多細小的血管。指甲和頭髮一樣，夏天長得比冬天快。',
-        en: 'Your nails look pink because of a network of tiny blood vessels underneath them. Like hair, nails grow faster in summer than in winter.',
+        zh: '指甲油可能讓指甲變黃。不再擦以後，過幾個星期，顏色就會恢復。大部分去光水會讓指甲變乾，所以請大人幫忙卸指甲油，卸完再擦一點乳液。',
+        en: 'Nail polish can turn nails yellow. Once you stop wearing it, their colour comes back over a few weeks. Most polish removers dry out nails, so ask a grown-up to help take polish off, then rub on some moisturiser.',
       },
     },
     quiz: {

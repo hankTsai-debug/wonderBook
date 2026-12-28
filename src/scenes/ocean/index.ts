@@ -9,6 +9,7 @@ import Octopus from './Octopus.tsx'
 import Seahorse from './Seahorse.tsx'
 import SeaTurtle from './SeaTurtle.tsx'
 import Shark from './Shark.tsx'
+import Waves from './Waves.tsx'
 
 export const SCENES: Record<string, Scene> = {
   'blue-whale': { flat: BlueWhale, focus: ['size', 'mammal', 'food'], label: '藍鯨在海裡游 A blue whale swimming' },
@@ -20,5 +21,6 @@ export const SCENES: Record<string, Scene> = {
   clownfish: { flat: Clownfish, focus: ['mucus', 'partners', 'stripes'], label: '小丑魚住在海葵裡 A clownfish in its sea anemone' },
   dolphin: { flat: Dolphin, focus: ['blowhole', 'sound', 'pod'], label: '海豚在海面游 Dolphins swimming at the surface' },
   seahorse: { flat: Seahorse, focus: ['pouch', 'tail', 'fin'], label: '海馬用尾巴抓著海草 A seahorse holding seaweed with its tail' },
+  waves: { flat: Waves, focus: ['wind', 'energy', 'break'], label: '海上的風、海浪、漂浮的球和沙灘 Wind, waves, a floating ball and a beach' },
   anglerfish: { flat: Anglerfish, focus: ['lure', 'dark', 'mouth'], label: '鮟鱇魚在黑暗的深海 An anglerfish in the dark deep sea' },
 }

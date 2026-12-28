@@ -4,17 +4,19 @@ import type { SceneProps } from '../types.ts'
 // Left: a fingertip cut open from the side: skin, the bone inside, and the nail on top with its root
 // under the skin fold. Right: the same fingertip from above, with the pale half-moon.
 // `plate` taps the hard nail with a pebble, `grow` sends new cells from the root and slides the nail
-// forward, and `care` scrubs germs out from under the nail tip.
+// forward, and `care` scrubs germs out from under the nail tip. The deeper fact (大 only, about nail polish)
+// paints the nail pink, from the side and from above, with a bottle of polish beside it.
 
 const CELLS = [0, 1, 2, 3]
 const GERMS = [0, 1, 2, 3, 4]
 const BUBBLES = [0, 1, 2, 3, 4, 5]
 
-export default function Nails({ focus }: SceneProps) {
+export default function Nails({ focus, deeper = false }: SceneProps) {
   const still = useReducedMotion() ?? false
   const plate = focus === 'plate'
   const grow = focus === 'grow'
-  const care = focus === 'care'
+  const care = focus === 'care' && !deeper
+  const polish = deeper
   const loop = (duration: number, delay = 0) => (still ? { duration: 0 } : { duration, repeat: Infinity, delay, ease: 'easeInOut' as const })
   return (
     <svg viewBox="0 0 640 420" className="scene" role="img" aria-label="切開的手指尖和指甲 A fingertip cut open to show the nail">
@@ -31,7 +33,7 @@ export default function Nails({ focus }: SceneProps) {
       {/* the nail plate: layers of keratin; it slides forward while it grows */}
       <motion.g initial={{ x: 0 }} animate={grow && !still ? { x: [0, 18, 18, 0] } : { x: 0 }} transition={loop(4)}>
         <path d="M206 136 H340 C380 136 410 146 428 168 L414 174 C400 158 376 150 340 150 H206z"
-          fill={plate ? '#FFE3E8' : '#F9D3D8'} stroke={plate ? '#FFFFFF' : '#E7AEB7'} strokeWidth={plate ? 4 : 2} />
+          fill={polish ? '#E8457A' : plate ? '#FFE3E8' : '#F9D3D8'} stroke={plate ? '#FFFFFF' : polish ? '#B8285A' : '#E7AEB7'} strokeWidth={plate ? 4 : 2} />
         {[140, 144, 148].map((y) => <line key={y} x1="214" x2="340" y1={y} y2={y} stroke="#E7AEB7" strokeWidth="1.5" />)}
       </motion.g>
       {grow && CELLS.map((i) => (
@@ -62,8 +64,8 @@ export default function Nails({ focus }: SceneProps) {
 
       {/* top view: the fingertip from above, with the half-moon */}
       <rect x="520" y="60" width="96" height="250" rx="48" fill="#F2B8A0" />
-      <rect x="538" y="78" width="60" height="110" rx="28" fill="#F9D3D8" stroke="#E7AEB7" strokeWidth="2" />
-      <path d="M546 182 C552 156 584 156 590 182z" fill={grow ? '#FFFFFF' : '#FBEDEE'} />
+      <rect x="538" y="78" width="60" height="110" rx="28" fill={polish ? '#E8457A' : '#F9D3D8'} stroke={polish ? '#B8285A' : '#E7AEB7'} strokeWidth="2" />
+      {!polish && <path d="M546 182 C552 156 584 156 590 182z" fill={grow ? '#FFFFFF' : '#FBEDEE'} />}
       {grow && (
         <motion.path d="M546 182 C552 156 584 156 590 182z" fill="none" stroke="#FFD23F" strokeWidth="4"
           initial={{ opacity: 1 }} animate={still ? { opacity: 1 } : { opacity: [1, 0.2, 1] }} transition={loop(1.6)} />
@@ -87,6 +89,14 @@ export default function Nails({ focus }: SceneProps) {
         <>
           <text x="350" y="112" className="label">病菌 Germs</text>
           <text x="40" y="380" className="label">用肥皂刷指甲縫 Scrub under nails</text>
+        </>
+      )}
+      {polish && (
+        <>
+          {/* a small bottle of polish: pink glass and a black cap */}
+          <rect x="452" y="40" width="22" height="34" rx="4" fill="#2A2A2A" />
+          <rect x="440" y="72" width="46" height="56" rx="10" fill="#E8457A" stroke="#FFFFFF" strokeWidth="3" />
+          <text x="60" y="380" className="label">指甲油 Nail polish</text>
         </>
       )}
       <text x="60" y="247" className="label dark">骨頭 Bone</text>
