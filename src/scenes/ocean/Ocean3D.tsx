@@ -70,9 +70,12 @@ function coldWater(w: number, x0: number, along: boolean, most: number) {
   g.setAttribute('color', new BufferAttribute(new Float32Array(col), 4))
   return g
 }
-const COLD_BACK = coldWater(34 - COLD_FROM, COLD_FROM, true, 0.75)
-const COLD_SIDE = coldWater(14, 0, false, 0.75)
-const COLD_FRONT = coldWater(34 - COLD_FROM, COLD_FROM, true, 0.22)
+// The sheets stop at the corner (x 33.95, z ±6.95), so two see-through sheets never overlap there:
+// an overlap showed as a thin bright line down the back-right corner.
+const COLD_END = 33.95
+const COLD_BACK = coldWater(COLD_END - COLD_FROM, COLD_FROM, true, 0.75)
+const COLD_SIDE = coldWater(13.9, 0, false, 0.75)
+const COLD_FRONT = coldWater(COLD_END - COLD_FROM, COLD_FROM, true, 0.22)
 
 /** A wall of water, light blue at the top and dark blue at the bottom. */
 function WaterWall({ w, at, ry = 0 }: { w: number; at: V3; ry?: number }) {
@@ -657,9 +660,9 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       </>)}
 
       {/* the Antarctic corner: paler, colder water on the walls, sea ice, an iceberg and falling snow */}
-      <mesh geometry={COLD_BACK} position={[(34 + COLD_FROM) / 2, COLD_DOWN / 2, -6.95]}><meshBasicMaterial vertexColors transparent depthWrite={false} /></mesh>
+      <mesh geometry={COLD_BACK} position={[(COLD_END + COLD_FROM) / 2, COLD_DOWN / 2, -6.95]}><meshBasicMaterial vertexColors transparent depthWrite={false} /></mesh>
       <mesh geometry={COLD_SIDE} position={[33.95, COLD_DOWN / 2, 0]} rotation-y={-Math.PI / 2}><meshBasicMaterial vertexColors transparent depthWrite={false} /></mesh>
-      <mesh geometry={COLD_FRONT} position={[(34 + COLD_FROM) / 2, COLD_DOWN / 2, 6.95]}><meshBasicMaterial vertexColors transparent depthWrite={false} /></mesh>
+      <mesh geometry={COLD_FRONT} position={[(COLD_END + COLD_FROM) / 2, COLD_DOWN / 2, 6.95]}><meshBasicMaterial vertexColors transparent depthWrite={false} /></mesh>
       <group position={ICE}>
         <mesh position={[0, -0.5, 0]} scale={[6.6, 1, 4.6]}><cylinderGeometry args={[1, 0.9, 1, 9]} /><meshStandardMaterial color="#F6FCFF" emissive="#A9D4EC" emissiveIntensity={0.45} flatShading /></mesh>
         <mesh position={[0, -1.05, 0]} scale={[6.1, 0.3, 4.2]}><cylinderGeometry args={[0.9, 0.7, 1, 9]} /><meshStandardMaterial color="#BFE2F4" flatShading /></mesh>

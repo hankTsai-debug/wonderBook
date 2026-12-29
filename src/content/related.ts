@@ -47,6 +47,8 @@ export const RELATED: [string, string][] = [
   ['weddell-seal', 'south-pole'], // 住得最南邊的哺乳動物 The mammal that lives farthest south
   ['elephant', 'giraffe'], // 大型草食動物 Big plant-eaters
   ['black-bear', 'leopard-cat'], // 臺灣的野生動物 Taiwan's wild animals
+  ['koala', 'red-kangaroo'], // 都是有袋動物 Both are marsupials
+  ['giant-panda', 'black-bear'], // 都是熊 Both are bears
   ['fly-eyes', 'blinking'], // 眼睛 Eyes
   ['water-cycle', 'clouds'], // 雲是水滴做的 Clouds are made of water drops
   ['water-cycle', 'rivers'], // 雨水流進河裡 Rain runs into rivers

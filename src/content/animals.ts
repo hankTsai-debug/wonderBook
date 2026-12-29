@@ -710,7 +710,7 @@ export const TOPICS: Topic[] = [
       focus: 'tail',
       source: KANGAROO_AM,
       text: {
-        zh: '紅袋鼠是世界上現存最大的有袋動物。公袋鼠最重可達 92 公斤，母袋鼠最重大約 39 公斤。牠的尾巴最長可以到 1 公尺。',
+        zh: '紅袋鼠是世界上現存最大的有袋動物。公袋鼠最重可達 92 公斤，母袋鼠最重可達 39 公斤。牠的尾巴最長可以到 1 公尺。',
         en: 'The red kangaroo is the largest living marsupial in the world. Males can weigh up to 92 kilograms, and females up to 39 kilograms. Its tail can be up to 1 metre long.',
       },
     },
