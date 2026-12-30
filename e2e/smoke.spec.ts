@@ -1003,6 +1003,9 @@ test('the animals shelf lists 魚缸裡的朋友 after its topics, and the park 
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/#animals')
   await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
+  // The 3D park has a bubble for every animal topic, and none for the fish tank.
+  await expect(page.locator('.street-pin')).toHaveCount(TOPICS.filter((t) => t.category === 'animals').length)
+  await expect(page.locator('.street-pin[href="#fish-tank"]')).toHaveCount(0)
   // On a phone the tiles list the topics, then the page of cards in its own row.
   await page.setViewportSize({ width: 390, height: 844 })
   await expect(page.locator('nav.tiles a.tile').first()).toBeVisible()
