@@ -69,6 +69,17 @@ comes back, so YouTube shows no next videos (`src/VideoCard.tsx`).
   The videos were chosen from title, channel and description; a grown-up should watch each one. The review
   page with every video's notes: https://claude.ai/artifact/K8ah59VVFJxLtGNyqdDEG9
 
+## 注音
+
+At 小小 (ages 4–6), each topic's title, facts and quiz, and the picture cards, show 注音 beside every
+character (Hank, 2026-12-30). A "ㄅ 注音" button turns it off and on; the choice is remembered. The font is
+注音粉圓 (BpmfHuninn, OFL), cut down to our characters (`public/fonts`). A 破音字 shows the reading stored
+in `src/zhuyin/readings.json`, checked against the MOE dictionary; see `src/zhuyin/zhuyin.ts`.
+
+The font lacks a few MOE readings, so it shows the nearest one (accepted by Hank, 2026-12-30): the neutral
+˙ㄕㄤ of 地上, 晚上 and 早上 shows ㄕㄤˋ; 差不多's ㄔㄚˋ shows ㄔㄚ; 看看's ˙ㄎㄢ shows ㄎㄢˋ; and the everyday
+ㄅㄠˊ of 薄 ("thin") shows ㄅㄛˊ, which is also an MOE reading.
+
 ## Commands
 
 - `npm run dev`: run locally
@@ -90,6 +101,10 @@ comes back, so YouTube shows no next videos (`src/VideoCard.tsx`).
 3. Run `npm test`, then make its voice clips. `src/content.test.ts` lists the planned number of topics per
    category (`PLANNED`), so change that number on purpose when the plan grows.
 4. Add its videos to `src/content/videos.ts` and copy each thumbnail to `public/video/<id>.jpg`.
+5. Check the 注音 of its 小小 texts (title, little facts, quiz). `src/zhuyin/zhuyin.test.ts` lists each new
+   text with its 破音字 and the readings the font knows. Look each word up in the MOE 重編國語辭典, mark
+   一 and 不 with their base tone, and add the readings to `src/zhuyin/readings.json` in order. If the test
+   says a character is missing from the font, run `node scripts/zhuyin-font.mjs` (see the script).
 - Kid-safe rules for new topics: only things a child can see or feel; try-it ideas use paper, water, a torch
   or a fridge magnet, never sockets, fire, heat or knives; hazards (earthquakes, volcanoes, electricity) are
   calm and end with what to do; no country borders.

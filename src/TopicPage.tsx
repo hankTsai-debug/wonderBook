@@ -11,6 +11,7 @@ import { canSay, hush, onClips, say } from './speech.ts'
 import Tile from './Tile.tsx'
 import VideoCard from './VideoCard.tsx'
 import { PRAISE, RETRY } from './voice/lines.ts'
+import { ZhuyinButton, Zy } from './zhuyin/Zy.tsx'
 
 export default function TopicPage({ topic, level, onLevel }: { topic: Topic; level: Level; onLevel: (l: Level) => void }) {
   const facts = factsFor(topic, level)
@@ -118,6 +119,7 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
             {music ? '♪ 聲音 開 Sound on' : '♪ 聲音 關 Sound off'}
           </button>
         )}
+        <ZhuyinButton level={level} />
         <LevelPicker level={level} onPick={onLevel} compact />
       </div>
       <div className={inside.length > 0 ? 'topic-grid has-inside' : 'topic-grid'}>
@@ -134,7 +136,7 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
         </section>
 
         <section className="card" aria-label="小知識 Facts">
-          <h1><span className="kicker" style={{ color: category.color }}>{category.name.zh} · {category.name.en}</span>{topic.title.zh} <span>{topic.title.en}</span></h1>
+          <h1><span className="kicker" style={{ color: category.color }}>{category.name.zh} · {category.name.en}</span><Zy text={topic.title.zh} level={level} /> <span>{topic.title.en}</span></h1>
           <div className="fact" aria-live="polite">
             <div className="fact-head">
               <p className="count">你知道嗎？Did you know?</p>
@@ -150,7 +152,7 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
                 </button>
               )}
             </div>
-            <p className="fact-zh">{t.zh}</p>
+            <p className="fact-zh"><Zy text={t.zh} level={level} /></p>
             <p className="fact-en">{t.en}</p>
             <a className="source" href={f.source} target="_blank" rel="noreferrer">資料來源 Source</a>
           </div>
@@ -189,19 +191,19 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
                 </button>
               )}
             </div>
-            <p className="quiz-q">{topic.quiz.question.zh}<br /><span>{topic.quiz.question.en}</span></p>
+            <p className="quiz-q"><Zy text={topic.quiz.question.zh} level={level} /><br /><span>{topic.quiz.question.en}</span></p>
             <div className="row">
               {order.map((i) => (
                 <button key={i} type="button" onClick={() => choose(i)}
                   className={answer === i ? (i === topic.quiz.correct ? 'answer good' : 'answer bad') : 'answer'}>
-                  {topic.quiz.answers[i].zh} {topic.quiz.answers[i].en}
+                  <Zy text={topic.quiz.answers[i].zh} level={level} /> {topic.quiz.answers[i].en}
                 </button>
               ))}
             </div>
             {answer !== null && (
               <p className={right ? 'result good' : 'result bad'} role="status">
                 <span aria-hidden="true">{right ? '✓ ' : '↻ '}</span>
-                {right ? `${PRAISE.zh}${PRAISE.en}` : `${RETRY.zh}${RETRY.en}`}
+                {right ? <><Zy text={PRAISE.zh} level={level} />{PRAISE.en}</> : <><Zy text={RETRY.zh} level={level} />{RETRY.en}</>}
               </p>
             )}
             {right && nextTopic !== topic && (

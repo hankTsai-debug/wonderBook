@@ -371,3 +371,16 @@ html.world-big, html.world-big body { overflow: hidden; }
 .friend.picked { border-color: #FFB400; box-shadow: 0 0 0 4px #FFE08A; animation: picked 1.2s ease-in-out 3; }
 @keyframes picked { 50% { box-shadow: 0 0 0 10px #FFE08A; } }
 @media (prefers-reduced-motion: reduce) { .friend.picked { animation: none; } }
+
+/* 注音 on 小小 texts (src/zhuyin): the font draws each character with its 注音 at its right, about a fifth
+   of the character's size, so the text grows to stay readable. The browser fetches the font only when a
+   page shows .zy text. */
+@font-face { font-family: 'BpmfHuninn'; src: url('/fonts/bpmf-huninn-little.woff2') format('woff2'); font-display: swap; }
+.zy { font-family: 'BpmfHuninn', sans-serif; font-weight: 400; line-height: 1.35; }
+.fact-zh .zy { font-size: 44px; }
+.card h1 .zy, .cards-title .zy { font-size: 44px; }
+.quiz-q .zy { font-size: 38px; }
+.answer .zy, .result .zy { font-size: 32px; }
+.friend h2 .zy { font-size: 36px; }
+/* With 注音 the Chinese title is big, so its English goes on a line of its own. */
+.card h1:has(.zy) > span:last-child, .cards-title:has(.zy) > span:last-child, .friend h2:has(.zy) > span:last-child { display: block; }

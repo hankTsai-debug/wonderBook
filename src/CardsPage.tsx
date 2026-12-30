@@ -3,6 +3,7 @@ import { CATEGORIES, findTopic, type CardPage, type Level } from './content/inde
 import LevelPicker from './LevelPicker.tsx'
 import { FriendPicture, FriendsBanner } from './scenes/animals/TankFriends.tsx'
 import { canSay, hush, onClips, say } from './speech.ts'
+import { ZhuyinButton, Zy } from './zhuyin/Zy.tsx'
 
 // A page of picture cards (CardPage in src/content/types.ts), such as 魚缸裡的朋友 Fish-tank friends.
 // Each card shows its picture, its name and its one fact at the child's reading level, with a
@@ -70,9 +71,10 @@ export default function CardsPage({ page, card, level, onLevel }: { page: CardPa
     <main className="topic cards-page">
       <div className="topic-bar">
         <a className="back" href={`#${category.id}`}>← {category.name.zh} {category.name.en}</a>
+        <ZhuyinButton level={level} />
         <LevelPicker level={level} onPick={onLevel} compact />
       </div>
-      <h1 className="cards-title"><span className="kicker" style={{ color: category.color }}>{category.name.zh} · {category.name.en}</span>{page.title.zh} <span>{page.title.en}</span></h1>
+      <h1 className="cards-title"><span className="kicker" style={{ color: category.color }}>{category.name.zh} · {category.name.en}</span><Zy text={page.title.zh} level={level} /> <span>{page.title.en}</span></h1>
       <div className="cards-stage">
         <FriendsBanner label={`${page.title.zh} ${page.title.en}`} />
       </div>
@@ -86,7 +88,7 @@ export default function CardsPage({ page, card, level, onLevel }: { page: CardPa
               aria-current={on ? 'true' : undefined}>
               <FriendPicture id={c.id} />
               <div className="fact-head">
-                <h2 id={`${cardElementId(c.id)}-name`}>{c.name.zh} <span>{c.name.en}</span></h2>
+                <h2 id={`${cardElementId(c.id)}-name`}><Zy text={c.name.zh} level={level} /> <span>{c.name.en}</span></h2>
                 {canSay(parts) && (
                   <button type="button" className={on && nudge ? 'listen nudge' : 'listen'} aria-label={`聽一聽 ${c.name.zh} Listen: ${c.name.en}`}
                     onClick={() => { setNudge(false); say(parts) }}>
@@ -95,7 +97,7 @@ export default function CardsPage({ page, card, level, onLevel }: { page: CardPa
                   </button>
                 )}
               </div>
-              <p className="fact-zh">{t.zh}</p>
+              <p className="fact-zh"><Zy text={t.zh} level={level} /></p>
               <p className="fact-en">{t.en}</p>
               <a className="source" href={c.source} target="_blank" rel="noreferrer">資料來源 Source</a>
             </article>

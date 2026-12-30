@@ -1046,7 +1046,9 @@ test('魚缸裡的朋友 shows nine cards at the child\'s level, each with a pic
   const snail = page.locator('#card-water-snail')
   await expect(snail.getByRole('heading')).toHaveText('螺 Water snail')
   await expect(snail.locator('svg.friend-pic')).toBeVisible()
-  await expect(snail.getByText('螺的舌頭上有好幾千顆小牙齒。')).toBeVisible()
+  // At 小小 the fact is drawn with 注音; a variation selector after 頭 picks ˙ㄊㄡ, so compare without the selectors.
+  await expect(snail.locator('.fact-zh .zy')).toBeVisible()
+  expect((await snail.locator('.fact-zh').innerText()).replace(/[\u{E01E0}-\u{E01EF}]/gu, '')).toBe('螺的舌頭上有好幾千顆小牙齒。')
   await expect(snail.getByRole('link', { name: /Source/ })).toHaveAttribute('href', /^https:\/\//)
   // Every card's text has its voice clips.
   await expect(page.locator('article.friend .listen')).toHaveCount(FRIENDS.length)
@@ -1113,4 +1115,45 @@ test('at 小小 a card link is read aloud once: going Back or Forward to it is q
   // A link followed again is a new visit, and is read again.
   await page.evaluate(() => { location.hash = 'fish-tank-friends/crab' })
   await expect.poll(() => clips.length).toBeGreaterThan(heard)
+})
+
+// 注音 at 小小 (Hank, 2026-12-30): the 注音粉圓 font draws it, a variation selector picks the checked
+// reading of a 破音字, and a remembered switch turns it off. 中 and 大 have none, and never load the font.
+test('at 小小 the topic shows 注音 with checked readings, a remembered switch turns it off, and 中 has none', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  const fonts: string[] = []
+  page.on('request', (r) => { if (r.url().includes('/fonts/')) fonts.push(r.url()) })
+  await page.goto('/')
+  await page.getByRole('button', { name: /中 Middle/ }).click()
+  await page.goto('/#seed-sprout')
+  await expect(page.locator('.stage svg.scene')).toBeVisible()
+  await expect(page.locator('.zy')).toHaveCount(0)
+  await expect(page.locator('.zy-switch')).toHaveCount(0)
+  expect(fonts).toEqual([])
+  await page.getByRole('button', { name: /小小 Little/ }).click()
+  // 長 in 長成 reads ㄓㄤˇ, the font's 2nd reading, so a selector (U+E01E1) follows it.
+  const title = page.locator('.card h1 .zy')
+  await expect(title).toHaveText('種子怎麼長\u{E01E1}成植物？')
+  await expect(page.locator('.fact-zh .zy')).toBeVisible()
+  await expect(page.locator('.quiz-q .zy')).toBeVisible()
+  await expect.poll(() => page.evaluate(() => document.fonts.check('44px BpmfHuninn', '種'))).toBe(true)
+  expect(fonts.length).toBeGreaterThan(0)
+  // The switch turns it off, and the choice survives a reload.
+  await page.getByRole('button', { name: /注音 開 On/ }).click()
+  await expect(page.locator('.zy')).toHaveCount(0)
+  await page.reload()
+  await expect(page.getByRole('button', { name: /注音 關 Off/ })).toBeVisible()
+  await expect(page.locator('.zy')).toHaveCount(0)
+  await page.getByRole('button', { name: /注音 關 Off/ }).click()
+  await expect(title).toBeVisible()
+  // The quiz reply has 注音 too.
+  await page.locator('.quiz button.answer').first().click()
+  await expect(page.locator('.result .zy')).toBeVisible()
+  // So do the picture cards: the page title, each card's name and its fact.
+  await page.goto('/#fish-tank-friends')
+  await expect(page.locator('.cards-title .zy')).toHaveText('魚缸裡的朋友')
+  await expect(page.locator('article.friend h2 .zy')).toHaveCount(9)
+  await expect(page.locator('article.friend .fact-zh .zy')).toHaveCount(9)
+  expect(errors).toEqual([])
 })
