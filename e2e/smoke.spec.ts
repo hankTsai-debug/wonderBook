@@ -1018,6 +1018,18 @@ test('the animals shelf lists 魚缸裡的朋友 after its topics, and the park 
   expect(errors).toEqual([])
 })
 
+// At 大 a topic shows a 4th fact, and its scene draws extra parts for it. (This test checked 魚缸 until
+// Hank removed that topic on 2026-12-30; it now checks 海浪.)
+test('the waves topic shows a 4th fact at 大, about swells', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: /大 Big/ }).click()
+  await page.goto('/#waves')
+  await expect(page.locator('.fact-dots button')).toHaveCount(4)
+  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: /下一個 Next/ }).click()
+  await expect(page.getByText(/湧浪可以跑好幾千公里/)).toBeVisible()
+  await expect(page.locator('.stage svg.scene text', { hasText: '好幾千公里' })).toBeVisible()
+})
+
 test('魚缸裡的朋友 shows nine cards at the child\'s level, each with a picture, a source and a speaker', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
