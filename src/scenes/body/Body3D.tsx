@@ -12,7 +12,7 @@ import WorldHint from '../WorldHint.tsx'
 // 人體 shelf page, as a split view. On one side stands a big, friendly, see-through kid, with every
 // topic in its place on or in the body: the brain, eyes and mouth in the head; the heart and lungs in
 // the chest; a blood vessel, nerves, nails and germs on the arms and hands; a plaster on a knee; and a
-// few everyday things (a pillow, a glass of water, a height chart) round the feet. On the other side
+// few everyday things (a pillow, a glass of water, a height chart, a bowl of fruit and vegetables) round the feet. On the other side
 // is the picked topic, big: its own animated scene, a line from it, and a big button that opens it.
 // Only the picked part glows and has a name tag, so labels never cover each other. A child picks a part
 // by tapping it, by the ‹ › buttons, by a swipe across the scene, or by a zone button (頭 胸口 …).
@@ -615,6 +615,17 @@ function World({ live, still, held, spots, pick, picked, hover }: {
         <mesh position={[0, 0.5, 0]}><cylinderGeometry args={[0.39, 0.35, 0.95, 32]} /><meshStandardMaterial color="#5EB8F2" transparent opacity={0.85} /></mesh>
         <mesh ref={ripple} position={[0, 0.98, 0]} rotation-x={-Math.PI / 2}><ringGeometry args={[0.15, 0.22, 24]} /><meshBasicMaterial color="#D6F0FF" /></mesh>
       </>)}
+      {/* a bowl of fruit and vegetables of many colours: broccoli, a carrot, a tomato, grapes and a banana */}
+      {s('fruit-veg', [-0.3, 0, 3.6], <>
+        <mesh position={[0, 0.28, 0]}><sphereGeometry args={[0.75, 28, 14, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} /><meshStandardMaterial color="#F2F4F7" side={2} /></mesh>
+        <mesh position={[0, 0.28, 0]} rotation-x={-Math.PI / 2}><ringGeometry args={[0.68, 0.75, 32]} /><meshStandardMaterial color="#E6E9EE" side={2} /></mesh>
+        <Rod p={[-0.3, 0.4, -0.05]} h={0.3} r={0.06} c="#7FB069" />
+        {[[-0.38, 0.6, -0.05], [-0.22, 0.62, 0], [-0.3, 0.66, -0.15]].map((p, i) => <mesh key={i} position={p as V3}><sphereGeometry args={[0.13, 14, 10]} /><meshStandardMaterial color="#3E8E3E" /></mesh>)}
+        <mesh position={[0.28, 0.45, 0.1]}><sphereGeometry args={[0.2, 18, 12]} /><meshStandardMaterial color="#E6261F" /></mesh>
+        {[[0.05, 0.42, 0.3], [0.15, 0.42, 0.35], [0.1, 0.52, 0.32]].map((p, i) => <mesh key={i} position={p as V3}><sphereGeometry args={[0.08, 12, 8]} /><meshStandardMaterial color="#7A3FA0" /></mesh>)}
+        <mesh position={[0.15, 0.45, -0.3]} rotation-z={1.2}><coneGeometry args={[0.09, 0.6, 14]} /><meshStandardMaterial color="#F07F1E" /></mesh>
+        <mesh position={[-0.05, 0.42, -0.4]} rotation-z={Math.PI / 2} rotation-y={0.4}><capsuleGeometry args={[0.08, 0.5, 6, 12]} /><meshStandardMaterial color="#FFD23F" /></mesh>
+      </>)}
       {/* a ball that bounces, and an apple: play and good food make you stronger */}
       {s('stronger', [2.6, 0, 2.8], <>
         <mesh ref={ball} castShadow><sphereGeometry args={[0.35, 24, 16]} /><meshStandardMaterial color="#FF8A3D" /></mesh>
@@ -837,7 +848,7 @@ export default function Body3D({ ids }: { ids: string[] }) {
     <div className="body-split">
       <div className="street3d world-body body-whole" role="group" {...turn}
         aria-label="3D 人體：點身體的部分，旁邊會放大 A 3D body: tap a part to see it big beside">
-        <Canvas shadows="soft" camera={{ position: [0, 8, 26], fov: 36 }} dpr={[1, 2]}>
+        <Canvas shadows="percentage" camera={{ position: [0, 8, 26], fov: 36 }} dpr={[1, 2]}>
           <Glints world="body" still={still}>
             <World live={live} still={still} held={held} spots={spots} pick={tour.go} picked={at} hover={hover} />
           </Glints>

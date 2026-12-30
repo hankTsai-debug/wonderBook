@@ -196,6 +196,26 @@ export const RELATED: [string, string][] = [
   ['rice-cooker', 'pressure-cooker'], // 都用蒸氣煮 Both cook with steam
   ['microwave', 'air-fryer'], // 兩種不同的加熱方法 Two different ways to heat food
   ['simple-machines', 'kitchen-knife'], // 刀刃是楔子 A blade is a wedge
+  // 2026-12-29: the top-10 list and the 植物 shelf.
+  ['seed-sprout', 'roots-water'], // 根先長出來，再用根喝水 The root comes first, then it drinks
+  ['seed-sprout', 'seeds-travel'], // 種子旅行完，就發芽 After its trip, a seed sprouts
+  ['flowers-bees', 'seeds-travel'], // 花變成果實和種子 Flowers turn into fruit and seeds
+  ['flowers-bees', 'honeybee'], // 蜜蜂幫花傳花粉 Bees carry pollen
+  ['photosynthesis', 'roots-water'], // 葉子做食物要用水 Leaves need water to make food
+  ['photosynthesis', 'leaf-color'], // 綠色的葉綠素 Green chlorophyll
+  ['photosynthesis', 'food-chain'], // 食物鏈從植物開始 Food chains start with plants
+  ['touch-me-not', 'roots-water'], // 水在植物裡移動 Water moving inside a plant
+  ['leaf-color', 'seasons'], // 秋天葉子變色 Leaves change in autumn
+  ['tree-rings', 'seasons'], // 一年長一圈 One ring a year
+  ['bird-flight', 'birds-are-dinosaurs'], // 鳥是恐龍的後代 Birds are dinosaurs
+  ['bird-flight', 'airplane'], // 翅膀把空氣往下推 Wings push air down
+  ['food-chain', 'krill'], // 磷蝦在海洋食物鏈裡 Krill in the ocean food chain
+  ['camouflage', 'octopus'], // 章魚會變色躲起來 Octopuses change colour to hide
+  ['alien-life', 'mars'], // 在火星找生命的痕跡 Looking for signs of life on Mars
+  ['alien-life', 'space-telescopes'], // 望遠鏡看遠方的行星 Telescopes look at faraway planets
+  ['round-earth', 'solar-system'], // 地球是繞著太陽的一顆行星 Earth is a planet going round the Sun
+  ['fruit-veg', 'stomach'], // 纖維幫食物往下走 Fibre helps food move along
+  ['fruit-veg', 'immune'], // 蔬果幫身體對抗病菌 Fruit and veg help fight germs
 ]
 
 /** The topics linked to `id`, in the order they are listed above. */

@@ -3,6 +3,8 @@ import type { Topic } from './types.ts'
 // 廚房 Kitchen (Hank, 2026-12-27): how kitchen tools work, the science inside them, not recipes.
 // 冰箱 and 微波爐 moved here from 生活科技, unchanged. Hot, sharp and gas tools are explained but never
 // shown being used by a child; each has an "ask a grown-up" safety question (tip).
+// 糖跑到哪裡去了？ (2026-12-29) is kitchen science rather than a tool: what happens to sugar in a cup of water.
+// Its try-it uses only a clear cup, a spoon and cold or warm tap water, never the stove or a kettle.
 const FRIDGE_PSU = 'https://courses.ems.psu.edu/egee102/node/2402'
 const FRIDGE_FDA = 'https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely'
 const MICROWAVE_FDA = 'https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-oven-radiation'
@@ -52,6 +54,20 @@ const KNIFE_BBC = 'https://www.sciencefocus.com/science/how-does-a-knife-cut/'
 // Supports the knife tip: "Talk about which kitchen tasks are for grown-ups" and "Set kitchen rules, such as
 // washing hands and not touching stove knobs or knives." (KidsHealth, Nemours)
 // KNIFE_KIDSHEALTH (cited by the safety quizzes below): https://www.nemours.org/kidshealth/parents/articles/kids-cook.html
+
+// 糖跑到哪裡去了？ Where did the sugar go? (2026-12-29)
+// Science World (Vancouver science centre), "Does It Dissolve?": sugar breaks down into tiny pieces and dissolves;
+// spread completely throughout the water it is a solution; "The dissolved solid is still there; we just can't see
+// it"; taste the sugar water to detect the sugar; let the water evaporate away (it might take a while) and look.
+const DISSOLVE_SCIENCEWORLD = 'https://www.scienceworld.ca/resource/does-it-dissolve/'
+// CHEM101 General Chemistry (Univ. of Maryland Eastern Shore, from CK-12), "Rate of Dissolving": sugar dissolves
+// more quickly if stirred, stirring keeps fresh solvent in contact with it; heating gives the solvent molecules
+// more energy, they hit the solute more often and with more force, so it dissolves faster.
+const DISSOLVE_RATE_UMES = 'https://courses.lumenlearning.com/umes-cheminter/chapter/rate-of-dissolving/'
+// Univ. of Illinois Physics Van, "Sugar Crystals: Using Hot and Cold Water": more sugar dissolves in hot water; a
+// sugar molecule has to pick up energy to leave the crystal, easier the hotter the water; try warm and cold water
+// from the faucet and see how long it takes.
+const DISSOLVE_HOT_VAN = 'https://van.physics.illinois.edu/ask/listing/1458'
 
 export const TOPICS: Topic[] = [
   {
@@ -544,6 +560,76 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '大人；想幫忙要先問大人', en: 'A grown-up; ask first if you want to help' },
         { zh: '誰都可以，拿來玩', en: 'Anyone, it is fun to play with' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'dissolving',
+    category: 'kitchen',
+    title: { zh: '糖跑到哪裡去了？', en: 'Where did the sugar go?' },
+    scene: 'dissolving',
+    facts: [
+      {
+        focus: 'pieces',
+        source: DISSOLVE_SCIENCEWORLD,
+        text: {
+          little: { zh: '糖散成很小很小的碎片。', en: 'Sugar breaks into tiny, tiny pieces.' },
+          middle: {
+            zh: '糖在水裡散成很小的碎片，小到看不見。碎片散到整杯水裡。',
+            en: 'In water, sugar breaks into pieces too tiny to see. The pieces spread all through the water.',
+          },
+          big: {
+            zh: '糖放進水裡，會散成非常小的碎片。碎片散開到整杯水裡，這杯水就叫做溶液。這時候糖好像不見了，其實只是我們看不到。',
+            en: 'In water, sugar breaks down into very tiny pieces. When they spread all through the water, we call it a solution. The sugar seems to disappear, but we just cannot see it.',
+          },
+        },
+      },
+      {
+        focus: 'sweet',
+        source: DISSOLVE_SCIENCEWORLD,
+        text: {
+          little: { zh: '糖還在水裡，所以水是甜的。', en: 'The sugar is still there, so the water tastes sweet.' },
+          middle: {
+            zh: '糖沒有不見，它還在水裡。所以喝一口，水是甜的。',
+            en: 'The sugar has not gone away. It is still in the water, so a sip tastes sweet.',
+          },
+          big: {
+            zh: '溶掉的糖一直都在水裡，所以糖水喝起來甜甜的。倒一點糖水在淺盤子裡，水會慢慢蒸發，可能要好幾天。水乾了以後，看看盤子上留下了什麼！',
+            en: 'The dissolved sugar stays in the water, so sugar water tastes sweet. Pour a little into a shallow dish and the water slowly evaporates, which may take days. When it is dry, look at what is left on the dish!',
+          },
+        },
+      },
+      {
+        focus: 'warm',
+        source: DISSOLVE_RATE_UMES,
+        text: {
+          little: { zh: '攪一攪，糖溶得比較快。', en: 'Stirring helps sugar dissolve faster.' },
+          middle: {
+            zh: '糖在溫水裡，比在冷水裡溶得快。用湯匙攪一攪，糖也溶得比較快。',
+            en: 'Sugar dissolves faster in warm water than in cold. Stirring with a spoon makes it faster too.',
+          },
+          big: {
+            zh: '水變溫暖，水分子就動得比較快，更常、更用力地撞到糖。攪拌會一直把新的水帶到糖旁邊。試試看在冷水和溫的自來水裡各放一匙糖，看哪杯先溶完！',
+            en: 'In warmer water, water molecules move faster and bump into the sugar more often and harder. Stirring keeps bringing fresh water to the sugar. Try a spoon of sugar in cold and in warm tap water, and see which dissolves first!',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'warm',
+      source: DISSOLVE_HOT_VAN,
+      text: {
+        zh: '水越熱，能溶進去的糖就越多。糖粒裡的糖分子黏得很緊，要拿到能量才跑得出來。水越熱，糖分子越容易拿到能量。',
+        en: 'Hotter water can hold more dissolved sugar. Sugar molecules in a crystal stick together, and each needs some energy to break away. The hotter the water, the easier it is to get that energy.',
+      },
+    },
+    quiz: {
+      question: { zh: '糖溶在水裡以後，到哪裡去了？', en: 'Where does sugar go when it dissolves?' },
+      answers: [
+        { zh: '還在水裡，只是看不見', en: 'It is still in the water, too small to see' },
+        { zh: '飛到天上去了', en: 'It flies up into the sky' },
+        { zh: '變成了冰塊', en: 'It turns into ice' },
       ],
       correct: 0,
     },

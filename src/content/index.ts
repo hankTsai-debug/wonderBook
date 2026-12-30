@@ -6,6 +6,7 @@ import { TOPICS as dinosaurs } from './dinosaurs.ts'
 import { TOPICS as earth } from './earth.ts'
 import { TOPICS as kitchen } from './kitchen.ts'
 import { TOPICS as ocean } from './ocean.ts'
+import { TOPICS as plants } from './plants.ts'
 import { TOPICS as physics } from './physics.ts'
 import { TOPICS as space } from './space.ts'
 import { TOPICS as tech } from './tech.ts'
@@ -15,7 +16,7 @@ import { TOPICS as weather } from './weather.ts'
 export * from './types.ts'
 export { CARD_PAGES, cardPagesIn, cardRoute, findCardPage } from './cards.ts'
 
-export const TOPICS = [...space, ...ocean, ...animals, ...weather, ...dinosaurs, ...body, ...physics, ...earth, ...tech, ...kitchen, ...construction]
+export const TOPICS = [...space, ...ocean, ...animals, ...plants, ...weather, ...dinosaurs, ...body, ...physics, ...earth, ...tech, ...kitchen, ...construction]
 
 /** The topics on a shelf, and in its 3D world: not the ones inside another topic. */
 export const topicsIn = (category: CategoryId) => TOPICS.filter((t) => t.category === category && !t.inside)

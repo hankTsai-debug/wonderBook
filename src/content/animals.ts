@@ -14,11 +14,6 @@ const LEOPARD_CAT_ZOO = 'https://www-ws.gov.taipei/001/Upload/432/relfile/57289/
 const GIRAFFE = 'https://animals.sandiegozoo.org/animals/giraffe'
 // Taipei Zoo's answer sheet for 臺灣黑熊: largest land carnivore, and its numbers show forest health.
 const BEAR_ZOO_SHEET = 'https://www-ws.gov.taipei/001/Upload/432/relfile/57289/8446574/c8733302-1d55-4910-820a-6f5bb71df965.pdf'
-// 魚缸 (Hank approved the text on 2026-12-28): pond aeration from Clemson Extension, photosynthesis from
-// UF IFAS, and the helpful bacteria and water changes from RSPCA Australia's knowledge base.
-const TANK_AIR = 'https://www.clemson.edu/extension/water/stormwater-ponds/problem-solving/aeration-circulation.html'
-const TANK_PLANTS = 'https://plants.ifas.ufl.edu/overview-of-florida-waters/water-quality/photosynthesis/'
-const TANK_WATER = 'https://kb.rspca.org.au/knowledge-base/why-is-water-quality-important-when-setting-up-a-fish-aquarium/'
 // 大貓熊, 紅袋鼠 and 無尾熊 (Hank, 2026-12-29). Every claim was checked on its page on 2026-12-29.
 // Smithsonian's National Zoo, giant panda.
 const PANDA = 'https://nationalzoo.si.edu/animals/giant-panda'
@@ -34,6 +29,20 @@ const KANGAROO_SDZ = 'https://animals.sandiegozoo.org/animals/kangaroo-and-walla
 const KOALA = 'https://animals.sandiegozoo.org/animals/koala'
 // 臺北市立動物園 press release 〈無尾熊VS大貓熊-圓仔成長迅速〉, 2013-07-23 (102-07-23). Taiwan link.
 const KOALA_TAIPEI = 'https://www.zoo.gov.taipei/News_Content.aspx?n=BD065B2FA7782989&sms=72544237BBE4C5F6&s=4CF9F3DE68CC61DA'
+
+// 鳥為什麼會飛, 誰吃誰 and 動物怎麼躲起來 (the top-10 list, 2026-12-29). Every claim was checked on its page on 2026-12-29.
+// Science Learning Hub, The University of Waikato, 〈How birds fly〉: the curved, tilted wing makes lift; the downstroke
+// pushes air down and back for lift and thrust; light, hollow bones, light feathers, a beak, and a big breastbone.
+const BIRD_FLY = 'https://www.sciencelearn.org.nz/resources/303-how-birds-fly'
+// Smithsonian's National Zoo and Conservation Biology Institute, 〈Have wings, will travel〉: hollow bones, and the air sacs
+// that keep fresh air going through a bird's lungs (20% of its volume, 5% in a human).
+const BIRD_ZOO = 'https://nationalzoo.si.edu/migratory-birds/news/have-wings-will-travel-avian-adaptations-for-migration'
+// NOAA Education, 〈Aquatic food webs〉: producers use sunlight and need not eat, herbivores, carnivores, omnivores,
+// apex predators, the open-sea chain from phytoplankton to krill to small fish, and decomposition.
+const FOOD_WEBS = 'https://www.noaa.gov/education/resource-collections/marine-life/aquatic-food-webs'
+// Frontiers for Young Minds, 〈Discovering hidden creatures: camouflage of animals in plain sight〉 (2025-10-15):
+// background matching, disruptive colouring, masquerade, colour change, countershading.
+const CAMO = 'https://kids.frontiersin.org/articles/10.3389/frym.2025.1505014'
 
 export const TOPICS: Topic[] = [
   {
@@ -505,59 +514,6 @@ export const TOPICS: Topic[] = [
     },
   },
   {
-    id: 'fish-tank',
-    category: 'animals',
-    title: { zh: '魚缸怎麼讓魚活下來？', en: 'How does a fish tank keep fish alive?' },
-    scene: 'fish-tank',
-    facts: [
-      {
-        focus: 'bubbler',
-        source: TANK_AIR,
-        text: {
-          little: { zh: '魚需要水裡的氧氣才能活。', en: 'Fish need oxygen in the water to live.' },
-          middle: { zh: '水裡的氧氣，大多是從水面上的空氣來的。冒泡器的泡泡，會把水推到水面。', en: 'Most oxygen in the water comes from the air above it. A bubbler’s bubbles push water up to the top.' },
-          big: { zh: '池塘和魚缸裡的氧氣，主要來自水面上的空氣。冒泡器的泡泡往上冒，會推著底下的水流到水面。水到了水面，就能吸進更多氧氣。', en: 'In ponds and tanks, most oxygen comes from the air above the water. Rising bubbles push water from the bottom up to the top. There, the water picks up more oxygen.' },
-        },
-      },
-      {
-        focus: 'plant',
-        source: TANK_PLANTS,
-        text: {
-          little: { zh: '水草在有光的時候，會做出氧氣。', en: 'In the light, water plants make oxygen.' },
-          middle: { zh: '水草用光、水和二氧化碳來長大。這時候，它會把氧氣放進水裡。', en: 'Water plants use light, water and carbon dioxide to grow. As they do, they give off oxygen into the water.' },
-          big: { zh: '水草在有光的時候行光合作用，用二氧化碳和水長大，同時放出氧氣。到了晚上沒有光，水草也會用掉水裡的氧氣。', en: 'In light, water plants use carbon dioxide and water to grow, and give off oxygen. This is photosynthesis. At night, with no light, plants use up some oxygen too.' },
-        },
-      },
-      {
-        focus: 'rocks',
-        source: TANK_WATER,
-        text: {
-          little: { zh: '石頭上住著看不見的好細菌。', en: 'Tiny helpful bacteria live on the rocks.' },
-          middle: { zh: '魚的便便會變成有毒的東西。石頭上的好細菌，會把它變得比較沒有毒。', en: 'Fish poo turns into something poisonous. Helpful bacteria on the rocks make it much less harmful.' },
-          big: { zh: '魚的便便會變成很毒的「氨」。好細菌住在石頭、沙子和過濾器上，分兩步把氨變成毒性小很多的「硝酸鹽」。', en: 'Fish waste turns into ammonia, which is very toxic. Helpful bacteria on the rocks, gravel and filter change it in two steps into nitrate, which is much less toxic.' },
-        },
-      },
-    ],
-    // The scene shows this one as clean water coming in through the filter (SceneProps.deeper).
-    deeper: {
-      focus: 'rocks',
-      source: TANK_WATER,
-      text: {
-        zh: '好細菌也清不完所有的髒東西。所以每星期要換掉大約 10% 到 25% 的水，也不要一次放進很多魚。',
-        en: 'Bacteria cannot clean up everything. So each week, change about 10 to 25% of the tank water, and never add lots of fish at once.',
-      },
-    },
-    quiz: {
-      question: { zh: '魚的便便，是誰讓它變得比較沒有毒？', en: 'Who makes fish poo less harmful?' },
-      answers: [
-        { zh: '石頭上的好細菌', en: 'Helpful bacteria on the rocks' },
-        { zh: '冒泡器的泡泡', en: 'The bubbler’s bubbles' },
-        { zh: '魚缸的玻璃', en: 'The tank’s glass' },
-      ],
-      correct: 0,
-    },
-  },
-  {
     id: 'giant-panda',
     category: 'animals',
     title: { zh: '大貓熊', en: 'The giant panda' },
@@ -801,6 +757,249 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '不是，牠是有袋動物', en: 'No, it is a marsupial' },
         { zh: '是，牠是熊', en: 'Yes, it is a bear' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'bird-flight',
+    category: 'animals',
+    title: { zh: '鳥為什麼會飛？', en: 'How do birds fly?' },
+    scene: 'bird-flight',
+    facts: [
+      {
+        // BIRD_FLY: "The shape of a bird's wing is important for producing lift." The wing is curved; "The angle of
+        // the wing (tilted) deflects air downwards, causing a reaction force in the opposite direction." Larger wings
+        // produce more lift.
+        focus: 'wings',
+        source: BIRD_FLY,
+        text: {
+          little: { zh: '翅膀把鳥往上抬。', en: 'Wings lift a bird up into the air.' },
+          middle: {
+            zh: '鳥的翅膀有特別的形狀。翅膀斜斜的，把空氣往下推，空氣就把鳥往上推。',
+            en: "A bird's wing has a special shape. The tilted wing pushes air down, and the air pushes the bird up.",
+          },
+          big: {
+            zh: '鳥的翅膀是彎彎的形狀，能產生往上的力，叫做升力。翅膀斜斜的，把空氣往下推，空氣就反過來把翅膀往上推。翅膀越大，升力越大。',
+            en: "A bird's curved wing makes an upward push called lift. The tilted wing pushes air down, and the air pushes the wing back up. Bigger wings make more lift.",
+          },
+        },
+      },
+      {
+        // BIRD_FLY: "A bird's wing produces lift and thrust during the downstroke." "The air is deflected downwards and
+        // also to the rear." The bird "partially folds its wings on the upward stroke." "Birds obtain thrust by using
+        // their strong muscles and flapping their wings."
+        focus: 'flap',
+        source: BIRD_FLY,
+        text: {
+          little: { zh: '鳥拍拍翅膀，就能往前飛。', en: 'Flapping its wings moves a bird forward.' },
+          middle: {
+            zh: '翅膀往下拍時，把空氣往下、往後推。這讓鳥往上又往前。',
+            en: 'On the downstroke, the wing pushes air down and back. This moves the bird up and forward.',
+          },
+          big: {
+            zh: '鳥用強壯的肌肉拍翅膀。翅膀往下拍時，把空氣往下、往後推，讓鳥往上又往前。往上抬時，翅膀會收起一點。',
+            en: 'A bird flaps its wings with strong muscles. On the downstroke, the wing pushes air down and back, moving the bird up and forward. On the way up, it folds its wings a little.',
+          },
+        },
+      },
+      {
+        // BIRD_FLY: "light bones – a bird's bones are basically hollow with air sacs and thin, tiny cross pieces to make
+        // bones stronger"; "lightweight, smooth feathers"; weight is reduced by "a beak instead of heavy jaws and teeth";
+        // "an enlarged breastbone called a sternum for flight muscle attachment".
+        focus: 'bones',
+        source: BIRD_FLY,
+        text: {
+          little: { zh: '鳥的骨頭是空心的，很輕。', en: "A bird's bones are hollow and light." },
+          middle: {
+            zh: '鳥的骨頭裡面幾乎是空的，所以很輕。牠的羽毛也又輕又光滑。',
+            en: "A bird's bones are almost hollow, so they are light. Its feathers are light and smooth too.",
+          },
+          big: {
+            zh: '鳥的骨頭幾乎是空心的，裡面有細細的小支架，讓骨頭又輕又牢。鳥用輕輕的嘴喙，代替又重的牙齒和顎骨。牠還有很大的胸骨，讓飛行的肌肉抓牢。',
+            en: "A bird's bones are almost hollow, with thin cross pieces inside to make them strong. It has a beak instead of heavy jaws and teeth. A big breastbone holds its strong flight muscles.",
+          },
+        },
+      },
+    ],
+    deeper: {
+      // BIRD_ZOO: "The avian respiratory system ... consists of two lungs plus special air sacs" and "takes up 20% of a
+      // bird's volume compared to 5% in a human." "the lungs of birds remain inflated at all times, with the air sacs
+      // acting as bellows to provide the lungs with a constant supply of fresh air."
+      focus: 'bones',
+      source: BIRD_ZOO,
+      text: {
+        zh: '鳥除了兩個肺，還有特別的氣囊。氣囊像風箱一樣，讓肺一直有新鮮空氣。呼吸系統占了鳥身體的 20%，在人身上只占 5%。',
+        en: "Besides two lungs, a bird has special air sacs. They work like bellows, keeping fresh air going into the lungs all the time. This system fills 20% of a bird's body, but only 5% of ours.",
+      },
+    },
+    quiz: {
+      question: { zh: '鳥的骨頭有什麼特別？', en: "What is special about a bird's bones?" },
+      answers: [
+        { zh: '幾乎是空心的，很輕', en: 'They are almost hollow and light' },
+        { zh: '實心的，很重', en: 'They are solid and heavy' },
+        { zh: '軟軟的，像橡皮', en: 'They are soft, like rubber' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'food-chain',
+    category: 'animals',
+    title: { zh: '誰吃誰？食物鏈', en: 'Who eats whom? Food chains' },
+    scene: 'food-chain',
+    facts: [
+      {
+        // FOOD_WEBS: "Primary producers do not need to eat. They make their own energy through photosynthesis or
+        // chemosynthesis." "Photosynthesis is how plants use sunlight to make food for themselves." "Herbivores are
+        // consumers that only eat plants or phytoplankton." "Food chains describe who eats whom from the plants at the
+        // bottom to the major predators at the top of the food chain."
+        focus: 'plants',
+        source: FOOD_WEBS,
+        text: {
+          little: { zh: '植物用陽光做自己的食物。', en: 'Plants use sunlight to make their own food.' },
+          middle: {
+            zh: '植物不用吃東西。它們用陽光，自己做出食物。',
+            en: 'Plants do not need to eat. They use sunlight to make their own food.',
+          },
+          big: {
+            zh: '植物和海裡很小的浮游植物，都不用吃東西。它們用陽光自己做出食物，這叫光合作用。所以食物鏈的最底層，就是植物。',
+            en: 'Plants, and tiny phytoplankton in the sea, do not need to eat. They use sunlight to make their own food, which is called photosynthesis. So plants are at the bottom of a food chain.',
+          },
+        },
+      },
+      {
+        // FOOD_WEBS: "Herbivores are consumers that only eat plants or phytoplankton." "Carnivores that eat herbivores
+        // are secondary consumers" "Omnivores eat both plants and animals." "Apex predators, such as orcas or great
+        // white sharks, sit at the top of the food web with no predators of their own."
+        focus: 'eaters',
+        source: FOOD_WEBS,
+        text: {
+          little: { zh: '吃植物的動物，是吃肉動物的食物。', en: 'Plant-eaters are food for meat-eaters.' },
+          middle: {
+            zh: '只吃植物的動物，叫草食動物。吃草食動物的，是肉食動物。',
+            en: 'Animals that eat only plants are herbivores. Carnivores eat the herbivores.',
+          },
+          big: {
+            zh: '只吃植物的動物叫草食動物，肉食動物再吃草食動物。雜食動物植物和動物都吃。在最頂端的動物，像虎鯨，沒有誰會吃牠。',
+            en: 'Herbivores eat only plants, and carnivores eat herbivores. Omnivores eat both plants and animals. Animals at the very top, like orcas, have no predators of their own.',
+          },
+        },
+      },
+      {
+        // FOOD_WEBS: "phytoplankton are the main primary producers, consumed by zooplankton or krill", which are eaten
+        // by small fish, which are eaten by larger predators. "Food webs describe who eats whom in an ecosystem".
+        focus: 'ocean',
+        source: FOOD_WEBS,
+        text: {
+          little: { zh: '磷蝦吃海裡很小的植物。', en: 'Krill eat tiny plants in the sea.' },
+          middle: {
+            zh: '在大海裡，磷蝦吃很小的浮游植物，小魚再吃磷蝦。',
+            en: 'In the open sea, krill eat tiny phytoplankton, and small fish eat the krill.',
+          },
+          big: {
+            zh: '在大海裡，浮游植物是主要的生產者。磷蝦吃浮游植物，小魚吃磷蝦，更大的動物再吃小魚。這樣一環接一環，就是一條食物鏈。',
+            en: 'In the open sea, phytoplankton are the main producers. Krill eat them, small fish eat the krill, and bigger animals eat the small fish. Link by link, this makes a food chain.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      // FOOD_WEBS: "Anything remaining will be broken down by bacteria or fungi and recycled into nutrients for
+      // producers through decomposition."
+      focus: 'plants',
+      source: FOOD_WEBS,
+      text: {
+        zh: '動物和植物死後剩下的部分，會被細菌和真菌分解。分解後，它們變回養分。這些養分又給植物使用。',
+        en: 'What is left of dead plants and animals is broken down by bacteria and fungi. It turns back into nutrients. Plants can then use those nutrients again.',
+      },
+    },
+    quiz: {
+      question: { zh: '食物鏈的最底層，通常是什麼？', en: 'What is usually at the bottom of a food chain?' },
+      answers: [
+        { zh: '用陽光做食物的植物', en: 'Plants that use sunlight to make food' },
+        { zh: '吃肉的動物', en: 'Meat-eating animals' },
+        { zh: '吃植物的動物', en: 'Plant-eating animals' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'camouflage',
+    category: 'animals',
+    title: { zh: '動物怎麼躲起來？', en: 'How do animals hide?' },
+    scene: 'camouflage',
+    facts: [
+      {
+        // CAMO: background matching "is when an animal copies the color and brightness of its surroundings to blend in."
+        // "a lion blends in perfectly with savanna grasslands" "Some animals, like certain sea shrimp, can even change
+        // color during the year to match seaweed."
+        focus: 'match',
+        source: CAMO,
+        text: {
+          little: { zh: '有些動物的顏色和四周一樣。', en: 'Some animals match the colours around them.' },
+          middle: {
+            zh: '有些動物的顏色和亮度，跟四周很像。像獅子躲在草原的草裡，就很難看到。',
+            en: 'Some animals copy the colour and brightness around them. A lion blends into savanna grass.',
+          },
+          big: {
+            zh: '有些動物的顏色和亮度，跟四周幾乎一樣。獅子的毛色，和草原的草很像。有些海裡的小蝦，一年裡還會變色，配合海藻的顏色。',
+            en: 'Some animals copy the colour and brightness of their surroundings. A lion blends into savanna grass. Certain sea shrimp even change colour during the year to match seaweed.',
+          },
+        },
+      },
+      {
+        // CAMO: "animals use bold patterns, like stripes or spots, to confuse predators and make it hard to see their
+        // shapes." "a giant panda's black-and-white fur helps it hide by breaking up its outline when viewed from far
+        // away" "small frogs and jumping spiders that combine disruptive coloration and background matching".
+        focus: 'pattern',
+        source: CAMO,
+        text: {
+          little: { zh: '斑點和條紋，讓動物的形狀看不清。', en: "Spots and stripes hide an animal's shape." },
+          middle: {
+            zh: '有些動物有明顯的條紋或斑點。這讓別的動物看不清牠的形狀。',
+            en: 'Some animals have bold stripes or spots. These make their shape hard to see.',
+          },
+          big: {
+            zh: '有些動物用明顯的條紋或斑點，打亂身體的輪廓。從遠處看，大貓熊的黑白毛讓牠的形狀看不清。有些小青蛙同時用花紋和顏色來躲。',
+            en: "Some animals use bold stripes or spots to break up their outline. From far away, a giant panda's black-and-white fur hides its shape. Some small frogs use patterns and matching colours together.",
+          },
+        },
+      },
+      {
+        // CAMO: "masquerade is when an animal looks like something else in nature, like a stone, leaf, or twig."
+        // "scientists have discovered over a dozen ways they do it."
+        focus: 'twig',
+        source: CAMO,
+        text: {
+          little: { zh: '有些動物長得像葉子或樹枝。', en: 'Some animals look like a leaf or a twig.' },
+          middle: {
+            zh: '有些動物看起來像大自然裡別的東西，像石頭、葉子或樹枝。',
+            en: 'Some animals look like other things in nature, like a stone, a leaf or a twig.',
+          },
+          big: {
+            zh: '科學家已經發現，動物偽裝的方法有十幾種。有些動物看起來像石頭、葉子或樹枝。別的動物看到了，會把牠認成別的東西。',
+            en: 'Scientists have found over a dozen ways that animals use camouflage. Some animals look like a stone, a leaf or a twig. Other animals see them but mistake them for something else.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      // CAMO: "These animals are darker on top and lighter underneath, which hides their shadows and helps them blend
+      // in. Great white sharks, penguins, and some caterpillars use this trick".
+      focus: 'match',
+      source: CAMO,
+      text: {
+        zh: '有些動物背上顏色深，肚子顏色淺。這能藏住影子，讓牠們和四周融在一起。大白鯊、企鵝和一些毛毛蟲，都用這一招。',
+        en: 'Some animals are darker on top and lighter underneath. This hides their shadows and helps them blend in. Great white sharks, penguins and some caterpillars use this trick.',
+      },
+    },
+    quiz: {
+      question: { zh: '有些動物會裝成什麼，騙過別的動物？', en: 'What do some animals pretend to be, to fool other animals?' },
+      answers: [
+        { zh: '葉子或樹枝', en: 'A leaf or a twig' },
+        { zh: '彩虹', en: 'A rainbow' },
+        { zh: '路燈', en: 'A street lamp' },
       ],
       correct: 0,
     },

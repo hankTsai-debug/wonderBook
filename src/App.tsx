@@ -25,6 +25,7 @@ const WORLDS = {
   physics: lazy(() => import('./scenes/physics/Physics3D.tsx')),
   kitchen: lazy(() => import('./scenes/kitchen/Kitchen3D.tsx')),
   construction: lazy(() => import('./scenes/construction/Site3D.tsx')),
+  plants: lazy(() => import('./scenes/plants/Garden3D.tsx')),
 } satisfies Record<keyof typeof NAMES, unknown>
 
 function hasWebGL() {

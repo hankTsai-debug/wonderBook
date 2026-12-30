@@ -197,6 +197,19 @@ const FOOT_ASLEEP = 'https://www.nemours.org/kidshealth/parents/articles/foot-as
 // posture-related, or won't go away.
 const PARESTHESIA = 'https://my.clevelandclinic.org/health/symptoms/24932-paresthesia'
 
+// 為什麼要吃蔬菜水果？ Why eat vegetables and fruit? (2026-12-29). No diet, weight or "bad food" talk.
+// 國民健康署 (on the 衛福部 site), 天然蔬果 抗疫給力~吃出五彩人生: 蔬果富含維生素、礦物質及膳食纖維，還有各種不同的
+// 植化素; 植化素是植物天然色素和氣味的主要來源，人體無法自己製造，必須從各種食物中攝取; 植化素…提升抵抗力;
+// 不同顏色的蔬果含有不同種類的植化素 (綠、黃橘、紅、藍紫、白); 每餐1個拳頭大水果，蔬菜比水果再多一些.
+const FRUITVEG_HPA_COLOURS = 'https://www.mohw.gov.tw/cp-16-61105-1.html'
+// 國民健康署「我的餐盤」(衛福部 site): 每天早晚一杯奶，每餐水果拳頭大、菜比水果多一點、飯跟蔬菜一樣多、豆魚蛋肉一掌心、
+// 堅果種子一茶匙.
+const FRUITVEG_HPA_PLATE = 'https://www.mohw.gov.tw/cp-16-43065-1.html'
+// NIH MedlinePlus, Fiber: dietary fiber is found in fruits, vegetables and grains; insoluble fiber adds bulk to the
+// stool and helps move food more quickly through the stomach and intestines; fiber aids digestion and helps
+// prevent constipation. (The page also talks about weight; our text does not.)
+const FRUITVEG_FIBRE_MEDLINE = 'https://medlineplus.gov/ency/article/002470.htm'
+
 export const TOPICS: Topic[] = [
   {
     id: 'heart',
@@ -2731,6 +2744,76 @@ export const TOPICS: Topic[] = [
         { zh: '腳裡的神經被壓住了', en: 'Its nerves get squashed' },
         { zh: '腳睡著了在做夢', en: 'Your foot is dreaming' },
         { zh: '腳變得太冷了', en: 'Your foot gets too cold' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'fruit-veg',
+    category: 'body',
+    title: { zh: '為什麼要吃蔬菜水果？', en: 'Why eat vegetables and fruit?' },
+    scene: 'fruit-veg',
+    facts: [
+      {
+        focus: 'colours',
+        source: FRUITVEG_HPA_COLOURS,
+        text: {
+          little: { zh: '不同顏色的蔬果，有不同的好東西。', en: 'Different coloured fruit and veg give different good things.' },
+          middle: {
+            zh: '蔬菜水果有很多維生素和礦物質。不同顏色的蔬果，有不同的好東西。',
+            en: 'Vegetables and fruit have lots of vitamins and minerals. Different colours give you different good things.',
+          },
+          big: {
+            zh: '蔬菜水果有維生素、礦物質，還有叫做植化素的好東西。不同顏色的蔬果，植化素也不一樣。它們能幫身體提升抵抗力。',
+            en: 'Vegetables and fruit have vitamins, minerals and good things called phytochemicals. Fruit and veg of different colours have different ones. They help your body fight off germs.',
+          },
+        },
+      },
+      {
+        focus: 'gut',
+        source: FRUITVEG_FIBRE_MEDLINE,
+        text: {
+          little: { zh: '蔬果的纖維，幫你順利便便。', en: 'Fibre in fruit and veg helps you poop.' },
+          middle: {
+            zh: '蔬菜水果裡有纖維。纖維幫食物在肚子裡往前走，便便比較順。',
+            en: 'Vegetables and fruit have fibre. Fibre helps food move along inside you, so pooping is easier.',
+          },
+          big: {
+            zh: '蔬菜、水果和穀類裡都有膳食纖維，能幫助消化，比較不容易便祕。有一種纖維會讓便便變多，也幫食物更快通過胃和腸子。',
+            en: 'Vegetables, fruit and grains have fibre, which helps digestion and helps stop constipation. One kind of fibre adds bulk to your poop and helps food move faster through your stomach and gut.',
+          },
+        },
+      },
+      {
+        focus: 'plate',
+        source: FRUITVEG_HPA_PLATE,
+        text: {
+          little: { zh: '每一餐都吃一點蔬菜和水果。', en: 'Have some vegetables and fruit at every meal.' },
+          middle: {
+            zh: '「我的餐盤」說：每餐水果拳頭大。菜要比水果多一點。',
+            en: 'My Plate says: at every meal, have fruit as big as your fist. Have a bit more veg than fruit.',
+          },
+          big: {
+            zh: '國民健康署的「我的餐盤」，用口訣教我們每餐怎麼吃。每餐水果拳頭大，菜比水果多一點。飯跟蔬菜一樣多，各種食物都吃一些。',
+            en: "Taiwan's Health Promotion Administration made My Plate, with short rhymes for every meal. Have fruit as big as your fist, and a bit more veg than fruit. Have as much veg as rice, and some of each kind of food.",
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'colours',
+      source: FRUITVEG_HPA_COLOURS,
+      text: {
+        zh: '植化素是植物天然的顏色和氣味的主要來源。我們的身體不會自己做植化素，所以要從各種食物裡吃到。',
+        en: 'Phytochemicals give plants most of their natural colours and smells. Our bodies cannot make them, so we get them from many kinds of food.',
+      },
+    },
+    quiz: {
+      question: { zh: '蔬果裡的什麼，幫你順利便便？', en: 'What in fruit and veg helps you poop?' },
+      answers: [
+        { zh: '纖維', en: 'Fibre' },
+        { zh: '鹽', en: 'Salt' },
+        { zh: '冰塊', en: 'Ice' },
       ],
       correct: 0,
     },

@@ -7,24 +7,26 @@ import { NAMES } from '../worldNames.ts'
 import { B, BubbleLinks, Bubbles, Egg, FROND, type Pins, Point, Rod, Shine, Spot, useHold, type V3, Glints } from '../world3d.tsx'
 import WorldHint from '../WorldHint.tsx'
 
-// 動物 shelf page: an animal park in zones side by side, like a picture book. In the meadow a
-// monarch butterfly flies round the milkweed it grew up on, bees buzz round their hive, and a fly sits
-// on a flower with its big eyes. In the pond a frog sits on a lily pad with tadpoles round it. In an
-// Asian forest of bamboo and ferns an Asian elephant and her calf flap their ears, a Formosan black
-// bear sits under a tree while her cub climbs it, a giant panda sits up among the bamboo, chewing a
-// stalk, and a leopard cat walks among the ferns. On the African savanna a giraffe eats acacia leaves
-// beside her calf. Past the savanna lies Australia, on red earth with spinifex grass and pale-barked
-// eucalyptus trees: a red kangaroo mother, her joey peeking out of her pouch, hops now and then, and a
-// koala sits in the fork of a eucalyptus, chewing its leaves. Insects are drawn much bigger than life,
-// so a child can see them. By the pond, a home fish tank stands on a little wooden table, with bubbles
-// rising in it. While a finger or the mouse is on the picture, everything stops. (The penguin, the
-// Weddell seal and the krill moved to the 海洋 world's Antarctic corner on 2026-12-29.)
+// 動物 shelf page: an animal park in zones side by side, like a picture book. In the meadow a monarch butterfly
+// flies round the milkweed it grew up on, bees buzz round their hive, and a fly sits on a flower with its big
+// eyes. In the pond a frog sits on a lily pad with tadpoles round it. In an Asian forest of bamboo and ferns
+// an Asian elephant and her calf flap their ears, a Formosan black bear sits under a tree while her cub
+// climbs it, a giant panda sits up among the bamboo, chewing a stalk, and a leopard cat walks among the
+// ferns. On the African savanna a giraffe eats acacia leaves beside her calf. Past the savanna lies
+// Australia, on red earth with spinifex grass and pale-barked eucalyptus trees: a red kangaroo mother, her
+// joey peeking out of her pouch, hops now and then, and a koala sits in the fork of a eucalyptus, chewing its
+// leaves. Insects are drawn much bigger than life, so a child can see them. In the meadow a little bird flies loops round
+// its perch, flapping; behind the pond a wooden board shows a food chain, grass to grasshopper to frog to
+// heron; and at the front of the savanna a stick insect hides on a bush, looking like one more twig. While a
+// finger or the mouse is on the picture, everything stops. (The penguin, the Weddell seal and the krill moved
+// to the 海洋 world's Antarctic corner on 2026-12-29.)
 
 const names = NAMES.animals
-const LIFT: Record<string, number> = { 'fish-tank': 0.4, 'fly-eyes': 0.4, frog: 0.5, elephant: 0.5, 'leopard-cat': 0.5, giraffe: 0.3, 'giant-panda': 0.3, 'red-kangaroo': 0.5 }
+const LIFT: Record<string, number> = { 'fly-eyes': 0.4, frog: 0.5, elephant: 0.5, 'leopard-cat': 0.5, giraffe: 0.3, 'giant-panda': 0.3, 'red-kangaroo': 0.5 }
 // The butterfly and the bees fly about; their bubbles sit on the plant and the hive they fly round.
 // The bear's bubble sits over the mother, not the tree; the koala's sits over the koala, in its tree.
-const ANCHOR: Record<string, V3> = { butterfly: [0, 4.4, 0], honeybee: [0, 3.4, 0], 'black-bear': [0, 3.6, 0.3], koala: [0, 4.6, 0.5] }
+// The bird flies round its perch, so its bubble sits over the perch.
+const ANCHOR: Record<string, V3> = { butterfly: [0, 4.4, 0], honeybee: [0, 3.4, 0], 'black-bear': [0, 3.6, 0.3], koala: [0, 4.6, 0.5], 'bird-flight': [0, 4.2, 0], 'food-chain': [0, 2.6, 0], camouflage: [0, 1.9, 0] }
 
 /** A number from 0 to 1 that looks random but is the same on every visit. */
 const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x) }
@@ -81,7 +83,8 @@ function stones(points: [number, number][], r: number, seed: number): Place[] {
 
 /** Where the animals stand, so grass and stones keep clear of them. */
 const KEEP: Keep[] = [[-18.8, 0, 1.8], [-15, -5, 2.6], [-10.2, 3.6, 1.4], [-8.4, 1.2, 1.8], [4.2, -1.5, 3.4], [7.4, 0.7, 1.8], [10, -2, 1.8],
-  [11.5, -2.6, 1.2], [4.6, 6, 2.2], [7.6, 4.6, 2.2], [17, -1, 2.4], [21.4, -2.2, 1.6], [12, 5.2, 1.4], [26, 1.5, 2.4], [30.5, -3, 1.6], [-20, -10, 1.6], [-9, -11, 1.6], [-14, -12, 1.6], [2, -7, 2.4], [-2.4, 6.2, 2]]
+  [11.5, -2.6, 1.2], [4.6, 6, 2.2], [7.6, 4.6, 2.2], [17, -1, 2.4], [21.4, -2.2, 1.6], [12, 5.2, 1.4], [26, 1.5, 2.4], [30.5, -3, 1.6], [-20, -10, 1.6], [-9, -11, 1.6], [-14, -12, 1.6], [2, -7, 2.4], [-2.4, 6.2, 2],
+  [-14.6, 2.8, 1], [-5.5, -5.8, 2.6], [17.4, 4.4, 1.6]]
 const POND: Keep[] = Array.from({ length: 12 }, (_, i): Keep => [-5.5 + Math.cos((i / 12) * Math.PI * 2) * 3.4, Math.sin((i / 12) * Math.PI * 2) * 2.4, 3.1])
 const MEADOW_GRASS = blades(spread(70, 11, -23.6, -12.4, -19, 7.5, KEEP), 0.55, 3)
 const MEADOW_GRASS2 = blades(spread(50, 91, -23.6, -12.4, -19, 7.5, KEEP), 0.45, 9)
@@ -667,6 +670,80 @@ function KoalaBody({ head }: { head: RefObject<Group | null> }) {
   )
 }
 
+/** A little songbird: a blue body, a pale belly, an orange beak, a forked tail, and two wings that flap. */
+function Bird({ wings }: { wings: RefObject<(Group | null)[]> }) {
+  return (
+    <group>
+      <Egg s={[0.42, 0.26, 0.26]} c="#5C8FC9" />
+      <Egg s={[0.3, 0.15, 0.2]} p={[0.04, -0.1, 0]} c="#E9EEF5" />
+      <mesh position={[0.38, 0.14, 0]}><sphereGeometry args={[0.17, 20, 16]} /><meshStandardMaterial color="#5C8FC9" /></mesh>
+      <Point p={[0.6, 0.12, 0]} h={0.18} r={0.05} c="#F2A33A" rz={-Math.PI / 2} />
+      {[1, -1].map((side) => <mesh key={side} position={[0.47, 0.2, side * 0.12]}><sphereGeometry args={[0.03, 10, 8]} /><meshStandardMaterial color="#1C1C1E" /></mesh>)}
+      {[1, -1].map((side) => <Egg key={`t${side}`} s={[0.28, 0.03, 0.08]} p={[-0.52, 0.04, side * 0.06]} r={[0, side * 0.3, 0.15]} c="#3F6FA8" />)}
+      {[1, -1].map((side, i) => (
+        <group key={`w${side}`} ref={(g) => { wings.current[i] = g }} position={[0.04, 0.12, side * 0.14]} scale={[1, 1, side]}>
+          <Egg s={[0.3, 0.035, 0.55]} p={[-0.06, 0, 0.5]} c="#3F6FA8" />
+        </group>
+      ))}
+    </group>
+  )
+}
+
+/** A food-chain board on two posts: grass, a grasshopper, a frog and a heron, joined by arrows. */
+function FoodChainBoard() {
+  return (
+    <group>
+      {[-1.7, 1.7].map((x) => <Rod key={x} p={[x, 0.9, 0]} h={1.8} r={0.08} c="#8A5A32" />)}
+      <B s={[3.9, 1.3, 0.12]} p={[0, 0.9, 0]} c="#F4ECD8" />
+      <B s={[4.06, 0.1, 0.18]} p={[0, 2.2, 0]} c="#8A5A32" />
+      <B s={[4.06, 0.1, 0.18]} p={[0, 0.82, 0]} c="#8A5A32" />
+      {/* grass */}
+      {[-0.12, 0, 0.12].map((x, i) => <Point key={x} p={[-1.45 + x, 1.45, 0.1]} h={0.5 + (i % 2) * 0.12} r={0.05} c="#4E9A3E" rz={x * 1.5} />)}
+      {/* a grasshopper */}
+      <group position={[-0.5, 1.48, 0.12]}>
+        <Egg s={[0.26, 0.08, 0.08]} c="#7DBA3A" />
+        <mesh position={[0.24, 0.04, 0]}><sphereGeometry args={[0.08, 14, 10]} /><meshStandardMaterial color="#7DBA3A" /></mesh>
+        <Rod p={[-0.05, 0.1, 0]} h={0.3} r={0.02} c="#5E9A2A" rz={0.9} />
+        <Rod p={[0.3, 0.16, 0]} h={0.22} r={0.01} c="#5E9A2A" rz={-0.6} />
+      </group>
+      {/* a frog */}
+      <group position={[0.5, 1.44, 0.12]}>
+        <Egg s={[0.22, 0.15, 0.12]} c="#5DBB4A" />
+        {[-0.09, 0.09].map((x) => <mesh key={x} position={[x, 0.15, 0.04]}><sphereGeometry args={[0.06, 12, 10]} /><meshStandardMaterial color="#1C1C1E" /></mesh>)}
+      </group>
+      {/* a heron */}
+      <group position={[1.45, 1.36, 0.12]}>
+        <Egg s={[0.2, 0.12, 0.08]} c="#B9C2CC" />
+        <Rod p={[0.1, 0.24, 0]} h={0.34} r={0.03} c="#B9C2CC" rz={-0.3} />
+        <mesh position={[0.18, 0.42, 0]}><sphereGeometry args={[0.06, 12, 10]} /><meshStandardMaterial color="#B9C2CC" /></mesh>
+        <Point p={[0.3, 0.42, 0]} h={0.18} r={0.025} c="#E8B23A" rz={-Math.PI / 2} />
+        {[-0.05, 0.05].map((x) => <Rod key={x} p={[x, -0.2, 0]} h={0.3} r={0.012} c="#C98A3A" />)}
+      </group>
+      {/* arrows: "is eaten by" */}
+      {[-1, 0, 1].map((x) => (
+        <group key={x} position={[x, 1.45, 0.1]}>
+          <Rod p={[-0.05, 0, 0]} h={0.2} r={0.025} c="#E8A33A" rz={Math.PI / 2} />
+          <Point p={[0.1, 0, 0]} h={0.12} r={0.06} c="#E8A33A" rz={-Math.PI / 2} />
+        </group>
+      ))}
+    </group>
+  )
+}
+
+/** A stick insect: a long, thin brown body, six long thin legs and two feelers, like one more twig. */
+function StickInsect() {
+  return (
+    <group>
+      <Rod p={[0, 0, 0]} h={1.3} r={0.035} c="#8E6E46" rz={Math.PI / 2} />
+      <Rod p={[0.78, 0.06, 0]} h={0.3} r={0.012} c="#8E6E46" rz={-1.3} ry={0.3} />
+      <Rod p={[0.78, 0.06, 0]} h={0.3} r={0.012} c="#8E6E46" rz={-1.3} ry={-0.3} />
+      {[-0.35, 0.05, 0.4].flatMap((x) => [1, -1].map((side) => (
+        <Rod key={`${x}${side}`} p={[x, -0.08, side * 0.14]} h={0.36} r={0.01} c="#8E6E46" rz={0.5} ry={side * 1.2} />
+      )))}
+    </group>
+  )
+}
+
 function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; still: boolean; held: RefObject<boolean> }) {
   const spots = useRef<Record<string, Group | null>>({})
   const fly = useRef<Group>(null)
@@ -688,8 +765,9 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
   const cat = useRef<Group>(null)
   const neck = useRef<Group>(null)
   const calfNeck = useRef<Group>(null)
-  const tankBubbles = useRef<(Mesh | null)[]>([])
-  const tankFish = useRef<Group>(null)
+  const bird = useRef<Group>(null)
+  const birdWings = useRef<(Group | null)[]>([])
+  const stick = useRef<Group>(null)
   const time = useRef(2)
 
   useFrame((_, dt) => {
@@ -747,16 +825,16 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
     if (joey.current) joey.current.position.y = 1.14 + (still ? 0.04 : Math.max(0, Math.sin(t * 0.7)) * 0.1 - 0.05)
     // The koala turns its head slowly as it chews.
     if (koalaHead.current) koalaHead.current.rotation.y = still ? 0 : Math.sin(t * 0.5) * 0.25
-    // In the fish tank, bubbles rise from the air stone and a goldfish swims to and fro.
-    tankBubbles.current.forEach((m, i) => {
-      if (!m) return
-      const k = still ? i / 6 : (t * 0.5 + i / 6) % 1
-      m.position.set(0.55 + (i % 2) * 0.05, 1.05 + k * 1.0, 0)
-    })
-    if (tankFish.current) {
-      tankFish.current.position.x = still ? 0 : Math.sin(t * 0.5) * 0.45
-      tankFish.current.rotation.y = still ? 0 : (Math.cos(t * 0.5) >= 0 ? 0 : Math.PI)
+    // The bird flies wide loops round its perch, flapping; with reduced motion it sits on the perch.
+    if (bird.current) {
+      const a = -t * 0.6
+      if (still) bird.current.position.set(0, 2.42, 0)
+      else bird.current.position.set(Math.cos(a) * 2.2, 3.2 + Math.sin(a * 2) * 0.35, Math.sin(a) * 1.6)
+      bird.current.rotation.y = still ? 0 : -a + Math.PI
     }
+    birdWings.current.forEach((w) => { if (w) w.rotation.x = still ? -0.9 : Math.sin(t * 9) * 0.6 })
+    // The stick insect sways a little, like a twig in the wind.
+    if (stick.current) stick.current.rotation.x = still ? 0 : Math.sin(t * 0.9) * 0.08
   })
 
   const s = (id: string, where: V3, children: ReactNode) => (
@@ -947,22 +1025,6 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
         </group>
       </group>)}
 
-      {/* a home fish tank on a little wooden table by the pond: gravel, a water plant, a goldfish and bubbles */}
-      {s('fish-tank', [-2.4, 0, 6.2], <group rotation-y={-0.25} scale={1.25}>
-        <B s={[2.2, 0.8, 1.1]} p={[0, 0, 0]} c="#A0703F" />
-        <B s={[2.0, 0.12, 0.95]} p={[0, 0.8, 0]} c="#CDBB98" />
-        <mesh position={[0, 1.42, 0]}><boxGeometry args={[1.96, 1.1, 0.92]} /><meshStandardMaterial color="#6FC3EA" transparent opacity={0.55} depthWrite={false} /></mesh>
-        <mesh position={[0, 1.5, 0]}><boxGeometry args={[2.04, 1.4, 1.0]} /><meshStandardMaterial color="#DDF3FF" transparent opacity={0.18} depthWrite={false} roughness={0.1} /></mesh>
-        <B s={[2.1, 0.1, 1.06]} p={[0, 2.2, 0]} c="#3B4252" />
-        {[-0.6, -0.45, -0.3].map((x, i) => <Rod key={x} p={[x, 1.35 + (i % 2) * 0.1, -0.1 + i * 0.1]} h={0.9 + (i % 2) * 0.2} r={0.04} c="#3E9A44" rz={(i - 1) * 0.15} />)}
-        <group ref={tankFish} position={[0, 1.45, 0.1]}>
-          <Egg s={[0.22, 0.14, 0.08]} c="#FF8A1F" />
-          <Point p={[-0.26, 0, 0]} h={0.16} r={0.1} c="#FFB347" rz={-Math.PI / 2} />
-        </group>
-        {Array.from({ length: 6 }, (_, i) => <mesh key={i} ref={(m) => { tankBubbles.current[i] = m }}><sphereGeometry args={[0.045, 10, 8]} /><meshStandardMaterial color="#FFFFFF" transparent opacity={0.8} /></mesh>)}
-        <B s={[0.16, 0.08, 0.1]} p={[0.55, 0.92, 0]} c="#8C96A0" />
-      </group>)}
-
       {/* Asian forest: bamboo, ferns, broad-leaved trees, a shady tree and a mud pool */}
       {[[1.2, -6], [1.9, -4.9], [0.7, -4.4], [11.6, -7], [12.2, -5.8]].map(([x, z], i) => (
         <group key={`b${x}${z}`} position={[x, 0, z]}>
@@ -1041,6 +1103,27 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
         <group position={[0, 2.75, 0.36]} scale={1.4}><KoalaBody head={koalaHead} /></group>
       </>)}
 
+      {/* a little bird flies loops round its wooden perch in the meadow */}
+      {s('bird-flight', [-14.6, 0, 2.8], <>
+        <Rod p={[0, 1.1, 0]} h={2.2} r={0.07} c="#8A5A32" />
+        <Rod p={[0, 2.24, 0]} h={0.9} r={0.04} c="#8A5A32" rz={Math.PI / 2} />
+        <group ref={bird} position={[0, 2.42, 0]}><Bird wings={birdWings} /></group>
+      </>)}
+
+      {/* behind the pond, a board shows a food chain: grass, a grasshopper, a frog and a heron */}
+      {s('food-chain', [-5.5, 0, -5.8], <group scale={1.3}><FoodChainBoard /></group>)}
+
+      {/* at the Asian forest's edge, among the ferns, a stick insect hides on a bush among its twigs */}
+      {s('camouflage', [17.4, 0, 4.4], <group scale={1.5}>
+        {[[0, 0.5, 0, 0.6], [0.45, 0.4, 0.2, 0.45], [-0.4, 0.4, 0.15, 0.45], [0.1, 0.85, -0.1, 0.45]].map(([x, y, z, r]) => (
+          <mesh key={`${x}${y}`} position={[x, y, z]} castShadow><sphereGeometry args={[r, 20, 14]} /><meshStandardMaterial color="#4E8A3A" roughness={0.9} /></mesh>
+        ))}
+        {[[-0.3, 1.25, 0.2, 0.5], [0.35, 1.3, 0.1, -0.4], [0.1, 1.4, -0.2, 0.1]].map(([x, y, z, rz]) => (
+          <Rod key={`${x}${y}`} p={[x, y, z]} h={0.8} r={0.03} c="#8E6E46" rz={rz} />
+        ))}
+        <group ref={stick} position={[0.05, 1.2, 0.45]} rotation-z={0.35} scale={1.1}><StickInsect /></group>
+      </group>)}
+
       <Bubbles spots={spots} live={live} pins={pins} lift={LIFT} anchor={ANCHOR} />
     </>
   )
@@ -1072,7 +1155,7 @@ export default function Animals3D({ ids }: { ids: string[] }) {
   useEffect(() => () => { document.body.style.cursor = '' }, [])
   return (
     <div className="street3d world-animals" role="group" aria-label="3D 動物公園：點動物打開主題 A 3D animal park: tap an animal to open its topic" {...props}>
-      <Canvas shadows="soft" camera={{ position: [0, 20, 40], fov: 42 }} dpr={[1, 2]}>
+      <Canvas shadows="percentage" camera={{ position: [0, 20, 40], fov: 42 }} dpr={[1, 2]}>
         <Fit />
         <Glints world="animals" still={still}>
           <World live={live} pins={pins} still={still} held={held} />

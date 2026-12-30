@@ -83,10 +83,6 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
     en: { id: "k0u67Wk_hJ0", title: "Baby Emperor Penguins Emerge from Their Shells | Nature on PBS", channel: "Nature on PBS", seconds: 152 },
     zh: { id: "0NslDD_U7Wo", title: "🐧 皇帝企鵝的 5 個驚人冷知識  #皇帝企鵝 #國家地理雜誌", channel: "國家地理雜誌 National Geographic Magazine", seconds: 87 },
   },
-  "fish-tank": {
-    en: { id: "J1KoHyyS0ao", title: "How does a Fish Tank work? 🐟 Maddie's Do You Know 👩", channel: "Maddie's Do You Know?", seconds: 302 },
-    zh: { id: "Tdf5jH1sXok", title: "【生物小知識】魚為什麼可以在水裡呼吸？｜小行星樂樂TV", channel: "樂樂TV", seconds: 130 },
-  },
   "frog": {
     en: { id: "F3ElGMVU6SY", title: "Life Cycle Of A Frog! - The Dr. Binocs Show | Best Learning Videos For Kids | Peekaboo Kidz", channel: "Peekaboo Kidz", seconds: 250 },
     zh: { id: "YS16LEs18Yk", title: "跟蝌蚪大軍一起在水中搖擺！《國家地理》雜誌", channel: "國家地理雜誌 National Geographic Magazine", seconds: 101 },
@@ -456,7 +452,8 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
   "krill": {
     en: { id: "QruXk_u5eDs", title: "Life of Krill", channel: "@AusAntarctic", seconds: 116 },
   },
-  // 2026-12-29: chosen from title, channel and description (oEmbed 200, family-safe, embeddable).
+  // 2026-12-29: chosen from title, channel and description (oEmbed 200, family-safe, embeddable). Later that day the
+  // leaf-color and round-earth en videos were swapped after reading their full transcripts (Hank's V1, V2).
   "giant-panda": {
     en: { id: "yxY6Rju7YZ0", title: "Life Of Panda - The Dr. Binocs Show | Best Learning Videos For Kids | Peekaboo Kidz", channel: "Peekaboo Kidz", seconds: 307 },
     zh: { id: "nlmcaTLFlvY", title: "101動物教室：大貓熊兩三事《國家地理》雜誌", channel: "國家地理雜誌 National Geographic Magazine", seconds: 267 },
@@ -648,5 +645,61 @@ export const VIDEOS: Record<string, Partial<Record<Lang, Video>>> = {
   },
   "numb": {
     en: { id: "EMZDZHrhbxs", title: "Why Is My Leg Asleep?", channel: "SciShow Kids", seconds: 201 },
+  },
+  // 2026-12-29: the top-10 list and the new plants world, awaiting Hank's look. Each was checked with oEmbed
+  // (200, family-safe, embeddable); lengths from the watch page; every en transcript was read end to end.
+  // The zh ones had no transcript to read, so they were chosen from title, channel and description.
+  "seed-sprout": {
+    en: { id: "tkFPyue5X3Q", title: "How Does A Seed Become A Plant? | Backyard Science | SciShow Kids", channel: "SciShow Kids", seconds: 227 },
+  },
+  "photosynthesis": {
+    en: { id: "XCzFE0SB2N4", title: "Photosynthesis for Kids - Introduction to Photosynthesis for Children: FreeSchool", channel: "Free School", seconds: 290 },
+    zh: { id: "lUobDkRJ0bA", title: "【生物小知識】葉子為什麼是綠色的？ #葉子 #葉綠素｜小行星樂樂TV", channel: "樂樂TV", seconds: 125 },
+  },
+  "roots-water": {
+    en: { id: "KIug9Foou3s", title: "The Color-Changing Celery Experiment!", channel: "SciShow Kids", seconds: 253 },
+  },
+  "flowers-bees": {
+    en: { id: "txv2k7OoY7U", title: "Like Fruit? Thank a Bee!", channel: "SciShow Kids", seconds: 226 },
+  },
+  "seeds-travel": {
+    en: { id: "WqgVks9NViQ", title: "How Do Plant Seeds Travel? | Spring is Here! | SciShow Kids", channel: "SciShow Kids", seconds: 346 },
+  },
+  "touch-me-not": {
+    en: { id: "ULa60DWu66U", title: "Sparks of Science! Meet the Moving Plant, Mimosa Pudica", channel: "Museum of Science", seconds: 76 },
+    zh: { id: "PsrwUJjQ4Gk", title: "世界真奇妙S3【03-Q3：為什麼含羞草一碰就會縮起來？】momokids", channel: "momokids親子台", seconds: 112 },
+  },
+  "leaf-color": {
+    // 2026-12-29 (Hank's V1): swapped from Xk4-6II8l5Q, which says red was in the leaf all along. This one says
+    // yellow and orange hide under the green, and some trees make red and purple in autumn, as our fact 3 does.
+    en: { id: "dN0rdptUfas", title: "How Do Leaves Change Color in Fall?", channel: "Homeschool Pop", seconds: 161 },
+  },
+  "tree-rings": {
+    en: { id: "MwNJC-IRgPE", title: "Life as a Tree!", channel: "SciShow Kids", seconds: 331 },
+  },
+  "bird-flight": {
+    en: { id: "cgO07y9JIIE", title: "How Birds Fly? - The Dr. Binocs Show | Best Learning Videos For Kids | Peekaboo Kidz", channel: "Peekaboo Kidz", seconds: 304 },
+  },
+  "food-chain": {
+    en: { id: "MuKs9o1s8h8", title: "Fabulous Food Chains: Crash Course Kids #7.1", channel: "Crash Course Kids", seconds: 205 },
+  },
+  "camouflage": {
+    en: { id: "YOIRci0CKzg", title: "Camouflage: Animal Hide & Seek", channel: "SciShow Kids", seconds: 266 },
+    zh: { id: "ErUThL_E_ds", title: "38 昆蟲的保命絕招", channel: "均一教育平台 Junyi Academy", seconds: 184 },
+  },
+  "alien-life": {
+    en: { id: "Smeg1KUa3qU", title: "Are Aliens Real?", channel: "SciShow Kids", seconds: 244 },
+  },
+  "round-earth": {
+    // 2026-12-29 (Hank's V2): swapped from n_OBLfdh3Ew, which calls asteroids round. This one covers clumping,
+    // gravity pulling equally from all sides and Saturn's bulge, and says nothing about asteroids.
+    en: { id: "J3wW7qRoB3g", title: "Why Are Planets Round? | COLOSSAL QUESTIONS", channel: "Colossal Cranium", seconds: 173 },
+  },
+  "dissolving": {
+    en: { id: "YGpuX1xqKQc", title: "Where does the sugar go? Dissolving | Little Scientists Club | Science for kids (Ep 10)", channel: "Little Scientists Club", seconds: 140 },
+  },
+  "fruit-veg": {
+    en: { id: "RJkqB3JqqIE", title: "Why Are Foods Many Colors? | The Science of Colors! | SciShow Kids", channel: "SciShow Kids", seconds: 348 },
+    zh: { id: "gxsyfN150HE", title: "巧虎【知識小補帖】蔬菜水果集合嘍！", channel: "巧虎TV（台灣巧連智官方頻道）", seconds: 87 },
   },
 }

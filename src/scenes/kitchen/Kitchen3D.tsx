@@ -7,19 +7,21 @@ import { NAMES } from '../worldNames.ts'
 import { BubbleLinks, Bubbles, Glints, type Pins, Spot, useHold, type V3 } from '../world3d.tsx'
 import WorldHint from '../WorldHint.tsx'
 
-// 廚房 shelf page (Hank, 2026-12-27): a Taiwanese kitchen standing on a giant round cutting board.
-// A white-tiled wall with a window, and one long counter in front of it. Along the counter stand the
-// tools, left to right: the fridge (on the floor beside the counter), the microwave on a shelf, the
-// rice cooker, the induction stove with a pot, the pressure cooker, the air fryer, the thermos and a
-// knife on its own little board. The kettle, the gas stove under its range hood and the little oven
-// stand there too; they carry no bubble until their topics exist (Hank holds a topic back until it
-// has a good video for children). Steam puffs, the microwave glows; a finger on the picture stops it all.
+// 廚房 shelf page (Hank, 2026-12-27): a Taiwanese kitchen standing on a giant round cutting board. A
+// white-tiled wall with a window, and one long counter in front of it. Along the counter stand the tools,
+// left to right: the fridge (on the floor beside the counter), the microwave on a shelf, the rice cooker, the
+// induction stove with a pot, the pressure cooker, the air fryer, the thermos and a knife on its own little
+// board. In front, between the little oven and the thermos, stands a big clear glass of water on a round
+// wooden tray, with a spoon in it and a few sugar grains sinking (糖跑去哪 Sugar in water). The kettle, the gas
+// stove under its range hood and the little oven stand there too; they carry no bubble until their topics
+// exist (Hank holds a topic back until it has a good video for children). Steam puffs, the microwave glows; a
+// finger on the picture stops it all.
 
 const names = NAMES.kitchen
 /** The things on the counter, left to right, and where each stands along it. */
 const AT: Record<string, number> = {
   fridge: -30, microwave: -24.5, 'rice-cooker': -19, 'electric-kettle': -14, 'induction-stove': -9, 'pressure-cooker': -3.5,
-  'gas-stove': 2.5, 'air-fryer': 8.5, 'toaster-oven': 14, thermos: 19, 'kitchen-knife': 24.5,
+  'gas-stove': 2.5, 'air-fryer': 8.5, 'toaster-oven': 13.4, dissolving: 17.2, thermos: 20.8, 'kitchen-knife': 24.5,
 }
 const LIFT: Record<string, number> = { fridge: 0.6, microwave: 0.6, 'rice-cooker': 0.4, 'pressure-cooker': 0.4 }
 /** The top of the counter, the wall and the floor (the cutting board). */
@@ -84,7 +86,7 @@ function Room() {
   )
 }
 
-type Parts = { steam: RefObject<(Mesh | null)[]>; puff: RefObject<(Mesh | null)[]>; glow: RefObject<MeshStandardMaterial | null>; coil: RefObject<MeshStandardMaterial | null>; valve: RefObject<Group | null>; fan: RefObject<Group | null> }
+type Parts = { sugar: RefObject<(Mesh | null)[]>; steam: RefObject<(Mesh | null)[]>; puff: RefObject<(Mesh | null)[]>; glow: RefObject<MeshStandardMaterial | null>; coil: RefObject<MeshStandardMaterial | null>; valve: RefObject<Group | null>; fan: RefObject<Group | null> }
 
 /** Steam: little white balls that rise from a spout, one after another. */
 function Steam({ at, refs, n = 4 }: { at: V3; refs: RefObject<(Mesh | null)[]>; n?: number }) {
@@ -102,7 +104,7 @@ function Steam({ at, refs, n = 4 }: { at: V3; refs: RefObject<(Mesh | null)[]>; 
 
 function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; still: boolean; held: RefObject<boolean> }) {
   const spots = useRef<Record<string, Group | null>>({})
-  const parts: Parts = { steam: useRef([]), puff: useRef([]), glow: useRef(null), coil: useRef(null), valve: useRef(null), fan: useRef(null) }
+  const parts: Parts = { sugar: useRef([]), steam: useRef([]), puff: useRef([]), glow: useRef(null), coil: useRef(null), valve: useRef(null), fan: useRef(null) }
   const time = useRef(3)
 
   useFrame((_, dt) => {
@@ -124,6 +126,13 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
     if (parts.coil.current) parts.coil.current.emissiveIntensity = 0.35 + m * (Math.sin(t * 3) + 1) * 0.2
     if (parts.valve.current) parts.valve.current.rotation.z = m * Math.sin(t * 9) * 0.25
     if (parts.fan.current) parts.fan.current.rotation.y = m * t * 4
+    // Sugar grains sink slowly through the glass, shrink as they dissolve, and start again at the top.
+    parts.sugar.current.forEach((g, i) => {
+      if (!g) return
+      const k = still ? 0.3 + i * 0.15 : (t * 0.25 + i / 4) % 1
+      g.position.y = 0.9 - k * 0.8
+      g.scale.setScalar(1 - k * 0.8)
+    })
   })
 
   const s = (id: string, children: ReactNode, y = TOP, z = -2) => (
@@ -213,6 +222,18 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
         <mesh position={[-0.35, 0.9, 1.01]}><planeGeometry args={[1.9, 1.2]} /><meshStandardMaterial color="#3A2A22" /></mesh>
         {[1.2, 0.6].map((y) => <mesh key={y} position={[1.15, y, 1.03]} rotation-x={Math.PI / 2}><cylinderGeometry args={[0.18, 0.18, 0.08, 16]} /><meshStandardMaterial color="#F2F4F7" /></mesh>)}
       </>)}
+      {/* 糖跑去哪: a big clear glass of water on a round wooden tray, with a spoon, and sugar grains sinking in it,
+          near the front of the counter; drawn big, so a child can see it and tap it */}
+      {s('dissolving', <group scale={1.8}>
+        <mesh position={[0, -0.02, 0]}><cylinderGeometry args={[0.78, 0.78, 0.05, 32]} /><meshStandardMaterial color="#D9A86C" /></mesh>
+        <mesh position={[0, 0.7, 0]}><cylinderGeometry args={[0.5, 0.42, 1.4, 28, 1, true]} /><meshStandardMaterial color="#FFFFFF" transparent opacity={0.35} side={2} /></mesh>
+        <mesh position={[0, 0.5, 0]}><cylinderGeometry args={[0.47, 0.4, 0.98, 28]} /><meshStandardMaterial color="#BFE3FA" transparent opacity={0.8} /></mesh>
+        <mesh position={[0, 0.03, 0]}><cylinderGeometry args={[0.42, 0.42, 0.06, 28]} /><meshStandardMaterial color="#DDEFFA" /></mesh>
+        {[[-0.15, 0.25, 0.1], [0.1, 0.5, -0.1], [0.05, 0.8, 0.15], [-0.1, 0.65, -0.05]].map((p, i) => (
+          <mesh key={i} ref={(m) => { parts.sugar.current[i] = m }} position={p as V3}><boxGeometry args={[0.09, 0.09, 0.09]} /><meshStandardMaterial color="#FFFFFF" /></mesh>
+        ))}
+        <mesh position={[0.18, 1.2, 0]} rotation-z={-0.25}><cylinderGeometry args={[0.04, 0.04, 1.6, 10]} /><meshStandardMaterial color="#9AA5B1" /></mesh>
+      </group>, TOP, 0)}
       {/* 保溫瓶: a tall flask with a cup for a lid */}
       {s('thermos', <>
         <Cyl r={0.55} h={2.8} c="#2E86C1" />

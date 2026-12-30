@@ -8,6 +8,7 @@ import KitchenKnife from './KitchenKnife.tsx'
 import PressureCooker from './PressureCooker.tsx'
 import RiceCooker from './RiceCooker.tsx'
 import Thermos from './Thermos.tsx'
+import Dissolving from './Dissolving.tsx'
 
 export const SCENES: Record<string, Scene> = {
   fridge: {
@@ -49,5 +50,10 @@ export const SCENES: Record<string, Scene> = {
     flat: KitchenKnife,
     focus: ['wedge', 'edge', 'tomato'],
     label: '一把大人用的菜刀放在木頭砧板上，旁邊有切開的番茄，還有刀刃的剖面、壓奶油的手和放大的番茄細胞 A grown-up\'s kitchen knife lying on a wooden board beside a cut tomato, with the blade\'s cross-section, hands pressing butter and tomato cells up close',
+  },
+  dissolving: {
+    flat: Dissolving,
+    focus: ['pieces', 'sweet', 'warm'],
+    label: '一杯透明的水和一匙糖，糖散成很小的碎片，旁邊有放大圖；還有冷水和溫水兩杯比賽 A clear cup of water and a spoon of sugar breaking into tiny pieces, with a close-up, and a cold cup racing a warm cup',
   },
 }

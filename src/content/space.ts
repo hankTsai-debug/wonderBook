@@ -42,6 +42,32 @@ const SCOPE_WEBB_FACTS_NASA = 'https://science.nasa.gov/mission/webb/fact-sheet/
 const SCOPE_WEBB_SPACE_PLACE = 'https://spaceplace.nasa.gov/james-webb-space-telescope/en/'
 const SCOPE_BACK_IN_TIME_NASA = 'https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-does-webb-see-back-in-time/'
 
+// 外星有生命嗎？ Is there life on other planets? (2026-12-29)
+// NASA Europa Clipper, "Why Europa: Ingredients for Life": three key ingredients, liquid water ("tops the list"),
+// certain chemical elements and energy; a salty ocean beneath Europa's icy crust with about twice as much water as
+// all of Earth's oceans combined.
+const ALIEN_EUROPA_NASA = 'https://science.nasa.gov/mission/europa-clipper/why-europa-ingredients-for-life'
+// NASA Perseverance mission page: more than 3.5 billion years ago river channels spilled into Jezero Crater and made
+// a lake; the rover is searching for signs of ancient microbial life and collects samples a future mission may bring
+// to Earth. (ROVER_PERSEVERANCE_NASA is the same page; 火星車 uses it for other facts.)
+const ALIEN_MARS_NASA = ROVER_PERSEVERANCE_NASA
+// NASA "Are We Alone?": thousands of planets confirmed beyond our solar system, many in habitable zones where liquid
+// water could exist on the surface; "so far, we have no evidence of life beyond Earth".
+const ALIEN_EXOPLANETS_NASA = 'https://science.nasa.gov/exoplanets/search-for-life/'
+// NASA Enceladus page: a global ocean inside the moon feeds its jets; it sprays its ocean into space where
+// spacecraft can sample it; it has most of the chemical ingredients needed for life.
+const ALIEN_ENCELADUS_NASA = 'https://science.nasa.gov/saturn/moons/enceladus/'
+
+// 地球為什麼是圓的？ Why is Earth round? (2026-12-29)
+// NASA Space Place, "Why are planets round?": material bumps and clumps together; gravity pulls equally from all
+// sides, from the centre, so a planet is a sphere; spinning makes stuff at the equator want to fly out like mud off
+// a tire; Earth is 0.3% thicker in the middle; Saturn bulges most, 10.7% thicker, like a squished basketball.
+const ROUND_SPACE_PLACE = 'https://spaceplace.nasa.gov/planets-round/en/'
+// NASA "What Are Asteroids? (Ages 14-18)": objects with a lot of mass made enough gravity to pull themselves into
+// spheres, many smaller objects didn't and became comets, small moons and asteroids; most asteroids are oblong,
+// bumpy or jagged.
+const ROUND_ASTEROIDS_NASA = 'https://www.nasa.gov/learning-resources/what-are-asteroids-ages-14-18/'
+
 export const TOPICS: Topic[] = [
   {
     id: 'solar-system',
@@ -1368,6 +1394,146 @@ export const TOPICS: Topic[] = [
       answers: [
         { zh: '比較小聲', en: 'Quieter' },
         { zh: '比較大聲', en: 'Louder' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'alien-life',
+    category: 'space',
+    title: { zh: '外星有生命嗎？', en: 'Is there life on other planets?' },
+    scene: 'alien-life',
+    facts: [
+      {
+        focus: 'europa',
+        source: ALIEN_EUROPA_NASA,
+        text: {
+          little: { zh: '我們知道的生命，都需要水。', en: 'All the life we know needs water.' },
+          middle: {
+            zh: '我們知道的生命，需要液態水、碳和氧這些材料，還有能量。木星的衛星木衛二，冰下面可能有鹹鹹的海。',
+            en: "Life as we know it needs liquid water, building blocks like carbon and oxygen, and energy. Jupiter's moon Europa may have a salty ocean under its ice.",
+          },
+          big: {
+            zh: '科學家說，要找生命，就要找液態水、化學元素（像碳和氧）和能量。木星的衛星木衛二，冰殼下面可能有一片鹹鹹的大海。那片海的水，可能是地球所有海洋的兩倍那麼多！',
+            en: "Scientists say to look for three things: liquid water, chemical elements like carbon and oxygen, and energy. Under the icy crust of Jupiter's moon Europa, there may be a salty ocean. It may hold about twice as much water as all of Earth's oceans!",
+          },
+        },
+      },
+      {
+        focus: 'mars',
+        source: ALIEN_MARS_NASA,
+        text: {
+          little: { zh: '很久以前，火星上有湖。', en: 'Long ago, Mars had a lake.' },
+          middle: {
+            zh: '很久很久以前，火星上有河流和湖。毅力號探測車在那裡找古代小生物的痕跡。',
+            en: 'Long, long ago, rivers made a lake on Mars. The Perseverance rover looks there for signs of tiny ancient life.',
+          },
+          big: {
+            zh: '35億多年前，河水流進火星上的一個大坑，變成了湖。毅力號探測車在那裡尋找古代微生物留下的痕跡。它還收集岩石樣本，也許以後會被帶回地球研究。',
+            en: 'More than 3.5 billion years ago, rivers filled a crater on Mars and made a lake. The Perseverance rover is searching there for signs of ancient microscopic life. It also collects rock samples that a future mission may bring to Earth.',
+          },
+        },
+      },
+      {
+        focus: 'far-planets',
+        source: ALIEN_EXOPLANETS_NASA,
+        text: {
+          little: { zh: '我們還沒找到外星生命。', en: 'We have not found life out there yet.' },
+          middle: {
+            zh: '科學家在別的星星旁邊，找到好幾千顆行星。可是到現在，還沒找到任何外星生命。',
+            en: 'Scientists have found thousands of planets around other stars. But so far, we have found no life beyond Earth.',
+          },
+          big: {
+            zh: '科學家已經找到好幾千顆繞著別的星星轉的行星。有些行星離它的星星剛剛好，表面可能有液態水。不過到現在，我們只知道地球上有生命，所以科學家還在繼續找。',
+            en: 'Scientists have found thousands of planets that go around other stars. Some are at just the right distance for liquid water on the surface. But so far, the only life we know of is on Earth, so scientists keep looking.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'europa',
+      source: ALIEN_ENCELADUS_NASA,
+      text: {
+        zh: '土星的衛星土衛二，冰下面也有一片海。它會把海水噴到太空，太空船可以飛過去採樣。它有生命需要的大部分化學材料。',
+        en: "Saturn's moon Enceladus also has an ocean under its ice. It sprays its ocean water out into space, where spacecraft can sample it. It has most of the chemicals that life needs.",
+      },
+    },
+    quiz: {
+      question: { zh: '科學家找到外星生命了嗎？', en: 'Have scientists found life beyond Earth yet?' },
+      answers: [
+        { zh: '還沒有，還在找', en: 'Not yet, they keep looking' },
+        { zh: '找到了，在月亮上', en: 'Yes, on the Moon' },
+        { zh: '找到了，在太陽上', en: 'Yes, on the Sun' },
+      ],
+      correct: 0,
+    },
+  },
+  {
+    id: 'round-earth',
+    category: 'space',
+    title: { zh: '地球為什麼是圓的？', en: 'Why is Earth round?' },
+    scene: 'round-earth',
+    facts: [
+      {
+        focus: 'gravity',
+        source: ROUND_SPACE_PLACE,
+        text: {
+          little: { zh: '重力從四面八方，把地球拉成圓球。', en: 'Gravity pulls from all sides and makes Earth a ball.' },
+          middle: {
+            zh: '地球的重力從每一邊，一樣地往中心拉。所以大大的地球，就變成了一顆球。',
+            en: "Earth's gravity pulls equally from every side, towards the centre. So big Earth becomes a ball.",
+          },
+          big: {
+            zh: '行星形成時，太空裡的東西撞在一起、黏成一團。東西夠多了，重力就變強，從每一邊一樣地往中心拉。這樣拉出來的形狀，就是一顆球。',
+            en: 'Planets form when bits in space bump and clump together. With enough stuff, gravity gets strong and pulls equally from all sides, towards the centre. That pull makes a ball shape, called a sphere.',
+          },
+        },
+      },
+      {
+        focus: 'asteroid',
+        source: ROUND_ASTEROIDS_NASA,
+        text: {
+          little: { zh: '小小的小行星，常常凹凸不平。', en: 'Small asteroids are often lumpy, not round.' },
+          middle: {
+            zh: '小行星太小了，重力不夠強。它拉不成圓球，所以常常是凹凸不平的。',
+            en: 'Small asteroids do not have enough gravity. They cannot pull themselves into balls, so many are lumpy.',
+          },
+          big: {
+            zh: '很重的東西，例如行星，重力夠強，能把自己拉成球。很多比較小的東西沒辦法，就變成小行星、彗星或小衛星。所以大多數小行星的形狀是長長的、凹凸不平的，或尖尖的。',
+            en: 'Things with a lot of mass, like planets, have enough gravity to pull themselves into balls. Many smaller things could not, and became asteroids, comets or small moons. So most asteroids are oblong, bumpy or jagged.',
+          },
+        },
+      },
+      {
+        focus: 'spin',
+        source: ROUND_SPACE_PLACE,
+        text: {
+          little: { zh: '地球會轉，中間鼓出來一點點。', en: 'Earth spins, so its middle bulges a tiny bit.' },
+          middle: {
+            zh: '地球一直在轉，赤道上的東西想往外甩。所以地球的中間，比上下寬一點點。',
+            en: 'Earth keeps spinning, and stuff at the equator wants to fling out. So Earth is a tiny bit wider in the middle.',
+          },
+          big: {
+            zh: '赤道在南北極的正中間，地球轉的時候，那裡跑得最遠、最快。東西想往外甩，就像輪胎甩出泥巴，但重力把它拉住。所以地球中間只厚了 0.3%，幾乎是圓的。',
+            en: 'The equator is halfway between the poles, and as Earth spins, things there travel farthest and fastest. Stuff wants to fly out, like mud off a tyre, but gravity holds it in. So Earth is only 0.3% thicker in the middle, almost round.',
+          },
+        },
+      },
+    ],
+    deeper: {
+      focus: 'spin',
+      source: ROUND_SPACE_PLACE,
+      text: {
+        zh: '土星又大又轉得很快，所以它是太陽系中間鼓得最多的行星。它的中間厚了 10.7%，像一顆被人坐扁的籃球。',
+        en: 'Saturn is big and spins really fast, so it bulges the most of all the planets. It is 10.7% thicker around the middle, like a basketball someone is sitting on.',
+      },
+    },
+    quiz: {
+      question: { zh: '是什麼把地球拉成圓球？', en: 'What pulls Earth into a ball?' },
+      answers: [
+        { zh: '重力', en: 'Gravity' },
+        { zh: '風', en: 'The wind' },
+        { zh: '月亮', en: 'The Moon' },
       ],
       correct: 0,
     },

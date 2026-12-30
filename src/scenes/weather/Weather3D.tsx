@@ -1083,7 +1083,7 @@ export default function Weather3D({ ids }: { ids: string[] }) {
   useEffect(() => () => { document.body.style.cursor = '' }, [])
   return (
     <div className="street3d world-weather" role="group" aria-label="3D 天空：點天上的東西打開主題 A 3D sky: tap a thing to open its topic" {...props}>
-      <Canvas shadows="soft" camera={{ position: [0, 18, 60], fov: 42 }} dpr={[1, 2]}>
+      <Canvas shadows="percentage" camera={{ position: [0, 18, 60], fov: 42 }} dpr={[1, 2]}>
         <Fit />
         <Glints world="weather" still={still}>
           <World live={live} pins={pins} still={still} held={held} />

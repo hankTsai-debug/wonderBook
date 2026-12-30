@@ -14,7 +14,7 @@ export const CARD_PAGES: CardPage[] = [
     id: 'fish-tank-friends',
     category: 'animals',
     title: { zh: '魚缸裡的朋友', en: 'Fish-tank friends' },
-    seeAlso: ['fish-tank', 'clownfish', 'seahorse', 'sea-turtle', 'coral-reef'],
+    seeAlso: ['clownfish', 'seahorse', 'sea-turtle', 'coral-reef'],
     cards: [
       {
         id: 'goldfish',

@@ -45,7 +45,7 @@ test('the first visit asks the child\'s age once, with a picture for each level,
   await expect(page.locator('nav.tiles')).toHaveCount(0)
   await expect(page.locator('.ask-row button svg')).toHaveCount(3)
   await page.getByRole('button', { name: /小小 Little/ }).click()
-  await expect(page.locator('nav.tiles a')).toHaveCount(11) // 廚房 and 蓋房子 are the 10th and 11th shelves (2026-12-27)
+  await expect(page.locator('nav.tiles a')).toHaveCount(12) // 廚房 and 蓋房子 are the 10th and 11th shelves (2026-12-27); 植物 the 12th (2026-12-29)
   await page.reload()
   await expect(page.getByRole('heading', { name: /你幾歲？/ })).toHaveCount(0)
   await expect(page.getByRole('button', { name: /小小 Little/ })).toHaveAttribute('aria-pressed', 'true')
@@ -57,7 +57,7 @@ test('every topic page opens and shows its scene without errors', async ({ page 
   await page.goto('/')
   await page.getByRole('button', { name: /中 Middle/ }).click()
   const categories = await page.locator('nav.tiles a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
-  expect(categories.length).toBe(11)
+  expect(categories.length).toBe(12)
   for (const c of categories) {
     await page.goto(`/${c}`)
     const topics = await page.locator('nav.tiles a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
@@ -140,6 +140,24 @@ test('火星車 sits inside 火星, and the rockets that come back inside 火箭
   await expect(page.locator('nav.tiles .tile[href="#sound"]')).toHaveCount(1)
   await expect(page.locator('nav.tiles .tile[href="#sound-on-mars"]')).toHaveCount(0)
   await expect(page.locator('.street-pin[href="#sound-on-mars"]')).toHaveCount(0)
+})
+
+test('植物 is a shelf of its own, with a 3D garden where every plant topic has its bubble', async ({ page }) => {
+  // Hank, 2026-12-29: a new 植物 shelf from the top-10 list, in a garden with My Little Places' look.
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/')
+  await page.getByRole('button', { name: /小小 Little/ }).click()
+  await expect(page.locator('nav.tiles a[href="#plants"]')).toContainText('植物')
+  await page.goto('/#plants')
+  await expect(page.locator('.world-plants canvas')).toBeVisible({ timeout: 20_000 })
+  const ids = topicsIn('plants').map((t) => t.id)
+  expect(ids).toHaveLength(8)
+  for (const id of ids) {
+    await expect(page.locator(`nav.tiles .tile[href="#${id}"]`), id).toHaveCount(1)
+    await expect(page.locator(`.street-pin[href="#${id}"]`), id).toHaveCount(1)
+  }
+  await page.locator('.street-pin[href="#tree-rings"]').click()
+  await expect(page.locator('.topic-bar .back')).toHaveAttribute('href', '#plants')
 })
 
 test('廚房 is a shelf of its own: 冰箱 and 微波爐 live there, and the street keeps them only as props', async ({ page }) => {
@@ -689,7 +707,7 @@ test('every home and shelf tile has its picture; at 小小 a speaker on the tile
   await page.goto('/')
   await page.getByRole('button', { name: /小小 Little/ }).click()
   const loaded = () => page.locator('nav.tiles img').evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0))
-  await expect.poll(loaded).toEqual(Array(11).fill(true))
+  await expect.poll(loaded).toEqual(Array(12).fill(true))
   await page.goto('/#tech')
   const tiles = page.locator('nav.tiles .tile')
   await expect(tiles).toHaveCount(topicsIn('tech').length)
@@ -717,7 +735,7 @@ test('at 中 Middle, a topic does not read aloud by itself', async ({ page }) =>
 test('on a phone, every thing in a 3D world shows as a dot, and a dot grows into its name, then opens its topic', async ({ page }) => {
   // Earth is a globe: places round the back come into view as it turns, so they may hide.
   // The 生活科技 street and the body room are tours on a phone, with no dots (tested below).
-  for (const shelf of ['space', 'ocean', 'dinosaurs', 'weather', 'animals']) {
+  for (const shelf of ['space', 'ocean', 'dinosaurs', 'weather', 'animals', 'plants']) {
     await page.goto(`/#${shelf}`)
     await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
     await mouseOnWorld(page)
@@ -973,27 +991,22 @@ test('the home page links the privacy notice and the feedback form', async ({ pa
   await expect(foot.getByRole('link', { name: '意見回饋 Feedback' })).toHaveAttribute('href', 'https://kidsplayground.tw/parents/#feedback')
 })
 
-// 魚缸 (Hank's text of 2026-12-28): a topic on how a tank keeps fish alive, and a page of picture cards,
-// 魚缸裡的朋友, that My Little Places links to one card at a time: #fish-tank-friends/<shop item id>.
+// 魚缸裡的朋友: a page of picture cards that My Little Places links to one card at a time:
+// #fish-tank-friends/<shop item id>. (The 魚缸 topic of 2026-12-28 was removed by Hank on 2026-12-30.)
 const FRIENDS = ['goldfish', 'guppy', 'angelfish', 'pufferfish', 'betta', 'shrimp', 'water-snail', 'crab', 'water-plant']
 
-test('the animals shelf lists 魚缸裡的朋友 after its topics, and the fish tank in the park opens its topic', async ({ page }) => {
+test('the animals shelf lists 魚缸裡的朋友 after its topics, and the park has no fish tank', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto('/')
   await page.getByRole('button', { name: /中 Middle/ }).click()
-  // The topic has a thing in the 3D park, with a bubble that opens it.
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/#animals')
   await expect(page.locator('.street3d canvas')).toBeVisible({ timeout: 20_000 })
-  await mouseOnWorld(page)
-  await openFromWorld(page, 'fish-tank')
-  await expect(page.getByRole('heading', { name: /魚缸怎麼讓魚活下來？/ })).toBeVisible()
-  await expect(page.locator('.stage svg.scene')).toBeVisible()
-  // On a phone the tiles list the topic, then the page of cards in its own row.
+  // On a phone the tiles list the topics, then the page of cards in its own row.
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.getByRole('link', { name: /← 動物/ }).click()
-  await expect(page.locator('nav.tiles a.tile[href="#fish-tank"] .zh')).toHaveText('魚缸')
+  await expect(page.locator('nav.tiles a.tile').first()).toBeVisible()
+  await expect(page.locator('nav.tiles a.tile[href="#fish-tank"]')).toHaveCount(0)
   const tile = page.getByRole('navigation', { name: /動物卡片 Animals cards/ }).locator('a.tile')
   await expect(tile).toHaveCount(1)
   await expect(tile).toHaveAttribute('href', '#fish-tank-friends')
@@ -1003,16 +1016,6 @@ test('the animals shelf lists 魚缸裡的朋友 after its topics, and the fish 
   await tile.click()
   await expect(page.getByRole('heading', { name: /魚缸裡的朋友/ })).toBeVisible()
   expect(errors).toEqual([])
-})
-
-test('the fish-tank topic shows a 4th fact at 大, about clean water', async ({ page }) => {
-  await page.goto('/')
-  await page.getByRole('button', { name: /大 Big/ }).click()
-  await page.goto('/#fish-tank')
-  await expect(page.locator('.fact-dots button')).toHaveCount(4)
-  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: /下一個 Next/ }).click()
-  await expect(page.getByText(/每星期要換掉大約 10% 到 25% 的水/)).toBeVisible()
-  await expect(page.locator('.stage svg.scene text', { hasText: '10–25%' })).toBeVisible()
 })
 
 test('魚缸裡的朋友 shows nine cards at the child\'s level, each with a picture, a source and a speaker', async ({ page }) => {
@@ -1038,9 +1041,9 @@ test('魚缸裡的朋友 shows nine cards at the child\'s level, each with a pic
   await page.getByRole('button', { name: /大 Big/ }).click()
   await expect(snail.getByText(/叫做「齒舌」/)).toBeVisible()
   await expect(puffer).toContainText('幾乎所有河豚身上都有毒，所以千萬不要自己抓來吃。')
-  // See also: the tank topic and four sea animals.
+  // See also: four sea animals.
   const also = page.getByRole('navigation', { name: /也看看 See also/ }).locator('a')
-  expect(await also.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(['#fish-tank', '#clownfish', '#seahorse', '#sea-turtle', '#coral-reef'])
+  expect(await also.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(['#clownfish', '#seahorse', '#sea-turtle', '#coral-reef'])
   await page.getByRole('link', { name: /← 動物/ }).click()
   await expect(page).toHaveURL(/#animals$/)
   expect(errors).toEqual([])
@@ -1070,9 +1073,6 @@ test('a link to one card opens 魚缸裡的朋友 at that card, rings it, and a 
   await page.goto('/#fish-tank-friends/unicorn')
   await expect(page.getByRole('heading', { name: /魚缸裡的朋友/ })).toBeVisible()
   await expect(page.locator('article.friend.picked')).toHaveCount(0)
-  // The topic keeps its own route.
-  await page.goto('/#fish-tank')
-  await expect(page.getByRole('heading', { name: /魚缸怎麼讓魚活下來？/ })).toBeVisible()
   expect(errors).toEqual([])
 })
 

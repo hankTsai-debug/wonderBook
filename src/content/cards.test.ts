@@ -30,7 +30,7 @@ describe('card pages', () => {
 
   it('links "see also" to the tank topic and the sea animals that live in tanks too', () => {
     const page = CARD_PAGES.find((p) => p.id === 'fish-tank-friends')!
-    expect(page.seeAlso).toEqual(['fish-tank', 'clownfish', 'seahorse', 'sea-turtle', 'coral-reef'])
+    expect(page.seeAlso).toEqual(['clownfish', 'seahorse', 'sea-turtle', 'coral-reef'])
     for (const p of CARD_PAGES) for (const id of p.seeAlso) expect(findTopic(id), id).toBeDefined()
   })
 

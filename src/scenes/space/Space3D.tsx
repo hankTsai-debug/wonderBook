@@ -7,11 +7,12 @@ import { NAMES } from '../worldNames.ts'
 import { BubbleLinks, Bubbles, type Pins, Point, Rod, Spot, useHold, type V3, Glints } from '../world3d.tsx'
 import WorldHint from '../WorldHint.tsx'
 
-// 宇宙 shelf page: a solar system in 3D, not to scale. Each thing is a topic: the Sun, Mars,
-// Saturn, the Moon, the space station, a rocket, a comet, a far star, the Moon's shadow
-// (eclipse) and the Webb space telescope. The topics inside the station (space food, sleeping, ...) are on the station's page, not
-// here. The planets go round slowly; while a finger or the mouse
-// is on the picture everything stops, so a small child can tap a bubble.
+// 宇宙 shelf page: a solar system in 3D, not to scale. Each thing is a topic: the Sun, Mars, Saturn, the Moon,
+// the space station, a rocket, a comet, a far star, the Moon's shadow (eclipse), the Webb space telescope,
+// the round Earth itself (地球是圓的) and Europa, Jupiter's icy moon, for the search for life out there (外星生命).
+// The topics inside the station (space food, sleeping, ...) are on the station's page, not here. The planets
+// go round slowly; while a finger or the mouse is on the picture everything stops, so a small child can tap a
+// bubble.
 
 const names = NAMES.space
 
@@ -20,10 +21,10 @@ const PLANETS: [string, number, number, number, number][] = [
   ['#B5A99A', 0.6, 9, 1.6, 0.5], ['#E8C27A', 0.95, 13, 1.2, 2.4], ['#3F8EDB', 1.5, 20, 0.8, 1.2], ['#D9583B', 1, 27, 0.6, 3.6],
   ['#D8B48A', 3, 34, 0.32, 5.2], ['#E2C48B', 2.4, 42, 0.24, 0.3], ['#9FD8E0', 1.5, 49, 0.16, 4.2], ['#4B6FD6', 1.5, 55, 0.12, 2],
 ]
-const EARTH = 2, MARS = 3, SATURN = 5
+const EARTH = 2, MARS = 3, JUPITER = 4, SATURN = 5
 const SPEED = 0.1
 // Bubbles of things that go round follow them; the Sun and the far star stand still.
-const FOLLOW = new Set(['mars', 'saturn-rings', 'the-moon', 'space-station', 'rocket', 'comets', 'solar-eclipse', 'space-telescopes'])
+const FOLLOW = new Set(['alien-life', 'round-earth', 'mars', 'saturn-rings', 'the-moon', 'space-station', 'rocket', 'comets', 'solar-eclipse', 'space-telescopes'])
 // Webb's bubble follows it, like Mars's (Hank's F2-A, 2026-12-29): a fixed place would sit on the Sun.
 const LIFT: Record<string, number> = { 'solar-system': 1.2, stars: 1 }
 // Four small things go round the small Earth. Their bubbles sit in a fixed ring round the Earth (px
@@ -31,6 +32,9 @@ const LIFT: Record<string, number> = { 'solar-system': 1.2, stars: 1 }
 // bubbles do not jump about as the Moon and the station go round, and do not cover them.
 const FAN: Record<string, [number, number]> = {
   rocket: [0, -78], 'the-moon': [-122, -28], 'space-station': [122, -28], 'solar-eclipse': [-112, 92],
+  // the Earth itself: its spot sits at its middle too. Straight below the Earth, between the eclipse's name
+  // and the Sun's; up and to the right it pushed the names round the Earth about (smoke test).
+  'round-earth': [8, 104],
 }
 // Their spots sit at the Earth's middle, so this is the Earth's middle.
 const ANCHOR = Object.fromEntries(Object.keys(FAN).map((id) => [id, [0, 0, 0] as V3]))
@@ -39,7 +43,7 @@ const at = (r: number, a: number): V3 => [Math.cos(a) * r, 0, -Math.sin(a) * r]
 
 // What each planet's surface looks like, painted once on a small canvas. Not real maps: just enough
 // for a child to tell them apart (Jupiter's stripes and red spot, Mars's dark patches and ice cap...).
-type Look = 'rocky' | 'venus' | 'earth' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune' | 'moon' | 'sun'
+type Look = 'rocky' | 'venus' | 'earth' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune' | 'moon' | 'sun' | 'europa'
 const LOOKS: Look[] = ['rocky', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune']
 
 function paint(look: Look, base: string) {
@@ -105,6 +109,18 @@ function paint(look: Look, base: string) {
     blob(W * 0.3, H * 0.66, 34, 16, '#C0533A')
     blob(W * 0.3, H * 0.66, 24, 10, '#D9744F')
   }
+  if (look === 'europa') {
+    // pale ice criss-crossed with long reddish-brown cracks
+    g.strokeStyle = '#A9765A'
+    g.lineWidth = 3
+    for (let i = 0; i < 22; i++) {
+      const x = rnd() * W, y = rnd() * H
+      g.beginPath()
+      g.moveTo(x, y)
+      g.quadraticCurveTo(x + (rnd() - 0.5) * 200, y + (rnd() - 0.5) * 80, x + (rnd() - 0.5) * 300, y + (rnd() - 0.5) * 120)
+      g.stroke()
+    }
+  }
   if (look === 'saturn') bands(['#E2C48B', '#D6B577', '#EDD8A8', '#C9A465'], 2)
   if (look === 'uranus') bands(['#9FD8E0', '#A9DFE6', '#93CFD8'], 1)
   if (look === 'neptune') { bands(['#4B6FD6', '#3F62C8', '#5A7EE0'], 3); blob(W * 0.55, H * 0.6, 24, 12, '#26408F') }
@@ -166,6 +182,8 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
   const shadow = useRef<Group>(null)
   const comet = useRef<Group>(null)
   const webb = useRef<Group>(null)
+  const europa = useRef<Group>(null)
+  const earthBall = useRef<Group>(null)
   const star = useRef<Mesh>(null)
   // Time runs only while nobody is touching the picture; with reduced motion it stands still.
   const time = useRef(14)
@@ -181,6 +199,9 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       const ball = planets.current[i]?.children[0]
       if (ball) ball.rotation.y = t * 0.3
     })
+    // Europa goes round Jupiter; the Earth turns on its own axis.
+    europa.current?.position.set(...at(4.6, 1 + t * 0.4))
+    if (earthBall.current) earthBall.current.rotation.y = t * 0.3
     const e = planets.current[EARTH]?.position
     if (e && earth.current) earth.current.position.copy(e)
     // The Moon goes round the Earth; its shadow points away from the Sun. When the shadow
@@ -238,7 +259,10 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
       {PLANETS.map(([c, r], i) => {
         const ball = (
           <group ref={(g) => { planets.current[i] = g }}>
-            <Ball r={r} c={c} glow={0.3} look={LOOKS[i]} />
+            {/* The Earth's ball is drawn in its neighbourhood below, as its own topic. */}
+            {i !== EARTH && <Ball r={r} c={c} glow={0.3} look={LOOKS[i]} />}
+            {/* Europa, Jupiter's icy moon, where an ocean may lie under the ice */}
+            {i === JUPITER && s('alien-life', [0, 0, 0], <group ref={europa}><Ball r={0.6} c="#EDE6D6" glow={0.2} look="europa" /></group>)}
             {/* Saturn's rings: three bands, with a dark gap between the two bright ones */}
             {i === SATURN && ([[1.3, 1.55, '#C9B48A', 0.5], [1.58, 1.9, '#EBDDB5', 0.9], [1.97, 2.25, '#D9C69C', 0.75]] as const).map(([a, b, rc, o]) => (
               <mesh key={a} rotation-x={-Math.PI / 2 + 0.45}>
@@ -255,6 +279,7 @@ function World({ live, pins, still, held }: { live: Set<string>; pins: Pins; sti
 
       {/* the Earth's neighbourhood, which moves with the Earth */}
       <group ref={earth}>
+        {s('round-earth', [0, 0, 0], <group ref={earthBall}><Ball r={PLANETS[EARTH][1]} c={PLANETS[EARTH][0]} glow={0.3} look="earth" /></group>)}
         <mesh rotation-x={-Math.PI / 2}><ringGeometry args={[4.55, 4.65, 128]} /><meshBasicMaterial color="#8FA3CF" transparent opacity={0.3} /></mesh>
         {s('the-moon', [0, 0, 0], <group ref={moon}><Ball r={0.55} c="#D8D8D8" look="moon" /></group>)}
         {s('solar-eclipse', [0, 0, 0], (

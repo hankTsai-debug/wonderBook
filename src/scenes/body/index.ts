@@ -36,6 +36,7 @@ import Growing from './Growing.tsx'
 import Fingerprints from './Fingerprints.tsx'
 import BellyButton from './BellyButton.tsx'
 import Numb from './Numb.tsx'
+import FruitVeg from './FruitVeg.tsx'
 
 export const SCENES: Record<string, Scene> = {
   heart: { flat: Heart, focus: ['beat', 'chambers', 'exercise'], label: '身體裡跳動的心臟 A heart beating inside the body' },
@@ -75,4 +76,5 @@ export const SCENES: Record<string, Scene> = {
   fingerprints: { flat: Fingerprints, focus: ['ridges', 'unique', 'before'], label: '放大鏡下的指紋 Fingerprints under a magnifying glass' },
   'belly-button': { flat: BellyButton, focus: ['cord', 'cut', 'shape'], label: '肚子上的肚臍 A tummy with its belly button' },
   numb: { flat: Numb, focus: ['squeeze', 'tingle', 'move'], label: '坐在腳上的小朋友和腳裡的神經 A child sitting on one foot, with the nerve in the leg' },
+  'fruit-veg': { flat: FruitVeg, focus: ['colours', 'gut', 'plate'], label: '分成四格的「我的餐盤」、五種顏色的蔬果，和肚子裡的纖維 A plate in four parts like My Plate, fruit and vegetables of five colours, and fibre inside a tummy' },
 }

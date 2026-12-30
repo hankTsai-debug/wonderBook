@@ -75,7 +75,7 @@ export type Card = {
   text: Record<Level, Text>
 }
 
-export type CategoryId = 'space' | 'ocean' | 'animals' | 'weather' | 'dinosaurs' | 'body' | 'physics' | 'earth' | 'tech' | 'kitchen' | 'construction'
+export type CategoryId = 'space' | 'ocean' | 'animals' | 'weather' | 'dinosaurs' | 'body' | 'physics' | 'earth' | 'tech' | 'kitchen' | 'construction' | 'plants'
 
 export type Category = { id: CategoryId; name: Text; color: string; tint: string }
 
@@ -83,6 +83,7 @@ export const CATEGORIES: Category[] = [
   { id: 'space', name: { zh: '宇宙', en: 'Space' }, color: '#2457C5', tint: '#DCE6FB' },
   { id: 'ocean', name: { zh: '海洋', en: 'Ocean' }, color: '#0F6E7C', tint: '#D5F0F2' },
   { id: 'animals', name: { zh: '動物', en: 'Animals' }, color: '#B33F00', tint: '#FDE3D2' },
+  { id: 'plants', name: { zh: '植物', en: 'Plants' }, color: '#2E7550', tint: '#DDF2E4' },
   { id: 'weather', name: { zh: '天氣', en: 'Weather' }, color: '#5B4BB0', tint: '#E6E1FA' },
   { id: 'dinosaurs', name: { zh: '恐龍', en: 'Dinosaurs' }, color: '#3D7A2E', tint: '#E1F1D8' },
   { id: 'body', name: { zh: '人體', en: 'Body' }, color: '#A3324F', tint: '#FBE0E7' },

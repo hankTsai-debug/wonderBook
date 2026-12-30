@@ -685,7 +685,7 @@ export default function Street3D({ ids }: { ids: string[] }) {
     <div className={phone ? 'world-tour' : undefined}>
       <div className={phone ? 'street3d tour' : 'street3d'} role="group" {...(phone ? swipe : {})}
         aria-label={phone ? '3D 街道：滑一下看下一個 A 3D street: swipe to see the next thing' : '3D 街道：點東西打開主題 A 3D street: tap a thing to open its topic'}>
-        <Canvas shadows="soft" camera={{ position: [0, 30, 40], fov: 42 }} dpr={[1, 2]}>
+        <Canvas shadows="percentage" camera={{ position: [0, 30, 40], fov: 42 }} dpr={[1, 2]}>
           <TourCtx.Provider value={phone ? tour : null}>
             {!phone && <Fit />}
             <Glints world="tech" still={still} among={named.size ? named : null}>

@@ -20,6 +20,8 @@ import ReusableRocket from './ReusableRocket.tsx'
 import SaturnRings from './SaturnRings.tsx'
 import SolarEclipse from './SolarEclipse.tsx'
 import SpaceTelescopes from './SpaceTelescopes.tsx'
+import AlienLife from './AlienLife.tsx'
+import RoundEarth from './RoundEarth.tsx'
 
 export const SCENES: Record<string, Scene> = {
   'solar-system': {
@@ -102,5 +104,15 @@ export const SCENES: Record<string, Scene> = {
     flat: SpaceTelescopes,
     focus: ['air', 'mirror', 'shield'],
     label: '哈伯在地球上空，韋伯在更遠的太空 Hubble above Earth, Webb much farther away',
+  },
+  'alien-life': {
+    flat: AlienLife,
+    focus: ['europa', 'mars', 'far-planets'],
+    label: '科學家找生命的地方：切開的木衛二（冰下面有海）、有古老湖床和探測車的火星、繞著遠方星星轉的行星和望遠鏡 Where scientists look for life: Europa cut open with an ocean under its ice, Mars with an old lake bed and a rover, and planets going round a far star, with a telescope',
+  },
+  'round-earth': {
+    flat: RoundEarth,
+    focus: ['gravity', 'asteroid', 'spin'],
+    label: '大大的圓地球和一顆小小的、凹凸不平的小行星，重力從每一邊往地球中心拉 A big round Earth and a small lumpy asteroid, with gravity pulling in from every side to the Earth\'s centre',
   },
 }

@@ -24,6 +24,7 @@ export const NAMES = {
     'space-station': ['太空站', 'Space station'], rocket: ['火箭', 'Rocket'], comets: ['彗星', 'Comet'], 'space-food': ['太空食物', 'Space food'],
     'saturn-rings': ['土星光環', "Saturn's rings"], 'solar-eclipse': ['日食', 'Eclipse'],
     'space-telescopes': ['太空望遠鏡', 'Space telescopes'],
+    'alien-life': ['外星生命', 'Life out there'], 'round-earth': ['地球是圓的', 'Round Earth'],
     // Inside the space station, on its page only:
     'space-sleep': ['在太空睡覺', 'Sleeping'], 'space-toilet': ['太空廁所', 'Space toilet'], 'space-exercise': ['在太空運動', 'Exercise'],
     spacesuit: ['太空衣', 'Spacesuit'], 'space-clean': ['保持乾淨', 'Keeping clean'], 'space-writing': ['在太空寫字', 'Writing'],
@@ -62,14 +63,19 @@ export const NAMES = {
     germs: ['病菌', 'Germs'], immune: ['保衛隊', 'Fighters'], scab: ['結痂', 'Scab'], sneeze: ['噴嚏', 'Sneeze'], fart: ['放屁', 'Farts'],
     'water-body': ['身體的水', 'Water'], sweat: ['流汗', 'Sweat'], goosebumps: ['雞皮疙瘩', 'Goosebumps'], hiccups: ['打嗝', 'Hiccups'], kidneys: ['腎臟', 'Kidneys'],
     nerves: ['神經', 'Nerves'], joints: ['關節', 'Joints'], growing: ['長高', 'Growing'], fingerprints: ['指紋', 'Fingerprints'], 'belly-button': ['肚臍', 'Belly button'],
-    numb: ['手腳麻', 'Pins and needles'],
+    numb: ['手腳麻', 'Pins and needles'], 'fruit-veg': ['吃蔬果', 'Fruit and veg'],
   }),
   animals: names({
     butterfly: ['蝴蝶', 'Butterfly'], honeybee: ['蜜蜂', 'Honeybee'], elephant: ['亞洲象', 'Elephant'],
     frog: ['青蛙', 'Frog'], 'fly-eyes': ['蒼蠅', 'Fly'],
     'black-bear': ['臺灣黑熊', 'Black bear'], 'leopard-cat': ['石虎', 'Leopard cat'], giraffe: ['長頸鹿', 'Giraffe'],
-    'fish-tank': ['魚缸', 'Fish tank'],
     'giant-panda': ['大貓熊', 'Giant panda'], 'red-kangaroo': ['紅袋鼠', 'Kangaroo'], koala: ['無尾熊', 'Koala'],
+    'bird-flight': ['鳥會飛', 'Bird flight'], 'food-chain': ['食物鏈', 'Food chain'], camouflage: ['保護色', 'Camouflage'],
+  }),
+  plants: names({
+    'seed-sprout': ['種子發芽', 'Seed sprouts'], photosynthesis: ['葉子做食物', 'Leaves make food'], 'roots-water': ['植物喝水', 'Plants drink'],
+    'flowers-bees': ['花和蜜蜂', 'Flowers and bees'], 'seeds-travel': ['種子去旅行', 'Seeds travel'], 'touch-me-not': ['含羞草', 'Touch-me-not'],
+    'leaf-color': ['葉子變色', 'Leaves change colour'], 'tree-rings': ['年輪', 'Tree rings'],
   }),
   physics: names({
     magnets: ['磁鐵', 'Magnets'], electricity: ['電', 'Electricity'], 'light-shadow': ['光和影子', 'Light and shadow'], sound: ['聲音', 'Sound'],
@@ -85,6 +91,7 @@ export const NAMES = {
     fridge: ['冰箱', 'Fridge'], microwave: ['微波爐', 'Microwave'],
     'rice-cooker': ['電鍋', 'Rice cooker'], 'induction-stove': ['電磁爐', 'Induction stove'], thermos: ['保溫瓶', 'Thermos'],
     'pressure-cooker': ['壓力鍋', 'Pressure cooker'], 'air-fryer': ['氣炸鍋', 'Air fryer'], 'kitchen-knife': ['刀子', 'Knife'],
+    dissolving: ['糖跑去哪', 'Sugar in water'],
   }),
 } satisfies Partial<Record<CategoryId, Names>>
 
@@ -105,7 +112,9 @@ const DOT: Record<string, string> = {
   tornado: '捲', seasons: '季', 'raindrop-shape': '滴', 'cloud-types': '種',
   brain: '腦', hair: '髮', 'skin-color': '色', stronger: '壯', nails: '甲', scab: '痂', fart: '屁', 'water-body': '水', sweat: '汗',
   hiccups: '嗝', growing: '高', fingerprints: '紋', numb: '麻',
-  elephant: '象', 'black-bear': '熊', 'leopard-cat': '虎', giraffe: '鹿', 'fish-tank': '缸', 'giant-panda': '貓', 'red-kangaroo': '袋', koala: '尾',
+  elephant: '象', 'black-bear': '熊', 'leopard-cat': '虎', giraffe: '鹿', 'giant-panda': '貓', 'red-kangaroo': '袋', koala: '尾',
+  'food-chain': '鏈', 'round-earth': '圓', 'fruit-veg': '蔬',
+  'seed-sprout': '芽', photosynthesis: '食', 'roots-water': '喝', 'seeds-travel': '旅', 'touch-me-not': '羞', 'leaf-color': '變', 'tree-rings': '輪',
 }
 export const dotOf = (id: string, name: string) => DOT[id] ?? [...name][0]
 
@@ -134,7 +143,7 @@ export const BODY_ZONES = [
   { id: 'belly', name: ['肚子', 'Belly'], ids: ['stomach', 'kidneys', 'belly-button', 'fart'] },
   { id: 'arms', name: ['手', 'Arms'], ids: ['muscles', 'nerves', 'blood', 'immune', 'skin', 'goosebumps', 'germs', 'nails', 'fingerprints'] },
   { id: 'legs', name: ['腳', 'Legs'], ids: ['joints', 'scab', 'numb'] },
-  { id: 'day', name: ['每天', 'Daily'], ids: ['growing', 'sleep', 'water-body', 'stronger', 'skin-color'] },
+  { id: 'day', name: ['每天', 'Daily'], ids: ['growing', 'sleep', 'water-body', 'fruit-veg', 'stronger', 'skin-color'] },
 ] as const
 
 export const hasWorld = (id: CategoryId): id is keyof typeof NAMES => id in NAMES

@@ -29,3 +29,6 @@ playwright-report
 
 # API keys
 .env
+
+# Claude Code (local agent worktrees and settings)
+.claude/
