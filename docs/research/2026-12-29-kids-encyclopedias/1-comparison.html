@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kids' encyclopedias compared with Wonder Book 兒童百科比較</title>
+<style>
+  :root { --ink:#1f2a37; --muted:#5b6b7c; --line:#d9e1ea; --ours:#fff6d6; --yes:#1f7a3f; --no:#a3342b; --part:#9a6a00; --unk:#7b8794; }
+  body { font: 15px/1.55 -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; color: var(--ink); margin: 0; background: #fbfaf7; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 20px 120px; }
+  h1 { font-size: 26px; margin: 0 0 4px; } h2 { margin-top: 36px; border-bottom: 2px solid var(--line); padding-bottom: 4px; }
+  h3 { margin-bottom: 4px; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 12px 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+  .wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  table { border-collapse: collapse; font-size: 13px; min-width: 1100px; width: 100%; }
+  th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; vertical-align: top; text-align: left; }
+  thead th { position: sticky; top: 0; background: #eef3f8; font-size: 12px; }
+  th.row { white-space: nowrap; }
+  tr.ours td, tr.ours th { background: var(--ours); font-weight: 600; }
+  .y { color: var(--yes); font-weight: 700; } .n { color: var(--no); font-weight: 700; } .p { color: var(--part); font-weight: 700; } .u { color: var(--unk); font-style: italic; }
+  .ev { font-size: 11px; color: var(--muted); }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 8px; background: #eef3f8; margin-right: 4px; }
+  .tag.dead { background: #f8dcd9; } .tag.sec { background: #fff0c9; }
+  ul.tight li { margin: 2px 0; } a { color: #1d5fa8; }
+  .score td { text-align: center; } .score td:first-child, .score th:first-child { text-align: left; }
+</style>
+</head>
+<body>
+<main>
+<h1>Kids' encyclopedias on the web and GitHub, compared with Wonder Book<br>網路與 GitHub 上的兒童百科，和好奇百科比較</h1>
+<p class="sub">Checked 2026-12-29. 2 research agents read about 56 products on their own pages; I re-checked the key claims. 查核日 2026-12-29：兩個研究 agent 讀了約 56 個產品自己的頁面，關鍵說法我再查了一次。</p>
+
+<div class="box">
+<h3>How strict this is 嚴格的規則</h3>
+<ul class="tight">
+<li>A cell says <span class="y">yes</span> or <span class="n">no</span> only when the product's own page showed it. <span class="tag sec">secondary</span> means another site said it. <span class="u">unknown</span> means nobody could check it. No cell is a guess.</li>
+<li>Wonder Book's numbers come from the code today (a count script over <code>src/content</code>), not from the README.</li>
+<li>I judge every product on the same 14 criteria. I list our weaknesses with the same rule.</li>
+<li>Limits: the tools could not open britannica.com (blocked), Fact Monster and Vikidia (HTTP 403, access refused), or BrainPOP's and Khan Academy Kids' home pages (they need JavaScript). Nobody opened sample articles on every site, so "sources per fact" is weak evidence for the others.</li>
+</ul>
+<ul class="tight">
+<li>格子寫 <span class="y">有</span>／<span class="n">沒有</span>，只限於產品自己的頁面寫了。<span class="tag sec">二手</span> 是別的網站說的。<span class="u">unknown</span> 是查不到。沒有一格是猜的。</li>
+<li>好奇百科的數字是今天從程式碼算出來的（對 <code>src/content</code> 跑計數），不是抄 README。</li>
+<li>每個產品都用同樣 14 項標準。我們的缺點也用同樣規則列出。</li>
+<li>限制：工具打不開 britannica.com（被擋）、Fact Monster 和 Vikidia（HTTP 403，拒絕存取），BrainPOP 和 Khan Academy Kids 首頁要 JavaScript。沒有逐站打開範例文章，所以別人的「每則事實附來源」證據較弱。</li>
+</ul>
+</div>
+
+<h2>Short answer 結論</h2>
+<div class="two">
+<div class="box">
+<ul class="tight">
+<li><b>Nothing found does the same job in zh-TW.</b> No product found is a Traditional Chinese kids' encyclopedia with an animated scene per topic. In Taiwan, the government and nonprofit sites (兒童文化館, 教育百科, 均一, 少年報導者) are reading, dictionary, course or news sites.</li>
+<li><b>Closest overall: 图解万物</b> (GitHub, Simplified Chinese). It has the same idea: 3 levels of the same entry, narration and quizzes. It is much bigger (960 entries, against our 170), works offline and has pinyin. But its pictures are AI-made still images, it is non-commercial (CC BY-NC-SA), and it has 1 star and 1 day of commits.</li>
+<li><b>Closest in English: Britannica Kids</b> (3 levels, expert editors, 100,000+ articles, paid) and <b>BrainPOP Jr.</b> (an animated movie per topic, 300+ topics, $119–$159 a year).</li>
+<li><b>Two big names closed:</b> DK Find Out (2023-12-31) and Wonderopolis (2025-07-31).</li>
+<li><b>Where we are clearly ahead:</b> zh-TW and English together, a scene per topic that moves with each fact, 3D worlds per shelf, a source link per fact, and free with no ads, no sign-in and no tracking found in the code.</li>
+<li><b>Where we are clearly behind:</b> size (170 topics), no search, no offline mode, no human expert editors, AI voices, and only 119 of 170 topics have a Chinese video.</li>
+</ul>
+</div>
+<div class="box">
+<ul class="tight">
+<li><b>找不到做同一件事的 zh-TW 產品。</b>沒有一個是「繁中、每個主題一個動畫場景」的兒童百科。臺灣的政府和非營利網站（兒童文化館、教育百科、均一、少年報導者）是閱讀、辭典、課程或新聞網站。</li>
+<li><b>整體最接近的：图解万物</b>（GitHub，簡中）。點子一樣：同一條目三種程度、配音、小測驗。它大很多（960 條，我們 170），可離線、有拼音。但圖是 AI 生成的靜態圖，只能非商用（CC BY-NC-SA），1 顆星、只有一天的 commit。</li>
+<li><b>英文最接近的：Britannica Kids</b>（三種程度、專家編輯、10 萬篇以上、付費）和 <b>BrainPOP Jr.</b>（每個主題一支動畫影片、300 多個主題、每年 $119–$159）。</li>
+<li><b>兩個大品牌已關站：</b>DK Find Out（2023-12-31）和 Wonderopolis（2025-07-31）。</li>
+<li><b>我們明顯領先：</b>繁中＋英文、每個主題的場景會跟著每則事實動、每個書架有 3D 世界、每則事實附來源、免費、沒廣告、不用登入，程式碼裡沒找到追蹤。</li>
+<li><b>我們明顯落後：</b>規模（170 個主題）、沒有搜尋、不能離線、沒有真人專家審稿、語音是 AI、170 個主題只有 119 個有中文影片。</li>
+</ul>
+</div>
+</div>
+
+<h2>Main table: 14 criteria 主表：14 項標準</h2>
+<p class="sub">Scroll sideways. 可以左右捲動。 Legend: <span class="y">yes 有</span> · <span class="p">partly 部分</span> · <span class="n">no 沒有</span> · <span class="u">unknown 查不到</span></p>
+<div class="wrap"><table>
+<thead><tr>
+<th>Product 產品</th><th>Status 狀態</th><th>zh-TW 繁中</th><th>Ages 年齡</th><th>Size 規模</th><th>Animation per topic 每主題動畫</th><th>3D / interactive 互動</th><th>Levels of same text 同文多程度</th><th>Read-aloud 朗讀</th><th>Source per fact 每則來源</th><th>Quiz 測驗</th><th>Price · ads 價格廣告</th><th>Offline 離線</th><th>Editors 編審</th>
+</tr></thead>
+<tbody>
+<tr class="ours"><th class="row">好奇百科 Wonder Book</th><td>live, updated today</td><td class="y">yes + EN</td><td>4–12</td><td>170 topics, 510 facts + 170 deeper</td><td class="y">yes, scene moves per fact</td><td class="y">3D world per shelf</td><td class="y">3 (小小/中/大)</td><td class="y">yes, 8,410 AI clips</td><td class="y">yes, 313 URLs from 132 sites</td><td class="p">1 per topic</td><td class="y">free, no ads, no sign-in</td><td class="n">no</td><td class="p">AI writes, AI agents check each source; Hank picks topics. No human expert</td></tr>
+<tr><th class="row">图解万物 tujie-wanwu <span class="ev">GitHub</span></th><td>repo, 1 star, commits on 2026-09-24 only</td><td class="n">no (簡中 + pinyin)</td><td>幼兒–高年級</td><td class="y">960 entries, 13 areas</td><td class="n">no, 960 AI still images</td><td class="p">1,853 labelled points</td><td class="y">3 (L1–L3)</td><td class="y">2,880 AI clips</td><td class="u">agent says 2 per fact; I did not check</td><td class="y">1,263 questions</td><td class="y">free; NC licence</td><td class="y">yes (532 MB zip)</td><td class="p">one parent; build checks</td></tr>
+<tr><th class="row">Britannica Kids</th><td class="u">site not readable by tool</td><td class="u">unknown</td><td>K–12 <span class="tag sec">2017 PR</span></td><td class="y">100,000+ articles <span class="tag sec">2017</span></td><td class="n">no (images, videos)</td><td class="p">adding interactives in 2026 <span class="tag sec">sec</span></td><td class="y">3 <span class="tag sec">2017</span></td><td class="p">Library edition: yes, word highlight</td><td class="u">unknown</td><td class="u">unknown</td><td class="n">paid ($74.95/yr in 2017), ad-free</td><td class="n">no</td><td class="y">expert editors</td></tr>
+<tr><th class="row">BrainPOP Jr.</th><td>live</td><td class="u">"multilingual player", languages not listed</td><td>K–3</td><td>300+ topics</td><td class="y">animated movie per topic</td><td class="p">games</td><td class="n">no (2 products by grade)</td><td class="y">movies are spoken</td><td class="u">unknown</td><td class="y">quizzes</td><td class="n">$119–$159/yr, ad-free</td><td class="n">no</td><td class="y">company team</td></tr>
+<tr><th class="row">Kiddle / Kpedia</th><td>live</td><td class="n">no (EN, ES)</td><td>"children"</td><td class="y">700,000+ articles</td><td class="n">no</td><td class="n">no</td><td class="n">no</td><td class="u">unknown</td><td class="n">no (rewritten Wikipedia)</td><td class="n">no</td><td>free; ads unknown</td><td class="n">no</td><td class="n">owner and review process not stated</td></tr>
+<tr><th class="row">Simple English Wikipedia</th><td>live</td><td class="n">no</td><td>learners</td><td class="y">287,907 articles</td><td class="n">no</td><td class="n">no</td><td class="n">no</td><td class="n">no</td><td class="y">footnotes</td><td class="n">no</td><td class="y">free, no ads</td><td class="y">Kiwix ZIM</td><td class="p">volunteers</td></tr>
+<tr><th class="row">National Geographic Kids</th><td>live</td><td class="u">unknown</td><td>not stated</td><td>not stated</td><td class="p">videos</td><td class="p">games</td><td class="n">no</td><td class="u">unknown</td><td class="u">unknown</td><td class="y">quizzes</td><td class="p">free, with ads</td><td class="n">no</td><td class="y">publisher</td></tr>
+<tr><th class="row">NASA Space Place</th><td>live (updated 2026-12-03)</td><td class="n">no (EN, ES)</td><td>upper elementary</td><td>not stated; space only</td><td class="p">videos</td><td class="p">games</td><td class="n">no</td><td class="u">unknown</td><td class="u">unknown</td><td class="p">games</td><td class="y">free (government)</td><td class="n">no</td><td class="y">NASA / JPL</td></tr>
+<tr><th class="row">Khan Academy Kids <span class="ev">app</span></th><td>live</td><td class="n">no <span class="tag sec">sec</span></td><td>2–8 <span class="tag sec">sec</span></td><td>4,000+ activities <span class="tag sec">sec</span></td><td class="p">animation, not an encyclopedia</td><td class="y">activities</td><td class="n">no</td><td class="y">read-aloud books</td><td class="n">no</td><td class="y">activities</td><td class="y">free, no ads <span class="tag sec">sec</span></td><td class="p">app</td><td class="y">nonprofit team</td></tr>
+<tr><th class="row">洪恩十萬問 <span class="ev">app, China</span></th><td>live (v4.4.1, 2025-11)</td><td class="n">no (簡中 + EN)</td><td>6–8</td><td>"數百個" questions</td><td class="y">animation</td><td class="y">interactive video</td><td class="n">no</td><td class="p">audio</td><td class="n">no</td><td class="y">yes</td><td class="n">¥28/mo – ¥298 lifetime; collects phone number</td><td class="p">app</td><td class="p">company</td></tr>
+<tr><th class="row">Tinybop The Human Body <span class="ev">app</span></th><td>live</td><td class="y">yes (labels)</td><td>4+, made for 6–8</td><td>1 topic (body)</td><td class="y">interactive model</td><td class="y">yes</td><td class="n">no</td><td class="n">no</td><td class="n">no</td><td class="n">no</td><td class="n">$4.99, no 3rd-party ads</td><td class="y">app</td><td class="p">company</td></tr>
+<tr><th class="row">Kids Encyclopedia with AI <span class="ev">app</span></th><td>live</td><td class="n">no</td><td>9–11</td><td>not stated; AI makes topics</td><td class="p">animated images</td><td class="n">no</td><td class="n">no</td><td class="y">voice-over</td><td class="n">no</td><td class="y">per topic</td><td class="n">$34.99/yr</td><td class="u">unknown</td><td class="n">AI answers, no review stated</td></tr>
+<tr><th class="row">PhET Simulations <span class="ev">GitHub</span></th><td>public code frozen 2026-10-09</td><td class="y">zh_TW strings</td><td>school</td><td>129 EN sims (Kiwix)</td><td class="n">not an encyclopedia</td><td class="y">simulations</td><td class="n">no</td><td class="n">no</td><td class="n">n/a</td><td class="n">no</td><td class="y">free; commercial licence changed in 2026</td><td class="y">yes</td><td class="y">university</td></tr>
+<tr><th class="row">GCompris <span class="ev">GitHub</span></th><td>active (2026-12-28)</td><td class="y">zh_TW</td><td>2–10</td><td>100+ activities, few science ones</td><td class="n">no</td><td class="y">games</td><td class="n">no</td><td class="p">voices, not checked per language</td><td class="n">no</td><td class="p">some</td><td class="y">free (AGPL)</td><td class="y">yes</td><td class="y">KDE community</td></tr>
+<tr><th class="row">文化部 兒童文化館</th><td>live</td><td class="y">yes</td><td>6–12 <span class="tag sec">sec</span></td><td>not stated</td><td class="p">導讀動畫 <span class="tag sec">sec</span></td><td class="p">小遊戲</td><td class="n">no</td><td class="y">聽書</td><td class="n">no</td><td class="p">games</td><td class="y">free, no ads seen</td><td class="n">no</td><td class="y">government</td></tr>
+<tr><th class="row">教育部 教育百科</th><td>live</td><td class="y">yes</td><td>not stated (not for kids)</td><td>not stated</td><td class="n">no</td><td class="p">小遊戲</td><td class="n">no</td><td class="u">unknown</td><td class="n">none seen</td><td class="n">no</td><td class="y">free</td><td class="n">no</td><td class="y">government</td></tr>
+<tr><th class="row">均一 Junyi</th><td>live</td><td class="y">yes</td><td>國小–高中</td><td>30,000+ videos</td><td class="p">course videos</td><td class="p">exercises</td><td class="n">no</td><td class="p">video</td><td class="n">no</td><td class="y">100,000+ exercises</td><td class="y">free, no ads</td><td class="n">no</td><td class="y">foundation</td></tr>
+<tr><th class="row"><span class="tag dead">closed</span> DK Find Out</th><td class="n">closed 2023-12-31 (DK FAQ)</td><td colspan="12" class="ev">Was the closest English one for ages 7–11 (pages, videos, quizzes). DK moved its material to a teachers' site. 曾是 7–11 歲最接近的英文百科，DK 把內容搬到教師網站。</td></tr>
+<tr><th class="row"><span class="tag dead">closed</span> Wonderopolis</th><td class="n">closed 2025-07-31</td><td colspan="12" class="ev">2,900+ "Wonders" (one question a day) from 2010. A nonprofit. 2010 年起 2,900 多篇「每日一問」，非營利。</td></tr>
+</tbody></table></div>
+
+<h2>Score on what matters for a child in Taiwan 以臺灣孩子的需要打分</h2>
+<p class="sub">0 = no, 1 = partly, 2 = yes, from the table above. Unknown counts as 0, which is strict against the others. 未知算 0，這對別人比較嚴。 Only the 6 closest products. 只比最接近的 6 個。</p>
+<div class="wrap"><table class="score" style="min-width:760px">
+<thead><tr><th>Criterion 標準</th><th>好奇百科</th><th>图解万物</th><th>Britannica Kids</th><th>BrainPOP Jr.</th><th>洪恩十萬問</th><th>兒童文化館</th></tr></thead>
+<tbody>
+<tr><td>Traditional Chinese 繁中</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td></tr>
+<tr><td>Animated scene per topic 每主題動畫</td><td>2</td><td>0</td><td>0</td><td>2</td><td>2</td><td>1</td></tr>
+<tr><td>Same text at several levels 同文多程度</td><td>2</td><td>2</td><td>2</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Read-aloud 朗讀</td><td>2</td><td>2</td><td>1</td><td>2</td><td>1</td><td>2</td></tr>
+<tr><td>Source per fact 每則來源</td><td>2</td><td>0 (not checked)</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Quiz 測驗</td><td>1 (one per topic)</td><td>2</td><td>0</td><td>2</td><td>2</td><td>1</td></tr>
+<tr><td>Free, no ads 免費無廣告</td><td>2</td><td>2</td><td>0</td><td>0</td><td>0</td><td>2</td></tr>
+<tr><td>Size 規模 (≥1,000 = 2, ≥300 = 1)</td><td>0</td><td>1</td><td>2</td><td>1</td><td>1</td><td>0 (unknown)</td></tr>
+<tr><td>Offline 離線</td><td>0</td><td>2</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>Human expert editors 真人專家編審</td><td>0</td><td>0</td><td>2</td><td>2</td><td>1</td><td>2</td></tr>
+<tr><th>Total 合計 (max 20)</th><th>13</th><th>11</th><th>7</th><th>9</th><th>8</th><th>10</th></tr>
+</tbody></table></div>
+<p class="ev">Caution: I picked these 10 criteria, and they favour what we built. With a different choice, such as "size" or "expert editors" counted ×3, Britannica Kids would lead. 注意：這 10 項是我挑的，偏向我們做的東西。換權重（例如規模、專家編審乘 3），Britannica Kids 會領先。</p>
+
+<h2>Our weaknesses, stated strictly 我們的缺點（嚴格版）</h2>
+<div class="two">
+<div class="box"><ol>
+<li><b>Small.</b> 170 topics. 图解万物 has 960, BrainPOP Jr. 300+ and Britannica Kids 100,000+. A child's question will often have no page.</li>
+<li><b>No search.</b> No search code is in <code>src</code>. With 170 topics, the shelves still work; with 500 they won't.</li>
+<li><b>No expert editors.</b> AI writes the text and AI agents check it against each source. No teacher or scientist has read it. Britannica, BrainPOP and the government sites have human editors.</li>
+<li><b>One source per fact.</b> That is better than most, but 图解万物's README says it gives 2 per fact (not checked).</li>
+<li><b>Online only.</b> No offline mode and no "add to home screen" app manifest (none in <code>public/</code>). 图解万物, PhET and GCompris work offline.</li>
+<li><b>No zhuyin 注音.</b> Our 小小 level is for ages 4–6, who can't read 漢字 yet; we rely on the read-aloud. 图解万物 has per-character pinyin.</li>
+<li><b>AI voices.</b> The transcription check catches wrong words, not wrong tones (example: 貓熊 heard as 毛熊).</li>
+<li><b>Videos chosen from titles.</b> Nobody has watched them all, and the koala video slipped through until a review caught it. 51 topics have no Chinese video.</li>
+<li><b>One quiz question per topic.</b> 图解万物 has 1,263 questions for 960 entries.</li>
+<li><b>No accessibility audit</b> with a screen reader, and no tests on real phones or in Safari.</li>
+</ol></div>
+<div class="box"><ol>
+<li><b>規模小。</b>170 個主題；图解万物 960、BrainPOP Jr. 300 多、Britannica Kids 10 萬以上。孩子的問題常常找不到頁面。</li>
+<li><b>沒有搜尋。</b><code>src</code> 裡沒有搜尋程式。170 個靠書架還行，500 個就不行。</li>
+<li><b>沒有專家編審。</b>AI 寫、AI agent 對照每個來源檢查，沒有老師或科學家讀過。Britannica、BrainPOP、政府網站有真人編輯。</li>
+<li><b>每則一個來源。</b>比多數好，但图解万物 README 說每則兩個（沒查證）。</li>
+<li><b>只能上網用。</b>沒有離線模式，也沒有「加到主畫面」的 app manifest（<code>public/</code> 裡沒有）。图解万物、PhET、GCompris 可離線。</li>
+<li><b>沒有注音。</b>小小級是 4–6 歲，還不認得字，只靠朗讀。图解万物有逐字拼音。</li>
+<li><b>AI 語音。</b>轉寫檢查抓得到錯字，抓不到聲調（例：貓熊聽成毛熊）。</li>
+<li><b>影片只看標題挑。</b>沒人全部看完；無尾熊影片直到審查才抓到。51 個主題沒有中文影片。</li>
+<li><b>每個主題只有一題測驗。</b>图解万物 960 條有 1,263 題。</li>
+<li><b>沒做無障礙檢查</b>（螢幕閱讀器），也沒在真手機和 Safari 測。</li>
+</ol></div>
+</div>
+
+<h2>What we could learn or reuse 可以學或可以用的</h2>
+<div class="box"><ul class="tight">
+<li><b>From 图解万物:</b> per-character phonetic text (for us, 注音), more quiz questions with a "think again" hint, offline packaging. <b>Its content is CC BY-NC-SA, so we can't copy it into a product that might ever be commercial.</b> Ideas only. 學點子：逐字注音、更多題目和「再想想」提示、離線包。內容是非商用授權，不能抄。</li>
+<li><b>From Britannica:</b> word-by-word highlighting while reading aloud (Britannica Library). 朗讀時逐字標亮。</li>
+<li><b>Reusable with attribution:</b> PhET sims released before 2026-03-29 (CC BY 4.0), <code>oen1day/solar-system</code> (MIT, has 繁中), Wikimedia text (CC BY-SA, share-alike). 可署名重用。</li>
+<li><b>Not reusable:</b> Wondarta ("All rights reserved"), <code>xiaoyuzhou-kids</code> (no licence). 不能用。</li>
+<li><b>A gap nobody fills:</b> no zh-TW kids' encyclopedia with animation exists, and the Chinese 《中國兒童百科全書》 went to an AI chatbot (2026-10-25), not a site. 沒人做的空缺。</li>
+</ul></div>
+
+<h2>Evidence files 證據檔</h2>
+<div class="box"><ul class="tight">
+<li>Web, with a URL per fact 網站（每則附網址）: <code>evidence/web.md</code></li>
+<li>GitHub, with stars, licences and last commits 開源: <code>evidence/github.md</code></li>
+<li>I re-checked myself: 图解万物 README via the GitHub API (960 / 3 levels / 2,880 clips / 1,263 quiz / CC BY-NC-SA / AI images / commits 2026-09-24); DK Find Out closure (<a href="https://learning.dk.com/uk/dkfindout-faqs">DK FAQ</a>); Britannica price (no current price found; only a <a href="https://www.groupon.com/deals/n-encyclopaedia-britannica-subscription-membership-britannica-kids">Groupon deal</a>, no date).</li>
+<li>Our numbers 我們的數字: 170 topics, 313 unique source URLs from 132 sites, 170 English and 119 Chinese videos, 8,410 voice clips (count script and <code>public/voice/clips.json</code>, 2026-12-29).</li>
+</ul></div>
+</main>
+<!-- answer-kit: inject.py puts this block before </body> and fills in the spec. -->
+<style>
+#ak-btn{position:fixed;right:18px;bottom:18px;z-index:9999;background:#B33F00;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:600 16px/1.2 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+#ak-panel{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);z-index:9998;background:#fffdf8;border-left:2px solid #e8d9c8;box-shadow:-6px 0 20px rgba(0,0,0,.15);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;font:15px/1.45 system-ui,sans-serif;color:#222}
+#ak-panel.open{transform:none}
+#ak-panel header{padding:14px 16px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+#ak-panel header h2{margin:0;font-size:18px}
+#ak-close{border:0;background:none;font-size:22px;cursor:pointer}
+#ak-list{overflow:auto;padding:8px 16px 16px;flex:1}
+.ak-q{border-bottom:1px dashed #e5d7c5;padding:10px 0}
+.ak-q .ak-label{font-weight:600;margin-bottom:6px}
+.ak-opts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ak-opt{border:1.5px solid #c9b59d;background:#fff;border-radius:999px;padding:5px 11px;font:inherit;font-size:14px;cursor:pointer}
+.ak-opt.on{background:#B33F00;border-color:#B33F00;color:#fff}
+.ak-opt .ak-rec{font-size:11px;font-weight:700;margin-left:4px;color:#0F6E7C}
+.ak-opt.on .ak-rec{color:#ffe9a8}
+.ak-q textarea,#ak-notes{width:100%;box-sizing:border-box;min-height:44px;border:1px solid #d8c8b4;border-radius:8px;padding:6px 8px;font:inherit;font-size:14px}
+#ak-foot{padding:12px 16px;border-top:1px solid #eee;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#ak-copy{background:#0F6E7C;color:#fff;border:0;border-radius:8px;padding:10px 14px;font:600 15px system-ui,sans-serif;cursor:pointer}
+#ak-status{font-size:13px;color:#0F6E7C}
+#ak-out{width:100%;min-height:80px;display:none;font:12px ui-monospace,monospace}
+</style>
+<button id="ak-btn" type="button" aria-controls="ak-panel">✍️ 回答 Answers <span id="ak-count">0/0</span></button>
+<aside id="ak-panel" aria-label="Answers 回答">
+  <header><h2>✍️ 回答 Answers</h2><button id="ak-close" type="button" aria-label="Close 關閉">×</button></header>
+  <div id="ak-list"></div>
+  <div style="padding:0 16px 8px"><div class="ak-label" style="font-weight:600">Other notes 其他意見</div><textarea id="ak-notes" placeholder="Anything else 其他想法"></textarea></div>
+  <div id="ak-foot"><button id="ak-copy" type="button">📋 複製全部回答 Copy all answers</button><span id="ak-status" role="status"></span><textarea id="ak-out" readonly aria-label="Answer text 回答文字"></textarea></div>
+</aside>
+<script>
+(function () {
+  var SPEC = {"page": "Kids' encyclopedias compared with Wonder Book (1-comparison.html, 2026-12-29)", "questions": [{"id": "gaps", "label": "Which gaps should I write a proposal for? (pick any) 要我對哪些缺點寫提案？（可複選）", "multi": true, "options": ["Search 搜尋", "注音 on 小小 text 小小級加注音", "Word highlight while reading aloud 朗讀逐字標亮", "More quiz questions 更多測驗題", "Offline / add to home screen 離線、加到主畫面", "More topics 更多主題", "A teacher or scientist reviewer 找老師或科學家審稿", "None for now 先不用"], "rec": "Search 搜尋"}, {"id": "reuse", "label": "Look into reusing PhET sims (CC BY 4.0) in some physics topics? 研究在物理主題用 PhET 模擬？", "options": ["No, keep our own scenes 不要，用我們自己的場景", "Yes, study it 要，研究看看"], "rec": "No, keep our own scenes 不要，用我們自己的場景"}, {"id": "check", "label": "Should I check the open items (Britannica site, BrainPOP languages) in Chrome? 要我用 Chrome 查沒查到的項目嗎？", "options": ["No, enough 不用，這樣夠了", "Yes 要"], "rec": "No, enough 不用，這樣夠了"}]};
+  var KEY = 'answer-kit:' + SPEC.page;
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {} } catch (e) { console.warn('answer-kit: saved answers could not be read', e); state = {} }
+  state.picks = state.picks || {}; state.texts = state.texts || {}; state.notes = state.notes || '';
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)) } catch (e) { status('Could not save in this browser 無法存在瀏覽器: ' + e.message) } count() }
+  function status(t) { document.getElementById('ak-status').textContent = t }
+  var list = document.getElementById('ak-list');
+  SPEC.questions.forEach(function (q, n) {
+    var box = document.createElement('div'); box.className = 'ak-q'; box.dataset.id = q.id;
+    var lab = document.createElement('div'); lab.className = 'ak-label'; lab.textContent = (n + 1) + '. ' + q.label + (q.multi ? ' (pick any 可複選)' : ''); box.appendChild(lab);
+    var opts = document.createElement('div'); opts.className = 'ak-opts';
+    (q.options || []).forEach(function (o) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'ak-opt'; b.dataset.opt = o; b.textContent = o;
+      if (o === q.rec || (Array.isArray(q.rec) && q.rec.indexOf(o) >= 0)) { var r = document.createElement('span'); r.className = 'ak-rec'; r.textContent = '★ recommended 建議'; b.appendChild(r) }
+      b.addEventListener('click', function () {
+        var cur = state.picks[q.id] || [];
+        if (q.multi) { var i = cur.indexOf(o); if (i >= 0) cur.splice(i, 1); else cur.push(o) }
+        else cur = cur[0] === o ? [] : [o];
+        state.picks[q.id] = cur; paint(); save();
+      });
+      opts.appendChild(b);
+    });
+    box.appendChild(opts);
+    var ta = document.createElement('textarea'); ta.placeholder = 'Your words 你的想法'; ta.value = state.texts[q.id] || '';
+    ta.addEventListener('input', function () { state.texts[q.id] = ta.value; save() });
+    box.appendChild(ta); list.appendChild(box);
+  });
+  var notes = document.getElementById('ak-notes'); notes.value = state.notes;
+  notes.addEventListener('input', function () { state.notes = notes.value; save() });
+  function paint() {
+    document.querySelectorAll('.ak-q').forEach(function (box) {
+      var cur = state.picks[box.dataset.id] || [];
+      box.querySelectorAll('.ak-opt').forEach(function (b) { var on = cur.indexOf(b.dataset.opt) >= 0; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on) });
+    });
+  }
+  function done(q) { return (state.picks[q.id] || []).length > 0 || (state.texts[q.id] || '').trim() !== '' }
+  function count() { document.getElementById('ak-count').textContent = SPEC.questions.filter(done).length + '/' + SPEC.questions.length }
+  function text() {
+    var lines = ['[回答 Answers] ' + SPEC.page, ''];
+    SPEC.questions.forEach(function (q, n) {
+      var p = (state.picks[q.id] || []).join(' + ') || '—', t = (state.texts[q.id] || '').trim();
+      lines.push((n + 1) + '. [' + q.id + '] ' + q.label); lines.push('   → ' + p + (t ? ' | ' + t : ''));
+    });
+    lines.push(''); lines.push('Other notes 其他意見: ' + (state.notes.trim() || '—'));
+    return lines.join('\n');
+  }
+  function fallback(t) {
+    var out = document.getElementById('ak-out'); out.style.display = 'block'; out.value = t; out.focus(); out.select();
+    var ok = false; try { ok = document.execCommand('copy') } catch (e) { console.warn('answer-kit: execCommand copy failed', e) }
+    status(ok ? 'Copied 已複製 ✓' : 'Select the text below and copy it 請選取下方文字複製');
+  }
+  document.getElementById('ak-copy').addEventListener('click', function () {
+    var t = text();
+    if (navigator.clipboard && window.isSecureContext !== false) navigator.clipboard.writeText(t).then(function () { status('Copied 已複製 ✓') }, function (e) { console.warn('answer-kit: clipboard API failed, trying execCommand', e); fallback(t) });
+    else fallback(t);
+  });
+  var panel = document.getElementById('ak-panel');
+  document.getElementById('ak-btn').addEventListener('click', function () { panel.classList.toggle('open') });
+  document.getElementById('ak-close').addEventListener('click', function () { panel.classList.remove('open') });
+  paint(); count();
+  window.answerKitText = text;
+})();
+</script>
+<!-- /answer-kit -->
+
+</body>
+</html>
