@@ -1,6 +1,6 @@
 # Cloudflare Pages headers (launch check P1-5, 2026-12-27). Only this site's own files may run, plus
 # Cloudflare Web Analytics. The only frame is the YouTube player in privacy-enhanced mode
-# (src/VideoCard.tsx), and no other site may show these pages in a frame. Images and media allow
+# (src/VideoCard.tsx) and our own PhET sims (src/SimCard.tsx), and no other site may show these pages in a frame. Images and media allow
 # data: and blob: (the silent clip in src/speech.ts, canvas pictures in the 3D worlds). Styles allow
 # inline `style` attributes, which React, Motion and the 3D bubbles set.
 /*
@@ -9,4 +9,15 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; frame-src https://www.youtube-nocookie.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; frame-src 'self' https://www.youtube-nocookie.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+# Our copies of PhET sims (src/content/sims.ts) are single files with inline scripts, so they get their
+# own policy: their inline scripts may run, only this site's pages may frame them, and they may connect
+# to no other server (connect-src allows only this site and the sim's own data: and blob: files).
+# sandbox allow-scripts gives each sim an origin of its own, so it cannot read our page or our
+# localStorage (review-phet F1, 2026-12-31).
+/phet/*
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'; sandbox allow-scripts

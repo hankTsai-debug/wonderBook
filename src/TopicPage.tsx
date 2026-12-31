@@ -3,12 +3,14 @@ import { CATEGORIES, factsFor, findTopic, topicsIn, topicsInside, type Level, ty
 import LevelPicker from './LevelPicker.tsx'
 import { answerOrder } from './content/quizOrder.ts'
 import { relatedTo } from './content/related.ts'
+import { SIMS } from './content/sims.ts'
 import { VIDEOS } from './content/videos.ts'
 import { SCENES } from './scenes/registry.ts'
 import { tileName } from './scenes/worldNames.ts'
 import { musicOn, setMusicOn, startMusic, stopMusic, TUNES } from './music.ts'
 import { canSay, hush, onClips, say } from './speech.ts'
 import Tile from './Tile.tsx'
+import SimCard from './SimCard.tsx'
 import VideoCard from './VideoCard.tsx'
 import { PRAISE, RETRY } from './voice/lines.ts'
 import { ZhuyinButton, Zy } from './zhuyin/Zy.tsx'
@@ -225,6 +227,8 @@ export default function TopicPage({ topic, level, onLevel }: { topic: Topic; lev
             <a className="next-topic" href={`#${nextTopic.id}`}>下一個主題 Next topic：{nextTopic.title.zh} →</a>
           )}
           {VIDEOS[topic.id] && <VideoCard videos={VIDEOS[topic.id]} />}
+          {/* PhET sims are for ages 7–12, so 小小 does not show them (Hank, 2026-12-30). */}
+          {SIMS[topic.id] && level !== 'little' && <SimCard sim={SIMS[topic.id]} />}
         </div>
       </div>
     </main>

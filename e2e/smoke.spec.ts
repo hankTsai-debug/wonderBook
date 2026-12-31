@@ -1157,3 +1157,52 @@ test('at 小小 the topic shows 注音 with checked readings, a remembered switc
   await expect(page.locator('article.friend .fact-zh .zy')).toHaveCount(9)
   expect(errors).toEqual([])
 })
+
+// PhET sims (option C, Hank 2026-12-30): our own CC BY copies, at 中 and 大 only, loaded only after a tap,
+// over the whole page, with PhET's credit line, and contacting no other server.
+test('at 中 a physics topic has a PhET sim that loads only after a tap, contacts no other server, and closes', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  const sims: string[] = []
+  const outside: string[] = []
+  page.on('request', (r) => {
+    const u = r.url()
+    if (u.includes('/phet/') && u.includes('.html')) sims.push(u)
+    if (!/^(https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/|data:|blob:)/.test(u)) outside.push(u)
+  })
+  await page.goto('/')
+  await page.getByRole('button', { name: /中 Middle/ }).click()
+  await page.goto('/#magnets')
+  const card = page.getByRole('region', { name: '試試看 Try it' })
+  await card.scrollIntoViewIfNeeded()
+  await expect(card.locator('img')).toBeVisible()
+  expect(sims).toEqual([])
+  await card.getByRole('button', { name: /打開互動模擬/ }).click()
+  const sim = page.getByRole('dialog', { name: /磁鐵與羅盤/ })
+  await expect(sim).toBeVisible()
+  await expect(sim.locator('iframe')).toHaveAttribute('src', /\/phet\/magnet-and-compass-1\.0\.5\.html\?locale=zh_TW&yotta=false&allowLinks=false/)
+  await expect(sim.getByText(/licensed under CC BY 4\.0 \(https:\/\/phet\.colorado\.edu\)/)).toBeVisible()
+  // The sim draws its own screen in Chinese.
+  await expect(page.frameLocator('.sim-over iframe').getByText('羅盤').first()).toBeVisible({ timeout: 30_000 })
+  expect(sims).toHaveLength(1)
+  // The sim runs sandboxed, and the keyboard focus cannot reach the page behind it (review-phet F1, F2).
+  await expect(sim.locator('iframe')).toHaveAttribute('sandbox', 'allow-scripts')
+  for (let i = 0; i < 4; i++) {
+    await page.keyboard.press('Shift+Tab')
+    expect(await page.evaluate(() => document.getElementById('root')?.contains(document.activeElement))).toBe(false)
+  }
+  // The tests run on an upright phone (390 × 844): the sim asks to turn it sideways, and the ask goes when it is (F6).
+  await expect(sim.getByText('Turn your phone sideways')).toBeVisible()
+  await page.setViewportSize({ width: 844, height: 390 })
+  await expect(sim.getByText('Turn your phone sideways')).toBeHidden()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await sim.getByRole('button', { name: /關閉 Close/ }).focus()
+  await page.keyboard.press('Escape')
+  await expect(sim).toHaveCount(0)
+  await expect(card.getByRole('button', { name: /打開互動模擬/ })).toBeFocused()
+  expect(outside).toEqual([])
+  // 小小 shows no sim.
+  await page.getByRole('button', { name: /小小 Little/ }).click()
+  await expect(page.getByRole('region', { name: '試試看 Try it' })).toHaveCount(0)
+  expect(errors).toEqual([])
+})

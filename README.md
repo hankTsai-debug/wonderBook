@@ -80,6 +80,15 @@ The font lacks a few MOE readings, so it shows the nearest one (accepted by Hank
 ˙ㄕㄤ of 地上, 晚上 and 早上 shows ㄕㄤˋ; 差不多's ㄔㄚˋ shows ㄔㄚ; 看看's ˙ㄎㄢ shows ㄎㄢˋ; and the everyday
 ㄅㄠˊ of 薄 ("thin") shows ㄅㄛˊ, which is also an MOE reading.
 
+## PhET sims
+
+At 中 and 大, five physics topics (磁鐵, 聲音, 浮和沉, 電, 槓桿和滑輪) have a "試試看 Try it" card with a PhET
+simulation (Hank, 2026-12-30). The files in `public/phet/` are our copies of PhET's last builds under CC BY
+4.0; PhET's later builds are CC BY-NC, so never replace them with a newer build. A sim loads only after a
+tap, in Chinese, with `yotta=false` and `allowLinks=false`, so it contacts no other server; `public/_headers`
+gives `/phet/*` its own policy. Keep the PhET logo and the credit line (`src/content/sims.ts`), and do not
+use the PhET name or logo to promote the app. The study: `docs/research/2026-12-29-kids-encyclopedias/`.
+
 ## Commands
 
 - `npm run dev`: run locally
